@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageChops
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from outlines import labels
+from outlines import labels, textmap
 logging.disable(logging.CRITICAL); warnings.simplefilter("ignore")
 N, SS = 24, 4
 
@@ -62,16 +62,14 @@ for root in sys.argv[3:]:
         done.add(h)
         try:
             f = TTFont(p, fontNumber=0, lazy=True); upm = f["head"].unitsPerEm; gs = f.getGlyphSet()
-            cm = {}
-            for t in f["cmap"].tables:
-                for c, g in t.cmap.items(): cm.setdefault(c - 0xF000 if 0xF000 <= c <= 0xF0FF else c, g)
+            cm = textmap(f)[0]
             if e["khmer"] > 40:
                 for g, l in labels(f).items():
                     r = picture(gs, g, upm)
                     if r: pics.append(r[0]); meta.append((h, "U", l, *r[1]))
             else:
-                for c in range(0x21, 0x100):
-                    if c in cm:
+                for c in sorted(cm):
+                    if True:
                         r = picture(gs, cm[c], upm)
                         if r: pics.append(r[0]); meta.append((h, "L", c, *r[1]))
         except Exception: pass

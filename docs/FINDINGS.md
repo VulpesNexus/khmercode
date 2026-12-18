@@ -1,30 +1,55 @@
 # Findings
 
-First pass, 2026-12-19. The numbers will change.
+State of 2026-12-19.
 
 ## The fonts
 
-2,213 distinct TrueType fonts were read, from the packs listed in *data/sources.tsv*. 173 of them are Unicode Khmer fonts, used as the labeled reference. Most of the others are not Khmer at all: the largest pack mixes in ordinary Latin fonts.
+2,258 distinct TrueType fonts were read, from the packs listed in *data/sources.tsv*. 179 are Unicode Khmer fonts, used as the labeled reference. Of the 1,905 others, 831 are not plainly Latin, and 293 of those look Khmer. 276 were placed in a layout; *data/fonts.tsv* lists them. The installers found in the packs held no Khmer font that opening them as archives could reach.
 
-## Layouts found
+## The layouts
 
-68 legacy fonts were labeled, in ten groups, two of which are barcode fonts and not layouts. Compared afterward with the tables of the Khmer Converter, which were not used to build them:
+| Id | Layout | Fonts | With a Unicode twin | Codes |
+|---|---|---|---|---|
+| `abc` | ABC | 89 | 30 | 152 codes: 137 agreed with the older table, 3 from the fonts alone, 0 against the older table, 14 from the older table, 39 left out as weak |
+| `limon` | Limon | 53 | 38 | 169 codes: 134 agreed with the older table, 10 from the fonts alone, 0 against the older table, 27 from the older table, 23 left out as weak |
+| `ftc` | FTC | 46 | 15 | 145 codes: 0 agreed with the older table, 145 from the fonts alone, 0 against the older table, 0 from the older table, 13 left out as weak |
+| `new` | Baidok and the New fonts | 25 | 5 | 158 codes: 125 agreed with the older table, 7 from the fonts alone, 4 against the older table, 24 from the older table, 11 left out as weak |
+| `khek` | Khek | 13 | 8 | 171 codes: 156 agreed with the older table, 2 from the fonts alone, 3 against the older table, 21 from the older table, 7 left out as weak |
+| `limon-b` | Limon, second form | 12 | 2 | 171 codes: 135 agreed with the older table, 12 from the fonts alone, 0 against the older table, 26 from the older table, 7 left out as weak |
+| `thom-toch` | Thom and Toch | 11 | 1 | 111 codes: 0 agreed with the older table, 111 from the fonts alone, 0 against the older table, 0 from the older table, 55 left out as weak |
+| `upp` | UPP | 6 | 2 | 121 codes: 0 agreed with the older table, 121 from the fonts alone, 0 against the older table, 0 from the older table, 22 left out as weak |
+| `prum` | Prum (draft) | 6 | 0 | 59 codes: 0 agreed with the older table, 59 from the fonts alone, 0 against the older table, 0 from the older table, 37 left out as weak |
+| `fk` | FK | 4 | 4 | 188 codes: 108 agreed with the older table, 2 from the fonts alone, 1 against the older table, 79 from the older table, 0 left out as weak |
+| `cic` | CiC Khmer | 4 | 1 | 93 codes: 0 agreed with the older table, 93 from the fonts alone, 0 against the older table, 0 from the older table, 42 left out as weak |
+| `angkor` | Angkor, Jay Varaman, Preah Vihear (draft) | 3 | 0 | 70 codes: 0 agreed with the older table, 70 from the fonts alone, 0 against the older table, 0 from the older table, 19 left out as weak |
+| `aksor` | Aksor Khmer (draft) | 2 | 1 | 50 codes: 0 agreed with the older table, 50 from the fonts alone, 0 against the older table, 0 from the older table, 120 left out as weak |
+| `vri` | VriKHmer (draft) | 2 | 0 | 62 codes: 0 agreed with the older table, 62 from the fonts alone, 0 against the older table, 0 from the older table, 88 left out as weak |
+| `truth` | Truth | | | older table, as it is |
+| `abc-zwsp` | ABC with invisible spaces | | | older table, as it is |
+| `abc2` | ABC-TEXT-06 and 11 | | | older table, as it is |
+| `abc3` | ABC-TEXT-24 | | | older table, as it is |
+| `baidok` | Baidok | | | older table, as it is |
+| `kaohkong` | Kaoh Kong | | | older table, as it is |
+| `rasmei` | Rasmei | | | older table, as it is |
 
-| Layout | Fonts | Codes labeled | Agreement with the older table |
-|---|---|---|---|
-| Limon, with KhmerSmart, Sekmeas, and Apsara | 27 | 120 | 98 % with Limon and Truth |
-| ABC | 16 | 102 | 98 % |
-| Khek | 7 | 113 | 98 % |
-| Lumphat New and Tuolkork | 2 | 122 | 94 % with Baidok |
-| FK | 3 | 129 | 84 % |
-| FTC, Mools, and Siemreap | 8 | 106 | 61 % at best, with Khek |
+- **ABC, Limon, Khek, and FK** came out of the fonts as the older tables have them: on the codes both give, agreement is 95 %, 93 %, 93 %, and 94 %, and what differs is nearly all Latin punctuation that drawings cannot settle.
+- **FTC** is followed by 46 fonts (Batambang, Bakheing, Chrung, Mools, Siemreap, and the FTC fonts) and has no older table: the nearest one agrees on 42 % of its codes.
+- **UPP** and **CiC Khmer** are two more layouts without an older table.
+- **The New fonts** of Om Mony (Ekreach New, Kbach New, Taprom New, and others) follow Baidok on 91 % of the codes and differ on a few, among them ៛ on *$*.
+- **Limon** has a second form, followed by Limon R5 and the Mrt fonts, that differs on a dozen codes.
+- KhmerSmart, Sekmeas, and Apsara follow Limon.
 
-The last one is a layout that no converter found has a table for.
+## How sure
+
+- A code marked *agreed* has two independent witnesses: the drawings, and a table written by hand twenty years ago.
+- A code *from the fonts alone* rests on most fonts of the layout drawing the same sign. For FTC, UPP, and CiC Khmer that is all there is.
+- Nineteen codes where the fonts and the older tables disagreed were read by eye on proof sheets. The older table was right on the Latin ones; the fonts were right on ៛, ំ, and ឹ in the New fonts. Subscript ជ and ផ in Khek, and ឪ and ឳ in FK, could not be told apart at that size and stand as the fonts' twins give them, marked.
+- The drafts (Prum, Angkor, Aksor Khmer, VriKHmer) rest on two to six fonts, most without a twin.
 
 ## Open
 
-- Sorting the fonts that have no Unicode twin, with the layouts above as references.
-- FK1 against FK2, which the older data marks as different.
-- Kaoh Kong and Rasmei, which did not come out.
-- The packs not yet unpacked, and the installers.
-- Detecting the layout of a text, and the conversion itself, with the reordering from the order of writing to the order of Unicode.
+- Real text typed with each layout, to test on: only Limon and ABC have had any.
+- Kaoh Kong and Rasmei rest on the older tables alone; one Kaoh Kong font was read, and agrees with its table on 82 % of 78 codes by loose labels.
+- The three fonts left out (Compacta, CKS Chrieng, one Sekmeas) and the four that fit nowhere.
+- 505 legacy fonts are cataloged at khmerfonts.info; most of the families not found here are known by name only.
+- One installer, *Font Khmer 2012 Setup.exe*, would not open as an archive and was not run.

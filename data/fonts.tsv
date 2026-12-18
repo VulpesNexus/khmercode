@@ -1,0 +1,280 @@
+font	sha256 (16)	layout	number	placed by	tight labels	glyphs
+ABC-FANCY-01	0435f225491c28b3	ABC	1	0.95	2	149
+ABC-FANCY-03	fffcfd699e60f68d	ABC	1	0.73	0	148
+ABC-FANCY-05	66e3a21748ade91a	ABC	1	0.83	0	148
+ABC-FANCY-1	1fdd51171b403353	ABC	1	0.82	2	149
+ABC-FANCY-11	40b6a3ed5f983ce2	ABC	1	0.76	3	148
+ABC-FANCY-12	cf28c87d9d2b9c18	ABC	1	0.67	3	148
+ABC-FANCY-2	cf8a0f1528d1e30f	ABC	1	0.69	0	148
+ABC-FANCY-3	ba09e41c961172b7	ABC	1	0.65	3	148
+ABC-FANCY-6	9dd108fa4ed5394e	ABC	1	0.82	4	148
+ABC-FANCY-8	634dbf223bd0350e	ABC	1	0.81	3	148
+ABC-FANCY-9	f31a6fd6d4c2735a	ABC	1	0.92	25	148
+ABC-FANCY-ONE	512816d400e18ec1	ABC	1	0.83	2	149
+ABC-FANCY-SIX	28853919fcf3dbe6	ABC	1	0.81	4	148
+ABC-FANCY-THREE	275dcbc90a94db50	ABC	1	0.62	3	147
+ABC-HEAD-02	623c4c9a19abbce1	ABC	1	0.91	1	146
+ABC-HEAD-02A	c99ed167f19abad4	ABC	1	0.93	3	148
+ABC-HEAD-03	466a0934ad5b6c4d	ABC	1	0.88	2	149
+ABC-HEAD-03A	7e64289ce5335e9a	ABC	1	0.89	2	149
+ABC-HEAD-04	53d35150839622f0	ABC	1	0.9	2	148
+ABC-HEAD-06	65367512c97944f4	ABC	1	tight	102	148
+ABC-HEAD-1	8fb87be725036eb8	ABC	1	0.93	6	194
+ABC-HEAD-2	327b7553a2cca92e	ABC	1	0.96	28	148
+ABC-HEAD-3	3592abac3f7f7520	ABC	1	tight	81	149
+ABC-HEAD-4	85a0068c97e5b00e	ABC	1	0.97	6	148
+ABC-HEAD-5	2cbee8be01e8b44b	ABC	1	0.92	2	149
+ABC-HEAD-6	c3ad6505dedcd5f5	ABC	1	tight	80	148
+ABC-HEAD-FOUR	fabfc0cf86e8f942	ABC	1	tight	89	147
+ABC-HEAD-ONE	5316c9c041c6d289	ABC	1	0.92	6	194
+ABC-HEAD-SIX	1d4a3863f8e0b425	ABC	1	tight	97	147
+ABC-HEAD-THREE	239a538c00ef5f99	ABC	1	tight	80	149
+ABC-HEAD-TWO	52cddc2a2dae89a2	ABC	1	0.95	28	148
+ABC-TEXT-01	75b91c5f06232939	ABC	1	0.94	12	149
+ABC-TEXT-02	49c231c43233d32b	ABC	1	0.88	6	187
+ABC-TEXT-03	d60ae87c55850218	ABC	1	0.96	26	148
+ABC-TEXT-05	369dcc06bab7866e	ABC	1	tight	84	148
+ABC-TEXT-05A	665f549c6074a673	ABC	1	tight	85	148
+ABC-TEXT-06	98c627a49007b097	ABC	1	0.92	8	148
+ABC-TEXT-07	0a6b129f38c1d277	ABC	1	tight	95	148
+ABC-TEXT-08	f36a855c354fea4d	ABC	1	0.91	3	158
+ABC-TEXT-09	342c618207f74dab	ABC	1	0.9	5	148
+ABC-TEXT-1	664dd9899146deea	ABC	1	tight	69	149
+ABC-TEXT-10	6d8b264a1ecb368f	ABC	1	tight	57	148
+ABC-TEXT-10	18e1993b61e128ab	ABC	1	0.9	5	148
+ABC-TEXT-11	28834a0768899036	ABC	1	0.93	19	148
+ABC-TEXT-11	d310f5cb7101aeaf	ABC	1	0.96	18	148
+ABC-TEXT-12	115c7d437cfcf719	ABC	1	0.96	2	148
+ABC-TEXT-12	ea03fefd8094e0b4	ABC	1	0.93	3	148
+ABC-TEXT-13	cb2e98698fdc2d1a	ABC	1	tight	89	148
+ABC-TEXT-13	61cf67d35ddbb5b6	ABC	1	0.94	4	148
+ABC-TEXT-15	897378a045751c90	ABC	1	0.89	6	148
+ABC-TEXT-16	5f79576c4a0e2b56	ABC	1	0.88	6	160
+ABC-TEXT-17	0d72f815de981f55	ABC	1	0.93	4	150
+ABC-TEXT-17	df74616058844004	ABC	1	0.9	7	149
+ABC-TEXT-18	9d24937eaf333b55	ABC	1	0.89	5	152
+ABC-TEXT-18	bd0c4d63acab0140	ABC	1	0.9	5	152
+ABC-TEXT-19	ff8d12d00805f079	ABC	1	0.95	17	151
+ABC-TEXT-21	9f23fdabb233d876	ABC	1	0.87	5	159
+ABC-TEXT-23	329e47864ff621a9	ABC	1	0.83	2	156
+ABC-TEXT-3	b0eeac0e8840df20	ABC	1	0.96	27	148
+ABC-TEXT-5	b3c5e44d5ce7f713	ABC	1	tight	92	148
+ABC-TEXT-6	edcf1c251f8a6059	ABC	1	tight	58	147
+ABC-TEXT-7	b9630eab34df61c1	ABC	1	tight	69	148
+ABC-TEXT-9	f8ff848d364ebcdc	ABC	1	tight	60	148
+ABC-TEXT-EIGHT	c221de7e7fa3db1c	ABC	1	0.94	4	147
+ABC-TEXT-ELEVEN	8159160f705e3c5c	ABC	1	0.96	21	144
+ABC-TEXT-FIVE	b3961cd4d751e2bb	ABC	1	tight	91	148
+ABC-TEXT-NINE	8a3d88fddcad14f3	ABC	1	tight	76	147
+ABC-TEXT-ONE	e99348bcc5503ae4	ABC	1	tight	68	149
+ABC-TEXT-SEVEN	d0c9bfcced175c88	ABC	1	tight	45	147
+ABC-TEXT-SIX	c2470ad6b2962a6b	ABC	1	tight	59	147
+ABC-TEXT-TEN	c89efb3dc4d2114f	ABC	1	tight	78	145
+ABC-TEXT-THIRTEEN	66577b2b88c38eff	ABC	1	tight	95	147
+ABC-TEXT-TWELVE	bf417cf984751fcb	ABC	1	tight	80	147
+ABC-TEXT-TWO	7db344add2faa71a	ABC	1	0.9	6	148
+ABCFANCYONE	7d881b8584fb0e8c	ABC	1	0.83	2	148
+ABCFANCYSIX	257f5c9fbaa25fd2	ABC	1	0.81	4	148
+ABCFANCYTHREE	5cd89be9bf0e95b7	ABC	1	0.62	3	147
+ABCHEADFIVE	959ef9687c9948c6	ABC	1	0.94	2	148
+ABCHEADFOUR	930e2060ed3bbfde	ABC	1	tight	89	147
+ABCHEADONE	b12740d391d0f59e	ABC	1	0.92	6	194
+ABCHEADTHREE	cad974c7e0ba7389	ABC	1	tight	80	149
+ABCHEADTWO	534c5b60572adf27	ABC	1	0.95	28	148
+ABCTEXTEIGHT	9430509742c852cb	ABC	1	0.94	4	147
+ABCTEXTFIVE	1d68be53f306080f	ABC	1	tight	91	148
+ABCTEXTONE	4b62d8a37cee7e74	ABC	1	tight	68	149
+ABCTEXTSEVEN	1319ee17d0c23e5a	ABC	1	tight	45	147
+ABCTEXTSIX	a5e7623e357a355f	ABC	1	tight	59	147
+ABCTEXTTHREE	4eea307f7562ce4b	ABC	1	0.96	26	148
+ABCTEXTTWO	b73f2b3d17956b81	ABC	1	0.9	6	148
+APSARA_2	0ef118be2fca7ae3	Limon	2	tight	79	145
+APSARA_3	4a4a94c2a6bd657a	Limon	2	0.86	4	145
+APSARA_4	55b5841def5eee64	Limon	2	0.84	5	146
+KhmerSmart ZS1	f515b0b6c730413b	Limon	2	tight	102	150
+KhmerSmart ZS2	ec3ec5369bd75745	Limon	2	tight	97	149
+KhmerSmart ZS3	a66f5a2a9565b920	Limon	2	tight	110	150
+Limon F2	b17e1f20559d8dcc	Limon	2	tight	97	150
+Limon F5	b867f51b2bd45b89	Limon	2	0.63	1	150
+Limon F8	ba251ea6a175403e	Limon	2	0.83	5	150
+Limon R1	5e3ad1e05ae12150	Limon	2	tight	110	150
+Limon R2	cbf303d711b0bccc	Limon	2	tight	89	150
+Limon S1	6f55a24740bdfb08	Limon	2	tight	102	150
+Limon S1 L	8c0e50e394736680	Limon	2	tight	102	150
+Limon S2	5b022523c9234d53	Limon	2	0.9	6	150
+Limon S3	eb8e9d748a975f41	Limon	2	0.9	2	150
+Limon S4	8e57c306b6cc1db5	Limon	2	tight	76	150
+Limon S4 Karaoke Takeo	5d523104900c2645	Limon	2	tight	76	150
+Limon S5	eed1d2fcb9c4fca6	Limon	2	0.92	6	150
+Limon S6	91dbf5d281c2378b	Limon	2	tight	97	150
+LimonF2	a0f91a9fb15a6b5c	Limon	2	tight	97	150
+LimonF5	ba727fed70e05bf9	Limon	2	0.64	1	150
+LimonFantHigh Medium	779e9869ab89f63f	Limon	2	tight	106	155
+LimonFantStand Medium	33b03ad0d4de629f	Limon	2	0.82	3	154
+LimonR1	8cd0536b23132349	Limon	2	tight	110	150
+LimonR2	593be3fa04b51f5f	Limon	2	tight	89	150
+LimonRoundHigh Medium	a2251acdd64a4017	Limon	2	tight	99	153
+LimonRoundStand	53f3650426cea715	Limon	2	tight	126	155
+LimonS1	a806edc09fb6e94d	Limon	2	tight	102	150
+LimonS2	7be8a68ab3b5f0b4	Limon	2	0.9	6	150
+LimonS4	a5b7d193b52c77b5	Limon	2	tight	76	150
+LimonS5	f94b1662a7e2ef12	Limon	2	0.92	6	150
+LimonS6	bb7ba96de0115b06	Limon	2	tight	97	150
+LimonS7	2b6f5215d6a0ac9f	Limon	2	0.88	15	150
+LimonSampleBig Medium	5920bdba11ddb50b	Limon	2	tight	81	154
+LimonSampleLowNew	d8715e818e22815a	Limon	2	tight	107	153
+Mrt Big Fant	d9a9b1f38e7fb937	Limon	2	tight	112	170
+Mrt Normal A	f7012cb20ebfc77a	Limon	2	tight	117	169
+Mrt Normal B	cddf557e19898948	Limon	2	tight	88	170
+Mrt Round A	f42aa09409e27d60	Limon	2	tight	134	171
+Sekmeas L1	760f6efb0052f799	Limon	2	tight	126	152
+Sekmeas L1	56c65edcc0693df1	Limon	2	tight	103	152
+Sekmeas L1	32b68c9a42d4df84	Limon	2	tight	103	152
+Sekmeas01	5660eac4f0aeb7ab	Limon	2	tight	105	152
+Sekmeas03	0ecac61f53e3bc7a	Limon	2	tight	103	154
+Sekmeas04	c102765564439173	Limon	2	tight	128	154
+Sekmeas05i	3ce04fcfffc3d5fe	Limon	2	0.81	5	154
+Sekmeas06	857a82a61fb0a409	Limon	2	tight	126	152
+Sekmeas09	d430179753c2e20b	Limon	2	0.91	3	154
+Wat Phnom T1	267087ae00afc56a	Limon	2	tight	98	147
+Wat Phnom T2	09854b4835223b51	Limon	2	tight	104	148
+Wat Phnom T3	1630ed5f6d74f083	Limon	2	tight	129	148
+Wat Phnom T3	3af2f2a061a17a7e	Limon	2	tight	129	148
+Wat Phnom T4	99b8610b62ce7982	Limon	2	0.89	2	147
+BakheingA	06419b473cdb30d1	FTC	3	0.91	36	149
+Batambang Medium	cc0a9b03f5bd17b8	FTC	3	tight	75	146
+BatambangA	4cf9ffa87bff3c7a	FTC	3	tight	76	149
+BbakheingA	079da3755f38252b	FTC	3	0.89	4	146
+Bbatambang	0d0ac23a027321a1	FTC	3	0.93	13	147
+BbatambangA	a85168ee83dfcbed	FTC	3	0.94	14	149
+BhakheingA	56e6fb2937969ed0	FTC	3	0.84	2	146
+Bhatambang	31c3cc82c258b9e5	FTC	3	0.86	8	147
+BhatambangA	863a4ddd7907754f	FTC	3	0.91	8	149
+BlakheingA	577f4a79c4de38fe	FTC	3	0.88	4	146
+Blatambang	1cfdb4ebb6110cc4	FTC	3	0.93	11	147
+BlatambangA	0da95c7ff88a96da	FTC	3	0.93	13	149
+BmakheingA	4f25e7aaa0c9bf0b	FTC	3	0.9	10	146
+Bmatambang	a9393b696832aaa9	FTC	3	0.93	9	147
+BmatambangA	e1887e231f0e89a9	FTC	3	0.92	10	149
+ChrungA	4184bca3e3ec955e	FTC	3	tight	76	147
+ChrungB	0295b1b946b8e064	FTC	3	0.94	14	147
+ChrungHA	29a1d7d69b2ff4e8	FTC	3	0.91	8	147
+ChrungLA	0fee7aa6a3eaed02	FTC	3	0.93	12	147
+ChrungMA	03332a6b4ba8eca6	FTC	3	0.92	10	147
+FTC111	fb66886285914c06	FTC	3	0.93	31	197
+FTC222 	b85a1989244fc120	FTC	3	0.94	22	146
+FTC333	cb6f793247e5ae40	FTC	3	tight	100	194
+FTC333	62404a613bf95820	FTC	3	tight	99	193
+ICS01	218fa7c5fd4c5e8e	FTC	3	0.93	32	197
+Khbachmool Regular	758b42f250d26ae7	FTC	3	0.91	0	146
+Klbachmool Regular	9494f27a85d8b17f	FTC	3	0.94	15	146
+Lbumphat Regular	c241f6d637d81370	FTC	3	0.79	0	146
+MoolsBA	49876e4e605f2554	FTC	3	tight	51	147
+MoolsIA	2889be1f0115734b	FTC	3	tight	107	147
+MoolsLA	f8c9616408c09933	FTC	3	0.95	0	147
+MoolsMA	1ae822941e274a9b	FTC	3	tight	107	147
+Sbiemreap	20e8e047f96a9c59	FTC	3	tight	50	147
+SbiemreapA	d6c0f5dd02038c0c	FTC	3	tight	51	149
+Shiemreap	91e3dd91ee2ee4db	FTC	3	0.92	0	147
+ShiemreapA	6a09c1d6f1a6e222	FTC	3	0.92	0	149
+Siemreap Medium	40b1bca13913d417	FTC	3	tight	107	146
+SiemreapA	82f27e5258336108	FTC	3	tight	107	149
+Sliemreap	cc281c1b52032cdf	FTC	3	0.95	0	147
+SliemreapA	f1bf2aea0a737a8e	FTC	3	0.95	0	149
+Smiemreap	2c308f56699183f4	FTC	3	tight	105	147
+SmiemreapA	d870e5ad09cc3e15	FTC	3	tight	107	149
+SovanMA	c778c245c439d4be	FTC	3	0.92	10	147
+Taprum Regular	2332ce8565840ecf	FTC	3	tight	76	148
+Thaprum Regular	d7b703685dafbc1f	FTC	3	0.91	8	148
+Tlaprum Regular	aa3ee66b88e2b531	FTC	3	0.93	10	148
+Bayon New	7500fbc9aeee8c88	Ekreach	4	0.9	4	148
+Chrung New	9347a66653d95c35	Ekreach	4	0.71	2	148
+Chuoktip New	e71f5687472d4837	Ekreach	4	0.91	7	149
+Donpenhs	2fa523b0ffd47c0f	Ekreach	4	0.98	16	148
+Ekreach New	efd8015a51bffa3d	Ekreach	4	0.95	20	175
+Ekreach Regular	db9b7ca16bf8d396	Ekreach	4	0.95	18	175
+Ekreach Regular	3539e0222b06d5b2	Ekreach	4	0.96	18	149
+Kasskeo	8420197a99917e1b	Ekreach	4	0.96	3	148
+Kasskeo New	58c7cc416c11c62e	Ekreach	4	0.97	3	148
+Kassotin	e8196aab8cbe2dfc	Ekreach	4	0.91	6	149
+Kassotin	201b244ffcc0cbdf	Ekreach	4	0.91	6	149
+Kassotin New	34176f284804770d	Ekreach	4	0.93	8	149
+Kasthom New	39bdc41b9f1bca28	Ekreach	4	0.89	28	149
+Kbach	121aeef6db3634e3	Ekreach	4	0.98	34	148
+Kbach New	5f9f25a09aca6a18	Ekreach	4	tight	44	148
+Kraches New	0205f679f24b9134	Ekreach	4	0.9	7	165
+Lumphat New	acf34fa76889717f	Ekreach	4	tight	123	148
+Norkor New	6f70699993b2b27b	Ekreach	4	0.64	2	148
+Rachana New	6a8a5afb923142bf	Ekreach	4	0.95	4	148
+Rachany New	6438660d814052ec	Ekreach	4	0.96	2	148
+Sampoeu New	fa70f2c9ab83b6f6	Ekreach	4	0.89	4	148
+Samroang New	2450bb39cdd63e5c	Ekreach	4	0.89	5	148
+Taprom	e07b1f9bb7079cbb	Ekreach	4	tight	77	149
+Taprom New	b8624bc48f220c53	Ekreach	4	tight	91	149
+Tuolkork	b456363ebb1c7b28	Ekreach	4	tight	82	148
+@Anlongvill Khek	7b6b839723756cbf	Khek	5	tight	108	187
+@Mool Khek	425be73c9ec08474	Khek	5	tight	105	187
+@Riel Khek	b9925773c3d51351	Khek	5	tight	86	187
+@Sambot Khek	226fea8614df9ba5	Khek	5	0.94	3	187
+@Samreth Khek	e9aaeea333e444d3	Khek	5	tight	89	187
+@Sangker Khek	2b7b641a72e2f47d	Khek	5	0.96	24	187
+@Sovannak Khek	7e36b13c38afcbcb	Khek	5	tight	90	187
+@Wat Sangker Khek	d74b99992f13cafe	Khek	5	tight	108	187
+AAToukmeas Kham	85973dbd94f11d66	Khek	5	0.95	11	185
+AAToulkork  Kham	ec2316aa81ead414	Khek	5	tight	96	184
+AAngkor Wat Kham	55e7d0f15486bdca	Khek	5	0.92	16	185
+Khek Battambang	c95306f02dc81368	Khek	5	0.72	11	188
+Khek Wat Sangker	34c636039cf132d6	Khek	5	tight	112	188
+Lemon S2D	f66ee46c3785e33b	Limon	6	0.85	7	166
+Limon R5	f7b95ed770b244cf	Limon	6	0.97	3	150
+Limon S0	fdbf199a837d63f8	Limon	6	0.92	20	150
+Limon S7	aba087d2a6ac9f1f	Limon	6	0.85	15	150
+LimonR5	ba2bf92cf4d0fc72	Limon	6	0.97	3	150
+LimonRoundLow Medium	1bc19098d3b9351c	Limon	6	tight	50	153
+LimonS3	242f44a68201c6ca	Limon	6	0.89	2	150
+LimonSampleHigh Medium	0ec809518713327d	Limon	6	0.9	4	153
+LimonSampleStand Medium	0d3791038a1844c5	Limon	6	0.84	21	154
+Mrt Big Stand	f61b5d02877020b6	Limon	6	0.84	13	171
+Mrt Normal C	c78b08f6895f845b	Limon	6	0.91	30	170
+Mrt Round B	9bdf5ee9786d983d	Limon	6	tight	59	169
+ASophalLight	0eff42317b2e677b	Angkor	7	0.56	5	157
+Angkor Thom Italic	576e9b8d3f2eef80	Angkor	7	0.68	1	154
+Angkor Toch	761d224b877702b9	Angkor	7	0.74	6	154
+AngkorKhmer	5b9c6ecd9a9a0741	Angkor	7	0.8	32	163
+Bayon Thom	bca393680480ddb3	Angkor	7	0.56	2	154
+Hangmeas Thom	cb6bbd072941b65a	Angkor	7	0.56	1	154
+JAYAVARMANHead 1	48d2704121cf90d8	Angkor	7	tight	103	170
+Prum Toch	308502f9abeaa301	Angkor	7	0.7	6	154
+Prum Toch Italic	5d5331543ba92654	Angkor	7	0.68	3	143
+Tboukmeas	c032e10df0939c46	Angkor	7	0.73	4	160
+Thoukmeas	2d3efaa2763d4801	Angkor	7	0.74	2	160
+UPPDESstm MediumA	71d9338975e9f178	UPPDESstm	8	0.93	22	158
+UPPMOUL MediumA	6a77c34a04f972e6	UPPDESstm	8	tight	95	158
+UPPROEUN	d8a627f482083a56	UPPDESstm	8	0.92	4	157
+UPPROUND MediumA	7f5379f42db7b160	UPPDESstm	8	tight	58	162
+UPPTIMES MediumA	2b11bd5b920ead38	UPPDESstm	8	0.99	36	162
+uppsa normalA	12ab4aa4bf0d1af5	UPPDESstm	8	0.86	7	158
+Angkor Thom	9187ca286ec0c579	Prum	9	loose	1	154
+Bayon Toch	78979f26b4439986	Prum	9	loose	4	154
+Hangmeas Toch	e91275b1c0daaeec	Prum	9	loose	4	154
+Prum Thom	e0c72f10f78a38f7	Prum	9	loose	1	147
+Prum Thom Italic	dc5c5cab31a100d0	Prum	9	loose	0	143
+Seila Thom	fc65c1a6112932b7	Prum	9	loose	2	154
+FK1 Medium	7a8209fc71ac4297	FK	10	tight	106	182
+FK1 MediumA	b5a23653399926b7	FK	10	tight	105	182
+FK2 Medium	2fc5b0510133e5ff	FK	10	tight	90	168
+FK2 MediumA	3e0f429ff011666b	FK	10	tight	90	168
+CiC_KhmerL1	21409b36b780548d	CiC_KhmerN	11	0.77	9	189
+CiC_KhmerN1	b491863fb4020bf0	CiC_KhmerN	11	0.85	17	193
+CiC_KhmerN2	df5af9402b6b970d	CiC_KhmerN	11	0.97	39	189
+CiC_KhmerR2	6fe8ba9e0eb5656c	CiC_KhmerN	11	tight	63	188
+Angkor	ec295e5c0ae623de	Angkor	12	loose	0	209
+Jay Varaman	c89cc47e0ea75c39	Angkor	12	loose	0	150
+Preah Vihear	cdcdfbe00cacc0a1	Angkor	12	loose	2	175
+Aksor Khmer	e3332a8b4993a9ed	Aksor	13	0.9	36	212
+Aksor Khmer Moul	b4244add1682c8ce	Aksor	13	tight	46	212
+VriKHmer CB Bold	17275fec25a8adb8	VriKHmer	14	loose	8	192
+VriKHmer CN Normal	d9f5627fb64968cf	VriKHmer	14	loose	15	190
+Compacta Light BT	fc535e8909c4ab66	Compacta	15	loose	13	215
+CKS Moul	eb87551b560db2ca	CKS	16	loose	20	96
+Sekmeas08	f399d269a118dcbf	Sekmeas	17	loose	5	154
