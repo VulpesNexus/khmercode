@@ -39,6 +39,14 @@ State of 2026-12-19.
 - **Limon** has a second form, followed by Limon R5 and the Mrt fonts, that differs on a dozen codes.
 - KhmerSmart, Sekmeas, and Apsara follow Limon.
 
+## On real text
+
+Eight texts typed with legacy fonts were found in archived pages and public documents of 2003 to 2008, with the font named by the page or embedded in the file: a newspaper front page, lines of the National Assembly, a ministry order, two laws, a license, and a speech, in Limon S1, R1, and S7, ABC-TEXT-SIX, and ABC-TEXT-05A. Converted, all eight read as correct, fluent Khmer, and the dictionaries of Khmeroman know 95 % to 100 % of the letters of each. The layout found was the right family every time; within ABC, the form with invisible spaces is told from the others by its full stops, and the other forms are not told apart.
+
+They brought out three habits of typing, now rules: ឡ typed as ទ with a subscript ប, ុ typed after the vowel as well as before it, and the micro sign arriving from a PDF as a Greek letter.
+
+No text was found for any other layout. Khmer Kep and Khmer Mool, of the Rasmei kind, turned up in PDFs whose text comes out as Cyrillic and extended Latin letters, not as the characters of code page 1252: such text is not what the tables here read.
+
 ## How sure
 
 - A code marked *agreed* has two independent witnesses: the drawings, and a table written by hand twenty years ago.
@@ -52,7 +60,7 @@ State of 2026-12-19.
 - The joined forms of ប (with ា, with the right part of ៅ) are labeled from their look, and what a layout means by one is not settled: the whole ligature, or the form of ប that takes the vowel typed next.
 - Signs one stroke apart (ឫ and ឬ, ឪ and ឳ, subscript ជ and ផ) want a reading at a larger size, or text typed with the font.
 
-- Real text typed with each layout, to test on: only Limon and ABC have had any.
+- Real text typed with Khek, FK, Baidok, FTC, and the rest, to test on: only Limon and ABC have had any.
 - Kaoh Kong and Rasmei rest on the older tables alone; one Kaoh Kong font was read, and agrees with its table on 82 % of 78 codes by loose labels.
 - The three fonts left out (Compacta, CKS Chrieng, one Sekmeas) and the four that fit nowhere.
 - 505 legacy fonts are cataloged at khmerfonts.info; most of the families not found here are known by name only.

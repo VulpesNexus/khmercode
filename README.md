@@ -27,7 +27,7 @@ In a page or a program, load *js/khmercode.js*, *data/layouts.js*, and *data/mod
 - Layouts that differ on a few codes only (Limon and Truth, the forms of ABC) cannot be told apart from a short text. The one more fonts follow is proposed.
 - Four layouts are drafts, read from too few fonts to trust: see `--list`.
 - Latin text inside a legacy document is converted with the rest.
-- The conversion was checked on two short texts found in the wild and on text sent through each layout and back. More real text is needed.
+- The conversion was checked on eight real texts, all in Limon or ABC, and reads right on them. The other layouts were only checked on text sent through each and back.
 
 ## What is here
 

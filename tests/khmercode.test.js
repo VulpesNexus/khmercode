@@ -10,6 +10,17 @@ test("text typed in Limon and in ABC, as found in the wild", () => {
   assert.equal(K.detect("GkSrbBa©Úl ¬lIm:Un¦")[0].id, "limon");
   assert.ok(family("abc").includes(K.detect("GkßrbBa©Úl (eGb‘ÍsuI)")[0].id));
 });
+test("lines of public documents typed in Limon and ABC, read after conversion", () => {
+  // National Assembly of Cambodia, 2004; Ministry of Economy and Finance, 2003; Press and Quick Reaction Unit, 2006.
+  const limon = "semþcRkumRBH neratþm rNb£T§i yagcUlrYmsnñisITelIkTI 3 rbs;smaKmsPaGasIu edIm,IsnþiPaB";
+  assert.equal(K.toUnicode(limon, "limon"), "សម្តេចក្រុមព្រះ នរោត្តម រណឫទ្ធិ យាងចូលរួមសន្និសីទលើកទី ៣ របស់សមាគមសភាអាស៊ី ដើម្បីសន្តិភាព");
+  assert.equal(K.toUnicode("RksYgesdækic© nig hirBaØvtßú raCFanIPñMeBj/ éf¶TI 31 Ex FñÚ qñaM 2003", "limon"), "ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ រាជធានីភ្នំពេញ, ថ្ងៃទី ៣១ ខែ ធ្នូ ឆ្នាំ ២០០៣");
+  assert.equal(K.toUnicode("eLIg T,ay kmμ", "limon"), "ឡើង ឡាយ កម្ម");
+  const abc = "snÞrkfa.rbs´Ék«tþm.sux.Gan.«bnaykrdæmRnþI.kñúgBiFIsem<aFdak´";
+  assert.equal(K.toUnicode(abc, "abc-zwsp").replaceAll("\u200B", " "), "សន្ទរកថា របស់ឯកឧត្តម សុខ អាន ឧបនាយករដ្ឋមន្ត្រី ក្នុងពិធីសម្ពោធដាក់");
+  assert.equal(K.detect(limon)[0].id, "limon");
+  assert.equal(K.detect(abc)[0].id, "abc-zwsp");
+});
 test("signs go from the order of writing to the order of Unicode", () => {
   K.addLayout({ id: "_t", name: "test", table: { k: "ក", e: "េ", a: "ា", R: "\u17D2រ", m: "ម", x: "ខ", E: "ែ", r: "រ", ",": "\u17D2ម", I: "ី", B: "ព", H: "ះ", c: "\u17D2ច", N: "ណ", t: "\u17D2ត", l: "ល", s: "ស", u: "ុ" } });
   assert.equal(K.toUnicode("eRkam Ex,r RBH ekIk", "_t"), "ក្រោម ខ្មែរ ព្រះ កើក");

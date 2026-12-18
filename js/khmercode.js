@@ -84,6 +84,8 @@
   function draw(text, layout) {
     const L = typeof layout === "string" ? layouts.get(layout) : layout;
     let out = "";
+    // A PDF may give the micro sign as the Greek letter it looks like.
+    text = text.replace(/\u03BC/g, "\u00B5");
     for (let i = 0; i < text.length;) {
       let n = Math.min(L.max, text.length - i);
       for (; n > 0; n--) { const s = L.table[text.substr(i, n)]; if (s !== undefined) { out += s; break; } }
@@ -95,7 +97,9 @@
   // One drawing, two spellings: the subscript under ណ is ដ, and ត everywhere else, as Khmer spells it.
   // Under a vowel written above the line, both shifters are drawn like ុ and were typed as ុ: សុី is ស៊ី.
   const after = khmer => khmer.replace(/ណ\u17D2ត/gu, "ណ\u17D2ដ")
-    .replace(/([\u1780-\u17A2])((?:\u17D2[\u1780-\u17A2])*)ុ([ិីឹឺើ])/gu, (m, c, subs, v) => "សហអ".includes(c) ? c + subs + "៊" + v : "បងញនមយរលវ".includes(c) ? c + subs + "៉" + v : m);
+    // ឡ was often typed as ទ with a subscript ប, which draws the same and is no cluster of Khmer.
+    .replace(/ទ\u17D2ប/gu, "ឡ")
+    .replace(/([\u1780-\u17A2])((?:\u17D2[\u1780-\u17A2])*)(?:ុ([ិីឹឺើ])|([ិីឹឺើ])ុ)/gu, (m, c, subs, v1, v2) => "សហអ".includes(c) ? c + subs + "៊" + (v1 || v2) : "បងញនមយរលវ".includes(c) ? c + subs + "៉" + (v1 || v2) : m);
   const toUnicode = (text, layout) => after(reorder(draw(text, layout)));
 
   // Unicode -> legacy text: each cluster in the order of writing, then each sign as the layout's character for it.
@@ -174,7 +178,9 @@
       const khmer = toUnicode(text, L), s = soundness(khmer);
       // The spelling model turns into a factor: 1 at -12 and above, 0 at -40 and below.
       const usual = model ? Math.max(0, Math.min(1, (likelihood(khmer) + 40) / 28)) : 1;
-      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs ? s.score * usual * (judge ? 0.5 + 0.5 * judge(khmer) : 1) : 0, text: khmer });
+      // A full stop between two Khmer letters, time and again, is a layout that draws something else there.
+      const dots = (khmer.match(/[\u1780-\u17D3][.\u17D4](?=[\u1780-\u17B3])/g) || []).length;
+      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs ? s.score * usual * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? 0.5 + 0.5 * judge(khmer) : 1) : 0, text: khmer });
     }
     // Layouts that read a text alike are told apart by how many fonts follow each.
     return out.sort((a, b) => b.score - a.score || a.draft - b.draft || b.fonts - a.fonts);
