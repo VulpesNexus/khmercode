@@ -44,9 +44,13 @@ State of 2026-12-19.
 - A code marked *agreed* has two independent witnesses: the drawings, and a table written by hand twenty years ago.
 - A code *from the fonts alone* rests on most fonts of the layout drawing the same sign. For FTC, UPP, and CiC Khmer that is all there is.
 - Nineteen codes where the fonts and the older tables disagreed were read by eye on proof sheets. The older table was right on the Latin ones; the fonts were right on ៛, ំ, and ឹ in the New fonts. Subscript ជ and ផ in Khek, and ឪ and ឳ in FK, could not be told apart at that size and stand as the fonts' twins give them, marked.
+- Thirty codes of FTC, taken as every other one of half its table, were read by eye: 28 are right, one is wrong, and one is in doubt. The wrong one is the joined form of ប with a vowel, labeled បៅ where the drawing is បា; the doubtful one is ឫ against ឬ, which the two fonts shown draw alike. So a layout that rests on the fonts alone is right on most codes, and weakest where two signs differ by one stroke.
 - The drafts (Prum, Angkor, Aksor Khmer, VriKHmer) rest on two to six fonts, most without a twin.
 
 ## Open
+
+- The joined forms of ប (with ា, with the right part of ៅ) are labeled from their look, and what a layout means by one is not settled: the whole ligature, or the form of ប that takes the vowel typed next.
+- Signs one stroke apart (ឫ and ឬ, ឪ and ឳ, subscript ជ and ផ) want a reading at a larger size, or text typed with the font.
 
 - Real text typed with each layout, to test on: only Limon and ABC have had any.
 - Kaoh Kong and Rasmei rest on the older tables alone; one Kaoh Kong font was read, and agrees with its table on 82 % of 78 codes by loose labels.
