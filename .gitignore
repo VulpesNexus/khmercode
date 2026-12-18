@@ -1,0 +1,5 @@
+# Fonts are studied, never kept here: see docs/METHOD.md.
+/fonts/
+/work/
+*.npz
+__pycache__/
