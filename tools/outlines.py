@@ -69,7 +69,8 @@ def main():
             for fn in sorted(fs):
                 if not fn.lower().endswith(".ttf"): continue
                 p = os.path.join(d, fn)
-                if os.path.getsize(p) > 3_000_000: continue
+                # Large files are collections of other scripts, left out unless named: ALSO=Code2000.ttf|Other.ttf
+                if os.path.getsize(p) > 3_000_000 and fn.lower() not in os.environ.get("ALSO", "").lower().split("|"): continue
                 h = hashlib.sha256(open(p, "rb").read()).hexdigest()[:16]
                 if h in out: out[h]["paths"].append(os.path.relpath(p, root).replace("\\", "/")); continue
                 try:

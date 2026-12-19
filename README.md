@@ -19,7 +19,7 @@ node bin/khmercode.js --list
 
 Without *--layout*, the likeliest layout is used and named on standard error, with the runner-up. *--to-legacy* goes the other way. Text is read as UTF-8; save a legacy document as plain text first.
 
-In a page or a program, load *js/khmercode.js*, *data/layouts.js*, and *data/model.js*, then call `Khmercode.detect(text)` or `Khmercode.toUnicode(text, "limon")`.
+In a page or a program, load *js/khmercode.js*, *data/layouts.js*, *data/model.js*, and *data/spelling.js*, then call `Khmercode.detect(text)` or `Khmercode.toUnicode(text, "limon")`.
 
 ## Limits
 

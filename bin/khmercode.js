@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Converts text typed with a legacy Khmer font to Unicode. Reads the files named, or standard input; writes to standard output.
 const fs = require("node:fs"), path = require("node:path");
-const K = require("../js/khmercode.js"); require("../data/layouts.js"); require("../data/model.js");
+const K = require("../js/khmercode.js"); require("../data/layouts.js"); require("../data/model.js"); require("../data/spelling.js");
 const args = process.argv.slice(2), opt = { files: [] };
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--layout" || args[i] === "-l") opt.layout = args[++i];

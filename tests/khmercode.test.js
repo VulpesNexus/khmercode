@@ -1,5 +1,5 @@
 const test = require("node:test"), assert = require("node:assert/strict");
-const K = require("../js/khmercode.js"); require("../data/layouts.js"); require("../data/model.js");
+const K = require("../js/khmercode.js"); require("../data/layouts.js"); require("../data/model.js"); require("../data/spelling.js");
 const SAME = [["limon", "limon-b", "truth"], ["abc", "abc2", "abc3", "abc-zwsp"], ["new", "baidok"]];
 const family = id => SAME.find(g => g.includes(id)) || [id];
 const TEXT = "មនុស្សទាំងអស់កើតមកមានសេរីភាព និងសមភាពក្នុងផ្នែកសេចក្ដីថ្លៃថ្នូរនិងសិទ្ធិ។ ខ្ញុំចង់ទៅផ្សារ ព្រះរាជាណាចក្រកម្ពុជា ភាសាខ្មែរ ស្រឡាញ់ គ្រូបង្រៀន សាលារៀន ប្រទេស កណ្ដាល សៀវភៅ រឿង ដើម្បី អ្នក ស្ត្រី";
@@ -13,7 +13,7 @@ test("text typed in Limon and in ABC, as found in the wild", () => {
 test("lines of public documents typed in Limon and ABC, read after conversion", () => {
   // National Assembly of Cambodia, 2004; Ministry of Economy and Finance, 2003; Press and Quick Reaction Unit, 2006.
   const limon = "semþcRkumRBH neratþm rNb£T§i yagcUlrYmsnñisITelIkTI 3 rbs;smaKmsPaGasIu edIm,IsnþiPaB";
-  assert.equal(K.toUnicode(limon, "limon"), "សម្តេចក្រុមព្រះ នរោត្តម រណឫទ្ធិ យាងចូលរួមសន្និសីទលើកទី ៣ របស់សមាគមសភាអាស៊ី ដើម្បីសន្តិភាព");
+  assert.equal(K.toUnicode(limon, "limon"), "សម្ដេចក្រុមព្រះ នរោត្តម រណឫទ្ធិ យាងចូលរួមសន្និសីទលើកទី ៣ របស់សមាគមសភាអាស៊ី ដើម្បីសន្តិភាព");
   assert.equal(K.toUnicode("RksYgesdækic© nig hirBaØvtßú raCFanIPñMeBj/ éf¶TI 31 Ex FñÚ qñaM 2003", "limon"), "ក្រសួងសេដ្ឋកិច្ច និង ហិរញ្ញវត្ថុ រាជធានីភ្នំពេញ, ថ្ងៃទី ៣១ ខែ ធ្នូ ឆ្នាំ ២០០៣");
   assert.equal(K.toUnicode("eLIg T,ay kmμ", "limon"), "ឡើង ឡាយ កម្ម");
   const abc = "snÞrkfa.rbs´Ék«tþm.sux.Gan.«bnaykrdæmRnþI.kñúgBiFIsem<aFdak´";
@@ -47,4 +47,14 @@ test("what is not legacy text is not taken for it", () => {
 test("odd input never throws", () => {
   for (const t of ["", " ", "\u17D2", "េ", "😀k", "\uD800", "a".repeat(5000)]) for (const L of K.layouts.values()) { assert.equal(typeof K.toUnicode(t, L), "string"); assert.equal(typeof K.toLegacy(t, L), "string"); }
   assert.ok(Array.isArray(K.detect("")));
+});
+
+test("habits of typing: shifters typed as the vowel below, ញ over a subscript, the two subscripts drawn alike", () => {
+  const cases = { esuIb: "ស៊ើប", esIub: "ស៊ើប", "júaMg": "ញ៉ាំង", "jMúa": "ញ៉ាំ", "nMbu½g": "នំប៉័ង", suI: "ស៊ី", "bB¢aI": "បញ្ជី", "bBa¢I": "បញ្ជី",
+    "keRB¢aag": "កញ្ជ្រោង", "semþc": "សម្ដេច", "sþI": "ស្ដី", "sþab;": "ស្ដាប់", "citþ": "ចិត្ត", "mRnþI": "មន្ត្រី", "Büayam": "ព្យាយាម" };
+  for (const [typed, khmer] of Object.entries(cases)) assert.equal(K.toUnicode(typed, "limon"), khmer, typed);
+  // the shifter follows the subscript when the subscript takes one
+  assert.equal(K.reorder("ន\u17D2សីុ"), "ន\u17D2ស៊ី");
+  // an invisible space inside a cluster does not cut it
+  assert.equal(K.toUnicode("រដ\u17D2ឋ\u200Bាភិបាល", "limon"), "រដ\u17D2ឋាភិបាល");
 });
