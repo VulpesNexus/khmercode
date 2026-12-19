@@ -60,10 +60,6 @@ AReaseyRoman	26d2268e4fea3cb3	aphnom	0.84	51	its labels agree with the table on 
 Aksardai	0f9c4ecedd380f7e	new	0.84	80	its labels agree with the table on 84% of 80 codes
 Angkor Toch Italic	b22efc09ebae49ae	thom-toch	0.84	116	its labels agree with the table on 84% of 116 codes
 AngkorKhmer	5b9c6ecd9a9a0741	thom-toch	0.84	143	its labels agree with the table on 84% of 143 codes
-BC I25 HD Medium	2a98d7d282182192				in no automatic group: too few labels of any layout
-BC I25 HD Narrow	26c26060527a5980				in no automatic group: too few labels of any layout
-BC I25 HD Wide	0b93c4dc8bdd4565				in no automatic group: too few labels of any layout
-BC I25 Narrow	bdbf32ad9b0922d4				in no automatic group: too few labels of any layout
 Baktouk Regular	dcdc4089aa2c1b83	abc-mac	0.80	80	its labels agree with the table on 80% of 80 codes
 Baktoukwin	c4ee973cd6cfeb61	new	0.78	88	its labels agree with the table on 78% of 88 codes
 Barny Regular	365d3651fc13fed2	abc-mac	0.80	49	its labels agree with the table on 80% of 49 codes
@@ -75,10 +71,8 @@ CHHAY STYLE 7	45ca34562f95b19b	limon	0.78	77	its labels agree with the table on 
 CHHAY TEXT 2	c7630baf6b0472fe	limon	0.91	129	its letters differ from the table on )
 Chrung New	9347a66653d95c35	new	0.83	109	its labels agree with the table on 83% of 109 codes
 CiC_KhmerR3	5b781eddd55a21de	cic	0.72	69	its labels agree with the table on 72% of 69 codes
-Compacta Light BT	fc535e8909c4ab66				Compacta Light BT is a Latin face (read by eye on sheet 15)
 Hangmeas Thom Italic	d0bbdabe8279715e	thom-toch	0.81	90	its labels agree with the table on 81% of 90 codes
 Hangmeas Toch Italic	fbe0baa32786b7d8	thom-toch	0.80	83	its labels agree with the table on 80% of 83 codes
-Jokerman Alts LET Plain:1.0	7d8a6c1796538a98				in no automatic group: too few labels of any layout
 KSW Battambang	83e8923df5bc1d01	kaohkong	0.83	115	its labels agree with the table on 83% of 115 codes
 KSW Kaoh Kong	54f1487c6c29dec9	kaohkong	0.85	98	its labels agree with the table on 85% of 98 codes
 KSW Stung Treng	10beb25cb150dc4b	kaohkong	0.82	98	its labels agree with the table on 82% of 98 codes
@@ -127,7 +121,6 @@ Sampeuv	61af61b8eace6f24	kuhear	0.84	129	its labels agree with the table on 84% 
 Sekmeas P1	876a6325f880d25a	limon	0.91	116	its letters differ from the table on É
 Sekmeas02	1be2d9722ae1e0be	limon	0.91	116	its letters differ from the table on É
 Sekmeas09	62755fa0b72a8dc6	limon	0.90	119	its letters differ from the table on É
-Smudger Alts LET Plain:1.0	f9d5176ebd99d46b				in no automatic group: too few labels of any layout
 Sophat-A	84156dcbd2b7c483	new	0.82	73	its labels agree with the table on 82% of 73 codes
 Stung Treng	dc6bfa9254be3b09	kaohkong	0.82	100	its labels agree with the table on 82% of 100 codes
 Stung Treng	dd27479abea4bd4d	kaohkong	0.81	100	its labels agree with the table on 81% of 100 codes
@@ -138,5 +131,4 @@ UPPPALBAYON NormalA	5dc284159825bf93	upp	0.92	116	its letters differ from the ta
 UPPSETH Medium A	56b434e31c917a85	upp	0.83	75	its labels agree with the table on 83% of 75 codes
 UT Big Bold	c4830c644249b189	limon-b	0.81	97	its labels agree with the table on 81% of 97 codes
 UT Big Thai	69b5d3bc1d62b337	limon-b	0.77	86	its labels agree with the table on 77% of 86 codes
-University Roman Alts LET Plain:1.0	9be170a68a76490b				in no automatic group: too few labels of any layout
 uppdes mediumA	c3066c9644a08f58	upp	0.82	87	its labels agree with the table on 82% of 87 codes

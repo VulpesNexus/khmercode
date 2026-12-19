@@ -77,6 +77,14 @@ group	37	-	Khmer1 draws the lower half only (76 codes) and agrees with no layout
 group	38	-	Compacta Light BT is a Latin face (read by eye on sheet 15)		
 group	39	cks	CKS Moul		
 group	40	-	PHAN RAVI R1: a Limon face, 74 to 76 % with each Limon form, below the line		
+notkhmer	2a98d7d282182192		BC I25 HD Medium: an Interleaved 2 of 5 barcode font, bars only		
+notkhmer	26c26060527a5980		BC I25 HD Narrow: an Interleaved 2 of 5 barcode font, bars only		
+notkhmer	0b93c4dc8bdd4565		BC I25 HD Wide: an Interleaved 2 of 5 barcode font, bars only		
+notkhmer	bdbf32ad9b0922d4		BC I25 Narrow: an Interleaved 2 of 5 barcode font, bars only		
+notkhmer	fc535e8909c4ab66		Compacta Light BT: a Latin face (read by eye on sheet 15)		
+notkhmer	7d8a6c1796538a98		Jokerman Alts LET: seven ornaments on A to G, no letter		
+notkhmer	f9d5176ebd99d46b		Smudger Alts LET: Latin alternate letters and splashes		
+notkhmer	9be170a68a76490b		University Roman Alts LET: Latin swash alternates		
 hash	b1f012995cf93aca	abc-zwsp-1996	zero-space build of 2000-01-06		
 hash	c889da042a1c85db	abc-zwsp	zero-space build of 2000-12-26		
 hash	da3b9a774e544996	abc-zwsp-1996	zero-space build of 1997-09-25		

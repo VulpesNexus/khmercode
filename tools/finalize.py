@@ -7,7 +7,8 @@ Inputs:
 - the build folder of tools/build.py: labels.json, the labels of each font one by one;
 - data/grouping.tsv: the layouts and their families (layouts a text cannot tell apart), and which automatic group,
   font, or file follows which, with the reason; "mac" reads a font converted from the Macintosh by its Mac bytes,
-  "novote" places a font whose drawings the labels misread without letting it vote;
+  "novote" places a font whose drawings the labels misread without letting it vote; a "notkhmer" row leaves out a
+  font that draws no Khmer at all;
 - data/witnesses/*.tsv, written by tools/witnesses.py, and data/witnesses/sources.tsv, which says which table or sheet
   speaks for which layout and to which family of witnesses it belongs;
 - the tables of khmerfonts.info, one for each font, from where they are (--catalog): they stay outside the repository,
@@ -76,6 +77,10 @@ def main():
 
     # ---- layouts and fonts ----
     G = tsv(os.path.join(D, "grouping.tsv"))
+    # Fonts that hold no Khmer at all (barcodes, and Latin display faces with their alternates, read by eye) are left out of
+    # every listing: a "notkhmer" row of the grouping names each by the start of its hash, with what it draws.
+    notkhmer = [r["key"] for r in G if r["kind"] == "notkhmer"]
+    labels = {h: f for h, f in labels.items() if not any(h.startswith(k) for k in notkhmer)}
     lay = {r["key"]: {"id": r["key"], "name": r["layout"], "about": r["reason"], "family": r.get("family") or r["key"]} for r in G if r["kind"] == "layout"}
     # Fonts of the catalog that are not held here but speak for a layout.
     for r in G:
