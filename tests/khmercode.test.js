@@ -1,14 +1,14 @@
 const test = require("node:test"), assert = require("node:assert/strict");
 const K = require("../js/khmercode.js"); require("../data/layouts.js"); require("../data/model.js"); require("../data/spelling.js");
-const SAME = [["limon", "limon-b", "truth"], ["abc", "abc2", "abc3", "abc-zwsp"], ["new", "baidok"]];
-const family = id => SAME.find(g => g.includes(id)) || [id];
+// Layouts that read a text alike belong to one family, and detection is asked for the family only.
+const family = id => K.layouts.get(id).family;
 const TEXT = "មនុស្សទាំងអស់កើតមកមានសេរីភាព និងសមភាពក្នុងផ្នែកសេចក្ដីថ្លៃថ្នូរនិងសិទ្ធិ។ ខ្ញុំចង់ទៅផ្សារ ព្រះរាជាណាចក្រកម្ពុជា ភាសាខ្មែរ ស្រឡាញ់ គ្រូបង្រៀន សាលារៀន ប្រទេស កណ្ដាល សៀវភៅ រឿង ដើម្បី អ្នក ស្ត្រី";
 
 test("text typed in Limon and in ABC, as found in the wild", () => {
   assert.equal(K.toUnicode("GkSrbBa©Úl ¬lIm:Un¦", "limon"), "អក្សរបញ្ចូល (លីម៉ូន)");
   assert.equal(K.toUnicode("GkßrbBa©Úl (eGb‘ÍsuI)", "abc"), "អក្សរបញ្ចូល (អេប៊ីស៊ី)");
-  assert.equal(K.detect("GkSrbBa©Úl ¬lIm:Un¦")[0].id, "limon");
-  assert.ok(family("abc").includes(K.detect("GkßrbBa©Úl (eGb‘ÍsuI)")[0].id));
+  assert.equal(family(K.detect("GkSrbBa©Úl ¬lIm:Un¦")[0].id), "limon");
+  assert.equal(family(K.detect("GkßrbBa©Úl (eGb‘ÍsuI)")[0].id), "abc");
 });
 test("lines of public documents typed in Limon and ABC, read after conversion", () => {
   // National Assembly of Cambodia, 2004; Ministry of Economy and Finance, 2003; Press and Quick Reaction Unit, 2006.
@@ -18,13 +18,55 @@ test("lines of public documents typed in Limon and ABC, read after conversion", 
   assert.equal(K.toUnicode("eLIg T,ay kmμ", "limon"), "ឡើង ឡាយ កម្ម");
   const abc = "snÞrkfa.rbs´Ék«tþm.sux.Gan.«bnaykrdæmRnþI.kñúgBiFIsem<aFdak´";
   assert.equal(K.toUnicode(abc, "abc-zwsp").replaceAll("\u200B", " "), "សន្ទរកថា របស់ឯកឧត្តម សុខ អាន ឧបនាយករដ្ឋមន្ត្រី ក្នុងពិធីសម្ពោធដាក់");
-  assert.equal(K.detect(limon)[0].id, "limon");
-  assert.equal(K.detect(abc)[0].id, "abc-zwsp");
+  assert.equal(family(K.detect(limon)[0].id), "limon");
+  // the full stops of the zero-space fonts tell their two forms from the other forms of ABC
+  assert.ok(K.detect(abc)[0].id.startsWith("abc-zwsp"));
+});
+test("real text in the other layouts, as typed in public documents", () => {
+  const cases = [
+    // FK: a development strategy and a national motto (CDC, 2014-2018); ញ over a subscript typed as ព ា ា ្ហ
+    ["fk", "2piY kpkyp duHr1ptKdi", "ជាតិ សាសនា ព្រះមហាក្សត្រ"],
+    ["fk", "lm7wkpGkJkJTuTtYf-k1doiYoiJYtpgb4Y8åäyÇ", "យុទ្ធសាស្ត្រស្ដីពីកិច្ចសហប្រតិបត្តិការអភិវឌ្ឍន៍"],
+    ["fk", "oupp´", "បញ្ហា"],
+    // Truth: a debate article on the tribunal
+    ["truth", "etICnsgS½ynwgTTYlnUvkardak;eTasGIVxøH", "តើជនសង្ស័យនឹងទទួលនូវការដាក់ទោសអ្វីខ្លះ"],
+    ["truth", "epþImCMnMuCMrHbT]Rkidæ Edl)anRbRBwtþkñúgrbb", "ផ្ដើមជំនុំជំរះបទឧក្រិដ្ឋ ដែលបានប្រព្រឹត្តក្នុងរបប"],
+    // Ekreach New: a transcript; ` is ខ្ញុំ, " and ¨ the shifter, ¾ ៍ and * ៏
+    ["new", "R:b´`zabJØaGVImYyhñwg", "ប្រាប់ខ្ញុំថាបញ្ហាអ្វីមួយហ្នឹង"],
+    ["new", "b¨uEnþ k*", "ប៉ុន្តែ ក៏"],
+    // Khek, a Macintosh newspaper read by its bytes
+    ["khek", "k§¨tk*VnLay¨BHhtÄelxayl'¨Bmtam .", "ក្សត្រក៏បានឡាយព្រះហត្ថលេខាយល់ព្រមតាម ។"],
+    // Kaoh Kong: the help of Khmer Smart Writer
+    ["kaohkong", "À´U²UÃÀ´ÃÀµByÀP¡YSYyP¡", "របៀបសរសេរខ្មែរតាមធម្មតា"],
+    // FTC: the heading of an electricity license of 2002
+    ["ftc", "GaC6aFrGK{isnIkm5-Ca", "អាជ្ញាធរអគ្គិសនីកម្ពុជា"],
+    // Limon faces: Chhay (a policy paper), Sekmeas (a leaflet), the Pisnulok pages, CAK (a survey)
+    ["limon", "sarKmnaKmn_kñúgkarGb;rM", "សារគមនាគមន៍ក្នុងការអប់រំ"],
+    ["limon", "rebobe)aHeqñateRCIserIsRsþI", "របៀបបោះឆ្នោតជ្រើសរើសស្ត្រី"],
+    ["limon", "nitiRkmBak;B½n§nwgsmtßkic©énGaCJaFrGbSra", "និតិក្រមពាក់ព័ន្ធនឹងសមត្ថកិច្ចនៃអាជ្ញាធរអប្សរា"],
+    ["limon", "bNþúHbNþal nig RsavRCav", "បណ្ដុះបណ្ដាល និង ស្រាវជ្រាវ"],
+  ];
+  for (const [id, typed, khmer] of cases) assert.equal(K.toUnicode(typed, id), khmer, `${id}: ${typed}`);
+});
+test("the table errors of KhmerOS that were carried here are mended", () => {
+  // Truth: ~ is the subscript ម, and Á the subscript គ, as the Truth texts write them
+  assert.equal(K.toUnicode("km~ Ex~r f~I", "truth"), "កម្ម ខ្មែរ ថ្មី");
+  assert.equal(K.toUnicode("sgÁm", "truth"), "សង្គម");
+  // ABC-TEXT-06, 11, and 24: ¹ is ខ្ញុំ, without the converter's internal mark U+17EA
+  for (const id of ["abc2", "abc3"]) assert.equal(K.toUnicode("¹", id), "ខ្ញុំ");
+  for (const L of K.layouts.values()) for (const s of Object.values(L.table)) assert.ok(!s.includes("\u17EA"), L.id);
+  // FK: u p is ពា, not ញ; ញ over a subscript comes from the rule
+  assert.equal(K.toUnicode("uptauñyw", "fk"), K.toUnicode("upta", "fk") + K.toUnicode("uñyw", "fk"));
+  assert.ok(!K.toUnicode("upta", "fk").includes("ញ"));
+  // the deprecated ឣ and ឤ are written អ and អា
+  for (const L of K.layouts.values()) for (const s of Object.values(L.table)) assert.ok(!/[\u17A3\u17A4]/.test(s), L.id);
 });
 test("signs go from the order of writing to the order of Unicode", () => {
   K.addLayout({ id: "_t", name: "test", table: { k: "ក", e: "េ", a: "ា", R: "\u17D2រ", m: "ម", x: "ខ", E: "ែ", r: "រ", ",": "\u17D2ម", I: "ី", B: "ព", H: "ះ", c: "\u17D2ច", N: "ណ", t: "\u17D2ត", l: "ល", s: "ស", u: "ុ" } });
   assert.equal(K.toUnicode("eRkam Ex,r RBH ekIk", "_t"), "ក្រោម ខ្មែរ ព្រះ កើក");
   assert.equal(K.toUnicode("Bac", "_t"), "ញ្ច");          // ញ above a subscript
+  assert.equal(K.toUnicode("BaIc", "_t"), "ញ្ចី");        // with the vowel typed before the subscript
+  assert.equal(K.toUnicode("eBcIa", "_t"), "ញ្ចើ");       // and the ា after the subscript and a vowel
   assert.equal(K.toUnicode("kNtal", "_t"), "កណ្ដាល");      // the subscript under ណ
   assert.equal(K.toUnicode("suI", "_t"), "ស៊ី");           // ុ typed for a shifter
   assert.equal(K.toUnicode("e", "_t"), "េ");               // a vowel with no consonant stays
@@ -35,9 +77,10 @@ test("every layout gives back the Khmer it was given, and is found again among i
   for (const L of K.layouts.values()) {
     const legacy = K.toLegacy(TEXT, L);
     assert.equal(K.toUnicode(legacy, L), TEXT, L.id);
-    if (L.draft) continue;
+    // A layout of one font, or a draft, cannot be told from the large layout its text reads like.
+    if (L.draft || L.fonts.length < 2) continue;
     const top = K.detect(legacy)[0].id;
-    assert.ok(family(L.id).includes(top), `${L.id} was taken for ${top}`);
+    assert.equal(family(top), L.family, `${L.id} was taken for ${top}`);
   }
 });
 test("what is not legacy text is not taken for it", () => {
@@ -55,17 +98,28 @@ test("ordinary writing with signs in it raises no offer, and a long text costs n
   for (const t of ["ខ្មែរ\u200B".repeat(40000), "a".repeat(200000), ";".repeat(200000), "x@".repeat(100000)]) K.looksLegacy(t);
   assert.ok(Date.now() - start < 200);
 });
+test("signs that stand between words in unspaced Khmer are not held against a reading", () => {
+  for (const t of ["ផ្សេងៗគ្នា", "ទៅ។ខ្ញុំ", "អក្សរបញ្ចូល(លីម៉ូន)ខ្មែរ"]) assert.equal(K.soundness(t).score, 1, t);
+  assert.ok(K.soundness("ក;ខ").score < 1);
+});
 test("odd input never throws", () => {
   for (const t of ["", " ", "\u17D2", "េ", "😀k", "\uD800", "a".repeat(5000)]) for (const L of K.layouts.values()) { assert.equal(typeof K.toUnicode(t, L), "string"); assert.equal(typeof K.toLegacy(t, L), "string"); }
   assert.ok(Array.isArray(K.detect("")));
 });
 
 test("habits of typing: shifters typed as the vowel below, ញ over a subscript, the two subscripts drawn alike", () => {
-  const cases = { esuIb: "ស៊ើប", esIub: "ស៊ើប", "júaMg": "ញ៉ាំង", "jMúa": "ញ៉ាំ", "nMbu½g": "នំប៉័ង", suI: "ស៊ី", "bB¢aI": "បញ្ជី", "bBa¢I": "បញ្ជី",
-    "keRB¢aag": "កញ្ជ្រោង", "semþc": "សម្ដេច", "sþI": "ស្ដី", "sþab;": "ស្ដាប់", "citþ": "ចិត្ត", "mRnþI": "មន្ត្រី", "Büayam": "ព្យាយាម" };
+  const cases = { esuIb: "ស៊ើប", esIub: "ស៊ើប", "júaMg": "ញ៉ាំង", "jMúa": "ញ៉ាំ", "nMbu½g": "នំប៉័ង", suI: "ស៊ី", "bB¢aI": "បញ្ជី", "bBa¢I": "បញ្ជី", "bBaI¢": "បញ្ជី",
+    "keRB¢aag": "កញ្ជ្រោង", "cieB©Iam": "ចិញ្ចើម", "semþc": "សម្ដេច", "sþI": "ស្ដី", "sþab;": "ស្ដាប់", "citþ": "ចិត្ត", "mRnþI": "មន្ត្រី", "Büayam": "ព្យាយាម" };
   for (const [typed, khmer] of Object.entries(cases)) assert.equal(K.toUnicode(typed, "limon"), khmer, typed);
   // the shifter follows the subscript when the subscript takes one
   assert.equal(K.reorder("ន\u17D2សីុ"), "ន\u17D2ស៊ី");
   // an invisible space inside a cluster does not cut it
   assert.equal(K.toUnicode("រដ\u17D2ឋ\u200Bាភិបាល", "limon"), "រដ\u17D2ឋាភិបាល");
+});
+test("the tables carry a grade for every code, and the rulings say how each dispute was settled", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const L = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "layouts.json"), "utf8"));
+  for (const l of L) for (const k of Object.keys(l.table)) assert.ok(/^(agreed|single:|ruled)/.test(l.grades[k]), `${l.id} ${k}`);
+  const rulings = fs.readFileSync(path.join(__dirname, "..", "data", "rulings.tsv"), "utf8").trim().split("\n").slice(1).map(r => r.split("\t"));
+  for (const r of rulings) assert.ok(r.length === 6 && r[2] && r[5], r.join(" | "));
 });

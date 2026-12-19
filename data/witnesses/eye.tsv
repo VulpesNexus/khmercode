@@ -1,0 +1,1930 @@
+sheet	code	sign	confidence	note
+03	0021	្ស	sure	tall spacing subscript, crossbar at the baseline (unlike 32); all three fonts agree
+03	0022	៉	sure	two strokes above
+03	0023	្ក	sure	plain arch, no loop
+03	0024	្ហ	likely	
+03	0025	្ធ	likely	flat top with inner W like ធ; alt ្ឋ
+03	0026	្ខ	likely	two stacked loops
+03	0027	់	sure	single stroke above
+03	0028	្ច	likely	
+03	0029	្អ	sure	
+03	002A	៏	likely	fuller 8-like curl; alt ៍ (cf. 5F)
+03	002B	ួ	sure	variant: lower (deeper than 59)
+03	002C	,	likely	comma right of the origin at the baseline, advance 16 (spacing); not an above mark, so not ់
+03	002D	ុ	sure	variant: lower; outline identical to AD in FTC111 and ICS01
+03	002E	។	sure	
+03	002F	្ថ	likely	loop at left, arch falling to the right; alt ្ទ
+03	0030	្ញ	sure	full wide form
+03	0031	្ត	sure	arch with a closed loop inside at bottom left (ក is the plain arch 23)
+03	0032	្យ	sure	tall spacing subscript, no crossbar
+03	0033	្ប	likely	tall spacing subscript, straight short left stem
+03	0034	្វ	likely	
+03	0035	្ព	likely	
+03	0036	្ញ	likely	variant: narrow, tail-only form ending in a loop at the right; alt ្ង
+03	0037	្ល	likely	
+03	0038	្ទ	likely	alt ្ថ
+03	0039	្ជ	likely	alt ្ផ (5A is the plain W)
+03	003A	ៈ	likely	spacing two dots, advance 19
+03	003B	ឥ	sure	
+03	003C	្ឆ	likely	FTC333 draws a shape close to its own 7E
+03	003D	្ណ	sure	
+03	003E	័	likely	FTC111/ICS01 small curl, FTC333 wide hook
+03	003F	្ឋ	unsure	oval with an inner loop, unlike the W of 25; alt ្ធ (machine)
+03	0040	្ឌ	likely	
+03	0041	ៅ	sure	right part of ៅ only (tall flag), typed after េ
+03	0042	ព	sure	
+03	0043	ជ	sure	
+03	0044	ឌ	sure	
+03	0045	ែ	sure	single curl on top
+03	0046	ធ	sure	
+03	0047	អ	sure	
+03	0048	ះ	sure	
+03	0049	ី	sure	
+03	004A	ញ	unsure	tailless ញ: identical to 6A without its tail, for use over a subscript; the same shape also reads as ពា
+03	004B	គ	sure	
+03	004C	ឡ	sure	
+03	004D	ំ	sure	
+03	004E	ណ	sure	
+03	004F	ឿ	sure	right part of ឿ (tall bracket with ី-like top), typed after េ
+03	0050	ភ	sure	
+03	0051	ឈ	sure	
+03	0052	្រ	sure	
+03	0053	ឯ	sure	
+03	0054	ទ	sure	
+03	0055	ូ	sure	
+03	0056	បា	likely	ligature, ប's right stem runs into ា
+03	0057	ឺ	likely	arch with two strokes; FTC333 curlier
+03	0058	ឃ	likely	plain head serif; alt យ (cf. 79, hooked head)
+03	0059	ួ	sure	normal height
+03	005A	្ផ	likely	W shape; FTC333 draws an oval with an inner loop instead (same outline as its F6)
+03	005B	ឱ្យ	likely	ឱ (simple top curl) + tall ្យ; FTC333 styled differently
+03	005C	ៃ	sure	
+03	005D	្ឈ	likely	
+03	005E	្ង	likely	loop at the left end; alt narrow ្ញ (36 has the loop at the right)
+03	005F	៍	likely	simpler loop with rising tail; alt ៏
+03	0060	្ម	likely	
+03	0061	ា	sure	machine pick ឵ is wrong
+03	0062	ប	sure	
+03	0063	ច	sure	
+03	0064	ដ	sure	
+03	0065	េ	sure	
+03	0066	ថ	likely	closed loop at top left; alt ឋ (7A has the open hook)
+03	0067	ង	sure	
+03	0068	ហ	sure	
+03	0069	ិ	sure	
+03	006A	ញ	sure	
+03	006B	ក	sure	
+03	006C	ល	sure	
+03	006D	ម	sure	
+03	006E	ន	sure	
+03	006F	ៀ	sure	right part of ៀ (curl on top), typed after េ
+03	0070	ផ	likely	loop flag at top right; alt ជ
+03	0071	ឆ	sure	
+03	0072	រ	sure	
+03	0073	ស	sure	
+03	0074	ត	sure	
+03	0075	ុ	sure	normal height
+03	0076	វ	sure	
+03	0077	ឹ	sure	
+03	0078	ខ	sure	
+03	0079	យ	likely	hooked head; alt ឃ
+03	007A	ឋ	likely	open hook at top left; alt ថ
+03	007B	្គ	sure	
+03	007C	ូ	sure	variant: lower
+03	007D	ខ្ញុំ	sure	
+03	007E	្ន	likely	FTC333 draws a shape close to its own 3C
+03	201A	៖	sure	
+03	0192		likely	FTC111 and FTC333 draw a sun dingbat; ICS01 draws ៛ instead: fonts disagree
+03	201E	=	sure	
+03	2026	ឬ	sure	extra stroke at lower right
+03	2020	អ្វី	likely	ligature អ + ្វ + ី
+03	2021	័	sure	variant: shifted left vs 3E; outline identical to A4
+03	02C6	ឪ	likely	S-curl on top over ឧ; identical to C3 and CA
+03	2030	បៅ	likely	ប + tall right part of ៅ, typed after េ; identical to CE
+03	2039		sure	dingbat
+03	0152		unsure	FTC111 concave four-pointed outline star, FTC333 ✧; ICS01 draws % instead: fonts disagree
+03	2018		sure	dingbat
+03	2019		likely	shadowed white circle; FTC333 an oval (same outline as its B0)
+03	201C		likely	outline arrow curving up and right; nearest Unicode
+03	201D	្រ	sure	variant: longer descender
+03	2022		sure	dingbat
+03	2013		sure	
+03	2014		likely	outline arrow down then right; nearest Unicode
+03	02DC		sure	dingbat
+03	2122	៩	sure	identical to CC
+03	203A		sure	dingbat
+03	0153		sure	dingbat
+03	0178		sure	dingbat
+03	00A0		sure	blank glyph with an advance (no-break space)
+03	00A1	៎	likely	small cross above
+03	00A2	១	sure	
+03	00A3	២	sure	
+03	00A4	័	sure	identical to 87
+03	00A5	្រ	sure	same shape as 52
+03	00A7	៣	sure	
+03	00A8	៌	likely	
+03	00A9	៨	sure	
+03	00AA		sure	dingbat
+03	00AB	-	likely	FTC333 draws ~ instead
+03	00AC	+	likely	spacing plus at mid height (the above-mark cross is A1)
+03	00AD	ុ	sure	variant: lower; identical to 2D in FTC111/ICS01; FTC333 normal height
+03	00AE	៧	sure	
+03	00AF	ឦ	likely	
+03	00B0	០	sure	
+03	00B1		likely	floppy-disk dingbat; nearest Unicode
+03	00B4	៊	likely	FTC333 draws a flat bar (same outline as its CB)
+03	00B5	ឱ	likely	simple top curl; identical to C8
+03	00B6	៥	sure	
+03	00B7	៤	sure	
+03	00B8		unsure	left-pointing 3-D arrowhead dingbat; nearest Unicode
+03	00BA		sure	dingbat
+03	00BB	0	unsure	FTC111/ICS01 look the same as ០ (B0); FTC333 draws an upright Latin-style 0
+03	00BC	្ស	likely	only FTC333 has a glyph
+03	00BF	ឧ	likely	FTC333 draws no descender
+03	00C0		sure	dingbat
+03	00C1	!	sure	
+03	00C2	ប៉ៅ	likely	ប + ៉ + tall right part of ៅ (as in សំប៉ៅ), typed after េ; alt ប៉ា
+03	00C3	ឪ	likely	identical to 88
+03	00C4		sure	
+03	00C5		sure	
+03	00C6	ឭ	sure	curl tail only
+03	00C7		sure	
+03	00C8	ឱ	likely	identical to B5
+03	00C9		sure	
+03	00CA	ឪ	likely	identical to 88
+03	00CB	៊	likely	same shape as B4; FTC333 flat bar
+03	00CC	៩	sure	identical to 99
+03	00CD	ឬ	sure	same as 85
+03	00CE	បៅ	likely	identical to 89; FTC333 empty
+03	00CF	=	sure	same as 84
+03	00D1		sure	
+03	00D2	?	sure	
+03	00D3	ឍ	likely	
+03	00D4	ៗ	sure	descends below the baseline
+03	00D5		sure	dingbat
+03	00D6		sure	
+03	00D7		sure	no glyph in any of the three fonts
+03	00D8	ឫ	sure	
+03	00D9	្ឃ	likely	
+03	00DA	ឫ	sure	same as D8
+03	00DB	្ឍ	likely	
+03	00DC		sure	
+03	00DF	៦	likely	FTC333 draws a blocky shape
+03	00E0		sure	order E0=8, E1=7
+03	00E1		sure	
+03	00E2		sure	
+03	00E3		unsure	wide decorative flourish ornament, no matching character
+03	00E4		sure	
+03	00E5		unsure	large decorative flourish ornament, no matching character
+03	00E6	ឮ	sure	extra stroke at lower right
+03	00E7	្ភ	likely	arch with a loop curling out at the left
+03	00E8		sure	FTC333 draws ្ជ instead (same outline as its 39): fonts disagree
+03	00E9		sure	FTC333 draws ្យ (same outline as its 32)
+03	00EA		likely	question mark in a diamond; nearest Unicode; FTC333 draws ៉ shifted right
+03	00EB	(	likely	FTC333 draws ៉ shifted right
+03	00EC		sure	FTC333 draws ្ឈ (same outline as its 5D)
+03	00ED	)	likely	FTC333 draws a subscript curl like a narrow ្ញ
+03	00EE		sure	FTC333 draws a ឺ-like mark
+03	00EF		sure	FTC333 draws ៃ (same outline as its 5C)
+03	00F0		likely	FTC111/ICS01 empty; FTC333 draws ្ម (same outline as its 60)
+03	00F1		sure	FTC333 empty
+03	00F2		sure	circled leftwards arrow; FTC333 draws a subscript like ្ទ
+03	00F3		likely	eight-pointed pinwheel star; FTC333 empty
+03	00F4		sure	circled rightwards arrow; FTC333 draws a ឹ/ឺ-like mark
+03	00F5		sure	circled downwards arrow; FTC333 empty
+03	00F6		sure	circled upwards arrow; FTC333 same outline as its 5A
+03	00F7		sure	FTC333 draws ុ (same outline as its 75)
+03	00F8	រ្តិ៍	likely	ligature រ + ្ត + ិ + ៍ (as in កេរ្តិ៍); FTC333 draws ● instead
+03	00F9		sure	FTC333 empty
+03	00FA		sure	FTC333 empty
+03	00FB		sure	box with heavy X; FTC333 empty
+03	00FC		sure	FTC333 draws ្ប
+03	00FD		likely	FTC111/ICS01 empty; FTC333 draws a period
+03	00FE		likely	FTC111/ICS01 empty; FTC333 draws a subscript like its 5A
+03	00FF		sure	heavy white square; FTC333 draws ្ឃ (same outline as its D9)
+07	0021	្យ	unsure	F2,F3: short J with a flag at top, descending below the baseline and curling left (same glyph as A5); read as a short coeng-yo variant; alt: short right part of ៀ. F1 draws Latin ! (fonts disagree)
+07	0022	៉	sure	all three: two small strokes above, left of origin
+07	0023	្ម	likely	F2,F3 subscript like a small ម (slanted stroke, v, closed loop); same glyph as CD, D5. F1 draws Latin # (disagree)
+07	0024	្ហ	likely	F2,F3 small ហ under the line. F1 Latin $ (disagree)
+07	0025	្ឋ	likely	F2,F3 W-shaped subscript with a flag at left. F1 Latin % (disagree)
+07	0026	័	likely	F2,F3 small cup with a loop, above. F1 Latin & (disagree)
+07	0027	់	sure	all three: short stroke above, left of origin
+07	0028	្ច	likely	F2,F3 subscript ច (loop at top left of the cup). F1 Latin ( (disagree)
+07	0029	ខ្ញុំ	sure	F2,F3 ligature ខ + ្ញ + ុ + ំ. F1 Latin ) (disagree)
+07	002A	៏	likely	F2,F3 two-lobed mark above. F1 Latin * (disagree)
+07	002B	ៃ	sure	F2,F3 left vowel with closed curl on top. F1 Latin + (disagree)
+07	002C	្ល	likely	F2,F3 small ល under the line. F1 Latin comma (disagree)
+07	002D	្ត	likely	F2,F3 arch with loop inside the left leg, as in ត (compare A7 ្ភ). F1 Latin ~ (disagree)
+07	002E	។	sure	F2,F3 khan. F1 Latin . (disagree)
+07	002F	្ថ	likely	F2,F3 loop at left with an arch running right and down. F1 Latin / (disagree)
+07	0030	០	sure	all three
+07	0031	១	sure	all three
+07	0032	២	sure	all three
+07	0033	៣	sure	all three
+07	0034	៤	sure	all three
+07	0035	៥	sure	all three
+07	0036	៦	sure	all three
+07	0037	៧	sure	all three
+07	0038	៨	sure	all three
+07	0039	៩	sure	all three
+07	003A	ៈ	likely	all three: two dots on the line, spacing; alt Latin colon
+07	003B	ឥ	sure	F2,F3. F1 Latin ; (disagree)
+07	003C	្ឆ	likely	F2,F3 small ឆ. F1 angle bracket 〈 (disagree)
+07	003D	្ណ	likely	F2,F3 small ណ. F1 ≈ (disagree)
+07	003E	្ព	likely	F2,F3 small ព. F1 angle bracket 〉 (disagree)
+07	003F	្យ	likely	F2,F3 tall coeng yo (left upturn, tall right stroke with flag). F1 Latin ? (disagree)
+07	0040	ៗ	sure	F2,F3. F1 draws ខ្ញុំ (disagree)
+07	0041	ៅ	likely	right part of ៅ (ា with a raised curl at top); all three
+07	0042	ព	sure	all three
+07	0043	ជ	sure	all three
+07	0044	ឌ	likely	all three
+07	0045	ែ	sure	all three
+07	0046	ធ	likely	F2,F3 clear; F1 heading-style glyph not checked stroke by stroke
+07	0047	អ	sure	all three
+07	0048	ះ	sure	all three
+07	0049	ី	sure	all three: dome with a stroke at right
+07	004A	ញ	likely	variant without the lower tail: identical to the top of 6A, arch-joined third leg without the hook of ា, so not ពា; for ញ + subscript (ញ្ញ); all three
+07	004B	គ	sure	all three
+07	004C	ឡ	sure	all three
+07	004D	ំ	sure	all three
+07	004E	ណ	sure	all three
+07	004F	ឿ	likely	F2,F3 right part of ឿ (tall J with a wave on top). F1 draws ឱ (disagree)
+07	0050	ភ	sure	all three
+07	0051	ឈ	sure	all three
+07	0052	្រ	sure	all three; hook at left reaching under the line
+07	0053	ឯ	sure	F2,F3. F1 draws a bold glyph like ហ with a top curl, unclear (disagree)
+07	0054	ទ	sure	all three
+07	0055	ូ	likely	all three
+07	0056	បា	likely	ligature ប + ា; all three
+07	0057	ឺ	likely	all three: dome + loop + stroke
+07	0058	ឃ	sure	all three
+07	0059	ួ	likely	all three
+07	005A	ឍ	likely	all three
+07	005B	ឧ	likely	F2,F3. F1 Latin [ (disagree)
+07	005C	បៅ	likely	F2,F3 ligature of ប with the right part of ៅ (េ typed separately). F1 Latin | (disagree)
+07	005D	្ឈ	likely	F2,F3 subscript ឈ with tall right stroke. F1 Latin ] (disagree)
+07	005E	៊	sure	F2,F3 zigzag. F1 draws a dome like ិ (disagree)
+07	005F	៍	likely	F2,F3 single loop with a raised tail. F1 raised dash (disagree)
+07	0060	្គ	likely	F2,F3 arch with notch at left like គ. F1 bullet • (disagree)
+07	0061	ា	sure	all three
+07	0062	ប	sure	all three
+07	0063	ច	sure	all three
+07	0064	ដ	sure	all three
+07	0065	េ	sure	all three
+07	0066	ថ	sure	all three
+07	0067	ង	sure	F2,F3 clear; F1 heading-style glyph rounder
+07	0068	ហ	sure	all three
+07	0069	ិ	sure	all three
+07	006A	ញ	sure	all three, with tail
+07	006B	ក	sure	all three
+07	006C	ល	sure	all three
+07	006D	ម	sure	all three
+07	006E	ន	sure	all three
+07	006F	ៀ	likely	F2,F3 right part of ៀ (tall J with hook on top). F1 draws ឱ្យ (disagree)
+07	0070	ផ	sure	all three
+07	0071	ឆ	sure	all three
+07	0072	រ	sure	all three
+07	0073	ស	sure	all three
+07	0074	ត	sure	all three
+07	0075	ុ	sure	all three
+07	0076	វ	sure	all three
+07	0077	ឹ	sure	all three: dome + small loop
+07	0078	ខ	sure	all three
+07	0079	យ	sure	all three
+07	007A	ឋ	sure	all three
+07	007B	ឱ	likely	F2,F3. F1 Latin { (disagree)
+07	007C	ឪ	likely	F2,F3 ឱ with an extra hook on top; alt ឳ. F1 Latin \ (disagree)
+07	007D	្ក	likely	F2,F3 plain arch. F1 Latin } (disagree)
+07	007E	្ន	likely	all three
+07	201A	0	likely	F1 only (oval Latin zero, not the round ០ of byte 30)
+07	0192	្ថ	likely	F1 only
+07	201E	ឺ	likely	F1 only; variant set higher than 57
+07	2026	ឬ	likely	F1 only; tail with extra stroke
+07	2020	្ត	likely	F1 only
+07	2021	7	sure	F1 only
+07	02C6	្ណ	likely	F1 only
+07	2030	ឯ	unsure	F1 only, heading style; alt ង
+07	0160		sure	no glyph in the three fonts
+07	2039	3	sure	F1 only
+07	0152	្ឈ	likely	F1 only
+07	2018	ឿ	likely	F1 only; right part of ឿ
+07	2019	ឿ	likely	F1 only; right part of ឿ, variant shifted left
+07	201C	ៀ	likely	F1 only; right part of ៀ
+07	201D	ៀ	likely	F1 only; right part of ៀ, variant shifted left
+07	2022	៍	unsure	F1 only; loop with raised tail; alt ៏ (AA is the same shape)
+07	2013	៎	likely	F1 only; cross above
+07	2014	៎	likely	F1 only; variant set higher
+07	02DC	្ម	likely	F1 only
+07	2122	ៗ	likely	F1 only
+07	0161		sure	no glyph in the three fonts
+07	203A	4	sure	F1 only
+07	0153	្ឆ	likely	F1 only
+07	0178	។	likely	F1 only
+07	00A0		sure	F1 has a blank glyph with advance (space); F2,F3 none
+07	00A1	្វ	likely	F2,F3 lens-shaped crescent under the line. F1 draws ≠ (disagree)
+07	00A2	ិ៍	likely	F2,F3 dome joined to a ៍ curl. F1 wavy S mark, possibly ៊ (disagree)
+07	00A3	.	likely	F2,F3 dot on the line. F1 dome with ៍ curl like ិ៍ (disagree)
+07	00A4	្ញ	unsure	F2,F3 low swash ending in a loop at right, like the tail of ញ (same as E7); alt ្វ. F1 Latin 2 (disagree)
+07	00A5	្យ	unsure	all three: short J with flag, as byte 21; alt short right part of ៀ
+07	00A6	)	unsure	F1 only; large thin crescent
+07	00A7	្ភ	likely	F2,F3 arch with loop outside at lower left, as in ភ. F1 short stroke with flag and crossbar, like a short ្ស (disagree)
+07	00A8	ុ	likely	all three; smaller/lower variant
+07	00A9	្ង	likely	all three
+07	00AA	ៃ	likely	F2,F3 same as 2B. F1 small loop-and-tail mark (៍ or ៏) (disagree)
+07	00AB	.	likely	F2,F3 dot on the line. F1 Latin « (disagree)
+07	00AC	្ល	likely	all three
+07	00AD		sure	no glyph in the three fonts
+07	00AE		sure	F2,F3 copyright banner text. F1 draws ្រ, deep variant (disagree)
+07	00AF	្ជ	likely	F2,F3 same glyph as F0. F1 draws ឦ (disagree)
+07	00B0	8	sure	F1 only
+07	00B1	÷	likely	F1 only; alt ៖
+07	00B2		sure	no glyph in the three fonts
+07	00B3		sure	F1 blank glyph with advance
+07	00B4	ៃ	likely	F1 only
+07	00B5	្ម	likely	F1 only
+07	00B6	្ផ	likely	F2,F3 W with flag and loop at right, as in ផ. F1 small cup with loop above, possibly ័ (disagree)
+07	00B7	៌	likely	F2,F3; F1 none
+07	00B8	ិ	likely	F2,F3 variant set lower
+07	00B9	ី	likely	F2,F3 variant set lower. F1 short stroke with crossbar as A7 (disagree)
+07	00BA	ឹ	likely	F2,F3 variant set lower. F1 ំ set high (disagree)
+07	00BB	ឺ	likely	F2,F3 variant set lower (dome + loop + stroke). F1 Latin » (disagree)
+07	00BC		sure	F2,F3 banner text. F1 Latin / (disagree)
+07	00BD	ៀ	likely	F2,F3 right part of ៀ, deeper variant
+07	00BE	ឿ	likely	F2,F3 right part of ឿ, variant
+07	00BF	្រ	likely	F2,F3 longer variant. F1 Latin ” (disagree)
+07	00C0		sure	no glyph in the three fonts
+07	00C1	ួ	likely	all three; variant set lower
+07	00C2	្យ	unsure	F1 only; tall J with flag
+07	00C3		sure	no glyph in the three fonts
+07	00C4		sure	F1 blank glyph with advance
+07	00C5	“	likely	F2,F3. F1 bold glyph (loop + tall bar), unclear (disagree)
+07	00C6	ឭ	likely	all three; tail without the extra stroke
+07	00C7	”	likely	F2,F3. F1 draws ្វ (crescent under the line) (disagree)
+07	00C8	(	sure	F2,F3. F1 draws ី set higher (disagree)
+07	00C9	)	sure	F2,F3; F1 blank glyph
+07	00CA	្ទ	likely	all three
+07	00CB	ូ	likely	all three; smaller/lower variant
+07	00CC	្អ	likely	all three
+07	00CD	ឬ	likely	F2,F3 tail with extra stroke at lower right. F1 draws ្ស (tall J with crossbar) (disagree)
+07	00CE	្ឌ	likely	all three
+07	00CF	្ធ	likely	all three
+07	00D0	៌	likely	F2,F3 same as B7
+07	00D1	៎	likely	F2,F3 cross above
+07	00D2	្យ	likely	F2,F3 variant of 3F. F1 draws ្ល set lower (disagree)
+07	00D3	្ខ	likely	F2,F3 small ខ. F1 draws ្ហ set lower (disagree)
+07	00D4	្ញ	likely	all three; small full ញ
+07	00D5	្ម	likely	F2,F3
+07	00D6	៛	likely	F2,F3
+07	00D7	ំ	likely	F2,F3 variant set lower. F1 draws ិ៍ (disagree)
+07	00D8	+	sure	F2,F3. F1 draws ឪ or ឳ (heading style) (disagree)
+07	00D9	្ឃ	likely	all three
+07	00DA	ឫ	likely	all three; tail curls back without extra stroke
+07	00DB	្ឍ	likely	all three
+07	00DC	/	sure	F2,F3. F1 draws ួ (disagree)
+07	00DD	៖	likely	F2,F3 circle, bar, circle
+07	00DE	%	sure	F2,F3
+07	00DF	្ស	likely	all three: tall J with crossbar
+07	00E0	៌	likely	F2,F3 same as B7
+07	00E1	–	likely	F2,F3 raised dash
+07	00E2		sure	no glyph in the three fonts
+07	00E3		sure	no glyph in the three fonts
+07	00E4		sure	no glyph in the three fonts
+07	00E5	ឦ	likely	F2,F3. F1 draws ិ៍ (disagree)
+07	00E6	ឮ	likely	all three; tail with extra stroke
+07	00E7	្ញ	unsure	F2,F3 swash as A4, wider; alt ្វ. F1 small ួ-like subscript (disagree)
+07	00E9		sure	F1 blank glyph with advance
+07	00EB		sure	no glyph in the three fonts
+07	00ED	ិ	likely	F1 only; set higher
+07	00EE		sure	no glyph in the three fonts
+07	00F0	្ជ	likely	F2,F3
+07	00F1	,	sure	F2,F3
+07	00F2	!	sure	F2,F3
+07	00F3	?	sure	F2,F3. F1 draws right part of ៀ (disagree)
+07	00F4		sure	no glyph in the three fonts
+07	00F6		sure	no glyph in the three fonts
+07	00F7	“	likely	F1 only
+07	00F8	៕	unsure	F1 only; tall khan-like glyph with an extra loop, descending; alt ។ variant
+07	00FA	ុ	likely	F1 only; variant set lower
+07	00FC		sure	F1 blank glyph with advance
+07	00FE		sure	no glyph in the three fonts
+07	00FF		sure	no glyph in the three fonts
+08	0021	!	sure	
+08	0022	"	sure	
+08	0023	#	sure	
+08	0024	$	sure	
+08	0025	%	sure	
+08	0026	&	sure	
+08	0027	'	likely	drawn as a raised comma (closing-quote shape); font 3 a filled drop
+08	0028	(	sure	
+08	0029	)	sure	
+08	002A	*	sure	
+08	002B	+	sure	plain plus sign in all three fonts, on the baseline, not the raised ៎ (which is at DB)
+08	002C	,	sure	
+08	002D	-	sure	
+08	002E	.	sure	
+08	002F	/	sure	
+08	0030	០	likely	oval zero; shape alone cannot separate it from Latin 0, but 31-39 are all Khmer digits
+08	0031	១	sure	
+08	0032	២	sure	
+08	0033	៣	sure	
+08	0034	៤	sure	
+08	0035	៥	sure	
+08	0036	៦	sure	
+08	0037	៧	sure	
+08	0038	៨	sure	
+08	0039	៩	sure	
+08	003A	ៈ	unsure	drawn as a plain colon (two dots, lower on the baseline); could equally be Latin ':'; no other ៈ in the layout
+08	003B	;	sure	
+08	003C	<	sure	
+08	003D	=	sure	
+08	003E	>	sure	
+08	003F	?	sure	
+08	0040	ឮ	unsure	only font 1 draws it (fonts 2-3 empty); decorative letter with a curl at the lower right; alternative ឭ
+08	0041	ា	sure	font 1 adds a leading curl to the stem; fonts 2-3 a plain ា
+08	0042	ិ	sure	
+08	0043	ី	sure	
+08	0044	ឹ	sure	
+08	0045	ឺ	likely	
+08	0046	ុ	sure	
+08	0047	ូ	sure	
+08	0048	ួ	sure	
+08	0049	ឿ	likely	right part of ឿ (tall hook descending below the baseline, top with the ើ-like loop); typed after េ
+08	004A	ឿ	likely	variant: longer descender; right part of ឿ
+08	004B	ៀ	likely	right part of ៀ (tall hook, plain curled top); typed after េ
+08	004C	ៀ	likely	variant: longer descender; right part of ៀ
+08	004D	េ	sure	
+08	004E	ែ	sure	
+08	004F	ៃ	sure	
+08	0050	ៅ	likely	right part of ៅ (ា with the hook on top); typed after េ
+08	0051	ំ	sure	
+08	0052	្ញ	likely	wave below the baseline, left of the origin
+08	0053	ះ	sure	
+08	0054	ក	sure	
+08	0055	ខ	sure	
+08	0056	គ	sure	
+08	0057	ឃ	sure	
+08	0058	ង	sure	
+08	0059	ច	sure	
+08	005A	ឆ	sure	
+08	005B	ជ	sure	
+08	005C	ឈ	sure	
+08	005D	ញ	likely	ញ without its lower stroke (the form taken over a subscript); the foot is byte 6A
+08	005E	ដ	sure	
+08	005F	ឋ	likely	
+08	0060	ឌ	sure	
+08	0061	ឍ	sure	
+08	0062	ណ	sure	
+08	0063	ត	sure	
+08	0064	ថ	sure	
+08	0065	ទ	sure	
+08	0066	ធ	sure	
+08	0067	ន	sure	
+08	0068	ប	sure	
+08	0069	ឞ	unsure	ប-like letter whose top stroke runs across both stems and flicks up at the right; same design as layout11 69 and layout17 29; alternative: a ប variant; not ិ/ត/្ឈ
+08	006A	ញ	likely	only the foot (lower stroke) of ញ, below the baseline left of the origin; completes the footless ញ of byte 5D; not the subscript ្ញ (that is byte 52)
+08	006B	ផ	sure	
+08	006C	ព	sure	
+08	006D	ភ	sure	
+08	006E	ម	sure	
+08	006F	យ	sure	
+08	0070	រ	sure	
+08	0071	ល	sure	
+08	0072	វ	sure	
+08	0073	ស	sure	
+08	0074	ហ	sure	
+08	0075	ឡ	sure	
+08	0076	អ	sure	
+08	0077	ឥ	sure	
+08	0078	ឦ	sure	
+08	0079	ឧ	sure	
+08	007A	ឩ	likely	ឧ with the extra small stroke at the lower right
+08	007B	ឪ	likely	
+08	007C	ខ្ញុំ	likely	ligature: ខ with ំ above, ុ and the ្ញ wave below
+08	007D	ឲ្យ	likely	ligature ឲ/ឱ + tall ្យ hook; the same word may be encoded ឱ្យ
+08	0192	្ក	likely	only font 2 draws it (small arch below the baseline, same as its glyph at A4)
+08	00A0			
+08	00A1	ឯ	sure	
+08	00A2	ឱ	likely	
+08	00A3	ឳ	unsure	fonts 1-2 draw it practically identical to byte 7B (ឪ); font 3 empty; alternative ឪ
+08	00A4	្ក	likely	
+08	00A5	្ខ	likely	
+08	00A7	្គ	likely	
+08	00A8	្ឃ	likely	
+08	00A9	្ង	likely	
+08	00AA	្ច	likely	
+08	00AB	្ឆ	likely	
+08	00AC	្ជ	likely	
+08	00AE	្ឈ	likely	
+08	00AF	ញ្ញ	likely	ligature: footless ញ with ្ញ beneath
+08	00B0			
+08	00B1	្ត	likely	small ត below; could serve as ្ដ too
+08	00B2	្ឋ	likely	
+08	00B3	្ឌ	likely	
+08	00B4	្ឍ	likely	
+08	00B5	្ណ	likely	
+08	00B6	្ថ	likely	
+08	00B7	្ទ	likely	
+08	00B8	្ធ	likely	
+08	00B9	្ន	likely	
+08	00BB	្ប	likely	u-shape with a tall right stroke, as the reference font draws ្ប
+08	00BC	្ផ	likely	
+08	00BD	្ព	likely	
+08	00BE	្ភ	likely	font 2 draws only a plain arch (could pass for ្ក); fonts 1 and 3 have the ភ loop
+08	00BF	្ម	likely	
+08	00C0	្ម	likely	variant: lower
+08	00C1	្យ	likely	tall stroke at the right with a flag top, descending below the baseline and hooking left
+08	00C2	្រ	sure	
+08	00C3	្រ	sure	variant: longer descender
+08	00C4	្ល	likely	
+08	00C5	្វ	likely	
+08	00C6	្យ	unsure	same J-hook as C1 with a short horizontal bar at the baseline; a ្យ variant or a ្យ ligature not identified
+08	00C7	្ហ	likely	
+08	00C8	្ហ	likely	variant: lower
+08	00C9	្អ	likely	
+08	00CA		unsure	only font 1 draws a small ʓ-shaped mark below the baseline, left of the origin; not identified (none of ង៉ ឧ រ៉)
+08	00CE	្យ	likely	variant: longer descender
+08	00CF			
+08	00D0			
+08	00D2			
+08	00D4			
+08	00D6	ៗ	sure	
+08	00D7	។	likely	font 1 decorative
+08	00D8	៊	sure	
+08	00D9	់	sure	
+08	00DA	៉	sure	
+08	00DB	៎	likely	raised small cross
+08	00DC	័	likely	
+08	00DD	៌	likely	
+08	00DE	៍	likely	
+08	00DF	៏	likely	similar to DE with an extra loop in font 1
+08	00E0	ិ៍	likely	ិ arc with the ៍ loop (same as byte DE) at its right end; not ើ (whose top is ី-shaped)
+08	00E1	ិ	likely	variant: higher
+08	00E2	ី	likely	variant: higher
+08	00E3	ឹ	likely	variant: higher
+08	00E4	ឺ	likely	variant: higher
+08	00E5	ំ	likely	variant: higher
+08	00E6			
+08	00E7	.	unsure	a dot raised well above the baseline (middle-dot position); alternative ·
+08	00E8	ួ	likely	variant: lower
+08	00E9			
+08	00EB	ូ	likely	variant: lower
+08	00EC	-	likely	fonts 1-2 only; a little wider than 2D, possibly an en dash
+08	00ED	៕	likely	
+08	00EE	×	sure	
+08	00EF	«	sure	
+08	00F0	»	sure	
+08	00F1	[	sure	
+08	00F2	]	sure	
+08	00F3	{	sure	
+08	00F4	}	sure	
+08	00F5	្ជ	likely	fonts 1-2 only, same shapes as their AC glyphs; variant position
+08	00F8	ុ	likely	variant: lower
+08	00FA	៛	likely	fonts 2-3 only
+09	0021	្យ	unsure	all three: short J with a flag at top, descending below the line and curling left (same as A5); alt short right part of ៀ
+09	0022	៉	sure	all three: two small strokes above, left of origin
+09	0023	្ម	likely	all three; same glyph as D5
+09	0024	្ហ	likely	all three
+09	0025	្ឋ	likely	all three
+09	0026	័	likely	all three
+09	0027	់	sure	all three: short stroke above, left of origin
+09	0028	្ច	likely	all three
+09	0029	ខ្ញុំ	sure	all three
+09	002A	៏	likely	all three
+09	002B	ៃ	sure	all three
+09	002C	្ល	likely	all three
+09	002D	្ត	likely	all three; loop inside the left leg (compare A7 ្ភ)
+09	002E	។	sure	all three
+09	002F	្ថ	likely	all three
+09	0030	០	sure	all three
+09	0031	១	sure	all three
+09	0032	២	sure	all three
+09	0033	៣	sure	all three
+09	0034	៤	sure	all three
+09	0035	៥	sure	all three
+09	0036	៦	sure	all three
+09	0037	៧	sure	all three
+09	0038	៨	sure	all three
+09	0039	៩	sure	all three
+09	003A	ៈ	likely	all three: two dots on the line, spacing; alt Latin colon
+09	003B	ឥ	sure	all three
+09	003C	្ឆ	likely	all three
+09	003D	្ណ	likely	all three
+09	003E	្ព	likely	all three
+09	003F	្យ	likely	all three: tall coeng yo
+09	0040	ៗ	sure	all three
+09	0041	ៅ	likely	right part of ៅ (ា with a raised curl at top); all three
+09	0042	ព	sure	all three
+09	0043	ជ	sure	all three
+09	0044	ឌ	likely	all three
+09	0045	ែ	sure	all three
+09	0046	ធ	sure	all three
+09	0047	អ	sure	all three
+09	0048	ះ	sure	all three
+09	0049	ី	sure	all three: dome with a stroke at right
+09	004A	ញ	likely	variant without the lower tail: identical to the top of 6A, arch-joined third leg without the hook of ា, so not ពា; for ញ + subscript (ញ្ញ); all three
+09	004B	គ	sure	all three
+09	004C	ឡ	sure	all three
+09	004D	ំ	sure	all three
+09	004E	ណ	sure	all three
+09	004F	ឿ	likely	all three: right part of ឿ
+09	0050	ភ	sure	all three
+09	0051	ឈ	sure	all three
+09	0052	្រ	sure	all three; hook at left reaching under the line
+09	0053	ឯ	sure	all three
+09	0054	ទ	sure	all three
+09	0055	ូ	likely	all three
+09	0056	បា	likely	ligature ប + ា; all three
+09	0057	ឺ	likely	all three: dome + loop + stroke
+09	0058	ឃ	sure	all three
+09	0059	ួ	likely	all three
+09	005A	ឍ	likely	all three
+09	005B	ឧ	likely	all three
+09	005C	បៅ	likely	all three: ប with the right part of ៅ
+09	005D	្ឈ	likely	all three
+09	005E	៊	sure	all three
+09	005F	៍	likely	all three
+09	0060	្គ	likely	all three
+09	0061	ា	sure	all three
+09	0062	ប	sure	all three
+09	0063	ច	sure	all three
+09	0064	ដ	sure	all three
+09	0065	េ	sure	all three
+09	0066	ថ	sure	all three
+09	0067	ង	sure	all three
+09	0068	ហ	sure	all three
+09	0069	ិ	sure	all three
+09	006A	ញ	sure	all three, with tail
+09	006B	ក	sure	all three
+09	006C	ល	sure	all three
+09	006D	ម	sure	all three
+09	006E	ន	sure	all three
+09	006F	ៀ	likely	all three: right part of ៀ
+09	0070	ផ	sure	all three
+09	0071	ឆ	sure	all three
+09	0072	រ	sure	all three
+09	0073	ស	sure	all three
+09	0074	ត	sure	all three
+09	0075	ុ	sure	all three
+09	0076	វ	sure	all three
+09	0077	ឹ	sure	all three: dome + small loop
+09	0078	ខ	sure	all three
+09	0079	យ	sure	all three
+09	007A	ឋ	sure	all three
+09	007B	ឱ	likely	all three
+09	007C	ឪ	likely	all three: ឱ with an extra hook on top; alt ឳ
+09	007D	្ក	likely	all three
+09	007E	្ន	likely	all three
+09	201A		sure	no glyph in the three fonts shown
+09	0192		sure	no glyph in the three fonts shown
+09	201E		sure	no glyph in the three fonts shown
+09	2026		sure	no glyph in the three fonts shown
+09	2020		sure	no glyph in the three fonts shown
+09	2021		sure	no glyph in the three fonts shown
+09	02C6		sure	no glyph in the three fonts shown
+09	2030		sure	no glyph in the three fonts shown
+09	2039		sure	no glyph in the three fonts shown
+09	0152		sure	no glyph in the three fonts shown
+09	201C		sure	no glyph in the three fonts shown
+09	201D		sure	no glyph in the three fonts shown
+09	2022		sure	no glyph in the three fonts shown
+09	2013		sure	no glyph in the three fonts shown
+09	2014		sure	no glyph in the three fonts shown
+09	02DC		sure	no glyph in the three fonts shown
+09	2122		sure	no glyph in the three fonts shown
+09	0161		sure	no glyph in the three fonts shown
+09	203A		sure	no glyph in the three fonts shown
+09	0153		sure	no glyph in the three fonts shown
+09	0178		sure	no glyph in the three fonts shown
+09	00A0		sure	no glyph in the three fonts shown
+09	00A1	្វ	likely	all three: lens-shaped crescent under the line
+09	00A2	ិ៍	likely	all three: dome joined to a ៍ curl
+09	00A3	.	likely	all three: dot on the line
+09	00A4	្ញ	unsure	all three: low swash ending in a loop at right, like the tail of ញ (same as E7); alt ្វ
+09	00A5	្យ	unsure	all three: short J with flag, as byte 21
+09	00A7	្ភ	likely	all three: loop outside at lower left, as in ភ
+09	00A8	ុ	likely	all three; smaller/lower variant
+09	00A9	្ង	likely	all three
+09	00AA	ៃ	likely	all three; same as 2B
+09	00AB	.	likely	all three: dot on the line
+09	00AC	្ល	likely	all three
+09	00AE		sure	all three: copyright banner text
+09	00AF	្ជ	likely	all three; same glyph as F0
+09	00B0		sure	no glyph in the three fonts shown
+09	00B4		sure	no glyph in the three fonts shown
+09	00B5		sure	no glyph in the three fonts shown
+09	00B6	្ផ	likely	all three
+09	00B7	៌	likely	all three
+09	00B8	ិ	likely	all three; variant set lower
+09	00B9	ី	likely	all three; variant set lower
+09	00BA	ឹ	likely	all three; variant set lower
+09	00BB	ឺ	likely	all three; variant set lower (dome + loop + stroke)
+09	00BC		sure	all three: banner text
+09	00BD	ៀ	likely	all three: right part of ៀ, deeper variant
+09	00BE	ឿ	likely	all three: right part of ឿ, variant
+09	00BF	្រ	likely	all three; longer variant
+09	00C0		sure	no glyph in the three fonts shown
+09	00C1	ួ	likely	all three; variant set lower
+09	00C2		sure	no glyph in the three fonts shown
+09	00C3		sure	no glyph in the three fonts shown
+09	00C4		sure	no glyph in the three fonts shown
+09	00C5	“	likely	all three
+09	00C6	ឭ	likely	all three; tail without the extra stroke
+09	00C7	”	likely	all three
+09	00C8	(	sure	all three
+09	00C9	)	sure	all three
+09	00CA	្ទ	likely	all three
+09	00CB	ូ	likely	all three; smaller/lower variant
+09	00CC	្អ	likely	all three
+09	00CD	ឬ	likely	all three: tail with extra stroke at lower right
+09	00CE	្ឌ	likely	all three
+09	00CF	្ធ	likely	all three
+09	00D0	៌	likely	all three; same as B7
+09	00D1	៎	likely	all three: cross above
+09	00D2	្យ	likely	all three; variant of 3F
+09	00D3	្ខ	likely	all three: small ខ
+09	00D4	្ញ	likely	all three: small full ញ
+09	00D5	្ម	likely	all three
+09	00D6	៛	likely	all three
+09	00D7	ំ	likely	all three; variant set lower
+09	00D8	+	sure	all three
+09	00D9	្ឃ	likely	all three
+09	00DA	ឫ	likely	all three; tail curls back without extra stroke
+09	00DB	្ឍ	likely	all three
+09	00DC	/	sure	all three
+09	00DD	៖	likely	all three: circle, bar, circle
+09	00DE	%	sure	all three
+09	00DF	្ស	likely	all three: tall J with crossbar
+09	00E0	៌	likely	all three; same as B7
+09	00E1	–	likely	all three: raised dash
+09	00E2		sure	no glyph in the three fonts shown
+09	00E3		sure	no glyph in the three fonts shown
+09	00E5	ឦ	likely	all three
+09	00E6	ឮ	likely	all three; tail with extra stroke
+09	00E7	្ញ	unsure	all three: swash as A4, wider; alt ្វ
+09	00F0	្ជ	likely	all three
+09	00F1	,	sure	all three
+09	00F2	!	sure	all three
+09	00F3	?	sure	all three
+09	00F4		sure	no glyph in the three fonts shown
+09	00F7		sure	no glyph in the three fonts shown
+09	00FF		sure	no glyph in the three fonts shown
+11	0021	!	sure	
+11	0022	"	sure	
+11	0023	#	sure	
+11	0024	$	sure	
+11	0025	%	sure	
+11	0026	&	sure	
+11	0027	’	likely	apostrophe drawn as a raised comma (’ shape)
+11	0028	(	sure	
+11	0029	)	sure	
+11	002A	*	sure	
+11	002B	+	sure	
+11	002C	,	sure	
+11	002D	-	sure	
+11	002E	.	sure	
+11	002F	/	sure	
+11	0030	០	likely	oval zero; shape alone cannot separate it from Latin 0, but 31-39 are Khmer digits
+11	0031	១	sure	
+11	0032	២	sure	
+11	0033	៣	sure	
+11	0034	៤	sure	
+11	0035	៥	sure	
+11	0036	៦	sure	
+11	0037	៧	sure	
+11	0038	៨	sure	
+11	0039	៩	sure	
+11	003A	ៈ	unsure	drawn as a plain colon; could equally be Latin ':'; no other ៈ in the layout
+11	003B	;	sure	
+11	003C	<	sure	
+11	003D	=	sure	
+11	003E	>	sure	
+11	003F	?	sure	
+11	0040	@	sure	
+11	0041	ា	sure	
+11	0042	ិ	sure	
+11	0043	ី	sure	
+11	0044	ឹ	sure	
+11	0045	ឺ	likely	
+11	0046	ុ	sure	
+11	0047	ូ	sure	
+11	0048	ួ	sure	
+11	0049	ឿ	likely	right part of ឿ (tall hook, top with the ី-like box and stroke); typed after េ
+11	004A	ឿ	likely	variant: longer descender; right part of ឿ
+11	004B	ៀ	likely	right part of ៀ (tall hook, plain curled top); typed after េ
+11	004C	ៀ	likely	variant: longer descender; right part of ៀ
+11	004D	េ	sure	
+11	004E	ែ	likely	font 1 has the forked top clearly; fonts 2-3 draw the top as a loop
+11	004F	ៃ	likely	
+11	0050	ៅ	likely	right part of ៅ (ា with the hook on top); typed after េ
+11	0051	ំ	sure	
+11	0052	ាំ	sure	ligature ា with ំ above
+11	0053	ះ	sure	
+11	0054	ក	sure	
+11	0055	ខ	sure	
+11	0056	គ	sure	
+11	0057	ឃ	sure	
+11	0058	ង	sure	
+11	0059	ច	sure	
+11	005A	ឆ	sure	
+11	005B	ជ	sure	
+11	005C	ឈ	sure	
+11	005D	ញ	likely	ញ without its lower stroke (form taken over a subscript); the full ញ is byte 6A
+11	005E	ដ	sure	
+11	005F	ឋ	likely	
+11	0060	ឌ	sure	
+11	0061	ឍ	sure	
+11	0062	ណ	sure	
+11	0063	ត	sure	
+11	0064	ថ	sure	
+11	0065	ទ	sure	
+11	0066	ធ	sure	
+11	0067	ន	sure	
+11	0068	ប	sure	
+11	0069	ឞ	unsure	ប-like letter with a cap joining both stems and a small notch (tick) on the right stem; same glyph as layout08 byte 69; alternative: a ប variant; not ិ/ត/្ឈ
+11	006A	ញ	sure	full ញ with its foot (not ឰ)
+11	006B	ផ	sure	
+11	006C	ព	sure	
+11	006D	ភ	sure	
+11	006E	ម	sure	
+11	006F	យ	sure	
+11	0070	រ	sure	
+11	0071	ល	sure	
+11	0072	វ	sure	
+11	0073	ស	sure	
+11	0074	ហ	sure	
+11	0075	ឡ	sure	
+11	0076	អ	sure	
+11	0077	ឥ	sure	
+11	0078	ឦ	sure	
+11	0079	ឧ	sure	
+11	007A	ឩ	sure	ឧ with the extra small stroke at the lower right
+11	007B	ឪ	likely	top stroke curls back at its end (moolbor/Khmer UI ឪ), unlike E9
+11	007C	ឫ	sure	no extra stroke at the lower right
+11	007D	ឬ	sure	extra stroke at the lower right
+11	007E	ឭ	likely	no extra stroke at the lower right (compare F7)
+11	201A	’	unsure	only font 2: a comma drawn at mid height (’ shape)
+11	0192	^	likely	fonts 2-3: a caret raised to vowel-sign height; font 1 empty
+11	201E	ឺ	likely	variant: higher
+11	2026			
+11	2020	៍	likely	loop with a rising stroke; identical to B5
+11	2021	៏	unsure	loop with a long rising stroke curled at its top (more than ៍); identical to B4; alternative ៌
+11	02C6			
+11	2030	‰	sure	
+11	0160		unsure	small subscript-like mark below the baseline: font 3 a flat stroke with a rising diagonal (ʎ); font 1 same as F6; maybe ្ត (flat form) or ្ទ
+11	2039	រ៉	likely	ligature រ with ៉
+11	0152	់	likely	font 1 draws it lower than fonts 2-3
+11	2018			
+11	2019	‘	unsure	only font 2: a turned comma raised (‘ shape)
+11	201C	ម៉	likely	ligature ម (crossbar inside) with ៉
+11	201D	យ៉	likely	ligature យ with ៉
+11	2022	¦	likely	only font 2: two short stacked bars (broken bar)
+11	2013	ួ	likely	variant: lower
+11	2014	ុំ	likely	ligature ំ above with ុ below
+11	02DC			
+11	2122	ឹ	likely	variant: higher
+11	0161	ុ	likely	variant: lower
+11	203A	វ៉	likely	ligature វ (stem with the loop at the top right) with ៉
+11	0153	៕	likely	
+11	0178			
+11	00A0	ﬂ	likely	only font 2: a Latin fl ligature
+11	00A1	ប៉	likely	ligature ប with ៉
+11	00A2	្ម	likely	
+11	00A3	្ម	likely	variant: lower
+11	00A4	្រ	sure	
+11	00A5	្យ	likely	J-hook with a flag top, descending below the baseline
+11	00A6			
+11	00A7	៌	unsure	small arc with a hook inside its end, at vowel-sign height; alternative ៏
+11	00A8			
+11	00A9	ិ	likely	variant: higher
+11	00AA	្ស	unsure	small u-shape with a flag at the upper right and a tail below (small ស?); no other ្ស in the layout; alternative ្ឫ-like / ្ប
+11	00AB	ប៊	likely	ligature ប with ៊
+11	00AC	—	unsure	long dash at mid height in fonts 2-3, shorter in font 1; alternative –
+11	00AD			
+11	00AE	ី	likely	variant: higher
+11	00AF			
+11	00B0	ុំ	likely	variant: ុ lower than in byte 97
+11	00B1			
+11	00B2			
+11	00B3			
+11	00B4	៏	unsure	identical to byte 87; alternative ៌
+11	00B5	៍	likely	identical to byte 86
+11	00B6	ិ៍	likely	ិ arc with the ៍ loop at its right end (ើ's top would be ី-shaped)
+11	00B7			
+11	00B8	ំ	likely	variant: higher
+11	00B9			
+11	00BA	ង៉	likely	ligature ង with ៉
+11	00BB	ស៊	likely	ligature ស with ៊
+11	00BC	.	likely	large dot just above the baseline
+11	00BD			
+11	00BE	ួ	likely	variant: lower
+11	00BF	ញ៉	likely	ligature ញ (with foot) with ៉
+11	00C0	៉	likely	
+11	00C1	ូ	likely	variant: lower
+11	00C2	–	likely	dash at mid height, about twice the hyphen
+11	00C3	៎	likely	raised small cross
+11	00C4	្ត	likely	small ត below; could serve as ្ដ too
+11	00C5	្ឋ	likely	
+11	00C6	្ណ	likely	
+11	00C7	ឯ	sure	
+11	00C8	_	unsure	dash resting on the baseline (low); alternative -
+11	00C9	្ឌ	likely	
+11	00CA	×	likely	font 1 ×, fonts 2-3 a larger X-like cross
+11	00CB	«	sure	
+11	00CC	»	sure	
+11	00CD	[	sure	
+11	00CE	]	sure	
+11	00CF	{	sure	
+11	00D0	ញ៉	likely	ligature: footless ញ (as byte 5D) with ៉
+11	00D1	្អ	likely	
+11	00D2	}	sure	
+11	00D3	្ជ	likely	
+11	00D4	៊	sure	
+11	00D5	័	likely	
+11	00D6	្ព	likely	
+11	00D7	្ជ	likely	only font 1, same glyph as its D3
+11	00D8	ៗ	likely	fonts 2-3 descend and curl left (ៗ); font 1 looks more like ។
+11	00D9			
+11	00DA	៛	likely	
+11	00DB		unsure	fonts 2-3 only: a circle beside an N-like shape under an overline; not ៙ nor ®; not identified
+11	00DC	្ភ	unsure	fonts 2-3 an arch with a foot loop (្ភ); font 1 differs (looks like its ្ផ at FF)
+11	00DD	្ភ	unsure	only font 1: arch with a loop at the left foot; alternative ្ក
+11	00DE			
+11	00DF			
+11	00E0	្គ	likely	
+11	00E1	្ល	likely	
+11	00E2	្ក	likely	
+11	00E3	ហ៊	likely	ligature ហ with ៊
+11	00E4	្ខ	likely	
+11	00E5	្ឃ	likely	
+11	00E6	្ឍ	likely	tall right stroke over a base with a loop (ឍ), unlike the ឈ base of EF
+11	00E7	្ង	unsure	small curl with a loop at the left; alternative ្វ (but ED is the oval ្វ)
+11	00E8	្ជ	likely	same glyph as D3
+11	00E9	ឳ	likely	top ends in a straight flag (Khmer UI/moolbor ឳ), unlike 7B
+11	00EA	្ច	likely	
+11	00EB	្ឆ	likely	
+11	00EC	្ញ	likely	wave below
+11	00ED	្វ	likely	
+11	00EE	្ញ	likely	variant: a small full ញ below (not the wave of EC)
+11	00EF	្ឈ	likely	
+11	00F0			
+11	00F1	្ហ	likely	variant: lower
+11	00F2	្ឋ	likely	variant: lower
+11	00F3	្យ	unsure	J-hook with a short bar at the baseline (as layout08 C6); a ្យ variant or an unidentified ligature
+11	00F4	្ថ	likely	
+11	00F5	អ៊	likely	ligature អ with ៊
+11	00F6		unsure	small mark below the baseline (font 3 u-shape with a loop, font 2 arch with a loop); maybe ្ទ; font 1 same as its 8A
+11	00F7	ឮ	likely	extra stroke at the lower right (compare 7E)
+11	00F8	។	likely	
+11	00F9	្ប	likely	u-shape with a tall right stroke
+11	00FA	្ហ	likely	
+11	00FB	្ន	likely	
+11	00FC	ឱ	likely	
+11	00FD	÷	sure	
+11	00FE	្រ	likely	variant: longer descender
+11	00FF	្ផ	likely	
+12	0021	!	sure	
+12	0022	៉	likely	two comma-shaped ticks above the x-height (JV: two short upright ticks); Latin quotes are at A8/B4, so not "
+12	0023	រ្តិ៍	likely	ligature: tall ro with subscript ta below and ិ៍ above (as in កេរ្តិ៍); all three fonts agree
+12	0024	៛	likely	riel sign (stem with crossing and bottom loop)
+12	0025	%	sure	
+12	0026	័	likely	small cup whose right arm rises (PV, JV); Angkor glyph extends far left
+12	0027	់	likely	single comma-shaped tick above x-height
+12	0028	(	sure	
+12	0029	)	sure	
+12	002A	៏	likely	small 8-shaped sign with tail above; alt ៍
+12	002B	ី	likely	variant: PV draws an open arc with a tick at right, Angkor an arc with curl; alt ៌
+12	002C	ញ	likely	variant: tailless ញ (top only, base for ញ្ញ); Angkor's form resembles ពា
+12	002D	-	likely	Angkor and JV draw a wavy dash, PV a short low dash
+12	002E	។	sure	
+12	002F	ព	sure	
+12	0030	០	sure	
+12	0031	១	sure	
+12	0032	២	sure	
+12	0033	៣	sure	
+12	0034	៤	sure	
+12	0035	៥	sure	
+12	0036	៦	sure	
+12	0037	៧	sure	
+12	0038	៨	sure	
+12	0039	៩	sure	
+12	003A	្គ	likely	small arch with notch at top left, drawn below and left of origin
+12	003B	គ	sure	
+12	003C	្ញ	likely	variant: small full ញ (top + tail) below, the form used in ញ្ញ
+12	003D	ិ	sure	
+12	003E	៕	sure	
+12	003F	្ព	likely	alt ្ត (PV shape has a cap; differs from ្ត at 54 by a third stroke)
+12	0040	ៗ	sure	
+12	0041	ៅ	likely	right part of ៅ (ា with stroke rising above x-height)
+12	0042	្ប	likely	tall-stem subscript (post-base stem with flag), small U/ω bottom; alt ្ឃ (W bottom is at A7)
+12	0043	្ច	likely	
+12	0044	ឌ	likely	
+12	0045	ែ	likely	left part of ែ (top with double curl); differs from ៃ at E9
+12	0046	្ថ	likely	
+12	0047	្ង	likely	
+12	0048	្ហ	likely	
+12	0049	្អ	likely	
+12	004A	្ញ	unsure	variant: narrow wave/cup with loop at right (modern ្ញ tail form); alt ្វ
+12	004B	្ក	likely	
+12	004C	ឡ	likely	
+12	004D	្ម	unsure	PV drawing is broken/partial; Angkor shows cup + loop like ្ម; candidates ំ ុ do not fit
+12	004E	្ន	likely	small box with cross at right
+12	004F	ឿ	likely	right part of ឿ (tall stroke below baseline with ឹ-like top)
+12	0050	្ផ	likely	
+12	0051	្ឆ	likely	
+12	0052	្រ	sure	
+12	0053	្ស	likely	tall-stem subscript with crossbar at the baseline
+12	0054	្ត	likely	also serves as ្ដ
+12	0055	ុ	likely	variant: lower
+12	0056	្វ	likely	leaf-shaped, pointed at right
+12	0057	ី	likely	arc with tick at right
+12	0058	្ខ	likely	alt ្ឌ (cf. F0)
+12	0059	្យ	likely	tall stem, plain U bottom
+12	005A	្ឋ	likely	open box with flag/cross at right
+12	005B	ឱ្យ	likely	ligature ឱ + ្យ; the round ឲ form is at B9
+12	005C	បៅ	unsure	fonts disagree: Angkor and JV draw បៅ (same as C1), PV draws ឭ (ព + short tail)
+12	005D	ឫ	likely	ប + short descending tail; JV draws a ព-based form like ឭ
+12	005E	៊	likely	
+12	005F	+	likely	plus at mid height in all three; alt ៎
+12	0060		unsure	fonts disagree: Angkor a deep 2-shaped subscript (as at CB), PV a plain ណ (duplicate of F1), JV a deep bold ្ត-like subscript
+12	0061	ា	sure	
+12	0062	ប	sure	
+12	0063	ច	sure	
+12	0064	ដ	sure	
+12	0065	េ	sure	
+12	0066	ថ	sure	
+12	0067	ង	sure	
+12	0068	ហ	sure	
+12	0069	អ	sure	
+12	006A	ញ	sure	
+12	006B	ក	sure	
+12	006C	ល	sure	
+12	006D	ម	sure	
+12	006E	ន	sure	
+12	006F	ៀ	likely	right part of ៀ (tall stroke from above x-height to below baseline)
+12	0070	ផ	sure	
+12	0071	ឆ	sure	
+12	0072	រ	sure	
+12	0073	ស	sure	
+12	0074	ត	sure	
+12	0075	ុ	likely	variant: higher
+12	0076	វ	sure	
+12	0077	ិ	likely	looks identical to 3D
+12	0078	ខ	sure	
+12	0079	យ	sure	
+12	007A	ឋ	likely	
+12	007B	ឱ	unsure	fonts disagree: Angkor and JV draw ឱ (rising top hook), PV draws ឧ; PV seems to swap 7B and F3
+12	007C		unsure	fonts disagree: Angkor and JV draw an ornate ឱ-type vowel identical to their D3 (ឪ, or ឳ); PV draws ឮ (ព + long tail)
+12	007D	ឬ	sure	ប + long tail with extra stroke
+12	007E		unsure	fonts disagree: Angkor a deep W-shaped subscript (like ្ផ); PV ឃ (same as DF); JV empty
+12	201A		unsure	fonts disagree: Angkor ឥ (same as its E8, ED); PV ជ (same as A9); JV empty
+12	0192		unsure	fonts disagree: Angkor a period on the baseline; PV ទ (same as FE); JV empty
+12	201E		unsure	fonts disagree: Angkor a deep rounded subscript (like ្ត/្ព); PV ន (same as 6E); JV empty
+12	2026		unsure	fonts disagree: Angkor a deep ្ច; PV ណ (same as F1); JV empty
+12	2020		unsure	fonts disagree: Angkor a deep rounded subscript (like ្ភ); PV ធ (same as E7); JV empty
+12	2021		unsure	fonts disagree: Angkor a deep rounded subscript (like ្ភ/្គ); PV ភ (same as F6); JV empty
+12	02C6		unsure	fonts disagree: Angkor a deep ្ផ-like subscript; PV ឱ្យ (same as 5B); JV empty
+12	2030		unsure	fonts disagree: Angkor a tall-stem subscript like ្ប (42); PV ឧ; JV empty
+12	0160	្ឋ	unsure	only Angkor draws it: deep variant, box shape like its 5A
+12	2039	្វ	unsure	only Angkor draws it: deep leaf, like its 56
+12	0152	្ខ	unsure	only Angkor draws it: deep blob, like its 58
+12	2018	[	sure	
+12	2019	]	sure	
+12	201C		unsure	fonts disagree: Angkor an ornate ឪ/ឳ-type vowel identical to its 7C and D3; PV a zigzag stroke + ប-like base with ៉ above (unidentified ligature); JV empty
+12	201D	គ	likely	variant (Angkor, PV); JV empty
+12	2022	្គ	likely	variant (Angkor deeper); JV empty
+12	2013	ព	likely	variant (Angkor, PV); JV empty
+12	2014	្ព	likely	variant (Angkor deeper); JV empty
+12	02DC	ញ	likely	variant: tailless ញ, same as 2C (Angkor, PV); JV empty
+12	2122	្ញ	likely	variant: small full ញ, same as 3C (Angkor, PV); JV empty
+12	0161	ធ	likely	Angkor, PV; JV empty
+12	203A	្ធ	likely	leaf with notch, like C7 (Angkor, PV)
+12	0153	្ន	unsure	only Angkor draws it: deep, shape like its 4E (alt ្ឆ, like its 51)
+12	0178	ឯ	likely	only Angkor draws it: identical to its C9
+12	00A0	ៃ	likely	only Angkor draws it: identical to its E9
+12	00A1	ខ្ញុំ	sure	ligature ខ្ញុំ (all three)
+12	00A2		unsure	fonts disagree: Angkor a cup with left loop (like its ្ង 47, also at C0, B8); PV ្ជ; JV a bold ្ផ-like subscript
+12	00A3	ឮ	sure	ព + long tail with extra stroke (all three)
+12	00A4	ឭ	sure	ព + short tail (all three)
+12	00A5	=	likely	PV draws =, Angkor and JV a wavy ≈
+12	00A6		unsure	fonts disagree: Angkor ខ្ញុំ (like A1); PV a high swoosh like ៌; JV empty
+12	00A7	្ឃ	likely	tall-stem subscript with W bottom
+12	00A8	“	likely	Angkor and JV draw “; PV draws ” (PV swaps A8 and B4)
+12	00A9	ជ	likely	
+12	00AA	ៃ	likely	only Angkor draws it: identical to its E9
+12	00AB	{	sure	
+12	00AC		unsure	fonts disagree: Angkor a deep ្ល; PV a small ៊ high; JV empty
+12	00AD	្យ	likely	only Angkor draws it: tall stem, U bottom, like its 59
+12	00AE	្រ	likely	variant: shorter than 52
+12	00AF	ឦ	unsure	only Angkor draws it: same shape as Angkor's CD
+12	00B0	ៈ	likely	two dots; alt LATIN :
+12	00B1	ឹ	likely	only Angkor draws it: arc with circle, like its D7
+12	00B2	ឰ	likely	ព with a squiggle below (all three)
+12	00B3	#	sure	
+12	00B4	”	likely	Angkor and JV draw ”; PV draws “
+12	00B5	ំ	likely	small circle above, left of origin; machine ៓ looks the same
+12	00B6	ះ	sure	
+12	00B7		unsure	fonts disagree: Angkor a high swoosh like ៌ (as its BD); PV ្ព (as its 3F); JV empty
+12	00B8		unsure	fonts disagree: Angkor a cup with left loop (as its A2, C0); PV ្អ; JV empty
+12	00B9	ឲ្យ	likely	round ឲ + ្យ (PV clear); compare 5B ឱ្យ
+12	00BA	ឹ	likely	only Angkor draws it: same as its B1
+12	00BB	}	sure	
+12	00BC	៊	likely	variant
+12	00BD	៌	unsure	swoosh with loop (Angkor), hooked stroke (PV); JV blob like its 2B
+12	00BE	៏	likely	variant of 2A
+12	00BF	?	sure	
+12	00C0	្ង	unsure	only Angkor draws it: cup with left loop like its 47 (also A2, B8)
+12	00C1	បៅ	sure	ligature ប + right part of ៅ (all three)
+12	00C2		unsure	fonts disagree: Angkor a large consonant with ៉ above (ឃ៉/ឈ៉-like); PV a ្ញ wave; JV empty
+12	00C3		unsure	fonts disagree: Angkor ្យ (tall stem); PV ្ញ (small full ញ); JV empty
+12	00C4	្ឈ	likely	tall-stem subscript with ឈ bottom
+12	00C5	ឺ	likely	arc with two ticks
+12	00C6	្ឍ	likely	tall-stem subscript with ឍ-like bottom; alt ្ឈ variant
+12	00C7	្ធ	likely	leaf with notch
+12	00C8	ី	likely	only Angkor draws it: arc with hook like its 57
+12	00C9	ឯ	likely	
+12	00CA	្ទ	likely	only Angkor draws it: like its DE
+12	00CB		unsure	only Angkor draws it: deep 2-shaped subscript with flag (same as Angkor 60); unidentified
+12	00CC	្អ	likely	only Angkor draws it: like its 49
+12	00CD	ឦ	likely	PV clear; Angkor and JV same type
+12	00CE	្ឌ	unsure	only Angkor draws it: like its F0 (PV F0 reads ្ឌ)
+12	00CF	្ធ	likely	only Angkor draws it: leaf with notch like its C7
+12	00D0	÷	likely	division sign in all three (ornamented)
+12	00D1	្ណ	likely	
+12	00D2	្ប	unsure	only Angkor draws it: tall-stem subscript like its 42
+12	00D3	ឪ	likely	ឱ with extra top flourish
+12	00D4	្ញ	likely	only Angkor draws it: small full ញ like its 3C
+12	00D5	្ម	likely	only Angkor draws it: like its 4D
+12	00D6	្ភ	likely	arch with foot loop; differs from ្ក 4B
+12	00D7	ឹ	likely	arc with small circle at right
+12	00D8	,	likely	comma on the baseline in all three
+12	00D9	្ឃ	unsure	only Angkor draws it: tall-stem with W bottom like its A7
+12	00DA	ូ	likely	variant: lower
+12	00DB	្ឍ	unsure	only Angkor draws it: tall-stem like its C6
+12	00DC	ួ	likely	variant: lower
+12	00DD	្ខ	unsure	only Angkor draws it: blob like its 58
+12	00DE	្ទ	likely	
+12	00DF	ឃ	likely	PV has two flags (vs one on យ 79)
+12	00E0	,	unsure	only Angkor draws it: comma on the baseline
+12	00E1	បា	likely	
+12	00E2	ន	unsure	only Angkor draws it: close to its ន (6E); alt ទ
+12	00E3	្ត	unsure	only Angkor draws it: rounded, like its 54
+12	00E4	ឈ	likely	
+12	00E5	ឹ	likely	variant of D7
+12	00E6	ឍ	likely	
+12	00E7	ធ	likely	
+12	00E8		unsure	fonts disagree: Angkor ឥ (same as its ED); PV a small hook below the baseline; JV empty
+12	00E9	ៃ	likely	
+12	00EA	្គ	unsure	only Angkor draws it: rounded, like its 3A (alt ្ភ)
+12	00EB	៉	unsure	only Angkor draws it: two small 66-shaped ticks high; alt Latin “
+12	00EC	្ផ	unsure	only Angkor draws it: like its 50
+12	00ED	ឥ	likely	ក-like with curl at top right (all three)
+12	00EE	័	unsure	only Angkor draws it: like its 26
+12	00EF	្ម	likely	only Angkor draws it: like its 4D
+12	00F0		unsure	fonts disagree: Angkor ្អ (like its 49); PV ្ឌ (2-shaped with inner bar, unlike ្ខ 58); JV unclear
+12	00F1	ណ	sure	
+12	00F3	ឧ	unsure	fonts disagree: Angkor and JV ឧ; PV ឱ (PV swaps 7B and F3)
+12	00F4	្ត	unsure	only Angkor draws it: rounded, like its 54
+12	00F6	ភ	likely	
+12	00F7	ឺ	likely	variant: PV open arc with two ticks
+12	00F8	្ល	likely	
+12	00FA	ូ	likely	
+12	00FC	ួ	likely	
+12	00FE	ទ	likely	
+12	00FF	្ប	unsure	only Angkor draws it: tall-stem like its 42
+13	0021	!	sure	
+13	0022	"	likely	drawn as ” at cap height in both fonts; the layout keeps ASCII punctuation, ៉ is at D3/DA
+13	0023	#	sure	
+13	0024	៛	likely	riel sign in both fonts, not $
+13	0025	%	sure	
+13	0026	&	sure	
+13	0027	'	likely	drawn as a raised comma (’); ់ is at D2
+13	0028	(	sure	
+13	0029	)	sure	
+13	002A	*	sure	
+13	002B	+	sure	
+13	002C	,	sure	
+13	002D	-	sure	
+13	002E	.	sure	
+13	002F	/	sure	
+13	0030	០	sure	
+13	0031	១	sure	
+13	0032	២	sure	
+13	0033	៣	sure	
+13	0034	៤	sure	
+13	0035	៥	sure	
+13	0036	៦	sure	
+13	0037	៧	sure	
+13	0038	៨	sure	
+13	0039	៩	sure	
+13	003A	:	likely	two dots; Moul gives the lower dot a tail; alt ៈ (layout keeps ASCII punctuation)
+13	003B	;	sure	
+13	003C	<	sure	
+13	003D	=	sure	
+13	003E	>	sure	
+13	003F	?	sure	
+13	0040	@	likely	stylized @ (circle with a Khmer-looking inner letter)
+13	0041	ក	sure	
+13	0042	ខ	sure	
+13	0043	គ	sure	
+13	0044	ឃ	sure	
+13	0045	ង	sure	
+13	0046	ច	sure	
+13	0047	ឆ	sure	
+13	0048	ជ	sure	
+13	0049	ឈ	sure	
+13	004A	ញ	likely	drawn without the tail (top only) in both fonts
+13	004B	ដ	sure	
+13	004C	ឋ	sure	
+13	004D	ឌ	sure	
+13	004E	ឍ	sure	
+13	004F	ណ	sure	
+13	0050	ត	sure	
+13	0051	ថ	sure	
+13	0052	ទ	sure	
+13	0053	ធ	sure	
+13	0054	ន	sure	
+13	0055	ប	sure	
+13	0056	ផ	sure	
+13	0057	ព	sure	
+13	0058	ភ	sure	
+13	0059	ម	sure	
+13	005A	យ	sure	
+13	005B	[	sure	
+13	005C	\	sure	
+13	005D	]	sure	
+13	005E	^	sure	
+13	005F	_	likely	
+13	0060	‘	likely	byte is `; glyph is a raised turned comma (‘)
+13	0061	រ	sure	
+13	0062	ល	sure	
+13	0063	វ	sure	
+13	0064	ឝ	likely	គ-like with a tail (archaic sha), in alphabetical place after វ
+13	0065	ឞ	likely	ម-like with a tail (archaic ssa)
+13	0066	ស	sure	
+13	0067	ហ	sure	
+13	0068	ឡ	sure	
+13	0069	អ	sure	
+13	006A	្ក	likely	subscripts follow in alphabetical order from here
+13	006B	្ខ	likely	
+13	006C	្គ	likely	
+13	006D	្ឃ	likely	tall-stem form, W bottom
+13	006E	្ង	likely	
+13	006F	្ច	likely	
+13	0070	្ឆ	likely	
+13	0071	្ជ	likely	
+13	0072	្ឈ	likely	tall-stem form
+13	0073	្ញ	likely	wave form
+13	0074	្ញ	likely	variant: small full ញ (for ញ្ញ)
+13	0075	្ត	likely	stands for ្ដ/្ត (alphabetical slot of ្ដ)
+13	0076	្ឋ	likely	
+13	0077	្ឌ	likely	
+13	0078	្ឍ	likely	tall-stem form
+13	0079	្ណ	likely	
+13	007A	្ថ	likely	
+13	007B	{	sure	
+13	007C	|	sure	
+13	007D	}	sure	
+13	007E	~	sure	
+13	201A	្ទ	likely	
+13	0192	្ធ	likely	
+13	201E	្ន	likely	
+13	2026	្ប	likely	tall-stem form, U bottom with loop
+13	2020	្ផ	likely	
+13	2021	្ព	likely	
+13	02C6	្ភ	likely	
+13	2030	្ម	likely	
+13	0160	្យ	likely	tall-stem form
+13	2039	្រ	likely	
+13	0152	្ល	likely	
+13	2018		likely	logo glyph "TLM" with ™ (same at 91-94)
+13	2019		likely	logo glyph, same as 91
+13	201C		likely	logo glyph, same as 91
+13	201D		likely	logo glyph, same as 91
+13	2022	្វ	likely	leaf shape
+13	2013	្ឝ	unsure	small គ-like with tail, between ្វ and ្ស (alt ្ឞ or a non-tall ្ស)
+13	2014	្ស	likely	tall-stem form with crossbar
+13	02DC	្ហ	likely	
+13	2122	™	sure	
+13	0161	្អ	likely	
+13	203A	ឥ	likely	
+13	0153	ឦ	likely	
+13	0178	ឧ	likely	
+13	00A0	ឩ	likely	ឧ with extra stroke at right
+13	00A1	ឪ	likely	
+13	00A2	្ញ	unsure	variant: narrow wave with loop at right
+13	00A3		unsure	small hook below the baseline with loop at right and tail at left; like a narrow ្ញ or the tail of ឭ/ឮ
+13	00A4	ឯ	likely	
+13	00A5	ឱ	likely	
+13	00A6	ឲ	likely	round ឱ variant with hook at top right
+13	00A7	ឳ	likely	
+13	00A8	ា	likely	
+13	00A9	©	sure	
+13	00AA	ិ	likely	
+13	00AB	ិ	likely	variant
+13	00AC	ី	likely	
+13	00AD	ី	likely	variant
+13	00AE	®	sure	
+13	00AF		sure	no glyph in either font
+13	00B0	ឹ	likely	
+13	00B1	ឹ	likely	variant
+13	00B2	ឺ	likely	
+13	00B3	ឺ	likely	variant
+13	00B4	ុ	likely	
+13	00B5	ុ	likely	variant: lower
+13	00B6		sure	no glyph in either font
+13	00B7	·	likely	raised dot (middle dot)
+13	00B8	ូ	likely	
+13	00B9	ូ	likely	variant: lower
+13	00BA	ួ	likely	
+13	00BB	ួ	likely	variant: lower
+13	00BC	ឿ	likely	right part of ឿ
+13	00BD	ឿ	likely	variant: longer descender
+13	00BE	ៀ	likely	right part of ៀ
+13	00BF	ៀ	likely	variant: longer descender
+13	00C0	េ	likely	
+13	00C1	ែ	likely	
+13	00C2	ៃ	likely	
+13	00C3	់	unsure	single slanted tick high (font 1 a hooked stroke, Moul a comma); alt ៍
+13	00C4	ំ	likely	
+13	00C5	ំ	likely	variant: shifted left
+13	00C6	ះ	sure	
+13	00C7	្ហ	likely	variant: deeper
+13	00C8	៑	likely	short horizontal bar high above (viriam)
+13	00C9	៖	likely	colon with a bar (circles over and under a bar)
+13	00CA	“	likely	
+13	00CB	«	sure	
+13	00CC	»	sure	
+13	00CD	៙	likely	circle with inner circle
+13	00CE	ៗ	likely	
+13	00CF	។	likely	
+13	00D0	៕	likely	
+13	00D1	៚	likely	long curly ornament (koomuut)
+13	00D2	់	likely	
+13	00D3	៉	likely	
+13	00D4	៎	likely	plus-shaped
+13	00D5	៊	likely	
+13	00D6	័	likely	
+13	00D7	៏	likely	double loop with flag (variant of ahsda); alt ៍
+13	00D8	៌	likely	
+13	00D9	៍	likely	single loop with rising tail, same as DD
+13	00DA	៉	likely	variant
+13	00DB	៎	likely	variant
+13	00DC	័	likely	variant
+13	00DD	៍	likely	
+13	00DE	្យ	likely	variant: deeper
+13	00DF	្រ	likely	variant: deeper
+13	00E0	្ឃា	likely	tall-stem ្ឃ joined to ា
+13	00E1	្ឈា	likely	
+13	00E2	្ឍា	likely	
+13	00E3	្បា	likely	bottom is ប-like (U with loop); machine says ្យា
+13	00E4	្យា	likely	
+13	00E5	្សា	likely	
+13	00E6	្យា	likely	variant: deeper
+13	00E7	កា	likely	
+13	00E8	គា	likely	
+13	00E9	ឃា	likely	
+13	00EA	ចា	likely	
+13	00EB	ឆា	likely	
+13	00EC	ឈា	likely	
+13	00ED	ណា	unsure	base looks like ណ (no inner stroke); machine says ឍា
+13	00EE	តា	likely	
+13	00EF	ថា	likely	
+13	00F0	បា	likely	
+13	00F1	ភា	likely	
+13	00F2	មា	likely	
+13	00F3	យា	likely	
+13	00F4	រា	likely	
+13	00F5	លា	likely	
+13	00F6	វា	likely	
+13	00F7	សា	likely	
+13	00F8	អា	likely	
+13	00F9	ឡា	likely	
+13	00FA	តិ	unsure	ត with a separate ិ arc above (font 1); Moul merges it; alt ឥ
+13	00FB		unsure	fonts disagree: font 1 a tall stem with ិ above and loop at bottom (like រិ); Moul a round ទ-like letter
+13	00FC	♥	sure	card suit
+13	00FD	♦	sure	card suit
+13	00FE	♠	sure	card suit
+13	00FF	♣	sure	card suit
+14	0021	!	sure	
+14	0022	"	sure	
+14	0023	#	sure	
+14	0024	$	sure	
+14	0025	%	sure	
+14	0026	&	sure	
+14	0027	'	sure	
+14	0028	(	sure	
+14	0029	)	sure	
+14	002A	*	sure	
+14	002B	+	sure	
+14	002C	,	sure	
+14	002D	-	sure	
+14	002E	.	sure	
+14	002F	/	sure	
+14	0030	០	likely	narrow oval; read as Khmer zero since 31-39 are Khmer digits
+14	0031	១	sure	
+14	0032	២	sure	
+14	0033	៣	sure	
+14	0034	៤	sure	
+14	0035	៥	sure	
+14	0036	៦	sure	
+14	0037	៧	sure	
+14	0038	៨	sure	
+14	0039	៩	sure	
+14	003A	:	sure	
+14	003B	;	sure	
+14	003C	<	sure	
+14	003D	=	sure	
+14	003E	>	sure	
+14	003F	?	sure	
+14	0040	@	sure	
+14	0041	ៅ	likely	right part of ៅ (ា with rising flag)
+14	0042	ព	likely	
+14	0043	ជ	likely	
+14	0044	ឌ	likely	
+14	0045	ែ	likely	
+14	0046	ធ	likely	box with notched top
+14	0047	អ	sure	
+14	0048	ះ	sure	
+14	0049	ី	likely	arc with tick at right
+14	004A	្ញ	likely	wave/cup form with hook
+14	004B	គ	likely	
+14	004C	ឡ	likely	
+14	004D	ំ	likely	
+14	004E	ណ	sure	
+14	004F	ឿ	likely	right part of ឿ (tall stroke with loop on top); differs from ៀ at 6F
+14	0050	ភ	likely	
+14	0051	ឈ	sure	
+14	0052	្រ	likely	
+14	0053	្ស	likely	tall-stem form with crossbar
+14	0054	ទ	likely	
+14	0055	ូ	unsure	tiny hooked mark just below the baseline; alt ុ variant
+14	0056	្វ	likely	leaf shape
+14	0057	ឺ	unsure	looks almost identical to ី at 49; ticks cannot be counted at this size
+14	0058	ឃ	likely	
+14	0059	ួ	likely	small W below
+14	005A	ឍ	unsure	ល-like with an extra inner stroke; alt ល variant (ល is at 6C)
+14	005B	[	sure	
+14	005C	\	sure	
+14	005D	]	sure	
+14	005E	^	sure	
+14	005F	_	likely	
+14	0060	៛	likely	
+14	0061	ា	likely	
+14	0062	ប	sure	
+14	0063	ច	likely	
+14	0064	ដ	likely	
+14	0065	េ	sure	
+14	0066	ថ	likely	
+14	0067	ង	likely	
+14	0068	ហ	sure	
+14	0069	ិ	likely	
+14	006A	ញ	sure	
+14	006B	ក	sure	
+14	006C	ល	sure	
+14	006D	ម	sure	
+14	006E	ន	likely	machine pick 8 is wrong; glyph is ន
+14	006F	ៀ	likely	right part of ៀ (tall stroke, small hook on top, no loop)
+14	0070	ផ	likely	
+14	0071	ឆ	likely	
+14	0072	រ	sure	
+14	0073	ស	sure	
+14	0074	ត	likely	
+14	0075	ុ	likely	
+14	0076	វ	sure	
+14	0077	ឹ	likely	arc with small circle at right
+14	0078	ខ	sure	
+14	0079	យ	sure	
+14	007A	ឋ	likely	
+14	007B	{	sure	
+14	007C	|	sure	
+14	007D	}	sure	
+14	007E	~	sure	
+14	201A	§	sure	
+14	0192	×	sure	
+14	201E	„	likely	
+14	2026	…	sure	
+14	2020	†	sure	
+14	2021		sure	
+14	02C6	ˆ	likely	
+14	2030	÷	sure	
+14	0160	។	likely	
+14	2039		unsure	khan-like stroke with a closed loop at top left (like q); unidentified, perhaps a ។ variant
+14	0152		sure	
+14	2018	‘	sure	
+14	2019	’	sure	
+14	201C	“	sure	
+14	201D	”	sure	
+14	2013	–	sure	
+14	2014	—	sure	
+14	02DC	˜	likely	
+14	2122	™	sure	
+14	0161		sure	
+14	203A	›	likely	
+14	0153		sure	
+14	0178		sure	
+14	00A0		sure	
+14	00A1	!	likely	drawn as !, not ¡
+14	00A2	្ជ	unsure	small W-like subscript with loop; alt ្ឆ variant
+14	00A3	្ញ	likely	variant of 4A
+14	00A4	្ជ	unsure	small cup with hook (closer to ្ជ than A2); alt ្ច
+14	00A5	្អ	likely	
+14	00A6	)	sure	
+14	00A7	្ធ	likely	leaf with notch
+14	00A8	្ព	likely	
+14	00A9	្ច	likely	
+14	00AA	ឦ	likely	
+14	00AB	ឪ	unsure	ឧ-like body with tall rising stroke at right; alt ឱ variant
+14	00AC	(	sure	
+14	00AD		sure	
+14	00AE	្រ	likely	variant
+14	00AF		unsure	only the bold font draws a small ប-like letter with a flag; the regular font is empty
+14	00B0	%	likely	small raised %
+14	00B1	ឱ្យ	unsure	ឱ with ្យ joined; alt ឲ្យ
+14	00B2	ៗ	likely	
+14	00B3	ៈ	likely	Latin colon is at 3A
+14	00B4	ខ្ញុំ	likely	
+14	00B5	្ម	likely	
+14	00B6	្ង	likely	
+14	00B7	ឥ	likely	only the bold font draws it
+14	00B8	ឧ	likely	machine says ឌ; same body as ឩ at C0 without the extra stroke
+14	00B9	៛	likely	
+14	00BA	្ប	unsure	tall-stem subscript with small W/U bottom; alt ្ឃ (C7), ្យ
+14	00BB	ឱ	likely	
+14	00BC	/	likely	
+14	00BD	័	likely	small cup with rising right arm, high
+14	00BE	៏	unsure	small high blob with loop; alt ៍
+14	00BF	ំ	likely	
+14	00C0	ឩ	likely	ឧ with extra stroke at right
+14	00C1	្គ	likely	
+14	00C2	6	likely	digit 6 drawn in both fonts
+14	00C3	៍	unsure	small loop with rising tail, high; alt ៏
+14	00C4	្ឈ	likely	tall-stem form
+14	00C5	ឺ	unsure	looks almost identical to ី at 49 and CD
+14	00C6	្ឍ	likely	tall-stem form
+14	00C7	្ឃ	likely	tall-stem form with W bottom
+14	00C8		sure	
+14	00C9	ឯ	likely	
+14	00CA	ញ	likely	tailless ញ (base for ញ្ញ)
+14	00CB	ណ	likely	variant
+14	00CC	េ	likely	variant: shifted left
+14	00CD	ី	likely	variant
+14	00CE	េ	likely	variant
+14	00CF	្រ	likely	variant
+14	00D0	្ឌ	likely	
+14	00D1	្ណ	likely	
+14	00D2	េ	likely	variant
+14	00D3	ឿ	likely	variant of 4F
+14	00D4	ៀ	unsure	short tall stroke with bottom hook to the left, barely below baseline; alt ្យ
+14	00D5	ឈ	likely	variant
+14	00D6	្ភ	likely	
+14	00D7	ិ៍	likely	arc with ៍ joined
+14	00D8	្ញ	likely	small full ញ form (for ញ្ញ)
+14	00D9		sure	
+14	00DA	ូ	unsure	tiny mark below; variant of 55
+14	00DB		sure	
+14	00DC	ួ	likely	variant
+14	00DD	តិ	unsure	ត with ិ joined above; alt ឥ
+14	00DE		unsure	tiny blob below the baseline, unidentified
+14	00DF	្ថ	likely	
+14	00E0		sure	
+14	00E1	្ក	likely	
+14	00E2		unsure	ព-like letter with an inner hook reaching below the baseline; unidentified ligature
+14	00E3		sure	
+14	00E4	្ឆ	likely	
+14	00E5	ឹ	likely	variant
+14	00E6	្ឋ	likely	
+14	00E7	្ខ	unsure	tiny blob below
+14	00E8	្រ	likely	variant: shifted left
+14	00E9	ៃ	likely	
+14	00EA	េ	likely	variant
+14	00EB		sure	
+14	00EC		sure	
+14	00ED	ិ	likely	variant
+14	00EE		sure	
+14	00EF		sure	
+14	00F0	្ហ	unsure	small ហ-like subscript; alt ្អ (A5)
+14	00F1	្ន	likely	
+14	00F2		sure	
+14	00F3	ៀ	likely	variant of 6F (machine says ឿ, but there is no loop on top)
+14	00F4		sure	
+14	00F5		sure	
+14	00F6	្ផ	likely	
+14	00F7	+	likely	
+14	00F8	្ល	likely	
+14	00F9		sure	
+14	00FA	ុ	likely	variant: lower
+14	00FB	្យ	likely	tall-stem form
+14	00FC	្យ	likely	variant
+14	00FD	្ដ	unsure	small ด-shaped subscript like FE; may be the separate ្ដ for Pali
+14	00FE	្ត	likely	
+14	00FF		sure	
+15	0021	!	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0022	"	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0023	#	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0024	$	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0025	%	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0026	&	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0027	'	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0028	(	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0029	)	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	002A	*	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	002B	+	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	002C	,	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	002D	-	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	002E	.	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	002F	/	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0030	0	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0031	1	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0032	2	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0033	3	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0034	4	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0035	5	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0036	6	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0037	7	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0038	8	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0039	9	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	003A	:	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	003B	;	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	003C	<	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	003D	=	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	003E	>	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	003F	?	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0040	@	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0041	A	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0042	B	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0043	C	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0044	D	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0045	E	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0046	F	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0047	G	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0048	H	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0049	I	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	004A	J	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	004B	K	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	004C	L	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	004D	M	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	004E	N	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	004F	O	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0050	P	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0051	Q	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0052	R	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0053	S	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0054	T	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0055	U	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0056	V	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0057	W	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0058	X	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	0059	Y	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	005A	Z	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	005B	[	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+15	005C	\	sure	plain Latin (condensed sans); sheets 1-2 all Latin, rest of layout not read
+16	0021	!	sure	every glyph of this font is spacing
+16	0022	៕	likely	the ។ of 2E plus a second stroke
+16	0023	%	sure	
+16	0024	៛	likely	
+16	0025	ឦ	likely	
+16	0026	ឮ	likely	ព (42) + tail with an extra stroke at lower right
+16	0028	(	sure	
+16	0029	)	sure	
+16	002A	=	sure	byte is * in Windows-1252
+16	002B	×	sure	
+16	002C	,	unsure	small blob on the baseline with an upturned tail; alt .
+16	002D	-	likely	spacing bar at mid height; machine ៑
+16	002E	។	likely	alt ៗ (3E descends further)
+16	002F	?	sure	
+16	0030	០	likely	
+16	0031	១	sure	
+16	0032	២	sure	
+16	0033	៣	sure	
+16	0034	៤	sure	
+16	0035	៥	sure	
+16	0036	៦	sure	
+16	0037	៧	sure	
+16	0038	៨	sure	
+16	0039	៩	sure	
+16	003A	បា	likely	left part matches ប (62)
+16	003B	ៈ	likely	two teardrop dots
+16	003C	ឯ	likely	hook over the top, unlike ង (67)
+16	003D	+	sure	
+16	003E	ៗ	likely	descends well below the baseline
+16	003F	្រ	likely	
+16	0040	ឥ	likely	
+16	0041	ៅ	likely	right part of ៅ (tall flag)
+16	0042	ព	sure	
+16	0043	ជ	likely	
+16	0044	ឌ	likely	
+16	0045	ែ	likely	single curl on top
+16	0046	ឍ	likely	
+16	0047	អ	sure	
+16	0048	ះ	sure	
+16	0049	្យ	likely	tall spacing subscript, no crossbar
+16	004A	ញ	unsure	tailless ញ (6A without its tail); the same shape reads as ពា
+16	004B	គ	likely	
+16	004C	ឡ	sure	
+16	004D	ៃ	likely	double curl on top
+16	004E	ណ	sure	
+16	004F	ឱ	likely	simple top curl; descender is the font's style
+16	0050	ភ	likely	
+16	0051	ឈ	likely	
+16	0052	្រ	likely	variant of 3F, open bowl
+16	0053	្ស	likely	crossbar at the baseline
+16	0054	ទ	likely	
+16	0055	្ឈ	likely	
+16	0056	វ៉	likely	body is the វ of 76 with ៉ on top
+16	0057	្ឍ	unsure	tall subscript, two-loop left element; alt ្ឈ or ្ឃ
+16	0058	ឃ	likely	alt យ (79 is nearly the same shape)
+16	0059	ឬ	likely	extra stroke at lower right
+16	005A	ធ	likely	
+16	005B	ៀ	likely	right part of ៀ
+16	005C	ឧ	likely	
+16	005D	ឿ	likely	right part of ឿ
+16	005E	ប៉ៅ	unsure	ប + ៉ + tall right part; alt ប៉ា
+16	005F	_	likely	bar resting on the baseline
+16	0060	ខ្ញុំ	likely	
+16	0061	ា	sure	
+16	0062	ប	likely	
+16	0063	ច	likely	
+16	0064	ដ	likely	
+16	0065	េ	sure	
+16	0066	ថ	unsure	closed loop at top left; alt ឋ (machine)
+16	0067	ង	likely	
+16	0068	ហ	likely	
+16	0069	្ប	likely	tall spacing subscript with a short left stem
+16	006A	ញ	sure	
+16	006B	ក	sure	
+16	006C	ល	likely	
+16	006D	ម	likely	
+16	006E	ន	likely	
+16	006F	ឲ្យ	likely	round ឲ body + tall ្យ; alt ឱ្យ
+16	0070	ផ	likely	
+16	0071	ឆ	likely	
+16	0072	រ	likely	
+16	0073	ស	likely	
+16	0074	ត	likely	
+16	0075	ឪ	likely	S-curl on top (unlike 4F)
+16	0076	វ	likely	
+16	0077	្ឃ	unsure	tall subscript; alt ្ឈ or ្ឍ
+16	0078	ខ	likely	
+16	0079	យ	likely	alt ឃ (58 is nearly the same shape)
+16	007A	ឋ	unsure	open hook at top left; alt ថ (machine)
+16	007B	ៀ	likely	variant: longer than 5B
+16	007C	បៅ	likely	ប + tall right part of ៅ
+16	007D	ឿ	likely	variant of 5D, crown higher
+16	007E	៖	likely	
+16	2018	«	sure	
+16	2019	»	sure	
+16	00A3	,	unsure	comma on the baseline; machine ់
+17	0021	៕	sure	
+17	0022	☑	likely	ballot box with a check mark
+17	0023	;	likely	
+17	0024	$	sure	
+17	0025	«	likely	drawn as a thin double chevron (≪-like)
+17	0026	៖	likely	two hollow squares with a bar between them
+17	0027	□	unsure	hollow rectangle on the baseline; may be a placeholder (.notdef-like) box rather than a real character
+17	0028	_	likely	bar below the baseline
+17	0029	ឞ	unsure	ប-like letter with a cap and a stepped right stem reaching below the baseline; same design as layouts 08/11 byte 69; alternative: a ប variant
+17	002A	★	sure	
+17	002B	៎	likely	cross raised high and left of the origin (a mark), unlike the spacing + at F7
+17	002C	្ប	likely	tall right stroke over a small u with a notch, below the baseline
+17	002D	-	likely	spacing dash at hyphen height, right of the origin; not the raised ៑
+17	002E	។	sure	
+17	002F	,	sure	
+17	0030	០	likely	slanted oval; 31-39 are Khmer digits
+17	0031	១	sure	
+17	0032	២	sure	
+17	0033	៣	sure	
+17	0034	៤	sure	no loop at the top left (៥ is byte 35)
+17	0035	៥	sure	
+17	0036	៦	sure	
+17	0037	៧	sure	
+17	0038	៨	sure	
+17	0039	៩	sure	
+17	003A	៉	likely	two strokes, high and left of the origin
+17	003B	់	likely	one stroke, high and left of the origin
+17	003C	្ព	likely	
+17	003D	=	sure	
+17	003E	.	likely	
+17	003F	?	sure	
+17	0040	×	sure	
+17	0041	ៅ	unsure	ា with a raised tick at the top left (right part of ៅ?); the plain ា is byte 61; alternative វ
+17	0042	ព	likely	
+17	0043	ជ	unsure	blocky letter with a raised top-left stroke; alternative ដ
+17	0044	ឌ	likely	
+17	0045	ែ	likely	stem with a forked top
+17	0046	ធ	likely	
+17	0047	អ	likely	
+17	0048	ះ	likely	two hollow squares
+17	0049	ី	likely	arc with a rising tick at the right
+17	004A	្ញ	likely	wave below
+17	004B	ត	unsure	ត-like (notched left leg); a second ត-like glyph beside byte 74; alternative ឥ (but 5C has the clear ឥ hook)
+17	004C	ឡ	likely	
+17	004D	ំ	unsure	small filled dot above, left of the origin; the layout has no other ំ; alternative a raised period
+17	004E	ណ	likely	
+17	004F	ឿ	likely	right part of ឿ (J-hook with the ី-like top); typed after េ
+17	0050	ភ	unsure	blocky; alternative ត
+17	0051	ឈ	likely	
+17	0052	្រ	likely	
+17	0053	្យ	likely	J-hook with a flag top, descending below the baseline
+17	0054	ទ	likely	
+17	0055	ូ	likely	small u below, left of the origin
+17	0056	្វ	likely	
+17	0057	ឺ	likely	arc with two bumps at the right
+17	0058	ឃ	likely	
+17	0059	ួ	likely	u with a wavy middle, just below the baseline
+17	005A	ឍ	likely	
+17	005B	ឲ្យ	likely	ligature: boxy ឲ + J-hook ្យ
+17	005C	ឥ	likely	ត-like with a raised hook at the top right
+17	005D	ឧ	unsure	blocky "a"-shaped letter; the same body carries the tall tops of AB and BB
+17	005E	»	likely	drawn as a thin double chevron (≫-like)
+17	005F	៍	likely	
+17	0060	៛	unsure	stem with notches; identical to byte B9
+17	0061	ា	sure	
+17	0062	ប	likely	
+17	0063	ច	likely	
+17	0064	ដ	likely	
+17	0065	េ	likely	stem with a plain top serif; the forked ែ is byte 45
+17	0066	ថ	likely	
+17	0067	ង	likely	
+17	0068	ហ	likely	
+17	0069	ិ	likely	plain arc
+17	006A	ញ	likely	
+17	006B	ក	likely	flat top with two serifs, no notch
+17	006C	ល	likely	
+17	006D	ម	likely	
+17	006E	ន	likely	
+17	006F	្យ	unsure	J-hook like byte 53 but starting higher; a taller ្យ variant
+17	0070	ផ	likely	
+17	0071	ឆ	likely	
+17	0072	រ	likely	stem with a simple hook top
+17	0073	ស	likely	
+17	0074	ត	likely	
+17	0075	ុ	likely	
+17	0076	វ	likely	stem with a notched (looped) top, more complex than 72
+17	0077	ឹ	unsure	arc with a round knob at the right; alternative ិ៍ (but D7 is the clear ិ៍)
+17	0078	ខ	likely	
+17	0079	យ	likely	
+17	007A	ឋ	likely	
+17	007B	“	sure	
+17	007C	ឭ	unsure	ព-like body whose right stem runs down into a J-hook; no clear extra stroke; alternative ឮ
+17	007D	”	sure	
+17	007E	~	likely	spacing tilde near the baseline
+17	20AC	…	sure	
+17	2018	៊	unsure	flat notched bar above (a blocky wavy line), lower than the vowel signs
+17	2019	៌	likely	
+17	00A1	!	sure	
+17	00A2	្ជ	likely	
+17	00A3		unsure	small hook below the baseline, left of the origin; not identified (maybe a ្ញ or ុ variant)
+17	00A4		unsure	small ʎ-shaped mark below the baseline; maybe the flat ្ត/្ដ form; same design as layout11 byte 8A
+17	00A5	្អ	likely	small blocky H (អ), not ្ឆ
+17	00A6	)	sure	
+17	00A7	្ឋ	unsure	small open box with a hook below; alternatives ្ធ, ្ថ
+17	00A8	✓	sure	
+17	00A9	្ច	unsure	small u with a left loop below
+17	00AB	ឪ	unsure	ឧ body with a tall S-shaped top ending in a flag; alternative ឳ
+17	00AC	(	sure	
+17	00AE	្រ	likely	variant: longer descender
+17	00B0	%	sure	
+17	00B2	ៀ	likely	right part of ៀ (J-hook with a curled top); typed after េ
+17	00B3	ៈ	likely	two filled squares (ះ is drawn with hollow ones)
+17	00B4	ខ្ញុំ	likely	ligature: ខ with ំ above, ុ and ្ញ below
+17	00B5	្ម	unsure	small flat shape with a loop below
+17	00B6	្ង	likely	
+17	00B9	៛	unsure	identical to byte 60
+17	00BB	ឱ	likely	ឧ body with a tall top curling back
+17	00BC	/	sure	
+17	00BD	័	likely	
+17	00BE	៏	unsure	blocky loop mark above; alternative ៍ variant
+17	00BF	ំ	unsure	variant: higher; filled dot above, left of the origin (as byte 4D)
+17	00C1	្គ	likely	
+17	00C4	្ឈ	likely	tall subscript form (machine pick ឈ is the full letter)
+17	00C5	ឺ	likely	variant: higher
+17	00C6	្ឍ	likely	tall subscript form
+17	00C7	្ឃ	likely	tall subscript form
+17	00C9	ឯ	unsure	ង-like with a hooked top-left stroke (ង itself is byte 67)
+17	00CD	ី	unsure	variant: higher; flat arc with the right end raised
+17	00D0	្ឌ	likely	
+17	00D1	្ណ	likely	
+17	00D3	ឿ	likely	variant: longer descender
+17	00D6	្ភ	likely	
+17	00D7	ិ៍	likely	
+17	00D8	្ញ	likely	variant: a small full ញ below (EC-style wave is byte 4A)
+17	00DA	ូ	likely	variant: lower
+17	00DC	ួ	likely	variant: lower; same shape as byte 59
+17	00DE	្ទ	unsure	
+17	00DF	្ថ	unsure	small open hook below
+17	00E1	្ក	likely	
+17	00E4	្ស	unsure	small loop-diagonal-loop shape below; alternative ្ល
+17	00E5	ឹ	unsure	variant: higher; flat arc with a knob at the right
+17	00E6	្ធ	unsure	small figure-8 shape below
+17	00E7	្ខ	likely	
+17	00E9	ៃ	likely	
+17	00ED	ិ	likely	variant: higher
+17	00F0	្ហ	likely	
+17	00F1	្ន	likely	
+17	00F3	្យ	unsure	variant: taller and with a longer descender
+17	00F6	្ផ	unsure	
+17	00F7	+	likely	spacing plus at mid height
+17	00F8	្ល	unsure	small ល-like shape below; alternative ្ន
+17	00FA	ុ	likely	variant: lower
+17	00FC	្យ	unsure	same J-hook as byte 53 (not ្ឍ)
+17	00FE	្ត	unsure	small ត-like shape below; alternative ្គ (C1)

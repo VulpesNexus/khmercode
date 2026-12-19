@@ -1,60 +1,329 @@
-"""Turns the layouts read from the fonts into the tables the converter ships, weighing each code against the older
-hand-written table of the same layout where there is one.
+"""Weighs every code of every layout with all its witnesses and writes the tables the converter ships, with a grade for
+each code.
 
-python -I finalize.py <layouts.json from build.py> <older-tables.json> <repository folder>
+python -I finalize.py <build folder> <repository folder> [--catalog <_all_fonts_toUnicode.tsv>] [--propose <out.tsv>]
 
-A layout that fewer than four fonts follow, or none with a Unicode twin, is a draft.
+Inputs:
+- the build folder of tools/build.py: labels.json, the labels of each font one by one;
+- data/grouping.tsv: the layouts and their families (layouts a text cannot tell apart), and which automatic group,
+  font, or file follows which, with the reason; "mac" reads a font converted from the Macintosh by its Mac bytes,
+  "novote" places a font whose drawings the labels misread without letting it vote;
+- data/witnesses/*.tsv, written by tools/witnesses.py, and data/witnesses/sources.tsv, which says which table or sheet
+  speaks for which layout and to which family of witnesses it belongs;
+- the tables of khmerfonts.info, one for each font, from where they are (--catalog): they stay outside the repository,
+  and only whether they confirm each code is recorded;
+- data/rulings.tsv: every code where the witnesses disagree and a decision was made, with how.
 
-For each code, in this order: both agree; a sign that drawings cannot tell from a Latin one goes by the older table; a
-Khmer sign that most fonts of the layout draw wins over the older table and is marked; a weak reading yields to the
-older table; without an older table, only a reading most fonts share is kept."""
-import sys, os, io, json
+A witness is a family of evidence: the drawings (machine), the readings by eye, and each family of hand-made tables.
+Tables copied from one another count once. Each code is graded:
+- agreed: two families or more give the same sign, and none another;
+- single: one family only, which is named;
+- ruled: the families disagree, or a decision was needed, and data/rulings.tsv says what was decided and how;
+- open: not settled, left out of the table and listed.
+Signs are compared once normalized: ឣ is អ, ឤ is អា, ោ and ើ are their right parts where a font draws only those,
+the subscripts ដ and ត are one drawing, ឲ្យ and ឱ្យ are one word, invisible spaces and the converter mark U+17EA are
+left out. A Latin reading of the drawings, and an unsure reading by eye, can agree but never stand against.
+
+A font stays in its layout when its labels agree with the table on 85 % of the codes both give, and no letter differs
+but for the pairs one stroke apart; the others are listed in data/fonts-unplaced.tsv, and the tables weighed again
+without them.
+
+--propose writes the codes still disputed, with each family's reading, for a decision to be added to the rulings.
+"""
+import sys, os, io, re, json, collections, unicodedata
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf8")
-CANON = {"ឣ": "អ", "ឤ": "អា", "ោ": "ា", "ើ": "ី", "\u17D2ដ": "\u17D2ត"}
-canon = lambda s: CANON.get(s, s)
-isK = lambda s: any("\u1780" <= ch <= "\u17ff" or "\u19e0" <= ch <= "\u19ff" for ch in s)
-# id, name, the older table it is weighed against, by the name build.py gave it and its rank among layouts of that name
-PLAN = [("ABC", 0, "abc", "ABC", "ABC"), ("Limon", 0, "limon", "Limon", "LIMON"), ("FTC", 0, "ftc", "FTC", None),
-        ("Ekreach", 0, "new", "Baidok and the New fonts", "BAIDOK"), ("Khek", 0, "khek", "Khek", "KHEK"),
-        ("Limon", 1, "limon-b", "Limon, second form", "LIMON"), ("Angkor", 0, "thom-toch", "Thom and Toch", None),
-        ("UPPDESstm", 0, "upp", "UPP", None), ("Prum", 0, "prum", "Prum", None), ("FK", 0, "fk", "FK", "FK"),
-        ("CiC_KhmerN", 0, "cic", "CiC Khmer", None), ("Angkor", 1, "angkor", "Angkor, Jay Varaman, Preah Vihear", None),
-        ("Aksor", 0, "aksor", "Aksor Khmer", None), ("VriKHmer", 0, "vri", "VriKHmer", None)]
-# Layouts no font confirmed here: the older tables as they are.
-OLDER_ONLY = [("truth", "Truth", "TRUTH"), ("abc-zwsp", "ABC with invisible spaces", "ABC-ZWSP"), ("abc2", "ABC-TEXT-06 and 11", "ABC2"),
-              ("abc3", "ABC-TEXT-24", "ABC3"), ("baidok", "Baidok", "BAIDOK"), ("kaohkong", "Kaoh Kong", "KAOHKONG"), ("rasmei", "Rasmei", "RASMEI")]
+
+# ឲ alone is how the drawings label the glyph of ឲ្យ, the only word it is written in. Signs that Unicode fonts draw
+# alike and legacy text never means apart: the inherent ឵ drawn as ា, the deprecated ៓ drawn as ំ.
+CANON = {"ឣ": "អ", "ឤ": "អា", "ោ": "ា", "ើ": "ី", "\u17D2ដ": "\u17D2ត", "ឲ្យ": "ឱ្យ", "ឲ": "ឱ្យ", "\u17D2ឣ": "\u17D2អ", "឵": "ា", "៓": "ំ"}
+OUT = {"ឣ": "អ", "ឤ": "អា", "ឲ": "ឲ្យ", "\u17D2ឣ": "\u17D2អ", "឵": "ា", "៓": "ំ"}   # forms the converter writes in place of these
+isK = lambda s: bool(s) and any("\u1780" <= c <= "\u17FF" for c in s)
+LETTER = lambda s: bool(s) and len(s) == 1 and "\u1780" <= s <= "\u17B3"
+
+def norm(s):
+    """A reading in comparable form, or None for what is no reading (a glyph name, an ornament)."""
+    if s is None: return None
+    if "\u0086" in s:
+        m = re.fullmatch("\u0086coeng_nyo[^\u0087]*\u0087", s)
+        if not m: return None
+        s = "\u17D2ញ"
+    if any(c in s for c in "\u0091\u0096\ufffd"): return None
+    if s == "\u200b": return s                      # the invisible space of the zero-space fonts is a reading
+    s = unicodedata.normalize("NFC", s.replace("\u200b", "").replace("\u17ea", ""))
+    if not s: return None
+    return CANON.get(s, s)
+
+def mac(c):
+    """A code of a font converted from the Macintosh, which shows its glyphs at the characters its Mac bytes are in
+    Mac Roman, as the character those bytes are in Windows-1252: the key a text typed with it holds."""
+    try: return bytes([c.encode("mac_roman")[0]]).decode("cp1252")
+    except (UnicodeEncodeError, UnicodeDecodeError): return None
+
+def tsv(path):
+    if not os.path.exists(path): return []
+    rows = [l.split("\t") for l in open(path, encoding="utf8").read().splitlines() if l.strip() and not l.startswith("#")]
+    return [dict(zip(rows[0], r + [""] * (len(rows[0]) - len(r)))) for r in rows[1:]] if rows else []
+key = lambda code: "".join(chr(int(h, 16)) for h in code.split())
+hexed = lambda k: " ".join(f"{ord(c):04X}" for c in k)
+fold = lambda n: re.sub(r"[\s\-_@.]+", "", (n or "").lower())
 
 def main():
-    L = json.load(open(sys.argv[1], encoding="utf8")); O = json.load(open(sys.argv[2], encoding="utf8")); repo = sys.argv[3]
-    seen, out, report = {}, [], []
-    for l in L:
-        k = seen.get(l["name"], 0); seen[l["name"]] = k + 1
-        plan = next((p for p in PLAN if p[0] == l["name"] and p[1] == k), None)
-        if not plan: report.append(f"left out: {l['name']} ({len(l['fonts'])} fonts, {l['tight']} with a Unicode twin)"); continue
-        _, _, id_, name, old = plan; t = O.get(old, {}) if old else {}
-        table, grade, count = {}, {}, {"agreed": 0, "fonts": 0, "differs": 0, "older": 0, "weak": 0}
-        for c, e in l["codes"].items():
-            ch = chr(int(c, 16)); ours = e["sign"]; strong = e["share"] >= 0.8 and e["weight"] >= (6 if t else min(3, 0.6 * len(l["fonts"])))
-            o = t.get(ch)
-            if o is not None and canon(o.replace("\u200b", "")) == ours: table[ch] = o; g = "agreed"
-            elif o is not None and (not isK(ours) or not isK(o) or not strong): table[ch] = o; g = "older"
-            elif o is not None: table[ch] = ours; g = "differs"
-            elif strong and (isK(ours) or ours != ch): table[ch] = ours; g = "fonts"
-            else: g = "weak"
-            count[g] += 1
-            if g in ("differs", "weak"): grade[ch] = g
-        for ch, o in t.items():
-            if ch not in table and ch not in grade: table[ch] = o; count["older"] += 1
-        table = {c: s for c, s in table.items() if c != s}
-        out.append({"id": id_, "name": name, "fonts": l["fonts"], "twins": l["tight"], "table": dict(sorted(table.items())), "marked": grade, "count": count, "draft": l["tight"] == 0 or len(l["fonts"]) < 4})
-        report.append(f"{id_}: {len(l['fonts'])} fonts ({l['tight']} with a Unicode twin), {len(table)} codes: {count}")
-    for id_, name, old in OLDER_ONLY:
-        out.append({"id": id_, "name": name, "fonts": [], "twins": 0, "table": {c: s for c, s in sorted(O[old].items()) if c != s}, "marked": {}, "count": {"older": len(O[old])}, "older": True})
-    json.dump(out, open(os.path.join(repo, "data", "layouts.json"), "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1)
-    with open(os.path.join(repo, "data", "layouts.js"), "w", encoding="utf8", newline="\n") as f:
-        f.write("// Generated by tools/finalize.py from the fonts listed in data/fonts.tsv. Do not edit by hand.\n(function (root) {\n  const K = root.Khmercode || require(\"../js/khmercode.js\");\n")
-        for l in out: f.write("  K.addLayout(" + json.dumps({"id": l["id"], "name": l["name"], "draft": bool(l.get("draft")), "fonts": l["fonts"], "table": l["table"]}, ensure_ascii=False, separators=(",", ":")) + ");\n")
+    args = sys.argv[1:]
+    opt = lambda name: args[args.index(name) + 1] if name in args else None
+    build, repo = args[0], args[1]; catalog, propose = opt("--catalog"), opt("--propose")
+    D = os.path.join(repo, "data"); WD = os.path.join(D, "witnesses")
+    labels = json.load(open(os.path.join(build, "labels.json"), encoding="utf8"))
+
+    # ---- layouts and fonts ----
+    G = tsv(os.path.join(D, "grouping.tsv"))
+    lay = {r["key"]: {"id": r["key"], "name": r["layout"], "about": r["reason"], "family": r.get("family") or r["key"]} for r in G if r["kind"] == "layout"}
+    # Fonts of the catalog that are not held here but speak for a layout.
+    for r in G:
+        if r["kind"] == "catalog": lay[r["layout"]].setdefault("catalog_names", []).append(r["key"])
+    order = [r["key"] for r in G if r["kind"] == "layout"]
+    place, reading = {}, {}         # hash -> (layout or "-", how); hash -> "mac" for Macintosh conversions
+    for h, f in labels.items():
+        for r in G:
+            if r["kind"] == "group" and f["group"] is not None and int(r["key"]) == f["group"]:
+                place[h] = (r["layout"], f"group {f['group']}"); reading[h] = r.get("reading", "")
+    for r in G:
+        if r["kind"] != "font": continue
+        name, _, grp = r["key"].partition(" @")
+        for h, f in labels.items():
+            if f["name"] == name and (not grp or f["group"] == int(grp)): place[h] = (r["layout"], "by name"); reading[h] = r.get("reading", "")
+    for r in G:
+        if r["kind"] == "hash":
+            for h in labels:
+                if h.startswith(r["key"]): place[h] = (r["layout"], "by file"); reading[h] = r.get("reading", "")
+    for l, how in place.values():
+        if l and l != "-" and l not in lay: sys.exit(f"grouping.tsv names an unknown layout: {l}")
+    members = collections.defaultdict(list)
+    for h, (l, how) in place.items():
+        if l and l != "-": members[l].append(h)
+    def labels_of(h, k):
+        t, lo = codes(h)
+        return t.get(k) or (lo.get(k) or ("",))[0]
+    def codes(h):
+        """The labels of a font, tight and loose, by the key a text holds."""
+        f = labels[h]; m = mac if reading.get(h) == "mac" else (lambda c: c)
+        t = {m(chr(int(c, 16))): l for c, l in f["tight"].items() if m(chr(int(c, 16)))}
+        lo = {m(chr(int(c, 16))): (l, w) for c, (l, w) in f["loose"].items() if m(chr(int(c, 16)))}
+        return t, lo
+
+    # ---- witnesses ----
+    S = tsv(os.path.join(WD, "sources.tsv"))
+    src = collections.defaultdict(list)          # (source, table) -> [(layout, family)]
+    for r in S: src[(r["source"], r["table"])].append((r["layout"], r["family"]))
+    hand = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(collections.Counter)))
+    raw = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))   # layout -> key -> raw forms
+    def add(source, table, k, sign):
+        for l, fam in src.get((source, table), []):
+            n = norm(sign)
+            if n is None: continue
+            hand[l][k][fam][n] += 1; raw[l][k][sign] += 1
+    for r in tsv(os.path.join(WD, "khmeros.tsv")):
+        if r["sign"]: add("khmeros", r["table"], key(r["code"]), r["sign"])
+    for r in tsv(os.path.join(WD, "pan.tsv")): add("pan", r["table"], key(r["code"]), r["sign"])
+    for r in tsv(os.path.join(WD, "teuktrey.tsv")): add("teuktrey", r["table"], key(r["code"]), r["sign"])
+    for r in tsv(os.path.join(WD, "makers.tsv")): add(r["source"], r["table"], key(r["code"]), r["sign"])
+    eye = collections.defaultdict(dict)          # layout -> key -> (sign, confidence)
+    for r in tsv(os.path.join(WD, "eye.tsv")):
+        for l, fam in src.get(("eye", r["sheet"]), []):
+            if r["sign"]: eye[l][key(r["code"])] = (norm(r["sign"]), r["confidence"])
+    sheets = {r["sheet"]: [x.strip() for x in r["fonts"].split(",")] for r in tsv(os.path.join(WD, "eye-sheets.tsv"))}
+    imp = [(key(r["ekreach"]), key(r["aksor"])) for r in tsv(os.path.join(WD, "ommony-imp.tsv"))]
+
+    # The catalog of khmerfonts.info: each member font's own table, matched by name.
+    # The catalog keys every table by the bytes of the font, Macintosh fonts included, as this tool keys the fonts
+    # read by their Mac bytes; a Windows font and a Mac font of one name are told apart by the platform.
+    cat = collections.defaultdict(dict)
+    if catalog:
+        for r in tsv(catalog):
+            k = re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), r["key_cp1252"])
+            u = re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), r["unicode"])
+            if k: cat[(fold(r["font_full_name"]), "mac" if r["key_platform"] == "mac" else "win")][k] = u
+
+    rulings = {}
+    for r in tsv(os.path.join(D, "rulings.tsv")): rulings[(r["layout"], key(r["code"]))] = r
+
+    # ---- weighing ----
+    def weigh(members):
+      out, propose_rows, report = [], [], []
+      for lid in order:
+          L = lay[lid]; hs = sorted(members.get(lid, []), key=lambda h: (labels[h]["name"], h)); n = len(hs)
+          votes = collections.defaultdict(collections.Counter)
+          for h in hs:
+              # A font whose drawings the labels misread is placed by eye and does not vote.
+              if reading.get(h) == "novote": continue
+              t, lo = codes(h)
+              for k, l in t.items(): votes[k][l] += 3
+              for k, (l, w) in lo.items():
+                  if k not in t: votes[k][l] += w
+          need = min(6, max(1, 0.6 * sum(1 for h in hs if reading.get(h) != "novote")))
+          machine = {}
+          for k, v in votes.items():
+              (l, w), tot = v.most_common(1)[0], sum(v.values())
+              if tot <= 0: continue
+              machine[k] = (norm(l), round(w / tot, 2), round(w, 1), w / tot >= 0.8 and w >= need)
+          # the catalog: the reading most member fonts give, among the fonts it holds
+          names = sorted({(fold(labels[h]["name"]), "mac" if reading.get(h) == "mac" else "win") for h in hs} | {(fold(x), "win") for x in L.get("catalog_names", [])})
+          held = [cat[x] for x in names if x in cat]
+          catv = {}
+          for k in {k for t in held for k in t}:
+              c = collections.Counter(norm(t[k]) for t in held if k in t and norm(t[k]) is not None)
+              if c:
+                  (s, m), = c.most_common(1)
+                  # Most of the fonts that fill the code, and two of them at least where the layout has more than
+                  # three: one font's extra glyph is no reading of the layout.
+                  if m * 2 > sum(c.values()) and (m >= 2 or len(held) <= 3): catv[k] = s
+          # the Ekreach-to-Aksor table of Paeak Khmer: a reading of one layout through the other's drawings
+          cross = {}
+          other = {"new": "aksor", "aksor": "new"}.get(lid)
+          if other:
+              pass_ = [(a, b) if lid == "new" else (b, a) for a, b in imp]
+              for mine, theirs in pass_:
+                  cross[mine] = theirs
+          keys = set(machine) | set(hand[lid]) | set(eye[lid]) | set(catv) | {k for (l, k) in rulings if l == lid}
+          # Control characters and the spaces are no codes of a layout, but for the space bar of the zero-space fonts.
+          keys = {k for k in keys if not any(ord(c) < 0x20 or c == "\xa0" for c in k) and (k != " " or lid.startswith("abc-zwsp"))}
+          table, grade, opened, confirmed = {}, {}, [], {"yes": [], "no": []}
+          single_of = collections.Counter()
+          for k in sorted(keys, key=lambda k: (len(k), k)):
+              fam = {}                                   # family -> sign (counted)
+              weak = {}                                  # family -> sign (agrees only)
+              m = machine.get(k)
+              if m and m[0] is not None:
+                  (fam if m[3] and isK(m[0]) else weak)["machine"] = m[0]
+              e = eye[lid].get(k)
+              if e and e[0]:
+                  (fam if e[1] in ("sure", "likely") and isK(e[0]) else weak)["eye"] = e[0]
+              for fn, c in hand[lid].get(k, {}).items():
+                  (s, cnt), = c.most_common(1)
+                  if list(c.values()).count(cnt) == 1: fam[fn] = s
+              if k in catv: fam["catalog"] = catv[k]
+              if k in cross:
+                  theirs = next((x for x in out if x["id"] == other), None)
+                  if theirs and cross[k] in theirs["_final"]: fam["paeak"] = theirs["_final"][cross[k]]
+              # A Latin reading of a table counts where the font draws a Latin sign: it then agrees with the drawings.
+              for f2, s in list(weak.items()):
+                  if s in fam.values(): fam[f2] = s
+              signs = collections.Counter(fam.values())
+              rule = rulings.get((lid, k))
+              if len(k) > 1 and not rule:
+                  # A sequence that only spells its parts says nothing of its own.
+                  parts = "".join(table.get(c, c) for c in k)
+                  if signs and norm(parts) == next(iter(signs)) and len(signs) == 1: continue
+              if rule:
+                  s = rule["sign"]
+                  if s == "open": opened.append((k, "ruled open: " + rule["how"])); grade[k] = "open"; continue
+                  if s == "none": grade[k] = "ruled"; continue
+                  table[k] = s; grade[k] = "ruled"
+              elif not signs:
+                  if m and m[0] and isK(m[0]) and not m[3]: opened.append((k, f"weak reading of the drawings only: {m[0]} ({m[1]:.0%} of {m[2]})"))
+                  continue
+              elif len(signs) == 1:
+                  s = next(iter(signs))
+                  fams = sorted(fam)
+                  grade[k] = "agreed" if len(fams) >= 2 else "single:" + fams[0]
+                  if len(fams) == 1: single_of[fams[0]] += 1
+                  forms = [x for x in raw[lid].get(k, {}) if norm(x) == s]
+                  table[k] = OUT.get(forms[0], forms[0]) if forms else s
+                  if any(c in table[k] for c in "\u17ea"): table[k] = table[k].replace("\u17ea", "")
+              else:
+                  opened.append((k, "disputed: " + ", ".join(f"{f} {s}" for f, s in sorted(fam.items()))))
+                  grade[k] = "open"
+                  best = signs.most_common()
+                  propose_rows.append([lid, hexed(k), k if k.isprintable() and not k.isspace() else "", *(f"{f}={s}" for f, s in sorted(fam.items())),
+                                       f"machine {m[0]} {m[1]} {m[2]}" if m else "", f"eye {e[0]} {e[1]}" if e else ""])
+                  continue
+              if k in catv and k in table:
+                  confirmed["yes" if norm(table[k]) == catv[k] else "no"].append(k)
+          # A code that only draws a space, or nothing, is left as it is.
+          table = {k: s for k, s in table.items() if k != s and (s.strip(" \xa0") or lid.startswith("abc-zwsp"))}
+          # Counted over what the table holds, and what was left open.
+          count = collections.Counter(grade[k].split(":")[0] for k in table)
+          count["open"] = len(opened)
+          single_of = collections.Counter(grade[k].split(":")[1] for k in table if grade[k].startswith("single:"))
+          settled = sum(1 for k in table if grade.get(k, "").split(":")[0] in ("agreed", "single", "ruled"))
+          draft = settled == 0 or count["single"] * 2 > settled
+          older = any(g == "single:khmeros" for g in grade.values())
+          entry = {"id": lid, "name": L["name"], "family": L["family"], "fonts": sorted(labels[h]["name"] for h in hs),
+                   "twins": sum(1 for h in hs if sum(1 for l in labels[h]["tight"].values() if isK(l)) >= 40),
+                   "table": dict(sorted(table.items())), "marked": {k: g for k, g in sorted(grade.items()) if g != "agreed" and k in table},
+                   "count": dict(count), "draft": draft, "older": older or None,
+                   "grades": {k: grade[k] for k in sorted(table)}, "open": {k: why for k, why in opened},
+                   "catalog": {"yes": sorted(confirmed["yes"]), "no": sorted(confirmed["no"])}, "singles": dict(single_of),
+                   "_final": {k: norm(s) for k, s in table.items()} | {k: k for k in keys if k not in table and grade.get(k) == "ruled"}}
+          out.append(entry)
+          # fonts that do not fit the table they were put in
+          for h in hs:
+              ti, lo = codes(h); agree = tot = 0; conflict = []
+              # Only the codes the table holds: a code the layout leaves out says nothing of the font.
+              for k, l in list(ti.items()) + [(k, l) for k, (l, w) in lo.items() if k not in ti and w >= 0.45]:
+                  if k not in table: continue
+                  t = norm(table[k]); l = norm(l)
+                  if not isK(l) and not isK(t): continue
+                  tot += 1; agree += l == t
+                  if k in ti and LETTER(l) and LETTER(t) and l != t: conflict.append(k)
+              entry.setdefault("_fit", {})[h] = (agree / tot if tot else 0, tot, conflict)
+          report.append(f"{lid}: {n} fonts, {len(entry['table'])} codes; {dict(count)}{' (draft)' if draft else ''}")
+      return out, propose_rows, report
+
+    # A font stays in its layout when its labels agree with the table on 85 % of the codes both give, and no letter
+    # differs, but for the pairs one stroke apart that the labels are known to confuse. A font placed by eye stays.
+    PAIRS = [set("ឪឳឱ"), set("ឧឩ"), set("ឫឬ"), set("ឭឮ"), set("មឞ")]
+    out, propose_rows, report = weigh(members)
+    unplaced = {}
+    for e in out:
+        for h, (a, tot, conflict) in e.get("_fit", {}).items():
+            if reading.get(h) == "novote": continue
+            real = [k for k in conflict if not any({norm(labels_of(h, k)), norm(e["table"].get(k, k))} <= p for p in PAIRS)]
+            if a < 0.85 or real:
+                unplaced[h] = (e["id"], a, tot, real)
+    if unplaced:
+        kept = {l: [h for h in hs if h not in unplaced] for l, hs in members.items()}
+        out, propose_rows, report = weigh(kept)
+        members = kept
+    # ---- written out ----
+    for e in out: e.pop("_final")
+    fit = {}
+    for e in out:
+        ff = e.pop("_fit", {})
+        for h in members.get(e["id"], []): fit[h] = (e["id"], *ff.get(h, (0, 0, [])))
+    for h, (l, a, tot, real) in unplaced.items(): fit.setdefault(h, (l, a, tot, real))
+    slim = [{k: v for k, v in e.items() if v is not None} for e in out]
+    json.dump(slim, open(os.path.join(D, "layouts.json"), "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1)
+    with open(os.path.join(D, "layouts.js"), "w", encoding="utf8", newline="\n") as f:
+        f.write("// Generated by tools/finalize.py from the fonts listed in data/fonts.tsv and the witnesses in data/witnesses. Do not edit by hand.\n(function (root) {\n  const K = root.Khmercode || require(\"../js/khmercode.js\");\n")
+        for l in slim: f.write("  K.addLayout(" + json.dumps({"id": l["id"], "name": l["name"], "family": l["family"], "draft": bool(l["draft"]), "fonts": l["fonts"], "table": l["table"]}, ensure_ascii=False, separators=(",", ":")) + ");\n")
         f.write("})(typeof globalThis !== \"undefined\" ? globalThis : this);\n")
-    print("\n".join(report)); print(len(out), "layouts written")
+    placed = {h: l for l, hs in members.items() for h in hs}
+    byname = collections.defaultdict(set)
+    for h, l in placed.items(): byname[labels[h]["name"]].add(l)
+    with open(os.path.join(D, "fonts.tsv"), "w", encoding="utf8", newline="\n") as f:
+        f.write("font\tsha256 (16)\tlayout\tplaced\tagreement\tcodes compared\tsame name in\n")
+        for h in sorted(placed, key=lambda h: (order.index(placed[h]), labels[h]["name"], h)):
+            l = placed[h]; how = place[h][1] + (", by eye" if reading.get(h) == "novote" else ", by its Mac bytes" if reading.get(h) == "mac" else ""); a, t, conf = fit[h][1:]
+            f.write(f"{labels[h]['name']}\t{h}\t{l}\t{how}\t{a:.2f}\t{t}\t{', '.join(sorted(byname[labels[h]['name']] - {l}))}\n")
+    # Fonts that look Khmer and were not placed: set aside by the grouping, or failing the test of fit.
+    with open(os.path.join(D, "fonts-unplaced.tsv"), "w", encoding="utf8", newline="\n") as f:
+        f.write("font\tsha256 (16)\tnearest layout\tagreement\tcodes compared\twhy\n")
+        rows = []
+        for h, (l, a, tot, real) in unplaced.items():
+            rows.append((labels[h]["name"], h, l, f"{a:.2f}", str(tot), f"its letters differ from the table on {' '.join(real)}" if real else f"its labels agree with the table on {a:.0%} of {tot} codes"))
+        why = {r["key"]: r["reason"] for r in G if r["kind"] == "group"}
+        for h, (l, how) in place.items():
+            if l == "-" and sum(1 for x in labels[h]["tight"].values() if isK(x)) + len(labels[h]["loose"]) >= 40:
+                rows.append((labels[h]["name"], h, "", "", "", why.get(str(labels[h]["group"]), how)))
+        for h, fl in labels.items():
+            if h not in place and fl["group"] is None and len(fl["loose"]) >= 40:
+                rows.append((fl["name"], h, "", "", "", "in no automatic group: too few labels of any layout"))
+        for r in sorted(rows): f.write("\t".join(r) + "\n")
+    json.dump({h: {"layout": fit[h][0], "agreement": round(fit[h][1], 3), "compared": fit[h][2], "conflicts": fit[h][3]} for h in fit},
+              open(os.path.join(build, "fit.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
+    if propose:
+        with open(propose, "w", encoding="utf8", newline="\n") as f:
+            for r in propose_rows: f.write("\t".join(r) + "\n")
+    print("\n".join(report)); print(len(out), "layouts written;", len(placed), "fonts placed,", len(unplaced), "taken out by the test of fit;", len(propose_rows), "codes disputed without a ruling")
 
 if __name__ == "__main__": main()

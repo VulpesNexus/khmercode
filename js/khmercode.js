@@ -14,9 +14,11 @@
   function addLayout(l) {
     const base = l.extends ? layouts.get(l.extends) : null;
     const table = Object.assign({}, base ? base.table : null, l.table);
-    const back = new Map();
-    for (const [c, s] of Object.entries(table)) if (!back.has(s) || c.codePointAt(0) < back.get(s).codePointAt(0)) back.set(s, c);
-    layouts.set(l.id, { id: l.id, name: l.name, draft: !!l.draft, fonts: l.fonts || [], table, back, max: Math.max(1, ...Object.keys(table).map(k => k.length)) });
+    // Unicode -> the character to type: a letter or a digit before punctuation, a single character before a
+    // sequence, then the lowest code.
+    const back = new Map(), rank = c => (c.length > 1 ? 4 : /[A-Za-z0-9]/.test(c) ? 0 : c < "\u0080" ? 1 : 2) * 0x10000 + c.codePointAt(0);
+    for (const [c, s] of Object.entries(table)) if (!back.has(s) || rank(c) < rank(back.get(s))) back.set(s, c);
+    layouts.set(l.id, { id: l.id, name: l.name, family: l.family || l.id, draft: !!l.draft, fonts: l.fonts || [], table, back, max: Math.max(1, ...Object.keys(table).map(k => k.length)) });
   }
 
   const isBase = u => u.length === 1 && u >= "\u1780" && u <= "\u17B3";
@@ -69,10 +71,19 @@
     };
     for (let i = 0; i < us.length; i++) {
       let u = us[i];
-      // Above a subscript, ញ loses its lower part and is typed as ព and ា, which draw the same.
-      if (u === "ព" && us[i + 1] === "ា" && us[i + 2] && isSub(us[i + 2]) && us[i + 2] !== RO) { u = "ញ"; us.splice(i + 1, 1); }
-      // The same with the ា typed after the subscript, under the letters ញ takes below it and ព does not.
-      else if (u === "ព" && us[i + 1] && "ចឆជឈញ".includes(us[i + 1][1]) && isSub(us[i + 1]) && us[i + 2] === "ា") { u = "ញ"; us.splice(i + 2, 1); }
+      // Above a subscript, ញ loses its lower part and is typed as ព and ា, which draw the same. A vowel of the
+      // syllable may be typed between them and the subscript (បញ្ជី as ព ា ី ្ជ, បញ្ហា as ព ា ា ្ហ): ព with ា and
+      // another vowel is no Khmer.
+      let v = i + 2;
+      while (u === "ព" && us[i + 1] === "ា" && v < us.length && VOWELS.includes(us[v]) && !PRE.includes(us[v])) v++;
+      if (u === "ព" && us[i + 1] === "ា" && us[v] && isSub(us[v]) && us[v] !== RO) { u = "ញ"; us.splice(i + 1, 1); }
+      // The same with the ា typed after the subscript, under the letters ញ takes below it and ព does not, a vowel
+      // above perhaps between (ចិញ្ចើម typed េ ព ្ច ី ា).
+      else if (u === "ព" && us[i + 1] && "ចឆជឈញ".includes(us[i + 1][1]) && isSub(us[i + 1])) {
+        let w = i + 2;
+        while (w < us.length && us[w] !== "ា" && VOWELS.includes(us[w]) && !PRE.includes(us[w])) w++;
+        if (us[w] === "ា") { u = "ញ"; us.splice(w, 1); }
+      }
       // An invisible space typed inside a cluster would cut the signs after it from their letter.
       if (u === "\u200B" && cur && us[i + 1] && (isSub(us[i + 1]) || isMark(us[i + 1]) && !PRE.includes(us[i + 1]))) continue;
       if (isBase(u)) { flush(); cur = { base: u, subs: [], pre: pending, marks: [] }; pending = []; }
@@ -139,7 +150,9 @@
   function toLegacy(text, layout) {
     const L = typeof layout === "string" ? layouts.get(layout) : layout, us = units(text);
     let out = "";
-    const put = s => { out += L.back.get(s) ?? (s.length > 1 ? [...s].map(c => L.back.get(c) ?? c).join("") : s); };
+    // The fonts draw the subscripts ដ and ត alike, so a layout may list only one of them.
+    const alike = s => s === COENG + "ដ" ? COENG + "ត" : s === COENG + "ត" ? COENG + "ដ" : null;
+    const put = s => { out += L.back.get(s) ?? L.back.get(alike(s)) ?? (s.length > 1 ? [...s].map(c => L.back.get(c) ?? c).join("") : s); };
     for (let i = 0; i < us.length;) {
       if (!isBase(us[i])) { put(us[i++]); continue; }
       let j = i + 1;
@@ -161,10 +174,16 @@
 
   // How much a text looks like Khmer once converted: 1 is flawless. Counts what Khmer does not write: a mark with
   // nothing to sit on, a subscript under nothing, two vowels on one letter, and Latin letters left over.
+  // A sign that Khmer does not write between two letters. Khmer leaves no space between words, so the signs that
+  // often stand there are left out: the repetition sign, the stops, and brackets.
+  const INWORD = /^[\u17D8-\u17DC\u17F0-\u17F9;:!?'"=+*&^%$#@~`|\\/\u00A1-\u00AA\u00AC-\u00BA\u00BC-\u00BF\u00D7\u00F7\u2018-\u2026]$/;
+  const inKhmer = u => u && (isBase(u) || isSub(u) || isMark(u));
   function soundness(khmer) {
     const us = units(khmer);
     let signs = 0, bad = 0, bases = 0, vowels = 0, subs = 0, on = false;
-    for (const u of us) {
+    for (let i = 0; i < us.length; i++) {
+      const u = us[i];
+      if (INWORD.test(u) && inKhmer(us[i - 1]) && inKhmer(us[i + 1])) { signs++; bad++; on = false; continue; }
       if (isBase(u)) { on = true; vowels = subs = 0; signs++; bases++; }
       else if (isSub(u)) { signs++; if (!on || ++subs > 2) bad++; }
       else if (isMark(u)) { signs++; if (!on) bad++; else if (VOWELS.includes(u) && ++vowels > 1) bad++; }
@@ -214,17 +233,24 @@
   // The layouts a text may be in, the likeliest first: [{ id, name, score, text }]. "judge" may rate the converted text
   // from 0 to 1, for a caller that has a dictionary; without it the soundness of the spelling decides alone.
   function detect(text, judge) {
-    const out = [];
+    const out = [], family = new Map();
+    for (const L of layouts.values()) family.set(L.family, (family.get(L.family) || 0) + L.fonts.length);
     for (const L of layouts.values()) {
       const khmer = toUnicode(text, L), s = soundness(khmer);
       // The spelling model turns into a factor: 1 at -12 and above, 0 at -40 and below.
       const usual = model ? Math.max(0, Math.min(1, (likelihood(khmer) + 40) / 28)) : 1;
       // A full stop between two Khmer letters, time and again, is a layout that draws something else there.
       const dots = (khmer.match(/[\u1780-\u17D3][.\u17D4](?=[\u1780-\u17B3])/g) || []).length;
-      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs ? s.score * usual * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? 0.5 + 0.5 * judge(khmer) : 1) : 0, text: khmer });
+      // A layout of a family that many fonts follow is the likelier one, other things nearly equal (the forms of ABC,
+      // of Limon, count together); a draft is the less likely.
+      const prior = (1 + 0.1 * Math.log10(1 + (family.get(L.family) || 0))) * (L.draft ? 0.95 : 1);
+      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs ? s.score * usual * prior * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? 0.5 + 0.5 * judge(khmer) : 1) : 0, text: khmer });
     }
-    // Layouts that read a text alike are told apart by how many fonts follow each.
-    return out.sort((a, b) => b.score - a.score || a.draft - b.draft || b.fonts - a.fonts);
+    // Layouts that read a text alike, within 1 % of the best reading, are told apart by being settled rather than
+    // drafts, then by how many fonts follow each: a layout of one font that reads a Limon text a hair better is
+    // not the likelier one.
+    const top = Math.max(0, ...out.map(o => o.score)), near = o => top > 0 && o.score >= top * 0.99;
+    return out.sort((a, b) => near(b) - near(a) || (near(a) && near(b) ? a.draft - b.draft || b.fonts - a.fonts : 0) || b.score - a.score);
   }
 
   const api = { addLayout, setModel, setSpelling, layouts, units, reorder, draw, toUnicode, toLegacy, soundness, likelihood, looksLegacy, detect };

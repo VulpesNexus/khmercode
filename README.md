@@ -4,7 +4,7 @@ Converts Khmer text typed with legacy fonts to Unicode, and works out the layout
 
 Before Unicode, Khmer was typed with fonts that drew Khmer signs on the codes of Latin letters. Copied out of an old document, such text reads `GkSrbBa©Úl`. Each family of fonts laid the signs out differently, so the same letters mean different Khmer in Limon, ABC, Khek, or FK.
 
-*Khmercode* holds a table for 21 layouts. Fourteen were read from 276 fonts, by matching the drawing of each glyph to the same drawing in a Unicode Khmer font; seven are older hand-written tables kept as they are. It finds the layout of a text by itself.
+*Khmercode* holds a table for 38 layouts, read from 646 fonts by matching the drawing of each glyph to the same drawing in a Unicode Khmer font, and weighed code by code against the hand-made tables of other converters, readings by eye, and real text. Every code carries a grade. It finds the layout of a text by itself.
 
 ## Use
 
@@ -25,15 +25,19 @@ In a page or a program, load *js/khmercode.js*, *data/layouts.js*, *data/model.j
 
 - A text is taken for one layout. A document that mixes fonts has to be converted in parts.
 - Layouts that differ on a few codes only (Limon and Truth, the forms of ABC) cannot be told apart from a short text. The one more fonts follow is proposed.
-- Four layouts are drafts, read from too few fonts to trust: see `--list`.
+- Three layouts are drafts, resting on one kind of evidence: see `--list`. Some codes of each layout are left open (*data/layouts.json*).
 - Latin text inside a legacy document is converted with the rest.
-- The conversion was checked on eight real texts, all in Limon or ABC, and reads right on them. The other layouts were only checked on text sent through each and back.
+- Text made on a Macintosh must be given by its bytes, read as Windows-1252.
+- The conversion was checked on 2.7 million letters of real text in FK, Truth, Limon and its Chhay, Sekmeas, and Pisnulok faces, Ekreach New, Khek, Kaoh Kong, and FTC: 98.3 % of the letters fall in words the dictionaries know. The other layouts were only checked on text sent through each and back.
 
 ## What is here
 
 - *js/khmercode.js*: the converter, the reordering, and the detection
-- *data/layouts.js* and *data/layouts.json*: the tables, and for each code how it was settled
-- *data/fonts.tsv*: every legacy font studied, with the layout it follows
+- *data/layouts.js* and *data/layouts.json*: the tables, and for each code its grade
+- *data/rulings.tsv*: every code where the witnesses disagreed, what was chosen, and how
+- *data/grouping.tsv*: which fonts follow which layout, and why
+- *data/witnesses/*: the hand-made tables and readings by eye the codes are weighed with
+- *data/fonts.tsv*: every font placed, with the layout it follows, and *data/fonts-unplaced.tsv*, those that were not
 - *data/sources.tsv*: where every font pack came from, with its size and SHA-256
 - *tools/*: the scripts that read the fonts and build the tables
 - [The method](docs/METHOD.md), and [what was found](docs/FINDINGS.md)
@@ -46,4 +50,4 @@ No font file is kept here. The fonts are old freeware and commercial work with n
 
 ## License
 
-The code and the tables are under the [MIT License](LICENSE). The seven older tables come from the Khmer Converter of the KhmerOS project (LGPL 2.1 or later), through [khmerconv](https://github.com/buganini/khmerconv), and *data/model.js* is counted over the words of Google's Khmer lexicon ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+The code and the tables are under the [MIT License](LICENSE). Codes that rest on the Khmer Converter of the KhmerOS project alone come from its tables (LGPL 2.1 or later), as do the converted tables in *data/witnesses/khmeros.tsv*; *data/witnesses/pan.tsv* and *teuktrey.tsv* are the tables of PAN Localization Cambodia and of the Teuk Trey converter, kept as evidence. The tables of khmerfonts.info (GPL 2 or later) were consulted as a witness and are not included; 833 of the 6,595 codes rest on their reading alone, each graded *single: catalog* in *data/layouts.json*, and are still to be confirmed against the drawings. *data/model.js* is counted over the words of Google's Khmer lexicon ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).

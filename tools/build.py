@@ -164,6 +164,13 @@ def main():
         for r in sorted(rows, key=lambda r: (r[3], r[0])): f.write("\t".join(map(str, r)) + "\n")
     left = [(nm(h), round(s, 2), len(m)) for h, m, s in apart if not any(h in L["fonts"] for L in layouts)]
     json.dump(sorted(left), open(os.path.join(out, "unplaced.json"), "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=0)
+    # The labels of every Khmer-looking font, one by one, for tools/finalize.py, which regroups the fonts and weighs
+    # each code with the other witnesses: tight labels, and loose ones with their weight.
+    group = {h: k + 1 for k, L in enumerate(sorted(layouts, key=lambda L: -len(L["fonts"]))) for h in L["fonts"]}
+    per = {h: {"name": nm(h), "group": group.get(h), "glyphs": f["n"], "khmer": round(f["khmer"], 3),
+               "tight": {f"{c:04X}": l for c, l in sorted(f["tight"].items())},
+               "loose": {f"{c:04X}": [l, round(w, 3)] for c, (l, w) in sorted(f["loose"].items())}} for h, f in sorted(khm.items())}
+    json.dump(per, open(os.path.join(out, "labels.json"), "w", encoding="utf8", newline="\n"), ensure_ascii=False, separators=(",", ":"))
     print(f"\n{sum(len(L['fonts']) for L in layouts)} fonts placed in {len(layouts)} layouts; {len(left)} Khmer-looking fonts unplaced")
 
 if __name__ == "__main__": main()

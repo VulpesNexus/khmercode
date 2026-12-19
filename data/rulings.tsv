@@ -1,0 +1,226 @@
+layout	code	sign	for	against	how
+abc	0023	ិ៍	khmeros, machine	catalog រ្តិ៍	majority: 2 families against one (catalog)
+abc	0060	open	khmeros ្រ		by eye (this ruling): the fonts differ (្រ in one, a ៛-like sign in two); hunt/rulings/r6.png
+abc	00A1	~	khmeros, machine, teuktrey	catalog ˷	Latin signs only: the reading most families give (3 of 4)
+abc	00B2	«	machine, teuktrey	catalog “	Latin signs only: the reading most families give (2 of 3)
+abc	00B3	”	catalog	machine ៉; teuktrey »	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+abc-mac	007D	÷	catalog	machine ៖	the drawing is a Latin sign that looks like ៖: the tables, which name it, are followed (rule of look-alikes)
+abc-mac	00AC	open	-		as for DD
+abc-mac	00BC	open	-		as for DD
+abc-mac	00DD	open	-	catalog $; machine ៛	the Macintosh conversions are not drawn by the row sheets; the drawings and the catalog disagree
+abc-mac	00E5	open	-	catalog តិ៍; machine ំ	as for DD
+abc-mac	00EE	open	-	catalog ប៉ៅ; machine ៈ	as for DD
+abc-zwsp	00A1	~	khmeros, machine, teuktrey	catalog ˷	Latin signs only: the reading most families give (3 of 4)
+abc-zwsp	00B2	«	machine, teuktrey	catalog “	Latin signs only: the reading most families give (2 of 3)
+abc-zwsp	00B3	”	catalog	machine ៉; teuktrey »	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+abc-zwsp	00B9	្ត	khmeros, machine, teuktrey	catalog ខ្ញុំ	majority: 3 families against one (catalog)
+abc-zwsp-1996	00B3	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+abc2	0023	ិ៍	khmeros, machine	catalog រ្តិ៍	majority: 2 families against one (catalog)
+abc2	00A1	~	khmeros, machine, teuktrey	catalog ˷	Latin signs only: the reading most families give (3 of 4)
+abc2	00AA	ៃ	catalog, machine	khmeros 9	majority: 2 families against one (khmeros)
+abc2	00B2	“	catalog, khmeros	machine «; teuktrey «	Latin signs only, as many for each: the KhmerOS table is followed
+abc2	00B3	”	catalog, khmeros	teuktrey »	Latin signs only: the reading most families give (2 of 3)
+abc2	00BA	ឹ	catalog, machine	khmeros 0	majority: 2 families against one (khmeros)
+abc2	00FF	្ប	catalog, machine	teuktrey ញ	majority: 2 families against one (teuktrey)
+abc2	0160	្ឋ	catalog, machine	teuktrey ឰ	majority: 2 families against one (teuktrey)
+abc2	2022	្ញ	catalog, machine	teuktrey ឡ	majority: 2 families against one (teuktrey)
+abc2	2039	្វ	catalog, machine	teuktrey ឩ	majority: 2 families against one (teuktrey)
+abc3	0023	ិ៍	khmeros, machine	catalog រ្តិ៍	majority: 2 families against one (catalog)
+abc3	002D	-	-	catalog _; machine ណ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: a short dash, the Latin hyphen; nothing to convert
+abc3	003A	្ត	catalog, machine	khmeros ្គ	majority: 2 families against one (khmeros)
+abc3	00A1	~	khmeros, machine	catalog ˷	Latin signs only: the reading most families give (2 of 3)
+abc3	00A5	-	catalog, khmeros	machine ណ	majority: 2 families against one (machine)
+aksor	0022	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+aksor	0027	’	catalog	machine ់	the drawing is a Latin sign that looks like ់: the tables, which name it, are followed (rule of look-alikes)
+aksor	004A	ញ	catalog, eye	paeak ពា	majority: the catalog and the readers of sheet 13 against the Paeak Khmer table
+aksor	004D	ឌ	catalog, eye, machine	paeak ្ឌ	letter or subscript: the glyph reaches -32 units of 1000 below the baseline in the median member font, so it is the letter
+aksor	004E	ឍ	catalog, eye, machine	paeak ឱ	majority: 3 families against one (paeak)
+aksor	004F	ណ	catalog, eye, machine	paeak ្ណ	letter or subscript: the glyph reaches -2 units of 1000 below the baseline in the median member font, so it is the letter
+aksor	0058	ភ	catalog, eye, machine	paeak ្ភ	letter or subscript: the glyph reaches -1 units of 1000 below the baseline in the median member font, so it is the letter
+aksor	0069	អ	catalog, eye, machine	paeak ្អ	letter or subscript: the glyph reaches -1 units of 1000 below the baseline in the median member font, so it is the letter
+aksor	00D4	៎	catalog, eye, machine	paeak ៅ	majority: 3 families against one (paeak)
+aksor	00EF	ទា	catalog, machine	eye ថា	majority: 2 families against one (eye)
+aksor	2030	្ម	catalog, eye, machine	paeak ញ	majority: the drawings, the catalog, and the readers of sheet 13 against the Paeak Khmer table
+angkor	00BE	៍	catalog, machine	eye ៏	majority: 2 families against one (eye)
+angkor	2019	]	catalog, eye	machine ្យ	majority: 2 families against one (machine)
+anlongvill	2019	0	catalog	machine ០	the drawing is a Latin sign that looks like ០: the tables, which name it, are followed (rule of look-alikes)
+apsara	002F	open	-	catalog ,; pan ú	the fonts disagree: , in APSARA and APSARA_2, ុ in the others
+apsara	007B	“	catalog, machine	pan ß	Latin signs only: the reading most families give (2 of 3)
+apsara	007D	”	catalog, machine	pan à	Latin signs only: the reading most families give (2 of 3)
+apsara	00B4	ខ្ញុំ	catalog, machine	pan ្ម	majority: 2 families against one (pan)
+apsara	00BC	/	catalog, machine	pan ò	Latin signs only: the reading most families give (2 of 3)
+baidok	0027	open	-	catalog ×; khmeros x	no held font draws it; × and x are both Latin
+baidok	003B	ៈ	catalog, machine	khmeros :	majority: 2 families against one (khmeros)
+baidok	003D	+	catalog, khmeros	machine ្	majority: 2 families against one (machine)
+baidok	004A	ពា	khmeros	catalog ញ; machine ញ	as in the New fonts, whose layout it shares there
+baidok	005F	-	catalog, khmeros	machine ៑	the drawing is a Latin sign that looks like ៑: the tables, which name it, are followed (rule of look-alikes)
+baidok	00C5	ឺ	catalog, khmeros	machine ឹ	majority: 2 families against one (machine)
+baidok	00D3	ឪ	catalog, khmeros	machine ឳ	majority: 2 families against one (machine)
+baidok	00E5	ឺ	catalog, khmeros	machine ឹ	majority: 2 families against one (machine)
+baidok	00F6	្ផ	catalog, khmeros	machine ្ឆ	majority: 2 families against one (machine)
+baidok	2013	open	-	catalog ឳ; machine ឪ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: ឪ and ឳ cannot be told apart in Baidok3D, and the drawings and the catalog swap them
+baidok	2014	open	-	catalog ឪ; machine ឳ	as for –
+cfc	00A4	○	catalog	machine ០	the drawing is a Latin sign that looks like ០: the tables, which name it, are followed (rule of look-alikes)
+cic	006A	ឰ	catalog, machine	eye ញ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: the tall narrow body and hooked tail of ឰ in four CiC faces, as the drawings and the catalog say; the readers of sheet 11 read ញ
+cic	00B5	៏	catalog, machine	eye ៍	majority: 2 families against one (eye)
+cic	00F2	្ធ	catalog, machine	eye ្ឋ	majority: 2 families against one (eye)
+cic	2020	៏	catalog, machine	eye ៍	majority: 2 families against one (eye)
+cjt	00EC	-	catalog	machine ៑	the drawing is a Latin sign that looks like ៑: the tables, which name it, are followed (rule of look-alikes)
+cks	0050 0041	none		catalog ភា	the catalog's sequence would read every ៅ after ភ as ា; A is ៅ by the drawings, the catalog itself, and the readers of sheet 16
+cks	00A3	,	catalog, eye	machine ់	the drawing is a Latin sign that looks like ់: the tables, which name it, are followed (rule of look-alikes)
+fk	0075 0070	none	khmeros		by real text: FK writes ពា as u p (ពាក់, ពាណិជ្ជ, ពេល), about 1,600 times in the FK texts; the KhmerOS entry up → ញ turned them all into ញ. ញ over a subscript is settled by the converter's rule, not by the table
+fk	00A5	×	catalog, machine	khmeros x	Latin signs only: the reading most families give (2 of 3)
+fk	00B3	>	catalog, machine	khmeros =	Latin signs only: the reading most families give (2 of 3)
+fk	00DC	}	catalog, machine	khmeros *	Latin signs only: the reading most families give (2 of 3)
+fk	00EB	ឪ	catalog, machine	khmeros ឳ (and PAN, which shares its table)	by eye (this ruling): the curl of the top comes back down, as in ឪ (hunt/rulings/fk-eb-fc-big.png)
+fk	00F6	.	catalog, machine	khmeros ·	Latin signs only: the reading most families give (2 of 3)
+fk	00FC	ឳ	catalog, machine	khmeros ឪ	by eye (this ruling): the top rises to a flag, as in ឳ (hunt/rulings/fk-eb-fc-big.png)
+fk	0152	–	khmeros	catalog -	Latin signs only, as many for each: the KhmerOS table is followed
+fk	0161	ុំ	catalog, khmeros	machine ៈ	majority: 2 families against one (machine)
+fk	02DC	ប៉	catalog	khmeros ~	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: ប with ៉, one glyph, as the catalog says; the KhmerOS ~ is not drawn
+fk	2013	-	catalog	machine ៑	the drawing is a Latin sign that looks like ៑: the tables, which name it, are followed (rule of look-alikes)
+fk	2122	ុំ	catalog	machine ៈ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: ំ above and ុ below, in FK1 and FK2
+ftc	0025	្ឋ	catalog, machine, pan, teuktrey	eye ្ធ	majority: 4 families against one (eye)
+ftc	00AB	-	eye, teuktrey	catalog _; pan _	Latin signs only, as many for each (- and _): the readers of sheet 03 saw a hyphen
+ftc	00C8	ឱ	catalog, eye, machine	pan ៑	majority: 3 families against one (pan)
+ftc	00EB	“	catalog, pan	teuktrey «	Latin signs only: the reading most families give (2 of 3)
+ftc	00ED	”	catalog, pan	machine ៉; teuktrey »	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+ftc	0192	=	catalog, machine	pan  	Latin signs only: the reading most families give (2 of 3)
+ftc	2020	អ្វី	eye	catalog !; machine !; pan  	by the readers of sheet 03 (FTC111, ICS01): អ្វី; the other FTC faces draw a Latin ! there, which no one types as †
+ftc	20AC	open	-	catalog ័; pan  	no held font draws it
+ftc333	0038	open	-	catalog ្ទ; machine ្ន	the glyph is too small at the sheet's size to tell ្ន from ្ទ
+ftc333	006D	ម	catalog	machine ឞ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: ម with a serif, as in the other FTC faces; ឞ is the labels' usual confusion
+ftc333	007E	open	-	catalog ្ន; machine ្ឆ	not settled by the drawing
+ftc333	00C1	!	catalog	machine វ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: a Latin !
+ftc333	00EB	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+gocambodia	0029	0	catalog	machine ០	the drawing is a Latin sign that looks like ០: the tables, which name it, are followed (rule of look-alikes)
+gocambodia	003E	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+kaohkong	00AD	ូ	catalog		by real text: the KSW texts read better with ូ there (93.3 % of their letters in known words) than with ួ (92.2 %), though ខ្លួន is once typed with it
+kaohkong	00BB	ាំ	catalog, khmeros	machine ៅ	majority: 2 families against one (machine)
+kaohkong	00BD	ុះ	khmeros	catalog ូះ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: ះ above and the short stroke of ុ below
+kaohkong	00CD	ឳ	catalog, khmeros	machine ឪ	by eye (this ruling): the top rises as a tail (hunt/rulings/ksw-cc-cd-ce.png)
+kaohkong	00DA	©	catalog, khmeros	machine ៙	the drawing is a Latin sign that looks like ៙: the tables, which name it, are followed (rule of look-alikes)
+khek	004A	ពា	khmeros	catalog ញ; machine ញ; teuktrey ញ	by real text: the glyph is ញ without its tail, which draws ពា as well; Khek texts write ពាក់, ព្រោះ (e ¨ J H), ពោះ with it, and ញ is built from it by the converter's rule
+khek	005C	“	catalog, khmeros, machine	pan '	Latin signs only: the reading most families give (3 of 4)
+khek	005D	ប៉ៅ	catalog	machine ្ក	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: ប with ៉ and ៅ, one glyph, in the four fonts that fill it; the labels' ្ក is a misreading
+khek	007C	”	catalog, khmeros	pan "	Latin signs only: the reading most families give (2 of 3)
+khek	007D	វ៉	catalog	machine ្ក	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: វ with ៉, one glyph
+khek	00A1	•	catalog, pan, teuktrey	khmeros ·	Latin signs only: the reading most families give (3 of 4)
+khek	00B9	្ផ	catalog, machine, pan, teuktrey	khmeros ្ជ	by eye (this ruling): the straight left stem and the loop of ្ផ (hunt/rulings/khek-b9-d8-82-refs.png)
+khek	00C0	៉	khmeros, machine, pan	catalog "	majority: 3 families against one (catalog)
+khek	00C1	1	catalog, khmeros, teuktrey	pan ៅ	majority: 3 families against one (pan)
+khek	00C7	«	catalog, khmeros, machine, teuktrey	pan ‹	Latin signs only: the reading most families give (4 of 5)
+khek	00C8	»	catalog, khmeros, machine, teuktrey	pan ›	Latin signs only: the reading most families give (4 of 5)
+khek	00CA	open	-		no held font draws it
+khek	00D6	none	-	catalog ▯; machine ០; pan *	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: the fonts draw an empty box there
+khek	00D8	្ជ	catalog, machine, pan	khmeros ្ផ	by eye (this ruling): the open bowl of ្ជ (hunt/rulings/khek-b9-d8-82-refs.png)
+khek	00DC	*	khmeros, pan, teuktrey	catalog ★	Latin signs only: the reading most families give (3 of 4)
+khek	00E0	open	-	catalog ♦; pan *	no held font draws it but as a mark the labels cannot name; the catalog gives an ornament, PAN *
+khek	00E2	×	catalog, machine, teuktrey	khmeros x; pan *	Latin signs only: the reading most families give (3 of 5)
+khek	02C6	open	-		no held font draws it
+khek	02DC	open	-		no held font draws it
+khek	201A	្ជ	catalog, machine, pan, teuktrey	khmeros ្ផ	by eye (this ruling): as Ø
+kscii	0022	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+kscii	0027	’	catalog	machine ់	the drawing is a Latin sign that looks like ់: the tables, which name it, are followed (rule of look-alikes)
+kscii	0078	open	-	catalog ឳ; machine ឪ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: ឪ and ឳ cannot be told apart in Mondulkiri K
+kscii	00AD	|	catalog	machine ា	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: a plain vertical bar
+kscii	00B0	0	catalog	machine ០	the drawing is a Latin sign that looks like ០: the tables, which name it, are followed (rule of look-alikes)
+kscii	00DF	៑	catalog	machine ្	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: a small mark above, ៑ as the catalog says
+kuhear	002B	ូ	machine	catalog ួ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: a single hook below
+kuhear	007C	ួ	machine	catalog ូ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: a double hook below
+kuhear	00AC	/	catalog	machine ៸	the drawing is a Latin sign that looks like ៸: the tables, which name it, are followed (rule of look-alikes)
+kuhear	00C8	ឍា	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: ឍ with ា joined, on the line (the catalog's ្ឍា is the form under the line)
+kuhear	0153	÷	catalog	machine ៖	the drawing is a Latin sign that looks like ៖: the tables, which name it, are followed (rule of look-alikes)
+kuhear	2122	-	catalog	machine ៑	the drawing is a Latin sign that looks like ៑: the catalog, which names it, is followed (rule of look-alikes)
+letter	00EE	ុ	catalog	machine ៉	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: one short stroke below, as the catalog says
+limon	0027	open		machine ៚; catalog ៚	by eye (this ruling): the fonts differ (a dash in one, an empty box in three); hunt/rulings/r6.png
+limon	007B	“	catalog, khmeros, machine	teuktrey «	Latin signs only: the reading most families give (3 of 4)
+limon	007D	”	catalog, khmeros	machine ៉; teuktrey »	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+limon	007E	none		machine ៹	by eye (this ruling): an ornament (the word limon in an oval) in the fonts that fill it; hunt/rulings/r6.png
+limon	00FF	open	-		no held font draws it; the catalog and Teuk Trey disagree
+limon	2022	*	catalog, machine	teuktrey ឫ	majority: 2 families against one (teuktrey)
+limon-b	007D	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+limon-b	00AD	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts draw different signs there (៍ in one, ឺ in another)
+limon-b	00BA	ូ	machine	catalog 9	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: a sign below the line in every font that fills it, not the digit 9
+limon-b	00C0	ឺ	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/limon-b-1.png: the mark of ឺ above, not a circle
+limon-b	00C8	ួ	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the double hook of ួ, not the digit 8
+limon-b	00D8	ញ្ញ	catalog	machine ្ញ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/limon-b-1.png: ញ with ញ below, one glyph
+limon-b	00EA	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ (the right part of ៀ in one, ៖ in another)
+limon-b	00EC	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ
+limon-b	00EF	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ (ប៉ៅ, ្ជ)
+limon-b	00F5	ុ	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: one short stroke below in all three fonts
+limon-b	00F9	ឹ	machine	catalog ្ល	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png
+limon-b	00FB	ឹ	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png
+limon-b	0178	ំ	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: a circle above in two fonts of three; the third has a Latin 5
+limon-b	2026	open	-	catalog ្យ; machine ្ប	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: ្ប and ្យ cannot be told apart in these faces
+new	0021	!	catalog, machine	teuktrey 1	Latin signs only: the reading most families give (2 of 3)
+new	0023	ឫ	catalog, machine	teuktrey 3	majority: 2 families against one (teuktrey)
+new	0024	៛	catalog, machine	teuktrey 4	majority: 2 families against one (teuktrey)
+new	0025	ឭ	catalog, machine	teuktrey 5	majority: 2 families against one (teuktrey)
+new	0026	័	catalog, machine	teuktrey 7	majority: 2 families against one (teuktrey)
+new	002A	៏	catalog, machine	teuktrey ៍	majority: 2 families against one (teuktrey)
+new	002B	×	catalog, machine	teuktrey ៎	majority: 2 families against one (teuktrey)
+new	0040	៎	catalog, machine	teuktrey 2	majority: 2 families against one (teuktrey)
+new	004A	ពា		catalog ញ; machine ញ	by real text: as in Khek, ពាក់ and ពោះ are typed with J in the New texts (Jk´, eJH)
+new	0060	ខ្ញុំ	catalog, machine	teuktrey ៛	majority: 2 families against one (teuktrey)
+new	00B3	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+new	00BC	រ្តិ៍	catalog	teuktrey /	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: the ligature of កេរ្តិ៍, as the catalog says; Teuk Trey's / is wrong
+new	00BE	៍	catalog, machine	teuktrey ៏	majority: 2 families against one (teuktrey)
+new	00D3	ឪ	machine	catalog ឳ; teuktrey ឿ	the drawings of 64 fonts (90 %) give ឪ, as the KhmerOS table of the sister layout Baidok does; the catalog's ឳ and Teuk Trey's ឿ stand alone
+new	00F7	៖	catalog, machine	teuktrey +	majority: 2 families against one (teuktrey)
+new	2013	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: one face draws it, as a sign that is neither candidate
+preah-vihear	0053	្យ	machine	catalog ្ស	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: the hook of ្យ without the inner stroke of ្ស
+preah-vihear	007E	ឃ	machine	catalog យ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: the loop at the upper left of ឃ
+preah-vihear	00A4	ឭ	catalog	machine ឰ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: ព with the hook below of ឭ
+preah-vihear	00C1	បៅ	catalog	machine ប	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: ប with the flagged stroke of ៅ
+preah-vihear	00E1	បា	catalog	machine ប	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: ប with ា
+preah-vihear	00F3	ឱ	machine	catalog ឧ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: the closed top of ឱ
+rasmei	0049	ៀ	khmeros	machine ្យ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: the tall right part of ៀ, reaching below the line
+rasmei	00A7	/	khmeros	machine ៸	the drawing is a Latin sign that looks like ៸: the tables, which name it, are followed (rule of look-alikes)
+rasmei	00CC	\	khmeros	machine ៶	the drawing is a Latin sign that looks like ៶: the tables, which name it, are followed (rule of look-alikes)
+rasmei	00EE	ៀ	khmeros (SVN revision 119)	the released 1.5.1, which writes À	by eye (this ruling): the right part of ៀ (hunt/rulings/rasmei-ee.png); in Rasmei À draws the digit 5
+rasmei	00F4	ុំ	khmeros	machine ៈ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: ំ above and ុ below
+rasmei	2014	-	khmeros	machine ៑	the drawing is a Latin sign that looks like ៑: the tables, which name it, are followed (rule of look-alikes)
+rasmei	2021	^	khmeros	machine ៱	the drawing is a Latin sign that looks like ៱: the tables, which name it, are followed (rule of look-alikes)
+sekmeas08	0030	០	eye	machine (its labels, not counted for this face)	by the readers of sheet 17, sure: the labels read this face's digits one place off
+sekmeas08	0031	១	eye	machine (its labels, not counted for this face)	by the readers of sheet 17, sure: the labels read this face's digits one place off
+sekmeas08	0032	២	eye	machine (its labels, not counted for this face)	by the readers of sheet 17, sure: the labels read this face's digits one place off
+sekmeas08	0033	៣	eye	machine (its labels, not counted for this face)	by the readers of sheet 17, sure: the labels read this face's digits one place off
+sekmeas08	0034	៤	eye	machine (its labels, not counted for this face)	by the readers of sheet 17, sure: the labels read this face's digits one place off
+sekmeas08	0035	៥	eye	machine (its labels, not counted for this face)	by the readers of sheet 17, sure: the labels read this face's digits one place off
+sekmeas08	0036	៦	eye	machine (its labels, not counted for this face)	by the readers of sheet 17, sure: the labels read this face's digits one place off
+sekmeas08	0037	៧	eye	machine (its labels, not counted for this face)	by the readers of sheet 17, sure: the labels read this face's digits one place off
+sekmeas08	0038	៨	eye	machine (its labels, not counted for this face)	by the readers of sheet 17, sure: the labels read this face's digits one place off
+sekmeas08	00B2	ៀ	eye	machine (its labels, not counted for this face)	by the readers of sheet 17; the labels' ៗ is a misreading of this face
+sekmeas08	00C5	ឺ	eye	machine (its labels, not counted for this face)	by the readers of sheet 17
+sekmeas08	00DA	ូ	eye	machine (its labels, not counted for this face)	by the readers of sheet 17
+thom-toch	003F	្ប	catalog, machine	eye ្យ	majority: 2 families against one (eye)
+thom-toch	00C7	”	catalog, eye	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+thom-toch	00CD	ឬ	catalog, eye	machine ឫ	majority: the catalog and the readers of sheet 09 against the drawings (ឫ and ឬ are one stroke apart)
+thom-toch	00D2	្ប	catalog, machine	eye ្យ	majority: 2 families against one (eye)
+thom-toch	02DC	្ម	-		by the readers of sheet 09; the catalog has nothing there
+thom-toch	2014	៎	-		by the readers of sheet 09
+thom-toch	2122	ៗ	-		by the readers of sheet 09
+truth	0023	ៈ	catalog, machine	khmeros 3	majority: 2 families against one (khmeros)
+truth	0024	៛	catalog, machine	khmeros 4	majority: 2 families against one (khmeros)
+truth	0026	៖	catalog, machine	khmeros 7	majority: 2 families against one (khmeros)
+truth	0028	៕	catalog, machine	khmeros 9	majority: 2 families against one (khmeros)
+truth	002A	៚	catalog, machine	khmeros 8	majority: 2 families against one (khmeros)
+truth	002D	-		machine ៑	by real text: - stands between words as a hyphen 72 times in the Truth texts (ពិត-វេទិកា); the labels' ៑ is the look-alike
+truth	0040	ៗ	catalog, machine	khmeros 2	majority: 2 families against one (khmeros)
+truth	0042 00A3	ឭ	khmeros	catalog ឮ	by real text: Truth texts write ឬ as b¤ 370 times (ឬ ទេ, ឬ ក៏), so ¤ is the long tail and £ the short: the KhmerOS table, not the catalog
+truth	0042 00A4	ឮ	khmeros	catalog ឭ	as for B£
+truth	0062 00A3	ឫ	khmeros	catalog ឬ	as for B£
+truth	0062 00A4	ឬ	khmeros	catalog ឫ	as for B£
+truth	007E	្ម		catalog ្ហ	by real text: ~ stands where ្ម belongs 46 times in the Truth texts (កម្ម, ខ្មែរ, ថ្មី, ប៉ុន្មាន); no Truth font is held to look at
+truth	00AB	ឪ	catalog, khmeros	machine ឳ	majority: 2 families against one (machine)
+truth	00BC	/	catalog	khmeros ៕; machine ៸	the Truth face draws a slash (the labels read ៸, its look-alike), as the catalog says; the KhmerOS ៕ is not drawn
+truth	00C1	្គ	catalog, machine	khmeros ៛	majority: 2 families against one (khmeros)
+truth	00FA	ុ	catalog, khmeros	machine ៉	majority: 2 families against one (machine)
+vri	0053	្ស	catalog, eye	machine ស	letter or subscript: the glyph reaches -187 units of 1000 below the baseline in the median member font, so it is the subscript
+vri	005C	\	catalog, eye	machine ៶	the drawing is a Latin sign that looks like ៶: the tables, which name it, are followed (rule of look-alikes)
+vri	00A9	្ច	eye, machine	catalog ្ទ	majority: 2 families against one (catalog)
+vri	00BC	/	catalog, eye	machine ៸	the drawing is a Latin sign that looks like ៸: the tables, which name it, are followed (rule of look-alikes)
+vri	00C6	្ឍ	catalog, eye	machine ឍ	letter or subscript: the glyph reaches -209 units of 1000 below the baseline in the median member font, so it is the subscript
+vri	00D2	េ	catalog, eye	machine ៴	majority: 2 families against one (machine)
+vri	201D	”	catalog, eye	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)

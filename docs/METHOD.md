@@ -13,8 +13,10 @@ So each legacy glyph is matched to a near-identical drawing in a Unicode font, a
 1. *tools/outlines.py* lists the fonts, sets aside duplicates by hash, and records which have Unicode Khmer. For those it reads the label of each glyph from the character map and from the ligature and single substitutions of GSUB.
 2. *tools/raster.py* draws every glyph from its outline as a picture of 24 by 24, scaled to fit, and keeps its proportions and its height above the baseline. Drawing from the outline makes the comparison independent of scale and of how the points are placed.
 3. *tools/build.py* labels the glyphs and sorts the fonts. A **tight** label is a legacy glyph that is nearly the same picture as a glyph of a Unicode font, or as a legacy glyph labeled that way. A **loose** label is a vote among the most similar labeled glyphs of any typeface. Fonts with enough tight labels found the layouts. A font without a twin is placed in the layout its loose labels fit, and fonts that fit none are gathered into new layouts when they agree with each other.
-4. *tools/finalize.py* writes the tables, weighing each code against the older table of the same layout where there is one. *tools/proof.py* draws the unsettled codes for the eye.
-5. *tools/model.py* counts how often each sign follows each other sign in Khmer words, which is what tells the layouts apart when a text is converted with each of them.
+4. *tools/witnesses.py* turns the hand-made tables and the readings by eye into small tables in *data/witnesses/*, once.
+5. *tools/finalize.py* places the fonts as *data/grouping.tsv* says, tests each font against its layout's table, weighs every code with every witness, applies *data/rulings.tsv*, and writes the tables, *data/fonts.tsv*, and *data/fonts-unplaced.tsv*. *tools/proof.py* draws the unsettled codes for the eye.
+6. *tools/model.py* counts how often each sign follows each other sign in Khmer words, which is what tells the layouts apart when a text is converted with each of them.
+7. *tools/realtext.js* converts real texts and counts the letters that fall in words the dictionaries of Khmeroman know.
 
 ## Which character is which
 
@@ -26,13 +28,19 @@ Legacy fonts keep Latin digits and punctuation, moved to other keys: in Limon, *
 
 ## Settling a code
 
-For each code of a layout, in this order: the fonts and the older table agree; a reading that drawings cannot tell from a Latin sign (៉ and ”, ៈ and :) goes by the older table; a Khmer sign that most fonts of the layout draw wins over the older table and is marked; a weak reading yields to the older table; without an older table, only a reading most fonts share is kept. *data/layouts.json* records the count of each case, and the codes marked.
+Each code is weighed by families of witnesses: the drawings, the readings by eye of the sheets, the KhmerOS converter, the PAN Localization tables, the Teuk Trey tables, the per-font tables of khmerfonts.info, and makers' tables. Tables copied from one another count once: the PAN tables of ABC, Limon, and FK give what the KhmerOS ones give, slips included, and count with them. The khmerfonts.info tables are read from where they are and only their agreement is recorded here.
+
+Readings are compared once normalized: ឣ is អ and ឤ អា, ោ and ើ are their right parts where a font draws only those, the subscripts ដ and ត are one drawing, ឲ្យ and ឱ្យ one word, the inherent ឵ and the deprecated ៓ are ា and ំ, and invisible spaces and the converter's mark U+17EA are left out. The drawings count where most of a layout's fonts agree (80 % of the weight); a Latin reading of them, and an unsure reading by eye, can agree with a table but never stand against it.
+
+A code is *agreed* when two families or more give one sign and none another, *single* when one family alone gives it, *ruled* when they disagree and a decision is recorded in *data/rulings.tsv*, and *open* when it cannot be settled: it is then left out of the table. Decisions are taken by the drawing, looked at large beside the candidate signs; by real text, converting it with each candidate and counting the words the dictionaries know; by a clear majority of families against one; by the depth of the glyph below the baseline, between a letter and its subscript; and, where the drawing is a Latin sign that looks like a Khmer one, by the tables that name it.
+
+A font belongs to a layout when its labels agree with the table on 85 % of the codes both give, and no letter differs but for the pairs one stroke apart the labels confuse. Fonts converted from the Macintosh show their glyphs at the characters their Mac bytes are in Mac Roman, and are read by those bytes.
 
 ## From the order of writing to the order of Unicode
 
 A legacy text keeps signs as they are written on the line. A vowel written left of its consonant (េ, ែ, ៃ) and the subscript រ come before it, and a vowel in two parts is typed as its parts: ោ is េ before the consonant and ា after. The converter puts each of these after its consonant, joins the parts, and orders the signs of a cluster as Unicode does: subscripts, with រ last, then the shifter, the vowel, and the other signs.
 
-Three spellings are settled by rule, because one drawing stands for two things: ញ above a subscript is typed as ព and ា; the subscript under ណ is ដ, and ត elsewhere; and ុ under a vowel written above the line is the shifter the consonant takes.
+Three spellings are settled by rule, because one drawing stands for two things: ញ above a subscript is typed as ព and ា, a vowel of the syllable sometimes between them and the subscript; the subscript under ណ is ដ, and ត elsewhere; and ុ under a vowel written above the line is the shifter the consonant takes.
 
 ## What did not work
 

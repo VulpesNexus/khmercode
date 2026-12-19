@@ -1,67 +1,150 @@
 # Findings
 
-State of 2026-12-19.
+State of 2026-12-20.
 
 ## The fonts
 
-2,258 distinct TrueType fonts were read, from the packs listed in *data/sources.tsv*. 179 are Unicode Khmer fonts, used as the labeled reference. Of the 1,905 others, 831 are not plainly Latin, and 293 of those look Khmer. 276 were placed in a layout; *data/fonts.tsv* lists them. The installers found in the packs held no Khmer font that opening them as archives could reach.
+The build of 2026-12-19 read 2,369 fonts without Unicode Khmer; 787 of them look Khmer, and it gathered 780 into 40 automatic groups. A rerun of *tools/build.py*, which now also writes the labels of each font one by one, gave the same 40 groups byte for byte.
+
+Regrouped by hand (*data/grouping.tsv*, with the reason for every row) and then tested font by font, 646 fonts are placed in 38 layouts (*data/fonts.tsv*). A font stays in its layout when its labels agree with the layout's table on 85 % of the codes both give, with no letter that differs but for the pairs one stroke apart that the labels are known to confuse (ឪ ឳ ឱ, ឧ ឩ, ឫ ឬ, ឭ ឮ, ម ឞ). Three fonts whose drawings the labels misread are placed by eye and do not vote: Khek Battambang and @Battambang Khek, and Sekmeas08. 141 Khmer-looking fonts are not placed; *data/fonts-unplaced.tsv* says why for each: 106 agree with the nearest table on less than 85 % of the codes (display, italic, and Macintosh faces mostly, whose labels are noisy), 17 differ from it on a letter, 7 are the display faces Limon F4, ABC-FANCY-4, CHHAY STYLE 4 and their copies, which no layout fits, 7 are barcode and ornament fonts in no group, Compacta Light BT is a Latin face, Khmer1 draws only the lower half, and PHAN RAVI R1 fits each Limon form on 74 to 76 % only.
+
+A document names its font only by its name, and 33 names stand for files in two layouts or more, all of ABC: ABC-TEXT-01, 04, 05, 07, 08, 15, and 19 are both Windows ABC and Macintosh conversions; ABC-TEXT-06, 10, 12, 13, 16, and 17 also have a 1994 build; and 19 zero-space names (ABC-FANCY-01A, ABC-TEXT-05A, and the rest) have both a 2000 build and an earlier one. *data/fonts.tsv* names the other layouts in its last column.
+
+## The witnesses
+
+Each code of a layout is weighed by families of witnesses: the drawings (the labels of *tools/build.py*), the readings by eye of eleven sheets, the KhmerOS converter (*fontdata.xml* of SVN revision 119), the PAN Localization tables, the Teuk Trey tables, the per-font tables of khmerfonts.info (counted as a family, kept outside the repository, and recorded here only as whether they confirm each code), and two makers' tables. *data/witnesses/* holds the converted tables; *data/witnesses/sources.tsv* says which table speaks for which layout.
+
+- **Copies.** The PAN tables of ABC, the zero-space ABC, Limon, and FK give the same sign as the KhmerOS ones on every Khmer code both have (126, 125, 123, and 132 codes), and the FK pair shares the KhmerOS slip on ë and ü, which the drawings and the catalog have the other way round. PAN and KhmerOS count as one family for these four; for Khek, where they differ on ten codes (the subscripts ជ and ផ among them), they count apart.
+- **The catalog of khmerfonts.info is not a copy.** Its converter's code was ported from KhmerOS, but its tables were made font by font from the glyph names: it fills about 43 codes per layout that KhmerOS leaves out, does not share the KhmerOS errors on Truth Á, on FK ë and ü, or on the Khek subscripts, and writes the glyphs Unicode lacks by their names. It counts as a family of its own. A reading of it counts when most of the member fonts it holds give it, and two at least where it holds more than three: one font's extra glyph is no reading of the layout.
+- **Teuk Trey** names each glyph (c_ka, s_nio_de_nio, grv_aa…): each name stands for one sign throughout, read against the tables of the same fonts. Its tables differ from both KhmerOS and the catalog in their own places and count as a family.
+- **The two KhmerOS releases.** The released 1.5.1 differs from SVN revision 119 (2008-09-08) only on Rasmei î, which it gives as À; revision 119 gives ៀ. The font draws the right part of ៀ there (À draws the digit 5), so revision 119 is the one used; the json the earlier tables came from had followed 1.5.1 there, and had also mended Truth Á and Baidok G.
+- **Lin Chear's ABC table** of 2004 was set aside: it writes several subscripts as letters (H, §, ©) and holds stray values, and it disagrees with the other tables on 9 of the 118 codes they share.
+- **The Paeak Khmer table** from Ekreach New to Aksor Khmer was used as a witness for Aksor, through the New table: on the 146 pairs both tables hold, 137 agree.
+- UniType's *Khmer.map* and the KSCII and Arun TECkit maps of Bauhahn were converted or read but speak for no held font (the UT and Arun fonts are not held) or were not parsed (KSCII's map is built of several passes of rules). The keyboard drivers give keys and bytes, not signs, and were not used as witnesses.
 
 ## The layouts
 
-| Id | Layout | Fonts | With a Unicode twin | Codes |
-|---|---|---|---|---|
-| `abc` | ABC | 89 | 30 | 152 codes: 137 agreed with the older table, 3 from the fonts alone, 0 against the older table, 14 from the older table, 39 left out as weak |
-| `limon` | Limon | 53 | 38 | 169 codes: 134 agreed with the older table, 10 from the fonts alone, 0 against the older table, 27 from the older table, 23 left out as weak |
-| `ftc` | FTC | 46 | 15 | 145 codes: 0 agreed with the older table, 145 from the fonts alone, 0 against the older table, 0 from the older table, 13 left out as weak |
-| `new` | Baidok and the New fonts | 25 | 5 | 158 codes: 125 agreed with the older table, 7 from the fonts alone, 4 against the older table, 24 from the older table, 11 left out as weak |
-| `khek` | Khek | 13 | 8 | 171 codes: 156 agreed with the older table, 2 from the fonts alone, 3 against the older table, 21 from the older table, 7 left out as weak |
-| `limon-b` | Limon, second form | 12 | 2 | 171 codes: 135 agreed with the older table, 12 from the fonts alone, 0 against the older table, 26 from the older table, 7 left out as weak |
-| `thom-toch` | Thom and Toch | 11 | 1 | 111 codes: 0 agreed with the older table, 111 from the fonts alone, 0 against the older table, 0 from the older table, 55 left out as weak |
-| `upp` | UPP | 6 | 2 | 121 codes: 0 agreed with the older table, 121 from the fonts alone, 0 against the older table, 0 from the older table, 22 left out as weak |
-| `prum` | Prum (draft) | 6 | 0 | 59 codes: 0 agreed with the older table, 59 from the fonts alone, 0 against the older table, 0 from the older table, 37 left out as weak |
-| `fk` | FK | 4 | 4 | 188 codes: 108 agreed with the older table, 2 from the fonts alone, 1 against the older table, 79 from the older table, 0 left out as weak |
-| `cic` | CiC Khmer | 4 | 1 | 93 codes: 0 agreed with the older table, 93 from the fonts alone, 0 against the older table, 0 from the older table, 42 left out as weak |
-| `angkor` | Angkor, Jay Varaman, Preah Vihear (draft) | 3 | 0 | 70 codes: 0 agreed with the older table, 70 from the fonts alone, 0 against the older table, 0 from the older table, 19 left out as weak |
-| `aksor` | Aksor Khmer (draft) | 2 | 1 | 50 codes: 0 agreed with the older table, 50 from the fonts alone, 0 against the older table, 0 from the older table, 120 left out as weak |
-| `vri` | VriKHmer (draft) | 2 | 0 | 62 codes: 0 agreed with the older table, 62 from the fonts alone, 0 against the older table, 0 from the older table, 88 left out as weak |
-| `truth` | Truth | | | older table, as it is |
-| `abc-zwsp` | ABC with invisible spaces | | | older table, as it is |
-| `abc2` | ABC-TEXT-06 and 11 | | | older table, as it is |
-| `abc3` | ABC-TEXT-24 | | | older table, as it is |
-| `baidok` | Baidok | | | older table, as it is |
-| `kaohkong` | Kaoh Kong | | | older table, as it is |
-| `rasmei` | Rasmei | | | older table, as it is |
+Every code of a table is graded (*data/layouts.json*, `grades`): *agreed* when two families or more give the sign and none another, *single* when one family alone gives it (`singles` says which), *ruled* when the families disagreed or a decision was needed (each in *data/rulings.tsv*), *open* when it could not be settled (left out of the table, listed in `open` with the reason). `catalog` lists the codes the catalog's tables confirm and those they contradict.
 
-- **ABC, Limon, Khek, and FK** came out of the fonts as the older tables have them: on the codes both give, agreement is 95 %, 93 %, 93 %, and 94 %, and what differs is nearly all Latin punctuation that drawings cannot settle.
-- **FTC** is followed by 46 fonts (Batambang, Bakheing, Chrung, Mools, Siemreap, and the FTC fonts) and has no older table: the nearest one agrees on 42 % of its codes.
-- **UPP** and **CiC Khmer** are two more layouts without an older table.
-- **The New fonts** of Om Mony (Ekreach New, Kbach New, Taprom New, and others) follow Baidok on 91 % of the codes and differ on a few, among them ៛ on *$*.
-- **Limon** has a second form, followed by Limon R5 and the Mrt fonts, that differs on a dozen codes.
-- KhmerSmart, Sekmeas, and Apsara follow Limon.
+| Id | Layout | Fonts | Codes | Agreed | Single | Ruled | Open | Draft | Single codes rest on |
+|---|---|---|---|---|---|---|---|---|---|
+| `abc` | ABC | 44 | 176 | 153 | 19 | 4 | 17 | | catalog 12, KhmerOS 4, Teuk Trey 3 |
+| `abc2` | ABC, 1994 form | 63 | 203 | 173 | 20 | 10 | 1 | | catalog 13, KhmerOS 6, drawings 1 |
+| `abc3` | ABC-TEXT-24 | 1 | 165 | 149 | 12 | 4 | 0 | | catalog 7, KhmerOS 5 |
+| `abc-zwsp` | ABC Zero Space (2000) | 26 | 164 | 145 | 15 | 4 | 33 | | catalog 6, KhmerOS 6, Teuk Trey 3 |
+| `abc-zwsp-1996` | ABC Zero Space (1996 to January 2000) | 44 | 163 | 140 | 22 | 1 | 28 | | catalog 11, drawings 11 |
+| `abc-mac` | ABC for the Macintosh | 19 | 171 | 119 | 51 | 1 | 19 | | catalog 50, drawings 1 |
+| `limon` | Limon | 106 | 184 | 158 | 23 | 3 | 15 | | catalog 11, KhmerOS 6, Teuk Trey 5, drawings 1 |
+| `apsara` | Apsara and Vorleak | 9 | 156 | 137 | 15 | 4 | 1 | | catalog 15 |
+| `sekmeas08` | Sekmeas08 | 1 | 96 | 0 | 84 | 12 | 0 | draft | readings by eye 84 |
+| `limon-b` | Limon, UT and Mrt fonts | 26 | 172 | 137 | 26 | 9 | 29 | | catalog 16, drawings 10 |
+| `truth` | Truth | 2 | 164 | 131 | 18 | 15 | 0 | | KhmerOS 13, catalog 4, drawings 1 |
+| `khek` | Khek | 63 | 184 | 155 | 14 | 15 | 5 | | catalog 9, PAN 2, KhmerOS 2, Teuk Trey 1 |
+| `new` | Ekreach and the New fonts | 52 | 192 | 149 | 29 | 14 | 9 | | catalog 22, Teuk Trey 7 |
+| `baidok` | Baidok | 2 | 169 | 146 | 15 | 8 | 4 | | catalog 10, KhmerOS 4, drawings 1 |
+| `kuhear` | Kuhear, Pnomthom, Sampeuv | 1 | 225 | 137 | 82 | 6 | 0 | | catalog 82 |
+| `ftc` | FTC | 51 | 162 | 143 | 12 | 7 | 6 | | catalog 10, drawings 1, readings by eye 1 |
+| `ftc333` | FTC333 | 2 | 170 | 145 | 22 | 3 | 7 | | catalog 20, drawings 2 |
+| `kaohkong` | Kaoh Kong (Khmer Smart Writer) | 27 | 184 | 152 | 27 | 5 | 4 | | catalog 23, drawings 2, KhmerOS 2 |
+| `fk` | FK | 4 | 193 | 176 | 6 | 11 | 0 | | catalog 3, KhmerOS 3 |
+| `rasmei` | A Rasmei Kampuchea Text | 1 | 202 | 145 | 50 | 7 | 3 | | KhmerOS 46, drawings 4 |
+| `cfc` | CFC Kh- fonts | 31 | 167 | 136 | 30 | 1 | 4 | | catalog 23, drawings 7 |
+| `thom-toch` | Prum, Thom, and Toch | 16 | 181 | 155 | 19 | 7 | 11 | | readings by eye 10, catalog 9 |
+| `jayavarman` | JAYAVARMANHead | 1 | 126 | 0 | 126 | 0 | 10 | draft | drawings 126 |
+| `upp` | UPP | 8 | 153 | 140 | 13 | 0 | 5 | | catalog 12, readings by eye 1 |
+| `ts` | Datagraphic TS fonts | 10 | 140 | 125 | 15 | 0 | 2 | | catalog 14, drawings 1 |
+| `cjt` | KhmerM and KhmerR CJT | 7 | 242 | 174 | 67 | 1 | 2 | | catalog 66, drawings 1 |
+| `cic` | CiC Khmer | 6 | 174 | 156 | 14 | 4 | 5 | | catalog 14 |
+| `kampot` | Kampot and Moolkhom | 4 | 107 | 0 | 107 | 0 | 46 | draft | drawings 107 |
+| `aphnom` | ABaphnom and other A fonts | 5 | 158 | 121 | 37 | 0 | 3 | | catalog 36, drawings 1 |
+| `letter` | Khmer Letter | 2 | 154 | 132 | 21 | 1 | 7 | | catalog 18, drawings 3 |
+| `angkor` | Angkor and Jay Varaman | 2 | 239 | 193 | 44 | 2 | 1 | | catalog 42, readings by eye 1, drawings 1 |
+| `preah-vihear` | Preah Vihear | 1 | 201 | 113 | 82 | 6 | 0 | | catalog 82 |
+| `kscii` | Mondulkiri K (KSCII) | 2 | 194 | 168 | 21 | 5 | 1 | | catalog 16, drawings 5 |
+| `aksor` | Aksor Khmer | 2 | 213 | 163 | 39 | 11 | 3 | | catalog 37, drawings 1, Paeak Khmer 1 |
+| `vri` | VriKHmer | 2 | 164 | 136 | 23 | 5 | 3 | | catalog 22, drawings 1 |
+| `cks` | CKS Moul | 1 | 175 | 89 | 85 | 1 | 0 | | catalog 84, drawings 1 |
+| `gocambodia` | GoCambodia.com | 1 | 160 | 138 | 20 | 2 | 1 | | catalog 19, drawings 1 |
+| `anlongvill` | Anlongvill | 1 | 152 | 135 | 16 | 1 | 3 | | catalog 15, drawings 1 |
+
+In all, 6,595 codes: 5,064 agreed, 1,341 on a single family, 190 ruled; 288 codes are left open. A layout is a draft when most of its codes rest on a single family: Sekmeas08 (readings by eye), JAYAVARMANHead (drawings), and Kampot and Moolkhom (drawings). The single-font layouts other than these rest on two families, the drawings and the catalog, for most codes; their single codes are mostly the catalog's alone, in the upper half that one font fills.
+
+Families of layouts that a text cannot tell apart are recorded (`family`) and detection is judged by them: the six forms of ABC; Limon with its UT and Mrt form, Truth, Apsara, and Sekmeas08; the New fonts with Baidok; FTC with FTC333 and Kuhear; FK with Rasmei; Angkor with Preah Vihear.
+
+## The regrouping
+
+- **ABC** splits five ways, besides the Macintosh form. The 1994 fonts (ABC-TEXT-1 to 13, the spelled-out names, ABC-TEXT-06 and 11) draw only the right part of ឡ on L, typed after T: the KhmerOS abc2 table, followed by 63 fonts, not 2. ABC-TEXT-24 has ៌ on ·. The zero-space fonts have an invisible space on the space bar and a space on the full stop; the builds of December 2000 put ្ត on ¹, the builds of 1996, 1997, and January 2000 keep ខ្ញុំ there, as plain ABC (the change is the one Teuk Trey 2.00's notes describe for Ctrl+Alt+Shift+1).
+- **The Macintosh editions.** Fonts converted from the Macintosh show their glyphs at the characters their Mac bytes are in Mac Roman. The Khek faces of the second Khek group, read so, agree with the Windows Khek table on 98 to 99 % of their codes: the Mac editions of Khek keep the bytes, and their text is converted with the Khek table once read by its bytes (a newspaper typeset on the Mac reads 95.9 % right by its bytes and 74.6 % read as Mac Roman characters). The ABC fonts converted from the Macintosh agree with no Windows table in their upper half, read either way: ABC for the Macintosh is a layout of its own, keyed by its Mac bytes.
+- **Limon** has three forms beside Truth. The UT Computer Center faces (UT, Mrt, LimonFant, LimonRound, LimonSample) swap ឪ and ឧ between ] and «. The APSARA, VORLEAK, and NORLEAK fonts put ឫ ឬ ឭ ឮ ៖ on the shifted digit keys, as PAN's Apsara and Vorleak tables do. Sekmeas08 has signs of its own there. Chhay, KhmerSmart, and the other Sekmeas fonts follow Limon. The two automatic Limon groups differ only on codes some fonts fill, and were merged.
+- **Truth**: no Truth font is held. Wat Phnom T3 draws signs, not digits, on $ & ( * @ #, as the catalog's Truth-like fonts do, and was placed in Truth; real Truth text decides ~ (្ម, where Wat Phnom T3 draws ្ហ) and Á.
+- **Baidok** is not the New layout: Baidok3D, the font of the KhmerOS table, differs from the New fonts on a few codes of the upper half. The New fonts, Ekreach among them, are the New layout.
+- **FTC** has two forms on E8 to FF: FTC111 and ICS01 draw ornaments there, FTC333 copies of other signs, and ្ញ on í where the others draw ៉. FTC333 is a layout of its own. Kuhear, Pnomthom, and Sampeuv have FTC's lower half and an upper half of their own.
+- **FK** and FK2 differ only on ü and Ó by their drawings (the KhmerOS team noted "FK2 (font differ from FK1)"); FK2 draws a different glyph on ü, but no other code differs, so they stay one layout, with ü read by FK1's drawing. A Rasmei Kampuchea Text follows FK's lower half with its own upper half, as stated.
+- **Prum, Thom, and Toch** are one layout, with the two italic Thom faces of their own group. JAYAVARMANHead 1 differs from them on some 20 codes and is a draft of its own. Angkor and Jay Varaman are one layout; Preah Vihear differs from them on 25 codes, letters among them, and is a layout of its own.
+- The CFC Kh- fonts, the Datagraphic TS fonts, the KhmerM and KhmerR CJT fonts, Kampot and Moolkhom, Mondulkiri K, the Khmer Letter set, UPP, CiC (its two automatic groups differ on ç alone), Kaoh Kong, Aksor Khmer, VriKHmer, and the ABaphnom and other A fonts (with AReaseyRoman and ASophorn from a mixed group) are layouts of their own. The mixed automatic group of VriKHmer, Limon F1, the Chhay styles, the Mrt and UT Big faces, and three ABC fancy faces was sorted font by font.
+- **Battambang Khek** formed a group because the labels misread its angular drawings, its digits one place off among them; read by eye, the digits are Khek's. It is placed in Khek without voting. Sekmeas08 the same.
+
+## The rulings
+
+*data/rulings.tsv* holds 226 rulings, each with the sign chosen, the witnesses for and against, and how it was decided: 60 by a clear majority of families against one, 51 by eye in this work (the drawings large beside the candidate signs, in the work folder's *hunt/rulings/*), 16 by the readers of the sheets, 7 by real text, 35 where the drawing is a Latin sign that looks like a Khmer one (”, ’, ÷, /, -, 0 against ៉ ់ ៖ ៸ ៑ ០), 28 among Latin signs only, 6 between a letter and its subscript by the depth of the glyph below the baseline, and 23 others (sequences, codes no held font draws); 26 rulings leave a code open. The notable ones:
+
+- **FK**: the KhmerOS sequence u p → ញ is removed: FK writes ពា as u p (ពាក់, ពេល, ពាណិជ្ជ), about 1,600 times in the FK texts, and ញ over a subscript is the converter's rule. ë is ឪ and ü is ឳ: the curl of the top comes back down on ë and rises to a flag on ü (the drawings and the catalog, against KhmerOS and PAN). ˜ is ប៉ and ™ is ុំ, by eye.
+- **Truth**: ~ is the subscript ម (46 times in the Truth texts) and Á the subscript គ (348 times); b¤ is ឬ (370 times), so the KhmerOS sequences with ¤ and £ stand against the catalog's; - is the hyphen (72 times), not the ៑ the labels read.
+- **Khek**: ¹ is ្ផ and Ø and ‚ are ្ជ (KhmerOS has them the other way); J is ពា, not the ញ the drawings and the catalog name: the glyph is ញ without its tail, and Khek texts write ពាក់ and ព្រោះ with it. The same holds for J in the New fonts and in Baidok.
+- **Kaoh Kong**: Í is ឳ by eye (the labels read ឪ), ½ is ុះ, ­ is ូ by the real texts (93.3 % against 92.2 % with ួ).
+- **Rasmei**: î is ៀ, as revision 119 says; I is the right part of ៀ, not ្យ.
+- **New**: ` is ខ្ញុំ, " and ¨ the shifter ៉, ¾ ៍ and * ៏, all confirmed by the New texts; ¼ is the ligature រ្តិ៍.
+- **CiC**: j is ឰ by its drawing, as the labels and the catalog say, against the readers of sheet 11, who read ញ.
+- **Limon**: ~ is an ornament (the word limon in an oval), not the ៹ the labels read nor the ិ៍ of the earlier table.
 
 ## On real text
 
-Eight texts typed with legacy fonts were found in archived pages and public documents of 2003 to 2008, with the font named by the page or embedded in the file: a newspaper front page, lines of the National Assembly, a ministry order, two laws, a license, and a speech, in Limon S1, R1, and S7, ABC-TEXT-SIX, and ABC-TEXT-05A. Converted, all eight read as correct, fluent Khmer, and the dictionaries of Khmeroman know 95 % to 100 % of the letters of each. The layout found was the right family every time; within ABC, the form with invisible spaces is told from the others by its full stops, and the other forms are not told apart.
+Real text was converted with the tables before this work (the earlier *data/layouts.json* and converter) and after, and the share of letters in words the dictionaries of Khmeroman know was counted (*tools/realtext.js*). The texts stay in the work folder; only counts are kept here.
 
-They brought out three habits of typing, now rules: ឡ typed as ទ with a subscript ប, ុ typed after the vowel as well as before it, and the micro sign arriving from a PDF as a Greek letter. A check against the test cases of other converters and 27 texts in the Truth font, on 2026-12-19, added more: a shifter typed as ុ with the vowel written left of the letter (ស៊ើប), before ាំ and ័ (ញ៉ាំ, នំប៉័ង), and chosen by the subscript where the subscript takes one; ញ typed as ព with the ា after the subscript; and an invisible space inside a cluster. The subscripts ដ and ត, which the fonts draw alike, are now told apart by *data/spelling.js*: the usual one under each consonant, and 355 words that differ, from the Chuon Nath dictionary and Google's lexicon; it gives 3,326 of their 3,328 words as they spell them.
+| Texts | Layout | Texts | Letters | Before | After | Detection after |
+|---|---|---|---|---|---|---|
+| FK | `fk` | 39 | 989,071 | 98.3 % | 99.0 % | FK 39 |
+| Truth | `truth` | 41 | 309,904 | 98.1 % | 98.2 % | Limon family 40, ABC 1 |
+| Chhay | `limon` | 13 | 141,092 | 99.0 % | 99.0 % | Limon 12, ABC 1 |
+| New (Ekreach New) | `new` | 5 | 49,064 | 96.1 % | 99.0 % | New 4, CKS Moul 1 |
+| Pisnulok | `limon` | 31 | 45,681 | 95.8 % | 95.8 % | Limon family 31 |
+| Khek, a Mac newspaper read by its bytes | `khek` | 2 | 19,607 | 95.7 % | 95.9 % | Khek 2 |
+| Kaoh Kong (KSW) | `kaohkong` | 69 | 17,245 | 91.2 % | 93.4 % | Kaoh Kong 67, others 2 |
+| FTC | `ftc` | 4 | 10,055 | 69.3 % | 97.7 % | FTC 4 |
+| CAK | `limon` | 3 | 5,309 | 96.9 % | 96.9 % | Limon 2, Anlongvill 1 |
+| Khek, PDF readings | `khek` | 5 | 4,983 | 84.2 % | 85.1 % | Khek 3, others 2 |
+| Sekmeas, Apsara | `limon` | 2 | 465 | 99.6 % | 99.6 % | Limon 2 |
 
-No text was found for any other layout. Khmer Kep and Khmer Mool, of the Rasmei kind, turned up in PDFs whose text comes out as Cyrillic and extended Latin letters, not as the characters of code page 1252: such text is not what the tables here read.
+Over the 2.68 million letters, 97.7 % before and 98.3 % after. FTC rose from 69 % to 98 % because the earlier table rested on the drawings alone and the upper half is now settled by PAN's Battambang and Siemreap table, Teuk Trey's BhatA table, and the catalog. The eight Limon and ABC fragments of the tests read as before.
+
+The two Khek readings show the Macintosh question at work: the ABN newspaper, typeset on the Mac and extracted as Mac Roman characters, reads 74.6 %; the same bytes read as Windows-1252 read 95.9 %.
+
+Detection names the right family for 206 of the 214 texts above (before, among 21 layouts: 209). The misses are a Truth text and a Chhay text taken for ABC, single texts taken for CKS Moul, Anlongvill, Letter, or Kuhear, and two Khek texts whose PDF readings are not the bytes. A layout of many fonts is now preferred when two read a text nearly alike, since layouts of one font otherwise won on chance; within a family the forms cannot be told apart, as before.
+
+## Habits of typing
+
+Found in the real texts, and left as they are typed unless the rule is plainly safe:
+
+- **Now a rule**: ញ over a subscript typed as ព ា with a vowel of the syllable between them and the subscript (បញ្ហា typed ព ា ា ្ហ in FK, បញ្ជី typed ព ា ី ្ជ in Chhay), or with a vowel above between the subscript and the ា (ចិញ្ចើម typed េ ព ្ច ី ា). ព with ា and another vowel is no Khmer, so the rule cannot misread a real word.
+- The colon ៖ typed with the key of ៈ (³ in Limon, Truth, Chhay; F in FK; ; in the New transcripts after the speaker's name): the fonts draw ៈ and the typists used it for both. Words end in ៈ too (លក្ខណៈ, គណៈ), so no rule.
+- ៍ and ៏ typed for each other: ក៏ typed with _ (៍) in the Pisnulok pages (76 times), ការណ៍ typed with µ (៏) in FK (89 times).
+- ័ typed after the consonant that follows the one it sits on (ស្ថាបន័ for ស្ថាប័ន in FK, ស្វយ័ in KSW): the drawing sits between the two letters.
+- ្ខ typed for ្ច in Pisnulok (បច្ខុប្បន្ន), and ឹ typed with the key of ឺ (ព្រឺត្តិការណ៍).
+- Fake bold by overprinting doubles every character of bold runs in the FTC licenses.
+- The ABN newspaper writes ឧ with Œ, which the Khek fonts draw as ឩ (agreed by KhmerOS and the drawings), and មន្ត្រី as m å n I, with å read as ្រ: either the Mac Khek face of the newspaper differs there, or these are habits; they are left as the table reads them.
 
 ## How sure
 
-- A code marked *agreed* has two independent witnesses: the drawings, and a table written by hand twenty years ago.
-- A code *from the fonts alone* rests on most fonts of the layout drawing the same sign. For FTC, UPP, and CiC Khmer that is all there is.
-- Nineteen codes where the fonts and the older tables disagreed were read by eye on proof sheets. The older table was right on the Latin ones; the fonts were right on ៛, ំ, and ឹ in the New fonts. Subscript ជ and ផ in Khek, and ឪ and ឳ in FK, could not be told apart at that size and stand as the fonts' twins give them, marked.
-- Thirty codes of FTC, taken as every other one of half its table, were read by eye: 28 are right, one is wrong, and one is in doubt. The wrong one is the joined form of ប with a vowel, labeled បៅ where the drawing is បា; the doubtful one is ឫ against ឬ, which the two fonts shown draw alike. So a layout that rests on the fonts alone is right on most codes, and weakest where two signs differ by one stroke.
-- The drafts (Prum, Angkor, Aksor Khmer, VriKHmer) rest on two to six fonts, most without a twin.
+- A code *agreed* has two independent families of witnesses and none against.
+- A code *single* names its one family. For the layouts of one font, the catalog's table of that font alone is often the only reading of the upper half.
+- A code *ruled* has its reasons in *data/rulings.tsv*.
+- The drafts rest on one family: Sekmeas08 on its reading by eye, JAYAVARMANHead and Kampot on the drawings.
 
 ## Open
 
-- The joined forms of ប (with ា, with the right part of ៅ) are labeled from their look, and what a layout means by one is not settled: the whole ligature, or the form of ប that takes the vowel typed next.
-- Signs one stroke apart (ឫ and ឬ, ឪ and ឳ, subscript ជ and ផ) want a reading at a larger size, or text typed with the font.
-
-- Real text typed with Khek, FK, Baidok, FTC, and the rest, to test on: only Limon and ABC have had any.
-- Kaoh Kong and Rasmei rest on the older tables alone; one Kaoh Kong font was read, and agrees with its table on 82 % of 78 codes by loose labels.
-- The three fonts left out (Compacta, CKS Chrieng, one Sekmeas) and the four that fit nowhere.
-- 505 legacy fonts are cataloged at khmerfonts.info; most of the families not found here are known by name only.
-- One installer, *Font Khmer 2012 Setup.exe*, would not open as an archive and was not run.
+- 288 codes are open, listed per layout in *data/layouts.json* (`open`), most of them codes some fonts fill with signs the drawings read too weakly (`abc-zwsp` 33, `limon-b` 29, `abc-zwsp-1996` 28, `abc-mac` 19, `abc` 17, `limon` 15, `thom-toch` 11, Kampot 46), and 26 that a ruling left open: fonts of one layout that draw different signs on the code (limon-b ­ ê ì ï, Limon ', Apsara /), one-stroke pairs that could not be told apart even large (Baidok – and —, Mondulkiri K x, limon-b …), and codes no held font draws (Khek Ê ˆ ˜ à, FTC €, Limon ÿ).
+- The ABC Macintosh conversions were not drawn on the sheets of this work, so their disputed codes are open.
+- Truth rests on one font, Wat Phnom T3, whose ~ differs from the Truth texts; the Truth fonts of the texts are not held.
+- FK2's ü and Ó, which its drawings give otherwise than FK1's, were not read by eye.
+- Real text was found for none of the layouts of the CFC, Datagraphic, CJT, UPP, CiC, Aksor, VriKHmer, Angkor, Thom, KSCII, Kampot, Letter, Baidok, Rasmei, and ABC Macintosh fonts.
+- The KSCII TECkit map of Bauhahn would be a further witness for Mondulkiri K; its passes of rules were not parsed.

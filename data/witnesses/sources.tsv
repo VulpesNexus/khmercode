@@ -1,0 +1,47 @@
+source	table	layout	family	note
+khmeros	abc	abc	khmeros
+khmeros	abc-zwsp	abc-zwsp	khmeros
+khmeros	abc2	abc2	khmeros
+khmeros	abc3	abc3	khmeros
+khmeros	limon	limon	khmeros
+khmeros	truth	truth	khmeros
+khmeros	baidok	baidok	khmeros	the KhmerOS Baidok table, for Baidok3C
+khmeros	khek	khek	khmeros
+khmeros	fk	fk	khmeros
+khmeros	kaohkong	kaohkong	khmeros
+khmeros	rasmei	rasmei	khmeros
+pan	ABC	abc	khmeros	the PAN tables of ABC, Limon, and FK equal the KhmerOS ones on every Khmer code both give, and the FK pair shares the KhmerOS slip on ë and ü: counted with KhmerOS, once
+pan	ABCZS	abc-zwsp	khmeros	as for ABC
+pan	limon	limon	khmeros	as for ABC
+pan	Apsara	apsara	pan	PAN's Apsara table: Limon's letters, signs on the shifted digit keys
+pan	VORLEAK	apsara	pan	PAN's Vorleak table, the same layout as its Apsara one
+pan	fk	fk	khmeros	as for ABC
+pan	khek	khek	pan	PAN's Khek table differs from the KhmerOS one on ten codes, among them the subscripts ជ and ផ: independent
+pan	BattSiem	ftc	pan	PAN's table for the Battambang, Siemreap, Bakheing, and Chrung faces, which follow FTC
+teuktrey	ABC_TEXT1-10(23-24)	abc	teuktrey
+teuktrey	ABC_TEXT11-22	abc	teuktrey
+teuktrey	ABC_HEAD1-8	abc	teuktrey
+teuktrey	ABC_Fancy1-14	abc	teuktrey
+teuktrey	ABC_TEXT11(6)-11a_Heat7	abc2	teuktrey	ABC-TEXT-06, ABC-TEXT-11, ABC-HEAD-07
+teuktrey	ABC_0SpaceText1&5a2H_1	abc-zwsp	teuktrey
+teuktrey	ABC_0SpaceTXT6a_2	abc-zwsp	teuktrey
+teuktrey	ABC_Fancy_123a	abc-zwsp	teuktrey
+teuktrey	ABC_Fancy_4a	abc-zwsp	teuktrey
+teuktrey	ABC_Head_134a	abc-zwsp	teuktrey
+teuktrey	ABC_TEXT2347a	abc-zwsp	teuktrey
+teuktrey	ABC_TEXT8a-12a	abc-zwsp	teuktrey
+teuktrey	Limon	limon	teuktrey
+teuktrey	KHEK	khek	teuktrey
+teuktrey	KhekN@	khek	teuktrey
+teuktrey	Ekreach	new	teuktrey
+teuktrey	BhatA	ftc	teuktrey
+eye	03	ftc	eye	FTC111, ICS01, FTC333; on E8 to FF the reading is of FTC111 and ICS01
+eye	08	upp	eye
+eye	09	thom-toch	eye
+eye	07	thom-toch	eye	JAYAVARMANHead 1 drawn beside two Thom fonts; where the readers saw it differ, the reading is of the two Thom fonts
+eye	11	cic	eye
+eye	12	angkor	eye	Angkor, Preah Vihear, Jay Varaman; where Preah Vihear differs, the reading is of the other two
+eye	13	aksor	eye
+eye	14	vri	eye
+eye	17	sekmeas08	eye	Sekmeas08
+eye	16	cks	eye	CKS Moul
