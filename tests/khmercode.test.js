@@ -44,6 +44,17 @@ test("what is not legacy text is not taken for it", () => {
   for (const t of ["Hello world, this is English.", "ភាសាខ្មែរ", "3.14 + 2 = 5.14", "", "Bonjour, ça va ?", "été à côté de l’île", "iPhone and JavaScript", "https://example.org/a?b=1&c=2"]) assert.equal(K.looksLegacy(t), false, t);
   for (const t of ["GkSrbBa©Úl ¬lIm:Un¦", "´cg;eTApSar RBHraCaNacRkkm<úCa"]) assert.equal(K.looksLegacy(t), true, t);
 });
+test("ordinary writing with signs in it raises no offer, and a long text costs nothing", () => {
+  // looksLegacy alone may say yes to code or to a formula; what a page shows is that and a spelling that holds.
+  const offered = t => K.looksLegacy(t) && K.detect(t.slice(0, 1500))[0].score >= 0.12;
+  for (const t of ["C’est l’été.", "« Qu’est-ce que c’est ? » demanda-t-il.", "Don’t, won’t, can’t.", "GitHub", "B2B sales", "hunter2", "user123", "win10",
+    "Total: ¥1,200 (¥100 × 12)", "Cost: £5, €6, ¥7", "Größe: 5 m²", "50% off!!", "@user hi", "#tag", "C# and F#", "~/bin", "a|b|c", "def f(x): return x**2 + 3*x",
+    "Price: $5.99 + 10% tax = $6.59", "¿Qué tal? ¡Hola!", "SELECT * FROM users WHERE id=5;", "aGVsbG8gd29ybGQgdGhpcyBpcyBiYXNlNjQ=", "function foo(a,b){return a+b;}"]) assert.equal(offered(t), false, t);
+  for (const t of ["eLIg T,ay km\u03BC", "RBHraCaNacRkkm<úCa", "semþcRkumRBH nerat‘þm rNb¤T§i"]) assert.equal(offered(t), true, t);
+  const start = Date.now();
+  for (const t of ["ខ្មែរ\u200B".repeat(40000), "a".repeat(200000), ";".repeat(200000), "x@".repeat(100000)]) K.looksLegacy(t);
+  assert.ok(Date.now() - start < 200);
+});
 test("odd input never throws", () => {
   for (const t of ["", " ", "\u17D2", "េ", "😀k", "\uD800", "a".repeat(5000)]) for (const L of K.layouts.values()) { assert.equal(typeof K.toUnicode(t, L), "string"); assert.equal(typeof K.toLegacy(t, L), "string"); }
   assert.ok(Array.isArray(K.detect("")));

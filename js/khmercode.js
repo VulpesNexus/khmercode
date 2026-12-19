@@ -190,16 +190,25 @@
     return count ? sum / count : -99;
   }
 
-  // Text typed with a legacy font is Latin letters and symbols that make no words, with no Khmer among them.
+  // Whether a text may be Khmer typed with a legacy font: Latin letters with signs inside the words and capitals
+  // after small letters. Its beginning is enough to tell, and it keeps the check quick on any length of text.
+  const SIGN = "\\u00A2-\\u00AA\\u00AC-\\u00BA\\u00BC-\\u00BE\\u00D7\\u00F7\\u201A\\u201E-\\u203A\\u03BC<>{}\\[\\]|\\\\^~`@#$%&*=+";
+  const BESIDE = new RegExp(`[A-Za-z][${SIGN}]|[${SIGN}][A-Za-z]`, "g");
   function looksLegacy(text) {
+    const head = text.slice(0, 4000);
+    if (/[\u1780-\u17FF]/.test(head)) return false;
     // Addresses are full of symbols and are not text.
-    const plain = text.replace(/\b(?:https?:\/\/|www\.)\S+|\S+@\S+\.\S+/g, " "), t = plain.replace(/\s+/g, "");
-    if (t.length < 4 || /[\u1780-\u17FF]/.test(t)) return false;
-    if ((t.match(/[A-Za-z]/g) || []).length < 3) return false;
-    // Symbols inside words, and capitals after small letters. Accented letters do not count: French has them too.
-    const odd = (t.match(/[\u00A1-\u00BF\u00D7\u00F7\u2018-\u203A;:<>{}\[\]|\\^~`@#$%&*=]/g) || []).length;
-    const mixed = (plain.match(/[a-z][A-Z]|[A-Z]{2}[a-z]|[A-Za-z][0-9;:<>{}\[\]|\\^~`@#$%&*+=]/g) || []).length;
-    return (odd + mixed) / t.length > 0.12;
+    let plain = head.replace(/\b(?:https?:\/\/|www\.)\S+/g, " ");
+    if (plain.includes("@")) plain = plain.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, " ");
+    const t = plain.replace(/\s+/g, "");
+    if (t.length < 8 || (t.match(/[A-Za-z]/g) || []).length < 3) return false;
+    // What ordinary writing has does not count: accented letters, quotation marks and apostrophes, a colon or a comma
+    // at the end of a word, a sign of money or of arithmetic standing by itself, digits after a name.
+    const beside = (plain.match(BESIDE) || []).length;
+    const inside = (plain.match(/[A-Za-z][;:,](?=[A-Za-z\u00A2-\u00FF])/g) || []).length;
+    const mixed = (plain.match(/[a-z][A-Z]|[A-Z]{2}[a-z]/g) || []).length;
+    const n = beside + inside + mixed;
+    return n >= 2 && n / t.length > 0.12;
   }
 
   // The layouts a text may be in, the likeliest first: [{ id, name, score, text }]. "judge" may rate the converted text
