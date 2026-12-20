@@ -94,6 +94,7 @@ Kuhear New	e1889bb99c5bd743	new	0.96	131	its letters differ from the table on f
 Lbumphat Regular	c241f6d637d81370	ftc	0.84	93	its labels agree with the table on 84% of 93 codes
 Limon F1	22337cd897be0744	limon	0.78	105	its labels agree with the table on 78% of 105 codes
 Limon F1	42f835f77021bd91	limon	0.79	104	its labels agree with the table on 79% of 104 codes
+Limon F1	5aca198ffc6036a7	limon	0.78	103	its labels agree with the table on 78% of 103 codes
 Limon F4	bf1ce5e3d3664730				Limon F4, ABC-FANCY-4, and CHHAY STYLE 4, display faces whose drawings the labels misread: 58 to 63 % with any layout
 Limon F4	dd69419b735b2d43				Limon F4, ABC-FANCY-4, and CHHAY STYLE 4, display faces whose drawings the labels misread: 58 to 63 % with any layout
 Limon F7	8fde0c61e959db86	limon	0.83	77	its labels agree with the table on 83% of 77 codes
@@ -102,8 +103,11 @@ Limon S2	5b022523c9234d53	limon	0.90	129	its letters differ from the table on )
 Limon S2	bf0bf4e2f1fa9319	limon	0.90	129	its letters differ from the table on )
 LimonF1	d10626d2f4c56db1	limon	0.80	104	its labels agree with the table on 80% of 104 codes
 LimonF4	0255a72de4c8f131				Limon F4, ABC-FANCY-4, and CHHAY STYLE 4, display faces whose drawings the labels misread: 58 to 63 % with any layout
+LimonF4	bedcd34d45fcab35	limon	0.63	73	its labels agree with the table on 63% of 73 codes
+LimonF7	2eaee2e7714c1a05	limon	0.82	77	its labels agree with the table on 82% of 77 codes
 LimonF7	6b72c7a1bce222fb	limon	0.79	77	its labels agree with the table on 79% of 77 codes
 LimonS2	7be8a68ab3b5f0b4	limon	0.91	129	its letters differ from the table on )
+LimonS2	ccc488040630bb4f	limon	0.91	129	its letters differ from the table on )
 LimonSampleStand Medium	0d3791038a1844c5	limon-b	0.85	130	its labels agree with the table on 85% of 130 codes
 Mhundul Regular	4be471a7f5c1931a	ftc	0.68	68	its labels agree with the table on 68% of 68 codes
 Mrt Big Bold	d0562c3a3554d708	limon-b	0.79	97	its labels agree with the table on 79% of 97 codes
@@ -114,10 +118,10 @@ Norkor New	6f70699993b2b27b	new	0.77	108	its labels agree with the table on 77% 
 PHAN RAVI R1	8688df58c49ce607				PHAN RAVI R1: a Limon face, 74 to 76 % with each Limon form, below the line
 Peterawin	8e95d07bbecc200a	new	0.81	62	its labels agree with the table on 81% of 62 codes
 Phnomyat New	deb7cd2963d47166	new	0.67	70	its labels agree with the table on 67% of 70 codes
-Pnomthom	db505d029096641d	kuhear	0.75	115	its labels agree with the table on 75% of 115 codes
+Pnomthom	db505d029096641d	kuhear	0.75	113	its labels agree with the table on 75% of 113 codes
 Prak Regular	aabbbf9996dde881	abc-mac	0.83	92	its labels agree with the table on 83% of 92 codes
 Sakal New	c4de34abb0076524	new	0.83	66	its labels agree with the table on 83% of 66 codes
-Sampeuv	61af61b8eace6f24	kuhear	0.84	129	its labels agree with the table on 84% of 129 codes
+Sampeuv	61af61b8eace6f24	kuhear	0.83	128	its labels agree with the table on 83% of 128 codes
 Sekmeas P1	876a6325f880d25a	limon	0.91	115	its letters differ from the table on É
 Sekmeas02	1be2d9722ae1e0be	limon	0.91	115	its letters differ from the table on É
 Sekmeas09	62755fa0b72a8dc6	limon	0.91	118	its letters differ from the table on É

@@ -142,11 +142,17 @@ kscii	0078	open	-	catalog ឳ; machine ឪ	by eye (this ruling): the glyph drawn
 kscii	00AD	|	catalog	machine ា	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: a plain vertical bar
 kscii	00B0	0	catalog	machine ០	the drawing is a Latin sign that looks like ០: the tables, which name it, are followed (rule of look-alikes)
 kscii	00DF	៑	catalog	machine ្	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: a small mark above, ៑ as the catalog says
+kuhear	0025	្ឋ	catalog	machine ្ធ	by eye (this ruling): the glyph drawn large in Kuhear, Vihear Regular, Pnomthom, Sampeuv, and the FTC font Bhatambang, hunt/recheck/sheets/kuhear-disputed2.png: the same subscript as FTC's on %, ruled ្ឋ there by four families against one; the catalog's tables of Kuhear and Vihear Regular give ្ឋ
 kuhear	002B	ូ	machine	catalog ួ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: a single hook below
+kuhear	002F	open		catalog ្ង (Kuhear), ្ថ (Vihear Regular)	by eye (this ruling): the fonts differ: Kuhear draws ្ង, Vihear Regular ្ថ as FTC, and so do Pnomthom and Sampeuv, not placed (hunt/recheck/sheets/vihear-closeup.png, kuhear-disputed.png)
+kuhear	0053	open		catalog សា (Kuhear), ឯ (Vihear Regular)	by eye (this ruling): the fonts differ: Kuhear and Sampeuv draw សា, Vihear Regular and Pnomthom ឯ as FTC (hunt/recheck/sheets/vihear-closeup.png, kuhear-disputed.png)
 kuhear	007C	ួ	machine	catalog ូ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: a double hook below
 kuhear	00AC	/	catalog	machine ៸	the drawing is a Latin sign that looks like ៸: the tables, which name it, are followed (rule of look-alikes)
+kuhear	00C7	្ឈា	catalog	machine ឈ	letter or subscript: the glyph reaches 175 to 190 units of 1000 below the baseline in Kuhear and Vihear Regular, as their subscripts on # and % and their ្សា and ្ឃា on Ã and Æ do, where the letter ឈ on Q reaches 2 or 3, so it is the subscript ឈ with ា, as the catalog's tables of both give
 kuhear	00C8	ឍា	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: ឍ with ា joined, on the line (the catalog's ្ឍា is the form under the line)
+kuhear	00E2	open		catalog ហ (Kuhear), ហ្នឹ (Vihear Regular)	by eye (this ruling): the fonts differ: Kuhear draws ហ, Vihear Regular ហ្នឹ, and so do Pnomthom and Sampeuv, not placed (hunt/recheck/sheets/kuhear-disputed.png)
 kuhear	0153	÷	catalog	machine ៖	the drawing is a Latin sign that looks like ៖: the tables, which name it, are followed (rule of look-alikes)
+kuhear	201A	open		catalog ឪ (Kuhear), ឱ (Vihear Regular)	by eye (this ruling): the fonts differ: Kuhear draws ឪ, with a flag above; Vihear Regular a sign with a tail below the line, which its catalog table reads ឱ; Pnomthom and Sampeuv ឱ (hunt/recheck/sheets/kuhear-disputed2.png)
 kuhear	2122	-	catalog	machine ៑	the drawing is a Latin sign that looks like ៑: the catalog, which names it, is followed (rule of look-alikes)
 letter	00A9	©	catalog, charts	machine ៙	by eye: a C in a circle, the Latin ©, in the charts of the six Thivet fonts (hunt/charts/sheets/thivet-*) and in Khmer Normal Letter's own glyph, as the catalog says; the labels' ៙ is a misreading of that drawing
 letter	00EE	ុ	catalog	machine ៉	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: one short stroke below, as the catalog says

@@ -270,19 +270,29 @@ Limon S6	cfe30a9ac94dc975	limon	group 2	0.98	123
 Limon S7	aba087d2a6ac9f1f	limon	group 2	0.94	121	
 Limon S7	e64cf5292805c469	limon	group 2	0.93	121	
 LimonF2	a0f91a9fb15a6b5c	limon	group 2	0.98	126	
+LimonF3	3e7611abcb338af3	limon	by file	0.96	128	
 LimonF3	a782ca94909197ed	limon	group 5	0.97	127	
+LimonF5	9fcb121e48768d2b	limon	by file	0.88	105	
 LimonF5	ba727fed70e05bf9	limon	group 2	0.87	105	
 LimonF6	57b230653c992076	limon	group 5	0.87	119	
+LimonR1	7b746aa45f138ecc	limon	by file	0.94	131	
 LimonR1	8cd0536b23132349	limon	group 2	0.94	130	
 LimonR2	593be3fa04b51f5f	limon	group 2	0.95	126	
+LimonR3	e9a093e0878b592a	limon	by file	0.89	109	
 LimonR3	eb96a2948c150f2b	limon	group 2	0.88	110	
 LimonR4	04821a3664bfd51c	limon	group 2	0.88	74	
+LimonR4	29df80978e50b6e2	limon	by file	0.89	73	
 LimonR5	ba2bf92cf4d0fc72	limon	group 2	0.91	124	
 LimonS1	a806edc09fb6e94d	limon	group 5	0.96	128	
 LimonS3	242f44a68201c6ca	limon	group 2	0.89	108	
+LimonS3	d46314bf25279ddd	limon	by file	0.89	109	
+LimonS4	99bf4eaa4148e9ca	limon	by file	0.95	128	
 LimonS4	a5b7d193b52c77b5	limon	group 5	0.96	128	
+LimonS5	6aefaf3a78a03c76	limon	by file	0.97	124	
 LimonS5	f94b1662a7e2ef12	limon	group 2	0.97	124	
 LimonS6	bb7ba96de0115b06	limon	group 2	0.98	123	
+LimonS6	f92d20e8a22aaabc	limon	by file	0.98	123	
+LimonS7	0b0b187d585b79e7	limon	by file	0.93	120	
 LimonS7	2b6f5215d6a0ac9f	limon	group 2	0.93	121	
 RAVIKARAOKE	fd7877d6b3b11b4b	limon	group 2	0.93	134	
 Sekmeas L1	32b68c9a42d4df84	limon	group 2	0.95	127	
@@ -417,6 +427,7 @@ Bakprea	bc08e0e3d9c101b9	new	group 3	0.92	130
 Bakprea New	0501c5da94d948a2	new	group 3	0.92	131	
 Baray	dae3d4e8a4907570	new	group 3	0.86	77	
 Baray New	23243d1f130e4019	new	group 3	0.87	78	
+Bayon	43c51e29ba85566e	new	by file	0.91	129	
 Bayon New	7500fbc9aeee8c88	new	group 3	0.93	130	
 Chantrea New	035f5a4be82eba7d	new	group 3	0.86	118	
 Chuoktip New	e71f5687472d4837	new	group 3	0.93	125	
@@ -470,7 +481,8 @@ Vealsbev New	4176eb488943042c	new	by file	0.86	114
 kb006	5ff61411d025d9ab	new	group 3	0.94	107	
 Baidok3D_new	a1b6228d910ee748	baidok	by name	0.95	141	
 Baidok3D_no_space	2c1ea675c9b06805	baidok	by name	0.95	141	
-Kuhear	02c31058b2086c31	kuhear	group 26	0.89	140	
+Kuhear	02c31058b2086c31	kuhear	group 26	0.89	136	
+Vihear Regular	a028913bf2ad8201	kuhear	by file	0.92	132	
 AWChrung	acd6257ffb498b2a	ftc	group 4	0.95	140	
 AWMoule	c25ee350c3168c48	ftc	group 4	0.96	137	
 BakheingA	06419b473cdb30d1	ftc	group 4	0.96	139	
@@ -590,6 +602,8 @@ Kh-TSMeKong	ac2504138a6fc022	cfc	group 7	0.92	116
 Angkor Thom	9187ca286ec0c579	thom-toch	group 10	0.92	124	
 Angkor Thom Italic	576e9b8d3f2eef80	thom-toch	group 10	0.88	92	
 Angkor Toch	761d224b877702b9	thom-toch	group 10	0.94	133	
+Apsara Thom	3b4b0da3085362b3	thom-toch	by file	0.88	114	
+Apsara Thom	50294cd18c6d37c0	thom-toch	by file	0.87	108	
 Apsara Thom	e68dae2ed283c670	thom-toch	group 10	0.89	120	
 Apsara Toch	26d9802f1d4af6c2	thom-toch	group 10	0.90	72	
 Apsara Toch	4b38c6cb979ae223	thom-toch	group 10	0.89	66	
@@ -600,6 +614,7 @@ Hangmeas Toch	e91275b1c0daaeec	thom-toch	group 10	0.92	110
 Prum Thom	e0c72f10f78a38f7	thom-toch	group 10	0.88	117	
 Prum Thom Italic	dc5c5cab31a100d0	thom-toch	group 10	0.94	89	
 Prum Toch	308502f9abeaa301	thom-toch	group 10	0.93	122	
+Prum Toch	95a9bb225646df46	thom-toch	by file	0.92	119	
 Prum Toch Italic	5d5331543ba92654	thom-toch	group 10	0.91	88	
 Seila Thom	fc65c1a6112932b7	thom-toch	group 10	0.89	92	
 Thoukmeas	2d3efaa2763d4801	thom-toch	group 10	0.85	140	

@@ -280,7 +280,26 @@ hash	4176eb488943042c	new	Vealsbev New, Om Mony's build of 1994 (cambodianview.c
 hash	0fdf27070f6b0b84	new	Tuolkork New, Om Mony's build of 1994 (cambodianview.com, 2007): ៛ on $, ឭ on %, × on +, ំ on ?, as the New fonts, not Baidok		
 hash	d2893134c98a3507	new	Slakeit New, Om Mony's build of 1994 (cambodianview.com, 2007): ៛ on $, ឭ on %, × on +, ំ on ?, as the New fonts, not Baidok		
 hash	4915eeb47cdf6274	new	Uddong New, Om Mony's build of 1994 (cambodianview.com, 2007): ៛ on $, ឭ on %, × on +, ំ on ?, as the New fonts, not Baidok		
-hash	4926b5e8a2700508	limon	Truth 11 of DC-Cam, the TrueType conversion of 2004 of its Type 1 TRUTH11.PFB: set aside by the build as unlike Khmer (a thin slanted monoline face its labels misread: Khmer confidence 0.28, one tight Khmer label); read by eye from its drawings, as the Type 1 file is (data/witnesses/charts.tsv, truth11), it follows Limon: Latin digits on ! @ # $ % ^ & * (, the Limon logo on ~, ្ម on µ, ៕ on ¼, « » on { }	novote	
+hash	4926b5e8a2700508	limon	Truth 11 of DC-Cam, the TrueType conversion of 2004 of its Type 1 TRUTH11.PFB: set aside by the build as unlike Khmer (a thin slanted monoline face its labels misread: Khmer confidence 0.28, one tight Khmer label); read by eye from its drawings, as the Type 1 file is (data/witnesses/charts.tsv, truth11), it follows Limon: Latin digits on ! @ # $ % ^ & * (, the Limon logo on ~, ្ម on µ, ៕ on ¼, « » on { }	novote
+hash	9fcb121e48768d2b	limon	LimonF5 of khmerfonts.info (ID 367), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held LimonF5, other outlines
+hash	5aca198ffc6036a7	limon	Limon F1 of khmerfonts.info (ID 368), a FontCreator 6.0 build of 2010-12-13: the codes of the held LimonF1, other outlines
+hash	0b0b187d585b79e7	limon	LimonS7 of khmerfonts.info (ID 370), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held LimonS7, other outlines
+hash	e9a093e0878b592a	limon	LimonR3 of khmerfonts.info (ID 372), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held Limon R3, other outlines
+hash	7b746aa45f138ecc	limon	LimonR1 of khmerfonts.info (ID 373), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held Limon R1, other outlines
+hash	2eaee2e7714c1a05	limon	LimonF7 of khmerfonts.info (ID 374), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held Limon F7, other outlines
+hash	ccc488040630bb4f	limon	LimonS2 of khmerfonts.info (ID 375), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held Limon S2, other outlines
+hash	3e7611abcb338af3	limon	LimonF3 of khmerfonts.info (ID 377), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held LimonF3, other outlines
+hash	f92d20e8a22aaabc	limon	LimonS6 of khmerfonts.info (ID 378), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held Limon S6, other outlines
+hash	d46314bf25279ddd	limon	LimonS3 of khmerfonts.info (ID 379), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held LimonS3, other outlines
+hash	29df80978e50b6e2	limon	LimonR4 of khmerfonts.info (ID 381), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held Limon R4, other outlines
+hash	99bf4eaa4148e9ca	limon	LimonS4 of khmerfonts.info (ID 382), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held LimonS4, other outlines
+hash	6aefaf3a78a03c76	limon	LimonS5 of khmerfonts.info (ID 383), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held Limon S5, other outlines
+hash	bedcd34d45fcab35	limon	LimonF4 of khmerfonts.info (ID 386), its Fontographer 4.1.5 build of 2002-02-28: the codes of the held LimonF4, other outlines; a display face, like the held Limon F4 and LimonF4
+hash	95a9bb225646df46	thom-toch	Prum Toch of khmerfonts.info (ID 697), another build than the held one: drawn as it on 138 of its 147 codes
+hash	50294cd18c6d37c0	thom-toch	Apsara Thom of khmerfonts.info (ID 701, APTH12.TTF), another build than the held one: drawn as it on 123 of its 142 codes
+hash	3b4b0da3085362b3	thom-toch	Apsara Thom of khmerfonts.info (ID 708), another build than the held one: drawn as it on 136 of its 145 codes
+hash	a028913bf2ad8201	kuhear	Vihear Regular of khmerfonts.info (ID 1656; Om Mony, Fontographer 3.5 of 1992-05-16; PostScript name Siemreap Regular): Kuhear's drawings on 54 of the 57 codes that tell Kuhear from FTC, its upper half among them; FTC's ្ថ ឯ ្ផ on / S Z, where Kuhear draws ្ង សា ្គ
+hash	43c51e29ba85566e	new	Bayon of khmerfonts.info (ID 1658; Om Mony, Fontographer 3.5 of 1992-05-15), not the held Bayon: ៛ on $, ឭ on %, × on +, ំ on ?, as the New fonts, not Baidok or FTC
 font	Limon F1	limon	placed by its own codes		
 font	LimonF1	limon	placed by its own codes		
 font	LimonF7	limon	placed by its own codes		
