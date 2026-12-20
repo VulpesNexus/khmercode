@@ -21,7 +21,12 @@ Written here:
   the three fonts each sheet drew.
 - charts.tsv and charts-fonts.tsv: this work's readings of fonts known from pictures (the code charts and images the
   old khmerfonts.info catalog drew from fonts it held, and the two Type 1 Truth fonts drawn from their files), cell by
-  cell, with the confidence of each reading, and the font, catalog ID, and source of each chart.
+  cell, with the confidence of each reading, and the font, catalog ID, and source of each chart. When the font's own
+  file is held and read later, its chart stays a witness, a reading by eye of the same drawings as the sheets are, and
+  charts-fonts.tsv names the file (held), so that the font is listed with the fonts held and not with those known from
+  pictures.
+- realtext.tsv: codes settled by real text typed in the fonts of a layout, with how often the text types each and how
+  the sign was decided (counts only: the texts stay in the work folder).
 """
 import sys, os, io, re, glob, json
 import xml.etree.ElementTree as ET
@@ -41,11 +46,19 @@ UNITYPE = "hunt/keyboards/maps/unitype_khmer_map_unicode_to_byte.tsv"
 OMMONY = "hunt/keyboards/maps/paeak98_ommony_imp_ekreach_to_aksor.tsv"
 SHEETS = "hunt/sheets"
 CHARTS = "hunt/charts"
+# Codes settled by real text: the text of the Center for Khmer Studies book of 2008 (desktop batch 5).
+REALTEXT = ["hunt/desktop/batch5/data/realtext-codes.tsv"]
 # The fonts read from pictures: the code charts (charmap.php, 2011) and per-character images (char.php, 2015 to 2018)
 # that the old khmerfonts.info catalog, then at selapa.net, drew from fonts on its server, as the Wayback Machine kept
 # them, and the two Type 1 Truth fonts, which the outlines of tools/outlines.py do not read, drawn here from their files.
 # Table of the work folder, font, catalog ID, what was read.
 CHART = "the catalog's code chart (charmap.php, 2011)"
+# The files of 14 charted fonts, handed out by the catalog on 2026-12-20 and read that day (Pierre Thivet's six, Om
+# Mony's seven of 1992, Vealsbev of 1993), by the first 16 hex digits of their SHA-256.
+HELD = {"thivet_title_letter": "35f9ffe4ca0dd6cf", "thivet_title_chrung": "adfc50cdebe85073", "thivet_bold_kveak": "583c5d4dc2d1bf38",
+        "thivet_bold_kbach": "1d4606858a6fa834", "thivet_normal_kveak": "c94c64636eb8fbeb", "thivet_bold_chrung": "444ed7e39a475a69",
+        "cwhrungs": "4bf55a86309c3ea9", "chrungs": "17b4ab1143fddc07", "cmhrungs": "689371101181284b", "lmumphat": "5e1a82a3203f4944",
+        "llumphat": "a194b26f74820737", "lhumphat": "ccfe049ce2883a3c", "kbachmool": "e115a93dd715ac82", "vealsbev_1993": "34916ffb2e89c465"}
 CHARTED = [
     ("thivet_title_letter", "Khmer Title Letter", "680", CHART), ("thivet_title_chrung", "Khmer Title Chrung", "681", CHART),
     ("thivet_bold_kveak", "Khmer Bold Kveak", "682", CHART), ("thivet_bold_kbach", "Khmer Bold Kbach", "683", CHART),
@@ -213,6 +226,11 @@ def main():
             if not s or s == k or "{" in s or len(s) > 1 and re.search(r"[|(]", s): continue
             rows.append((t, code(k), s, r["confidence"], "" if r["note"] == common else r["note"]))
     write(os.path.join(out, "charts.tsv"), ["chart", "code", "sign", "confidence", "note"], rows)
-    write(os.path.join(out, "charts-fonts.tsv"), ["chart", "font", "catalog id", "read from"], CHARTED)
+    write(os.path.join(out, "charts-fonts.tsv"), ["chart", "font", "catalog id", "read from", "held"], [c + (HELD.get(c[0], ""),) for c in CHARTED])
+    # ---- real text ----
+    rows = []
+    for p in REALTEXT:
+        for r in tsv(os.path.join(W, p)): rows.append((r["text"], r["code"], r["sign"], r["times"], r["how"]))
+    write(os.path.join(out, "realtext.tsv"), ["text", "code", "sign", "times", "how"], rows)
 
 if __name__ == "__main__": main()

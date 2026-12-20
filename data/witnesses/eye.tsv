@@ -1928,3 +1928,158 @@ sheet	code	sign	confidence	note
 17	00FA	ុ	likely	variant: lower
 17	00FC	្យ	unsure	same J-hook as byte 53 (not ្ឍ)
 17	00FE	្ត	unsure	small ត-like shape below; alternative ្គ (C1)
+18	00EE	ក	sure	the glyph of k with a plain top stroke, the form before ា and subscripts, in all three fonts
+18	00D4	ភ	sure	the glyph of P with a plain top stroke, in all three fonts
+18	00CB	គ	sure	the glyph of K with a plain top stroke, in all three fonts
+18	00CF	ច	sure	the glyph of c with a plain top stroke, in all three fonts
+18	00C8	ត	sure	the glyph of t with a plain top stroke, in all three fonts
+18	00CC	ឆ	likely	the glyph of q with a plain top stroke, in Mo.Kha.Sa.Chrieng and EkasarYong; KhmerBaley's subset has none
+18	00CE	ធ	sure	the glyph of F with a plain top stroke, in all three fonts
+18	00B3	»	sure	a closing guillemet, in Mo.Kha.Sa.Chrieng and EkasarYong
+18	002D	-	sure	a hyphen above the baseline, in Mo.Kha.Sa.Chrieng and EkasarYong
+19	0021	!	sure	an exclamation mark, as Latin, where Limon has the digit 1
+19	0023	៛	sure	a small riel sign, where Limon has 3
+19	0024	$	sure	a dollar sign, where Limon has 4
+19	0025	%	sure	a per cent sign, where Limon has 5
+19	0026	ប៉ៅ	sure	ប with ៉ and ៅ, where Limon has 7
+19	0028	បៅ	sure	ប with ៅ, where Limon has 9
+19	0029	បា	sure	ប with ា, where Limon has ប
+19	002A		sure	a flower ornament, where Limon has 8
+19	002B	៎	likely	drawn as Limon R1 draws it
+19	002C	្ប	likely	drawn as Limon R1 draws it
+19	002E	។	likely	drawn as Limon R1 draws it
+19	002F	,	likely	drawn as Limon R1 draws it
+19	0030	០	likely	drawn as Limon R1 draws it
+19	0031	១	likely	drawn as Limon R1 draws it
+19	0032	២	likely	drawn as Limon R1 draws it
+19	0033	៣	likely	drawn as Limon R1 draws it
+19	0034	៤	likely	drawn as Limon R1 draws it
+19	0035	៥	likely	drawn as Limon R1 draws it
+19	0036	៦	likely	drawn as Limon R1 draws it
+19	0037	៧	likely	drawn as Limon R1 draws it
+19	0038	៨	likely	drawn as Limon R1 draws it
+19	0039	៩	likely	drawn as Limon R1 draws it
+19	003A	៉	likely	drawn as Limon R1 draws it
+19	003B	់	likely	drawn as Limon R1 draws it
+19	003C	្ព	likely	drawn as Limon R1 draws it
+19	003E	.	likely	drawn as Limon R1 draws it
+19	0040	ៗ	sure	where Limon has 2
+19	0041	ៅ	likely	drawn as Limon R1 draws it
+19	0042	ព	likely	drawn as Limon R1 draws it
+19	0043	ជ	likely	drawn as Limon R1 draws it
+19	0044	ឌ	likely	drawn as Limon R1 draws it
+19	0045	ែ	likely	drawn as Limon R1 draws it
+19	0046	ធ	likely	drawn as Limon R1 draws it
+19	0047	អ	likely	drawn as Limon R1 draws it
+19	0048	ះ	likely	drawn as Limon R1 draws it
+19	0049	ី	likely	drawn as Limon R1 draws it
+19	004A	្ញ	likely	drawn as Limon R1 draws it
+19	004B	គ	likely	drawn as Limon R1 draws it
+19	004C	ឡ	likely	drawn as Limon R1 draws it
+19	004D	ំ	likely	drawn as Limon R1 draws it
+19	004E	ណ	likely	drawn as Limon R1 draws it
+19	004F	ឿ	likely	drawn as Limon R1 draws it
+19	0050	ភ	likely	drawn as Limon R1 draws it
+19	0051	ឈ	likely	drawn as Limon R1 draws it
+19	0052	្រ	likely	drawn as Limon R1 draws it
+19	0053	្ស	likely	drawn as Limon R1 draws it
+19	0054	ទ	likely	drawn as Limon R1 draws it
+19	0055	ូ	likely	drawn as Limon R1 draws it
+19	0056	្វ	likely	drawn as Limon R1 draws it
+19	0057	ឺ	likely	drawn as Limon R1 draws it
+19	0058	ឃ	likely	drawn as Limon R1 draws it
+19	0059	ួ	likely	drawn as Limon R1 draws it
+19	005A	ឍ	likely	drawn as Limon R1 draws it
+19	005B	ឱ្យ	likely	drawn as Limon R1 draws it
+19	005C	ឥ	likely	drawn as Limon R1 draws it
+19	005D	ឧ	likely	drawn as Limon R1 draws it
+19	005E	×	sure	a thin cross, where Limon has 6
+19	005F	៍	likely	drawn as Limon R1 draws it
+19	0060		sure	nothing drawn, where Limon has ៛
+19	0061	ា	likely	drawn as Limon R1 draws it
+19	0062	ប	likely	drawn as Limon R1 draws it
+19	0063	ច	likely	drawn as Limon R1 draws it
+19	0064	ដ	likely	drawn as Limon R1 draws it
+19	0065	េ	likely	drawn as Limon R1 draws it
+19	0066	ថ	likely	drawn as Limon R1 draws it
+19	0067	ង	likely	drawn as Limon R1 draws it
+19	0068	ហ	likely	drawn as Limon R1 draws it
+19	0069	ិ	likely	drawn as Limon R1 draws it
+19	006A	ញ	likely	drawn as Limon R1 draws it
+19	006B	ក	likely	drawn as Limon R1 draws it
+19	006C	ល	likely	drawn as Limon R1 draws it
+19	006D	ម	likely	drawn as Limon R1 draws it
+19	006E	ន	likely	drawn as Limon R1 draws it
+19	006F	ៀ	likely	drawn as Limon R1 draws it
+19	0070	ផ	likely	drawn as Limon R1 draws it
+19	0071	ឆ	likely	drawn as Limon R1 draws it
+19	0072	រ	likely	drawn as Limon R1 draws it
+19	0073	ស	likely	drawn as Limon R1 draws it
+19	0074	ត	likely	drawn as Limon R1 draws it
+19	0075	ុ	likely	drawn as Limon R1 draws it
+19	0076	វ	likely	drawn as Limon R1 draws it
+19	0077	ឹ	likely	drawn as Limon R1 draws it
+19	0078	ខ	likely	drawn as Limon R1 draws it
+19	0079	យ	likely	drawn as Limon R1 draws it
+19	007A	ឋ	likely	drawn as Limon R1 draws it
+19	007B	“	likely	drawn as Limon R1 draws it
+19	007C	ឦ	likely	drawn as Limon R1 draws it
+19	007D	”	likely	drawn as Limon R1 draws it
+19	00A1	៕	sure	៕, where Limon has !
+19	00A2	្ជ	likely	drawn as Limon R1 draws it
+19	00A3	្ញ	likely	drawn as Limon R1 draws it
+19	00A4	្ញុ	likely	drawn as Limon R1 draws it
+19	00A5	្អ	likely	drawn as Limon R1 draws it
+19	00A6	)	likely	drawn as Limon R1 draws it
+19	00A7	្ធ	likely	drawn as Limon R1 draws it
+19	00A9	្ច	likely	drawn as Limon R1 draws it
+19	00AB	ឪ	likely	drawn as Limon R1 draws it
+19	00AC	(	likely	drawn as Limon R1 draws it
+19	00AE	្រ	likely	drawn as Limon R1 draws it
+19	00B0		sure	nothing drawn, where Limon R1 draws %
+19	00B2	៖	sure	the colon ៖, where Limon has ៗ
+19	00B3	ៈ	likely	drawn as Limon R1 draws it
+19	00B4	ខ្ញុំ	likely	drawn as Limon R1 draws it
+19	00B5	្ម	likely	drawn as Limon R1 draws it
+19	00B6	្ង	likely	drawn as Limon R1 draws it
+19	00B9		sure	nothing drawn, where Limon R1 draws ៛
+19	00BB	ឱ	likely	drawn as Limon R1 draws it
+19	00BC	/	likely	drawn as Limon R1 draws it
+19	00BD	័	likely	drawn as Limon R1 draws it
+19	00BE	៏	likely	drawn as Limon R1 draws it
+19	00BF	ំ	likely	drawn as Limon R1 draws it
+19	00C1	្គ	likely	drawn as Limon R1 draws it
+19	00C4	្ឈ	likely	drawn as Limon R1 draws it
+19	00C5	ឺ	likely	drawn as Limon R1 draws it
+19	00C6	្ឍ	likely	drawn as Limon R1 draws it
+19	00C7	្ឃ	likely	drawn as Limon R1 draws it
+19	00C9	ឯ	likely	drawn as Limon R1 draws it
+19	00CD	ី	likely	drawn as Limon R1 draws it
+19	00D0	្ឌ	likely	drawn as Limon R1 draws it
+19	00D1	្ណ	likely	drawn as Limon R1 draws it
+19	00D3	ឿ	likely	drawn as Limon R1 draws it
+19	00D6	្ភ	likely	drawn as Limon R1 draws it
+19	00D7	ិ៍	likely	drawn as Limon R1 draws it
+19	00D8	្ញ	likely	drawn as Limon R1 draws it
+19	00DA	ូ	likely	drawn as Limon R1 draws it
+19	00DC	ួ	likely	drawn as Limon R1 draws it
+19	00DE	្ទ	likely	drawn as Limon R1 draws it
+19	00DF	្ថ	likely	drawn as Limon R1 draws it
+19	00E1	្ក	likely	drawn as Limon R1 draws it
+19	00E4	្ឆ	likely	drawn as Limon R1 draws it
+19	00E5	ឹ	likely	drawn as Limon R1 draws it
+19	00E6	្ឋ	likely	drawn as Limon R1 draws it
+19	00E7	្ខ	likely	drawn as Limon R1 draws it
+19	00E9	ៃ	likely	drawn as Limon R1 draws it
+19	00ED	ិ	likely	drawn as Limon R1 draws it
+19	00F0	្ហ	likely	drawn as Limon R1 draws it
+19	00F1	្ន	likely	drawn as Limon R1 draws it
+19	00F3	ៀ	likely	drawn as Limon R1 draws it
+19	00F6	្ផ	likely	drawn as Limon R1 draws it
+19	00F7	+	likely	drawn as Limon R1 draws it
+19	00F8	្ល	likely	drawn as Limon R1 draws it
+19	00FA	ុ	likely	drawn as Limon R1 draws it
+19	00FC	្យ	likely	drawn as Limon R1 draws it
+19	00FE	្ត	likely	drawn as Limon R1 draws it
+19	2018	៊	likely	drawn as Limon R1 draws it
+19	2019	៌	likely	drawn as Limon R1 draws it

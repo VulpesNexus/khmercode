@@ -2,7 +2,7 @@
 
 State of 2026-12-20.
 
-Before Unicode, Khmer was typed with 8-bit fonts that drew Khmer signs on the codes of Latin letters, and each family laid the signs out its own way. Khmercode converts such text to Unicode by reading each font's layout, which code draws which Khmer sign, from the font itself: it holds tables for 40 layouts, read from 674 fonts and from pictures of 24 more. The fonts below are known by name from catalogs, archived web pages, and documents, but no copy was found in any archive consulted. khmerfonts.info hands out many of the fonts it lists when the download is asked for from the font's own page, and answers "Redistribution not allowed" for the others; every font below that has a page there was asked for so on 2026-12-20, and refused or found to have no file. Some would reveal a layout nobody has described; others would check a table that rests on one font, or on another converter's word alone.
+Before Unicode, Khmer was typed with 8-bit fonts that drew Khmer signs on the codes of Latin letters, and each family laid the signs out its own way. Khmercode converts such text to Unicode by reading each font's layout, which code draws which Khmer sign, from the font itself: it holds tables for 43 layouts, read from 749 fonts, from pictures of 10 more, and, for the fonts of the Center for Khmer Studies, from the fonts embedded in a book and its text. The fonts below are known by name from catalogs, archived web pages, and documents, but no copy was found in any archive consulted. khmerfonts.info hands out many of the fonts it lists when the download is asked for from the font's own page, and answers "Redistribution not allowed" for the others; every font below that has a page there was asked for so on 2026-12-20, and refused or found to have no file. Some would reveal a layout nobody has described; others would check a table that rests on one font, or on another converter's word alone.
 
 **What is done with a font.** Its glyphs are read to work out its layout, and only the resulting table is published, with the rest of Khmercode. The font file is not redistributed, not committed to the repository, and not passed on.
 
@@ -19,7 +19,7 @@ How to get in touch: to be added.
 
 ## How to read the lists
 
-- The list names 116 fonts in four groups, most valuable first: 42 whose layout is not described anywhere, 15 for which only the khmerfonts.info converter has a table, 52 missing members of families whose layout is known from a sibling, and 7 known from pictures, whose layout is read but whose file is still wanted. *wanted.tsv*, in *data/*, has one row per font with every field below; its class *d* is the last group.
+- The list names 126 fonts in four groups, most valuable first: 42 whose layout is not described anywhere, 15 for which only the khmerfonts.info converter has a table, 62 missing members of families whose layout is known from a sibling, and 7 known from pictures, whose layout is read but whose file is still wanted. *wanted.tsv*, in *data/*, has one row per font with every field below; its class *d* is the last group.
 - *ID* is the font's number at khmerfonts.info (*khmerfonts.info/fontinfo.php?font=ID*). Numbers from 32768 up are rows of that site's conversion database that have no catalog page.
 - Layout ids in code (`ftc`, `limon`) are Khmercode's tables (*data/layouts.json*).
 - A Khmer spelling is that of the word or place a name comes from, reconstructed for this search and marked as the reconstruction marks it: *sure*, *likely*, or *guess*. None was read from a font.
@@ -154,15 +154,15 @@ The layout of each of these is known from a sibling font, and most also have a c
 
 #### Truth: the Truth-1 and Truth-5 faces
 
-Khmercode's Truth layout (`truth`) is that of Wat Phnom T3, its one held face, and of the Truth-1 and Truth-5 faces seen in texts: signs, not digits, on # $ & ( * @, and ្ម on ~. The Truth fonts of the Documentation Center of Cambodia (DC-Cam) were offered as *Truths.zip* on *d.dccam.org/Database/DC-Cam_Truth_Fonts.htm*; the file answers 404 and was never captured. The names embedded in PDFs of DC-Cam (2000–2004), the ECCC, and *cambodia.gov.kh/krt* are Truth-1, Truth1, Truth5, Truth-5, Truth11, and Truth15. Two faces are held, Truth 11 (the Type 1 file of 1999 and its TrueType conversion of 2004) and Truth15 (the Type 1 file of 2000), and both follow Limon, not this layout: Latin digits on the shifted digit keys, the Limon logo on ~, ្ម on µ, « » on { }, and ៕ on ¼. So the faces wanted are Truth-1 and Truth-5, which the texts show typing ្ម on ~; nothing says yet what they draw on the other keys. The same page offered the font dccam (ID 1501), which khmerfonts.info hands out and which is now held (see Ruled out).
+Khmercode's Truth layout (`truth`) is that of Wat Phnom T3, its one held face, and of the Truth-1 and Truth-5 faces seen in texts: signs, not digits, on # $ & ( * @, and ្ម on ~. The Truth fonts of the Documentation Center of Cambodia (DC-Cam) were offered as *Truths.zip* on *d.dccam.org/Database/DC-Cam_Truth_Fonts.htm*; the file answers 404 and was never captured. The names embedded in PDFs of DC-Cam (2000–2004), the ECCC, and *cambodia.gov.kh/krt* are Truth-1, Truth1, Truth5, Truth-5, Truth11, and Truth15. Two faces are held, Truth 11 (the Type 1 file of 1999 and its TrueType conversion of 2004) and Truth15 (the Type 1 file of 2000), and both follow Limon, not this layout: Latin digits on the shifted digit keys, the Limon logo on ~, ្ម on µ, « » on { }, and ៕ on ¼. So the faces wanted are Truth-1 and Truth-5, which the texts show typing ្ម on ~; nothing says yet what they draw on the other keys. The same page offered the font dccam (ID 1501), which khmerfonts.info hands out; it is now held and read, and it follows Limon too (see Ruled out).
 
 #### Chrieng fonts of 2004–2005: ChriengCKS-RegularAlternate
 
-Four Chrieng (slanted) fonts were never offered publicly; three of them, ChriengCKS-Regular, Mo.Kha.Sa.Chrieng, and Chrieng Siksacakr, are now known from pictures (below). The fourth, ChriengCKS-RegularAlternate (ID 439; Xavier Dupré, for the Center for Khmer Studies; catalog date 2004-10-27; internal names Limon R2 and *LmnTTFantBig*, so a copy may sit under those names), has a catalog table of its own; its code chart of 2011 shows a companion of alternates to ChriengCKS-Regular (Latin digits and punctuation, rare letters, independent vowels, ligatures, and ornaments) rather than a layout of text. Asked for from its page on 2026-12-20, the catalog answered "Redistribution not allowed". Khmer spelling of Chrieng: ជ្រៀង (sure).
+Four Chrieng (slanted) fonts were never offered publicly; three of them, ChriengCKS-Regular, Mo.Kha.Sa.Chrieng, and Chrieng Siksacakr, are now known from pictures (below), and Mo.Kha.Sa.Chrieng also from a book of 2008 that embeds it (Center for Khmer Studies fonts, below). The fourth, ChriengCKS-RegularAlternate (ID 439; Xavier Dupré, for the Center for Khmer Studies; catalog date 2004-10-27; internal names Limon R2 and *LmnTTFantBig*, so a copy may sit under those names), has a catalog table of its own; its code chart of 2011 shows a companion of alternates to ChriengCKS-Regular (Latin digits and punctuation, rare letters, independent vowels, ligatures, and ornaments) rather than a layout of text. Asked for from its page on 2026-12-20, the catalog answered "Redistribution not allowed". Khmer spelling of Chrieng: ជ្រៀង (sure).
 
 #### Om Mony (Theodore Rith Heng): the V3 releases of 2003
 
-Theodore Rith Heng, known as Om Mony, made the "New" fonts in 1993–1994 and later sold "V3" versions through Ximplex and khmerlanguage.com. The selapa.net catalog's front page named all 34 V3 releases below on 2008-01-09 as known but not held. Of the V3 line only Ekreach V3 is held. For every face the 1992–1993 original or the 1994 New release is held, mostly in Khmercode's `new` layout (Kuhear's in `kuhear`); for Vealsbev, Vealsbev New since 2026-12-20. khmerfonts.info has tables for four V3 fonts (Aksardai, Bakprea, Kasskeo, and Lumphat, dated 2003-02-16 and 17, which left the front-page list by 2011); they follow the Ekreach and New family and are keyed by Windows-1252 characters, and the catalog refuses their downloads ("Redistribution not allowed", 2026-12-20). The held Ekreach V3, however, also maps 214 code points of the Khmer Unicode block, so how far the V3 fonts are 8-bit is not settled. *ximplex.com* is now a parking page and *khmerlanguage.com* a domain for sale; the full Wayback listings of those hosts, and of *gokhmer.net* and *ratanaca.net*, which served *Ekreach V3.ttf*, show no other V3 file.
+Theodore Rith Heng, known as Om Mony, made the "New" fonts in 1993–1994 and later sold "V3" versions through Ximplex and khmerlanguage.com. The selapa.net catalog's front page named all 34 V3 releases below on 2008-01-09 as known but not held. Of the V3 line only Ekreach V3 is held. For every face the 1992–1993 original or the 1994 New release is held, mostly in Khmercode's `new` layout (Kuhear's in `kuhear`, and Vihear Regular's in `vihear`, the layout of Vihear, Pnomthom, and Sampeuv); for Vealsbev, Vealsbev New and Vealsbev of 1993 since 2026-12-20. khmerfonts.info has tables for four V3 fonts (Aksardai, Bakprea, Kasskeo, and Lumphat, dated 2003-02-16 and 17, which left the front-page list by 2011); they follow the Ekreach and New family and are keyed by Windows-1252 characters, and the catalog refuses their downloads ("Redistribution not allowed", 2026-12-20). The held Ekreach V3, however, also maps 214 code points of the Khmer Unicode block, so how far the V3 fonts are 8-bit is not settled. *ximplex.com* is now a parking page and *khmerlanguage.com* a domain for sale; the full Wayback listings of those hosts, and of *gokhmer.net* and *ratanaca.net*, which served *Ekreach V3.ttf*, show no other V3 file.
 
 | Font | Khmer spelling | Held siblings | ID |
 |---|---|---|---|
@@ -200,6 +200,30 @@ Theodore Rith Heng, known as Om Mony, made the "New" fonts in 1993–1994 and la
 | Tuolkork V3 (Toul Kork) | ទួលគោក (sure) | Tuolkork (1993), Tuolkork New (1994) | |
 | Uddong V3 (Oudong) | ឧដុង្គ (sure) | Uddong (1992), Uddong New (1994) | |
 | Vealsbev V3 (Veal Sbov) | វាលស្បូវ (sure) | Vealsbev New (1994), Vealsbev (1993) | |
+
+#### Center for Khmer Studies fonts of a book of 2008
+
+A Khmer translation published by the Center for Khmer Studies in 2008 (*Ethnic Chinese in Cambodia*, from W. E. Willmott's work) embeds seven legacy Type 1 fonts as subsets, all on the keys of the zero-space ABC of December 2000, with consonants of a plain top stroke, for ា and the subscripts, on î Ô Ë Ï È Ì Î (ក ភ គ ច ត ឆ ធ): Khmercode's `abc-zwsp-cks`, which rests on the chart of Mo.Kha.Sa.Chrieng, its catalog table, these subsets, and the book's text of about 310,000 characters. Mo.Kha.Sa.Chrieng is the body face (known from pictures, below). None of the others is held, by name, by hash, or by drawing; the files would check the codes no subset holds. The book came with files received on 2026-12-20.
+
+| Font | Text in the book | What is known |
+|---|---|---|
+| EkasarYong | about 27,000 characters | draws the seven consonants as Mo.Kha.Sa.Chrieng; a companion, HoraEkasarYong, supplies one glyph |
+| KhmerBaley | about 1,800 characters | six of the seven consonants in its subset; a companion, HoraKhmerBaley |
+| Chamnangchoengmoul | about 1,700 characters, headings | |
+| Moul | about 1,400 characters, headings | its pictures are closest to Moolkhom's, which is not its layout |
+| Konthanittes-CondensedBold | about 300 characters | a companion, HoraKonthanittes-CondensedBold |
+| ChhorMo.Kha.Sa. | one caption | perhaps CKS Chhor (Danh Hong, for the Center for Khmer Studies), by its name alone |
+
+#### Limon family: the fonts of a Buddhist dictionary (2013)
+
+A Buddhist dictionary of 2013 (fourth printing, PDF of 1,000 pages) is typed in Limon-family fonts, mostly held (ThoeunA1, Sekmeas02 and 03, and the APSARA name over AKSARMOUL's drawings); four of its embedded TrueType subsets match no held font:
+
+| Font | What is known |
+|---|---|
+| Thoeun-B | Limon R1's drawings on all 100 codes of its subset, redrawn; about 9,800 characters |
+| ThoeunB1 | 23 glyphs drawn as CHHAY ROUND 1's; about 22,000 characters, which read wholly with `limon` |
+| Bidokk1 | parts of speech and Pali, about 137,000 characters; its labels follow the Limon family, its pictures are closest to Baidok3D_no_space's |
+| Thoeun-A | nine glyphs, too few to place |
 
 #### Khek Brothers: the builds of 1997, 1999, and 2007
 
@@ -240,28 +264,30 @@ khmerfonts.info notes that *ikhmer2.wordpress.com* (2011) shows more of his font
 
 ### Known from pictures
 
-No file of these fonts was found, but the old catalog, then at selapa.net, drew a chart of every code of each from its own copy in 2011 (*charmap.php*), and the Wayback Machine kept it. Read cell by cell, each chart shows which layout the font follows, and its readings are a witness for that layout in Khmercode (*docs/METHOD.md*); the fonts are listed, with how well they agree, in *data/fonts-charted.tsv*. The files are still wanted: a chart shows nothing of the codes 80 to 9F, and its small cells cannot tell some marks apart. The catalog refuses the downloads of all seven below ("Redistribution not allowed", asked for from each font's page on 2026-12-20); the files of the other 14 fonts known from charts, Pierre Thivet's six, Om Mony's seven of 1992, and Vealsbev, it hands out, and they are now held (see Ruled out).
+No file of these fonts was found, but the old catalog, then at selapa.net, drew a chart of every code of each from its own copy in 2011 (*charmap.php*), and the Wayback Machine kept it. Read cell by cell, each chart shows which layout the font follows, and its readings are a witness for that layout in Khmercode (*docs/METHOD.md*); the fonts are listed, with how well they agree, in *data/fonts-charted.tsv*. The files are still wanted: a chart shows nothing of the codes 80 to 9F, and its small cells cannot tell some marks apart. The catalog refuses the downloads of all seven below ("Redistribution not allowed", asked for from each font's page on 2026-12-20); the files of the other 14 fonts known from charts, Pierre Thivet's six, Om Mony's seven of 1992, and Vealsbev, it hands out, and they are now held and read (see Ruled out); their charts stay witnesses.
 
 | Font | ID | Layout | Notes |
 |---|---|---|---|
 | ApsaraLight, ApsaraRegular, ApsaraMedium, ApsaraBold | 441, 437, 435, 436 | `limon` | Xavier Dupré, for Sipar (Fontographer 4.1.4, 2003-09-03); « » on { }, ៕ on ~, ÷ on È; Limon's keys, not those of the APSARA fonts of the APSARA Authority (`apsara`); a run of ApsaraMedium is embedded in a road traffic law PDF (Open Development Mekong) |
 | ChriengCKS-Regular | 432 | `limon` | Xavier Dupré, for the Center for Khmer Studies (2004-10-27); internal names Limon R2 and *LmnTTFantBig*; as the Apsara fonts of Sipar |
-| Mo.Kha.Sa.Chrieng | 433 | `abc-zwsp` | credited to Michel Antelme (2004-08-31); ្ត on ¹, the December 2000 form of the zero-space ABC, with an upper half of its own (C0 to FF), an asterisk on * and a hyphen on - |
+| Mo.Kha.Sa.Chrieng | 433 | `abc-zwsp-cks` | credited to Michel Antelme (2004-08-31); ្ត on ¹, the December 2000 form of the zero-space ABC, with an upper half of its own (C0 to FF), an asterisk on * and a hyphen on -; also known from its subset and text in a book of 2008 (above), which settle seven codes of its upper half the chart leaves unread |
 | Chrieng Siksacakr | 438 | `kampot` | credited to Michel Antelme (2005-10-08, filed as a Macintosh font, internal name CKS Chrieng); draws Kampot's outline on every code both have; its chart and its catalog table took `kampot` out of draft |
 
 ## Also wanted: text for layouts held but unproven
 
-Khmercode was checked on 2.7 million letters of real text in seven layouts: FK, Truth, Limon, Khek, Kaoh Kong, FTC, and the New fonts of Ekreach. The layouts below were not: they are drafts, rest on one font, or have no real text behind them. For each, any document typed in one of its fonts would help: a Word or PageMaker file, a PDF that embeds the font, or a saved web page that names it.
+Khmercode was checked on 4.0 million letters of real text in eight layouts: FK, Truth, Limon, Khek, Kaoh Kong, FTC, the New fonts of Ekreach, and the fonts of the Center for Khmer Studies. The layouts below were not: they are drafts, rest on one font, or have no real text behind them. For each, any document typed in one of its fonts would help: a Word or PageMaker file, a PDF that embeds the font, or a saved web page that names it.
 
 | Layout | Name | Weakness | What would help most |
 |---|---|---|---|
-| `sekmeas08` | Sekmeas08 | draft: one font; 84 of its 96 codes rest on a reading by eye alone | a document typed in Sekmeas08, or another copy of the font |
+| `sekmeas08` | Sekmeas08 | draft: one font, in two builds a day apart (the second found on 2026-12-20 draws the same, so it confirms nothing); 84 of its 96 codes rest on a reading by eye alone | a document typed in Sekmeas08 |
+| `sekmeas-2006` | Sekmeas A, B, and C (2006) | five fonts placed (Sekmeas A1 falls short of the test of fit); no real text; its shifted digit row is read by eye | a document typed in Long Bolay's Sekmeas fonts of 2006 |
 | `jayavarman` | JAYAVARMANHead | draft: one font, JAYAVARMANHead 1 (Chheana, JSRC printing house); all 126 codes rest on the drawings, 10 open | text typed in it; other faces of the same maker |
 | `kampot` | Kampot and Moolkhom | four fonts and the chart of Chrieng Siksacakr; no real text; 19 of its 195 codes rest on one family, 7 open | text typed in Kampot, Moolkhom, or Chrieng Siksacakr; the file of Chrieng Siksacakr |
 | `truth` | Truth (Wat Phnom T3, Truth-1, Truth-5) | one held face (Wat Phnom T3), though checked on 41 texts | the Truth-1 and Truth-5 faces of DC-Cam (above) |
 | `courbevoie` | Courbevoie (Khmer Courier Jyf) | no font file; one font known from its images; no real text | Khmer Courier Jyf or any Courbevoie font (above); documents of the École Khmère de Courbevoie |
-| `baidok` | Baidok | two 2005 modifications of one font; no real text | any Baidok document (Baiduk3A, Baidok3C, and the 1999 Baidok3D are now held, not yet read) |
-| `kuhear` | Kuhear, Pnomthom, Sampeuv | two fonts placed, Kuhear and Vihear Regular, which differ on four codes; 72 codes rest on the catalog alone; no real text | Kuhear V3 (above); text in Kuhear, Vihear, Pnomthom, or Sampeuv |
+| `baidok` | Baidok | five fonts, all builds of Baidok3D (the 1999 build, Baiduk3A, and Baidok3C, read on 2026-12-20, among them); no real text | any Baidok document |
+| `kuhear` | Kuhear | one font; 80 codes rest on the catalog alone; no real text | Kuhear V3 (above); text in Kuhear |
+| `vihear` | Vihear, Pnomthom, Sampeuv | one font placed, Vihear Regular; Pnomthom and Sampeuv fall short of the test of fit; 77 codes rest on the catalog alone; no real text | Phnomthom V3 and Sampeou V3 (above); text in Vihear, Pnomthom, or Sampeuv |
 | `abc3` | ABC-TEXT-24 | one font | a document set in ABC-TEXT-24 |
 | `rasmei` | A Rasmei Kampuchea Text | one font (2008); 46 codes rest on the KhmerOS converter alone; no real text | documents typed in it; the fonts of the *Rasmei Kampuchea* newspaper before 2008; a legacy Khmer Kep or Khmer Chantha, if one existed: the KhmerOS converter files both names under this table, but only their Unicode versions were found |
 | `preah-vihear` | Preah Vihear | one font (Sane Technology, 1995); 82 codes rest on the catalog alone; no real text | text typed in it, or in the originals Thamsour_Thmey, ThanMonous_thmey, and ThanNorouk_thmey, of which Preah Vihear, Angkor, and Jay Varaman are renamings |
@@ -271,17 +297,17 @@ Khmercode was checked on 2.7 million letters of real text in seven layouts: FK, 
 | `ftc333` | FTC333 | one font (two copies); no real text | text typed in FTC333 |
 | `abc`, `abc2` | ABC; ABC, 1994 form | many fonts; checked only on short fragments of public documents | longer documents in the ABC fonts |
 | `abc-zwsp`, `abc-zwsp-1996` | ABC Zero Space (2000); ABC Zero Space (1996 to January 2000) | many fonts; no real text found; 33 and 28 codes open | documents typed in the zero-space fonts (*ABC-TEXT-05a* and the like) |
-| `abc-mac` | ABC for the Macintosh | 19 fonts; no real text; its disputed codes are open | documents typed on the Macintosh in ABC fonts, as files from the Macintosh, not converted copies |
+| `abc-mac` | ABC for the Macintosh | 22 fonts; no real text; its disputed codes are open | documents typed on the Macintosh in ABC fonts, as files from the Macintosh, not converted copies |
 | `apsara` | Apsara and Vorleak | nine fonts; no real text | documents of the APSARA Authority set in APSARA, VORLEAK, or NORLEAK |
 | `limon-b` | Limon, UT and Mrt fonts | 26 fonts; no real text; 29 codes open | documents set in the UT Computer Center fonts (UT, Mrt, LimonFant, LimonRound) |
-| `cfc` | CFC Kh- fonts | 31 fonts; no real text | documents typed in the Kh- fonts of *cfcambodge.org* |
-| `thom-toch` | Prum, Thom, and Toch | 16 fonts; no real text; 11 codes open | documents set in Apsara Thom or Toch, Prum, Bayon, Hangmeas, or Seila |
+| `cfc` | CFC Kh- fonts | 32 fonts; no real text | documents typed in the Kh- fonts of *cfcambodge.org* |
+| `thom-toch` | Prum, Thom, and Toch | 19 fonts; no real text; 11 codes open | documents set in Apsara Thom or Toch, Prum, Bayon, Hangmeas, or Seila |
 | `upp` | UPP | eight fonts; no real text | documents typed in the UPP fonts (CINOTEC, 1992–1996) |
 | `ts` | Datagraphic TS fonts | ten fonts; no real text | documents in the TS fonts; Datagraphic's own AZERTY keyboard driver, known only from its web page |
 | `cjt` | KhmerM and KhmerR CJT | seven fonts; no real text | documents made with Uppaco-Nippuen v3 |
 | `cic` | CiC Khmer | six fonts; no real text | documents typed in the CiC_Khmer fonts |
 | `aphnom` | ABaphnom and other A fonts | five fonts; no real text | documents typed in them |
-| `letter` | Khmer Letter | two fonts and the charts of six; no real text | documents typed in Pierre Thivet's Norkhvak fonts (the files of the six charted ones are now held, not yet read) |
+| `letter` | Khmer Letter | nine fonts (Pierre Thivet's six once charted, and two more of his, read on 2026-12-20); no real text | documents typed in Pierre Thivet's Norkhvak fonts |
 | `angkor` | Angkor and Jay Varaman | two fonts; no real text | documents typed in them (the PCS Software package) |
 | `kscii` | Mondulkiri K (KSCII) | two fonts; no real text | KSCII documents from the classic Macintosh |
 | `aksor` | Aksor Khmer | two fonts; no real text | documents made with Paeak Khmer '98; its conversion tables *ksw.imp* and *un.imp*, which were never archived |
@@ -322,16 +348,16 @@ These need no search.
 - Khmer Mondulkiri A, .Mondulkiri A, .Mondulkiri A Primer, Khmer Mondulkiri A primer, .Mondulkiri A space, Khmer Mondulkiri A space, .Mondulkiri A narrow, and Khmer Mondulkiri A narrow: recovered on 2026-12-20 from captures of *selapa.net/khmerfonts/download.php*.
 - Vealsbev New, Tuolkork New, and Slakeit New (Om Mony, 1994): recovered on 2026-12-20 from *KhmerFonts.zip* of *cambodianview.com/documents/KhmerFonts/* (capture of 2007-01-22), with Uddong New, which was not on the list (catalog ID 511); all four follow `new`.
 - Truth 11 and Truth15 of DC-Cam: held as Type 1 files (*TRUTH11.PFB*, 1999; *TR______.PFB*, 2000), and Truth 11 also as its TrueType conversion of 2004; they follow `limon` (see Truth above).
-- Recovered on 2026-12-20 from khmerfonts.info itself, whose download serves a font only when asked for from the font's own page (*fontinfo.php?font=ID* as the Referer); an earlier test without it had taken the site's redirect for a refusal. Vihear Regular is read and placed in `kuhear` (*data/fonts.tsv*); the others are held and not yet read into Khmercode:
-  - the 16 remaining Mondulkiri A cuts (IDs 338 to 361), so all 24 are held;
-  - Kh-Anlongvill Khek (178);
-  - Om Mony's Macintosh series of 1992 as Windows files: Cbhrungs, Cwhrungs, Chrungs, Cmhrungs, Lmumphat, Llumphat, Lhumphat, and Kbachmool Regular (482, 461, 462, 454, 458, 472, 473, 464), and Vealsbev of 1993 (483), all but Cbhrungs known from their charts before;
-  - Pierre Thivet's Khmer Title Letter, Khmer Title Chrung, Khmer Bold Kveak, Khmer Bold Kbach, Khmer Normal Kveak, and Khmer Bold Chrung (680 to 687), known from their charts before;
-  - Sipar Style 2, Style 6, Style 8, Text 2, and Text 3 (1229 to 1233), and VATHANA (1234);
-  - Baiduk3A, Baidok3C, and Baidok3D of the Buddhist Institute (1358 to 1360);
-  - dccam (1501);
-  - Angkor1 to Angkor5 "Centuries" of Vong Sotheara (1513 to 1517), filed by the catalog with Truth; the 223 images the catalog drew from Angkor4 had shown Angkorian letters on Limon's keys and signs of its own on the shifted digit keys, no Truth font. They are not Angkor, AngkorKhmer, or AAngkor Wat Kham.
-- Recovered the same way: 31 builds the first crawl of the catalog had skipped as held because a held font has their name, while no held file has their size (the Siemreap, Shiemreap, Sliemreap, Smiemreap, and Sbiemreap faces of 1992 and their A builds of 1995–1996, Batambang and Bhatambang of 1996, Khmer Light Kaoh Kong, Khmer Title Battambang, 16 Limon cuts of 1994 in the catalog's copies of 2009–2011, and VriKHmer CB and CN), besides the 19 read and placed on 2026-12-20 (*docs/FINDINGS.md*). The other six such builds the catalog refuses: the four Khek builds wanted above, and ApsaraMedium and ApsaraRegular of Sipar, known from pictures.
+- Recovered on 2026-12-20 from khmerfonts.info itself, whose download serves a font only when asked for from the font's own page (*fontinfo.php?font=ID* as the Referer); an earlier test without it had taken the site's redirect for a refusal. Vihear Regular was read the same day; the others below were read into Khmercode later that day (*data/fonts.tsv*, *docs/FINDINGS.md*):
+  - the 16 remaining Mondulkiri A cuts (IDs 338 to 361), so all 24 are held, all in `abc-zwsp-mondulkiri`;
+  - Kh-Anlongvill Khek (178), a CFC Kh- font (`cfc`);
+  - Om Mony's Macintosh series of 1992 as Windows files: Cbhrungs, Cwhrungs, Chrungs, Cmhrungs, Lmumphat, Llumphat, Lhumphat, and Kbachmool Regular (482, 461, 462, 454, 458, 472, 473, 464), and Vealsbev of 1993 (483), all but Cbhrungs known from their charts before, now in `ftc` and `new` but for Cwhrungs and Chrungs, whose labels fall short of the test of fit;
+  - Pierre Thivet's Khmer Title Letter, Khmer Title Chrung, Khmer Bold Kveak, Khmer Bold Kbach, Khmer Normal Kveak, and Khmer Bold Chrung (680 to 687), known from their charts before, now in `letter` but for Khmer Title Chrung, whose labels fall short of the test of fit;
+  - Sipar Style 2, Style 6, Style 8, Text 2, and Text 3 (1229 to 1233), and VATHANA (1234), in `limon` (Sipar Text 2 falls short of the test of fit: its labels read អ on ), as Limon S2's do);
+  - Baiduk3A, Baidok3C, and Baidok3D of the Buddhist Institute (1358 to 1360), in `baidok`;
+  - dccam (1501), in `limon`, by eye;
+  - Angkor1 to Angkor5 "Centuries" of Vong Sotheara (1513 to 1517), filed by the catalog with Truth; the 223 images the catalog drew from Angkor4 had shown Angkorian letters on Limon's keys and signs of its own on the shifted digit keys, no Truth font. They are not Angkor, AngkorKhmer, or AAngkor Wat Kham. They follow no layout and are not placed.
+- Recovered the same way: 31 builds the first crawl of the catalog had skipped as held because a held font has their name, while no held file has their size (the Siemreap, Shiemreap, Sliemreap, Smiemreap, and Sbiemreap faces of 1992 and their A builds of 1995–1996, Batambang and Bhatambang of 1996, Khmer Light Kaoh Kong, Khmer Title Battambang, 16 Limon cuts of 1994 in the catalog's copies of 2009–2011, and VriKHmer CB and CN), besides the 19 read and placed on 2026-12-20 (*docs/FINDINGS.md*); all read the same day and placed in their namesakes' layouts, where three Limon cuts (F1, F7, and S2) fall short of the test of fit, as their held namesakes do, but for VriKHmer CB and CN, whose character maps *tools/outlines.py* cannot read. The other six such builds the catalog refuses: the four Khek builds wanted above, and ApsaraMedium and ApsaraRegular of Sipar, known from pictures.
 
 **Not 8-bit Khmer fonts:**
 

@@ -59,8 +59,10 @@ ABCFANCYTWO	fc9b5968056fdca6	abc2	0.84	92	its labels agree with the table on 84%
 AReaseyRoman	26d2268e4fea3cb3	aphnom	0.84	51	its labels agree with the table on 84% of 51 codes
 Aksardai	0f9c4ecedd380f7e	new	0.84	80	its labels agree with the table on 84% of 80 codes
 Angkor Toch Italic	b22efc09ebae49ae	thom-toch	0.84	116	its labels agree with the table on 84% of 116 codes
+Angkor5 15th-19th Centuries	acad66b2527774b2				Angkor5 15th-19th Centuries (khmerfonts.info, ID 1517): Vong Sotheara's Angkorian letters of the NUNV/UNDP and UNESCO team (1998 and after): the letters on Limon's keys, but the shifted digit keys and other codes draw Angkorian letters and independent vowels of their own, where Limon, Truth, and Truth 11 have digits or signs (the catalog's images of Angkor4, hunt/charts/angkor4.tsv); they follow no layout. The build set Angkor1 to Angkor4 aside as unlike Khmer
 AngkorKhmer	5b9c6ecd9a9a0741	thom-toch	0.84	143	its labels agree with the table on 84% of 143 codes
 Baktouk Regular	dcdc4089aa2c1b83	abc-mac	0.80	80	its labels agree with the table on 80% of 80 codes
+Baktoukwin	a3e435d2f454ad26				Baktoukwin (desktop batch 5): a copy renamed in 2012 of a held face of 1998 (Baktoukwin, Peterawin), every code drawn point for point as it; not placed, as the font it copies, which agrees with new on less than 85 % of its codes
 Baktoukwin	c4ee973cd6cfeb61	new	0.78	88	its labels agree with the table on 78% of 88 codes
 Barny Regular	365d3651fc13fed2	abc-mac	0.80	49	its labels agree with the table on 80% of 49 codes
 Bayon Thom Italic	7442bc5c5c5f0f64	thom-toch	0.80	88	its labels agree with the table on 80% of 88 codes
@@ -69,25 +71,30 @@ CHHAY STYLE 1	60bc011d0a8c3ca8	limon	0.79	105	its labels agree with the table on
 CHHAY STYLE 4	1612a3274fdb7626				Limon F4, ABC-FANCY-4, and CHHAY STYLE 4, display faces whose drawings the labels misread: 58 to 63 % with any layout
 CHHAY STYLE 7	45ca34562f95b19b	limon	0.78	77	its labels agree with the table on 78% of 77 codes
 CHHAY TEXT 2	c7630baf6b0472fe	limon	0.91	129	its letters differ from the table on )
+Channa Peterawin	f7d46d3c1e6ec1cd				Channa Peterawin (desktop batch 5): a copy renamed in 2012 of a held face of 1998 (Baktoukwin, Peterawin), every code drawn point for point as it; not placed, as the font it copies, which agrees with new on less than 85 % of its codes
+Channa Prak Regular	1cc77c7a5d83ec8b				Channa Prak Regular (desktop batch 5): a copy renamed in 2012 of a held Thy Bun or Angkor Font Khmer face of 1992 to 1994, every code drawn point for point as it; not placed, as Prak Regular, which agrees with abc-mac on 83 % of its codes only
 Chrung New	9347a66653d95c35	new	0.83	109	its labels agree with the table on 83% of 109 codes
+Chrungs Regular	17b4ab1143fddc07	ftc	0.82	109	its labels agree with the table on 82% of 109 codes
 CiC_KhmerR3	5b781eddd55a21de	cic	0.72	69	its labels agree with the table on 72% of 69 codes
+Cwhrungs Regular	4bf55a86309c3ea9	ftc	0.65	74	its labels agree with the table on 65% of 74 codes
 Hangmeas Thom Italic	d0bbdabe8279715e	thom-toch	0.81	90	its labels agree with the table on 81% of 90 codes
 Hangmeas Toch Italic	fbe0baa32786b7d8	thom-toch	0.80	83	its labels agree with the table on 80% of 83 codes
 KSW Battambang	83e8923df5bc1d01	kaohkong	0.83	115	its labels agree with the table on 83% of 115 codes
 KSW Kaoh Kong	54f1487c6c29dec9	kaohkong	0.85	98	its labels agree with the table on 85% of 98 codes
 KSW Stung Treng	10beb25cb150dc4b	kaohkong	0.82	98	its labels agree with the table on 82% of 98 codes
-Kh-Koh Tres Roman	1fa3263be86b7b38	cfc	0.83	109	its labels agree with the table on 83% of 109 codes
-Kh-KohAchSes Regular	027c0784d6b256d1	cfc	0.95	145	its letters differ from the table on j
-Kh-KohAchSes Regular	dd6408c79a327292	cfc	0.95	145	its letters differ from the table on j
-Kh-KohTres	4e704a723df951df	cfc	0.83	109	its labels agree with the table on 83% of 109 codes
-Kh-Po Leu Roman	c5a1762f0dc79631	cfc	0.91	148	its letters differ from the table on ¥
-Kh-PoLeu	07b9d02c38e667d6	cfc	0.92	145	its letters differ from the table on ¥
-Kh-Stra Slek Ritk	e5ebedd1787eb30a	cfc	0.75	63	its labels agree with the table on 75% of 63 codes
-Kh-StraSlekRitk	79d92e2ffc222155	cfc	0.75	60	its labels agree with the table on 75% of 60 codes
+Kh-Koh Tres Roman	1fa3263be86b7b38	cfc	0.82	108	its labels agree with the table on 82% of 108 codes
+Kh-KohAchSes Regular	027c0784d6b256d1	cfc	0.95	144	its letters differ from the table on j
+Kh-KohAchSes Regular	dd6408c79a327292	cfc	0.95	144	its letters differ from the table on j
+Kh-KohTres	4e704a723df951df	cfc	0.83	108	its labels agree with the table on 83% of 108 codes
+Kh-Po Leu Roman	c5a1762f0dc79631	cfc	0.90	147	its letters differ from the table on ¥
+Kh-PoLeu	07b9d02c38e667d6	cfc	0.92	144	its letters differ from the table on ¥
+Kh-Stra Slek Ritk	e5ebedd1787eb30a	cfc	0.76	62	its labels agree with the table on 76% of 62 codes
+Kh-StraSlekRitk	79d92e2ffc222155	cfc	0.76	59	its labels agree with the table on 76% of 59 codes
 Khek Samreth Italic	f92841b684bea887	khek	0.84	61	its labels agree with the table on 84% of 61 codes
 Khek Sangker Bold Italic	3c9e7840d39565c3	khek	0.84	76	its labels agree with the table on 84% of 76 codes
 Khmer Lumphat  Italic	718007e1f55d31eb	khek	0.85	92	its labels agree with the table on 85% of 92 codes
-Khmer Normal Moul	fd1a189d7619a236	letter	0.98	135	its letters differ from the table on r
+Khmer Normal Moul	fd1a189d7619a236	letter	0.98	136	its letters differ from the table on r
+Khmer Title Chrung	adfc50cdebe85073	letter	0.69	78	its labels agree with the table on 69% of 78 codes
 Khmer1	3cfcc6e2256bb8c3				Khmer1 draws the lower half only (76 codes) and agrees with no layout on 85 %
 Klbachmool Regular	9494f27a85d8b17f	ftc	0.95	138	its letters differ from the table on K b
 Kuhear New	e1889bb99c5bd743	new	0.96	131	its letters differ from the table on f
@@ -95,11 +102,14 @@ Lbumphat Regular	c241f6d637d81370	ftc	0.84	93	its labels agree with the table on
 Limon F1	22337cd897be0744	limon	0.78	105	its labels agree with the table on 78% of 105 codes
 Limon F1	42f835f77021bd91	limon	0.79	104	its labels agree with the table on 79% of 104 codes
 Limon F1	5aca198ffc6036a7	limon	0.78	103	its labels agree with the table on 78% of 103 codes
+Limon F1	646a57d52c037ab1	limon	0.77	102	its labels agree with the table on 77% of 102 codes
 Limon F4	bf1ce5e3d3664730				Limon F4, ABC-FANCY-4, and CHHAY STYLE 4, display faces whose drawings the labels misread: 58 to 63 % with any layout
 Limon F4	dd69419b735b2d43				Limon F4, ABC-FANCY-4, and CHHAY STYLE 4, display faces whose drawings the labels misread: 58 to 63 % with any layout
+Limon F7	32a1064d6a5cbae4	limon	0.82	76	its labels agree with the table on 82% of 76 codes
 Limon F7	8fde0c61e959db86	limon	0.83	77	its labels agree with the table on 83% of 77 codes
 Limon F7	e36ad25a31787af9	limon	0.83	77	its labels agree with the table on 83% of 77 codes
 Limon S2	5b022523c9234d53	limon	0.90	129	its letters differ from the table on )
+Limon S2	b796b794074d4b00	limon	0.91	129	its letters differ from the table on )
 Limon S2	bf0bf4e2f1fa9319	limon	0.90	129	its letters differ from the table on )
 LimonF1	d10626d2f4c56db1	limon	0.80	104	its labels agree with the table on 80% of 104 codes
 LimonF4	0255a72de4c8f131				Limon F4, ABC-FANCY-4, and CHHAY STYLE 4, display faces whose drawings the labels misread: 58 to 63 % with any layout
@@ -118,13 +128,15 @@ Norkor New	6f70699993b2b27b	new	0.77	108	its labels agree with the table on 77% 
 PHAN RAVI R1	8688df58c49ce607				PHAN RAVI R1: a Limon face, 74 to 76 % with each Limon form, below the line
 Peterawin	8e95d07bbecc200a	new	0.81	62	its labels agree with the table on 81% of 62 codes
 Phnomyat New	deb7cd2963d47166	new	0.67	70	its labels agree with the table on 67% of 70 codes
-Pnomthom	db505d029096641d	kuhear	0.75	113	its labels agree with the table on 75% of 113 codes
+Pnomthom	db505d029096641d	vihear	0.75	115	its labels agree with the table on 75% of 115 codes
 Prak Regular	aabbbf9996dde881	abc-mac	0.83	92	its labels agree with the table on 83% of 92 codes
+S_A1	f4b3a3d574951ac7	sekmeas-2006	0.85	93	its labels agree with the table on 85% of 93 codes
 Sakal New	c4de34abb0076524	new	0.83	66	its labels agree with the table on 83% of 66 codes
-Sampeuv	61af61b8eace6f24	kuhear	0.83	128	its labels agree with the table on 83% of 128 codes
+Sampeuv	61af61b8eace6f24	vihear	0.81	129	its labels agree with the table on 81% of 129 codes
 Sekmeas P1	876a6325f880d25a	limon	0.91	115	its letters differ from the table on É
 Sekmeas02	1be2d9722ae1e0be	limon	0.91	115	its letters differ from the table on É
 Sekmeas09	62755fa0b72a8dc6	limon	0.91	118	its letters differ from the table on É
+Sipar Text 2	797807db97d7c795	limon	0.91	129	its letters differ from the table on )
 Sophat-A	84156dcbd2b7c483	new	0.82	73	its labels agree with the table on 82% of 73 codes
 Stung Treng	dc6bfa9254be3b09	kaohkong	0.82	100	its labels agree with the table on 82% of 100 codes
 Stung Treng	dd27479abea4bd4d	kaohkong	0.81	100	its labels agree with the table on 81% of 100 codes

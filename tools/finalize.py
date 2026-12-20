@@ -8,10 +8,12 @@ Inputs:
   build set aside before labeling;
 - data/grouping.tsv: the layouts and their families (layouts a text cannot tell apart), and which automatic group,
   font, or file follows which, with the reason; "mac" reads a font converted from the Macintosh by its Mac bytes,
-  "novote" places a font whose drawings the labels misread without letting it vote; a "hash" row may place a font the
+  "novote" places a font whose drawings the labels misread without letting it vote, "copy" a renamed copy of a held
+  font, drawn point for point as it, which is placed with it and does not vote twice; a "hash" row may place a font the
   build set aside, which is then listed without voting; a "notkhmer" row leaves out a font that draws no Khmer at all;
   a "catalog" row names a font of the catalog not held here whose table speaks for a layout ("macfiled" where the
-  catalog files it as a Macintosh font but keys it by the characters of Windows);
+  catalog files it as a Macintosh font but keys it by the characters of Windows), or names it by its catalog ID
+  (#433) where the catalog gives one name to fonts of different layouts;
 - data/witnesses/*.tsv, written by tools/witnesses.py, and data/witnesses/sources.tsv, which says which table, sheet,
   or chart speaks for which layout and to which family of witnesses it belongs;
 - the tables of khmerfonts.info, one for each font, from where they are (--catalog): they stay outside the repository,
@@ -19,7 +21,7 @@ Inputs:
 - data/rulings.tsv: every code where the witnesses disagree and a decision was made, with how.
 
 A witness is a family of evidence: the drawings (machine), the readings by eye, the readings of fonts known from
-pictures (charts), and each family of hand-made tables.
+pictures (charts), real text typed in the layout's fonts (realtext), and each family of hand-made tables.
 Tables copied from one another count once. Each code is graded:
 - agreed: two families or more give the same sign, and none another;
 - single: one family only, which is named;
@@ -146,6 +148,9 @@ def main():
     for r in tsv(os.path.join(WD, "pan.tsv")): add("pan", r["table"], key(r["code"]), r["sign"])
     for r in tsv(os.path.join(WD, "teuktrey.tsv")): add("teuktrey", r["table"], key(r["code"]), r["sign"])
     for r in tsv(os.path.join(WD, "makers.tsv")): add(r["source"], r["table"], key(r["code"]), r["sign"])
+    # Real text: codes a text typed in fonts of the layout settles, each by converting the text with the candidate signs
+    # and counting the letters in words the dictionaries know.
+    for r in tsv(os.path.join(WD, "realtext.tsv")): add("realtext", r["text"], key(r["code"]), r["sign"])
     eye = collections.defaultdict(dict)          # layout -> key -> (sign, confidence)
     for r in tsv(os.path.join(WD, "eye.tsv")):
         for l, fam in src.get(("eye", r["sheet"]), []):
@@ -173,7 +178,10 @@ def main():
         for r in tsv(catalog):
             k = re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), r["key_cp1252"])
             u = re.sub(r"\\u([0-9A-Fa-f]{4})", lambda m: chr(int(m.group(1), 16)), r["unicode"])
-            if k: cat[(fold(r["font_full_name"]), "mac" if r["key_platform"] == "mac" else "win")][k] = u
+            if k:
+                cat[(fold(r["font_full_name"]), "mac" if r["key_platform"] == "mac" else "win")][k] = u
+                # A "catalog" row may name the font by its catalog ID (#433), where one name stands for several fonts.
+                cat[("#" + r["site_id"], "mac" if r["key_platform"] == "mac" else "win")][k] = u
             # Some fonts it files as Macintosh ones it keys by their Windows characters, as its own charts of them show:
             # a "catalog" row marked "macfiled" reads such a table by those characters. Its keys that are no characters
             # of Windows-1252 (Ω, √, ﬁ), left from a Macintosh reading, cannot occur in a text and are dropped.
@@ -191,12 +199,12 @@ def main():
           votes = collections.defaultdict(collections.Counter)
           for h in hs:
               # A font whose drawings the labels misread is placed by eye and does not vote.
-              if reading.get(h) == "novote": continue
+              if reading.get(h) in ("novote", "copy"): continue
               t, lo = codes(h)
               for k, l in t.items(): votes[k][l] += 3
               for k, (l, w) in lo.items():
                   if k not in t: votes[k][l] += w
-          need = min(6, max(1, 0.6 * sum(1 for h in hs if reading.get(h) != "novote")))
+          need = min(6, max(1, 0.6 * sum(1 for h in hs if reading.get(h) not in ("novote", "copy"))))
           machine = {}
           for k, v in votes.items():
               (l, w), tot = v.most_common(1)[0], sum(v.values())
@@ -295,7 +303,7 @@ def main():
           draft = settled == 0 or count["single"] * 2 > settled
           older = any(g == "single:khmeros" for g in grade.values())
           # A layout no held font follows names the fonts it is known from, marked as known from pictures only.
-          fonts = sorted(labels[h]["name"] for h in hs) or sorted(c["font"] + " (pictures only)" for c in charted if chart_layout.get(c["chart"]) == lid)
+          fonts = sorted(labels[h]["name"] for h in hs) or sorted(c["font"] + " (pictures only)" for c in charted if chart_layout.get(c["chart"]) == lid and not c.get("held"))
           entry = {"id": lid, "name": L["name"], "family": L["family"], "fonts": fonts,
                    "twins": sum(1 for h in hs if sum(1 for l in labels[h]["tight"].values() if isK(l)) >= 40),
                    "table": dict(sorted(table.items())), "marked": {k: g for k, g in sorted(grade.items()) if g != "agreed" and k in table},
@@ -319,13 +327,13 @@ def main():
       return out, propose_rows, report
 
     # A font stays in its layout when its labels agree with the table on 85 % of the codes both give, and no letter
-    # differs, but for the pairs one stroke apart that the labels are known to confuse. A font placed by eye stays.
+    # differs, but for the pairs one stroke apart that the labels are known to confuse. A font placed by eye stays, and so does a renamed copy placed with the font it copies.
     PAIRS = [set("ឪឳឱ"), set("ឧឩ"), set("ឫឬ"), set("ឭឮ"), set("មឞ")]
     out, propose_rows, report = weigh(members)
     unplaced = {}
     for e in out:
         for h, (a, tot, conflict) in e.get("_fit", {}).items():
-            if reading.get(h) == "novote": continue
+            if reading.get(h) in ("novote", "copy"): continue
             real = [k for k in conflict if not any({norm(labels_of(h, k)), norm(e["table"].get(k, k))} <= p for p in PAIRS)]
             if a < 0.85 or real:
                 unplaced[h] = (e["id"], a, tot, real)
@@ -352,7 +360,7 @@ def main():
     with open(os.path.join(D, "fonts.tsv"), "w", encoding="utf8", newline="\n") as f:
         f.write("font\tsha256 (16)\tlayout\tplaced\tagreement\tcodes compared\tsame name in\n")
         for h in sorted(placed, key=lambda h: (order.index(placed[h]), labels[h]["name"], h)):
-            l = placed[h]; how = place[h][1] + (", by eye" if reading.get(h) == "novote" else ", by its Mac bytes" if reading.get(h) == "mac" else ""); a, t, conf = fit[h][1:]
+            l = placed[h]; how = place[h][1] + (", by eye" if reading.get(h) == "novote" else ", a renamed copy of a held font, not voting" if reading.get(h) == "copy" else ", by its Mac bytes" if reading.get(h) == "mac" else ""); a, t, conf = fit[h][1:]
             if "aside" in labels[h]: how += f", set aside by the build ({labels[h]['aside']})"
             f.write(f"{labels[h]['name']}\t{h}\t{l}\t{how}\t{f'{a:.2f}' if t else ''}\t{t}\t{', '.join(sorted(byname[labels[h]['name']] - {l}))}\n")
     # Fonts known from pictures, tested against the table of their layout as the held fonts are: their readings of
@@ -360,7 +368,9 @@ def main():
     final = {e["id"]: e["table"] for e in out}
     with open(os.path.join(D, "fonts-charted.tsv"), "w", encoding="utf8", newline="\n") as f:
         f.write("font\tcatalog id\tlayout\tagreement\tcodes compared\tsource\n")
-        for c in sorted(charted, key=lambda c: (order.index(chart_layout[c["chart"]]), c["font"])):
+        # A charted font whose file is now held (charts-fonts.tsv names it) is listed with the fonts held; its chart
+        # stays a witness, a reading by eye of the same drawings.
+        for c in sorted((c for c in charted if not c.get("held")), key=lambda c: (order.index(chart_layout[c["chart"]]), c["font"])):
             l = chart_layout[c["chart"]]; agree = tot = 0
             for k, s in chart_rows[c["chart"]].items():
                 if k not in final[l] or norm(s) is None: continue
@@ -375,9 +385,11 @@ def main():
         for h, (l, a, tot, real) in unplaced.items():
             rows.append((labels[h]["name"], h, l, f"{a:.2f}", str(tot), f"its letters differ from the table on {' '.join(real)}" if real else f"its labels agree with the table on {a:.0%} of {tot} codes"))
         why = {r["key"]: r["reason"] for r in G if r["kind"] == "group"}
+        # A "hash" row that places a font nowhere ("-") says why; it overrides the reason of the font's group.
+        whyh = {h: r["reason"] for r in G if r["kind"] == "hash" and r["layout"] == "-" for h in labels if h.startswith(r["key"])}
         for h, (l, how) in place.items():
             if l == "-" and sum(1 for x in labels[h]["tight"].values() if isK(x)) + len(labels[h]["loose"]) >= 40:
-                rows.append((labels[h]["name"], h, "", "", "", why.get(str(labels[h]["group"]), how)))
+                rows.append((labels[h]["name"], h, "", "", "", whyh.get(h) or why.get(str(labels[h]["group"]), how)))
         for h, fl in labels.items():
             if h not in place and fl["group"] is None and len(fl["loose"]) >= 40:
                 rows.append((fl["name"], h, "", "", "", "in no automatic group: too few labels of any layout"))

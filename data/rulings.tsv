@@ -144,16 +144,23 @@ kscii	00B0	0	catalog	machine ០	the drawing is a Latin sign that looks like ០
 kscii	00DF	៑	catalog	machine ្	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: a small mark above, ៑ as the catalog says
 kuhear	0025	្ឋ	catalog	machine ្ធ	by eye (this ruling): the glyph drawn large in Kuhear, Vihear Regular, Pnomthom, Sampeuv, and the FTC font Bhatambang, hunt/recheck/sheets/kuhear-disputed2.png: the same subscript as FTC's on %, ruled ្ឋ there by four families against one; the catalog's tables of Kuhear and Vihear Regular give ្ឋ
 kuhear	002B	ូ	machine	catalog ួ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: a single hook below
-kuhear	002F	open		catalog ្ង (Kuhear), ្ថ (Vihear Regular)	by eye (this ruling): the fonts differ: Kuhear draws ្ង, Vihear Regular ្ថ as FTC, and so do Pnomthom and Sampeuv, not placed (hunt/recheck/sheets/vihear-closeup.png, kuhear-disputed.png)
-kuhear	0053	open		catalog សា (Kuhear), ឯ (Vihear Regular)	by eye (this ruling): the fonts differ: Kuhear and Sampeuv draw សា, Vihear Regular and Pnomthom ឯ as FTC (hunt/recheck/sheets/vihear-closeup.png, kuhear-disputed.png)
 kuhear	007C	ួ	machine	catalog ូ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: a double hook below
 kuhear	00AC	/	catalog	machine ៸	the drawing is a Latin sign that looks like ៸: the tables, which name it, are followed (rule of look-alikes)
 kuhear	00C7	្ឈា	catalog	machine ឈ	letter or subscript: the glyph reaches 175 to 190 units of 1000 below the baseline in Kuhear and Vihear Regular, as their subscripts on # and % and their ្សា and ្ឃា on Ã and Æ do, where the letter ឈ on Q reaches 2 or 3, so it is the subscript ឈ with ា, as the catalog's tables of both give
-kuhear	00C8	ឍា	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: ឍ with ា joined, on the line (the catalog's ្ឍា is the form under the line)
-kuhear	00E2	open		catalog ហ (Kuhear), ហ្នឹ (Vihear Regular)	by eye (this ruling): the fonts differ: Kuhear draws ហ, Vihear Regular ហ្នឹ, and so do Pnomthom and Sampeuv, not placed (hunt/recheck/sheets/kuhear-disputed.png)
+kuhear	00C8	្ឍា	catalog		letter or subscript: the glyph reaches 178 units of 1000 below the baseline in Vihear Regular and 191 in Kuhear, as their ្ឈា on Ç (175, 190) and their subscripts on # do, where the letter ឈ on Q reaches 2 or 3 (hunt/tools/depth6.py), so it is the subscript ឍ with ា, as the catalog's tables of both give; an earlier ruling by eye had read ឍ with ា on the line
 kuhear	0153	÷	catalog	machine ៖	the drawing is a Latin sign that looks like ៖: the tables, which name it, are followed (rule of look-alikes)
-kuhear	201A	open		catalog ឪ (Kuhear), ឱ (Vihear Regular)	by eye (this ruling): the fonts differ: Kuhear draws ឪ, with a flag above; Vihear Regular a sign with a tail below the line, which its catalog table reads ឱ; Pnomthom and Sampeuv ឱ (hunt/recheck/sheets/kuhear-disputed2.png)
 kuhear	2122	-	catalog	machine ៑	the drawing is a Latin sign that looks like ៑: the catalog, which names it, is followed (rule of look-alikes)
+vihear	0025	្ឋ	catalog	machine ្ធ	by eye (this ruling): the glyph drawn large beside Kuhear's, Pnomthom's, Sampeuv's, and the FTC font Bhatambang's, hunt/recheck7-run/sheets/vihear-disputed.png: the same subscript as Kuhear's and FTC's on %, ruled ្ឋ in both
+vihear	002B	ូ	machine	catalog ួ	by eye (this ruling): the glyph drawn large beside Kuhear's, Pnomthom's, Sampeuv's, and the FTC font Bhatambang's, hunt/recheck7-run/sheets/vihear-disputed.png: a single hook below, as Kuhear's, ruled ូ there
+vihear	005A	្ផ	machine	catalog ្គ	by eye (this ruling): the glyph drawn large beside Kuhear's, Pnomthom's, Sampeuv's, and the FTC font Bhatambang's, hunt/recheck7-run/sheets/vihear-disputed.png: FTC's ្ផ, where Kuhear, Pnomthom, and Sampeuv draw ្គ
+vihear	005E	្ង	catalog	machine ្ជ	by eye (this ruling): the glyph drawn large beside Kuhear's, Pnomthom's, Sampeuv's, and the FTC font Bhatambang's, hunt/recheck7-run/sheets/vihear-disputed.png: the hook Kuhear and FTC draw there, ្ង in both
+vihear	007C	ួ	machine	catalog ូ	by eye (this ruling): the glyph drawn large beside Kuhear's, Pnomthom's, Sampeuv's, and the FTC font Bhatambang's, hunt/recheck7-run/sheets/vihear-disputed.png: a double hook below, as Kuhear's, ruled ួ there
+vihear	00A7	្គ	machine	catalog ្ផ	by eye (this ruling): the glyph drawn large beside Kuhear's, Pnomthom's, Sampeuv's, and the FTC font Bhatambang's, hunt/recheck7-run/sheets/vihear-disputed.png: the subscript Kuhear draws on Z, ្គ; Vihear Regular has ្ផ and ្គ the other way round from Kuhear
+vihear	00AB	,	catalog	machine ់	the drawing is a Latin sign that looks like ់ (a comma on the baseline): the catalog, which names it, is followed (rule of look-alikes)
+vihear	0153	÷	catalog	machine ៖	the drawing is a Latin sign that looks like ៖: the catalog, which names it, is followed (rule of look-alikes), as for Kuhear
+vihear	02DC	_	catalog	machine ក	the drawing is a Latin bar near the baseline, as Kuhear's: the catalog, which names it, is followed; the labels' ក reads nothing of it
+vihear	2122	-	catalog	machine ក	the drawing is a Latin bar, as Kuhear's, ruled - there: the catalog, which names it, is followed; the labels' ក reads nothing of it
+vihear	00C8	្ឍា	catalog		letter or subscript: the glyph reaches 178 units of 1000 below the baseline in Vihear Regular and 191 in Kuhear, as their ្ឈា on Ç (175, 190) and their subscripts on # do, where the letter ឈ on Q reaches 2 or 3 (hunt/tools/depth6.py), so it is the subscript ឍ with ា, as the catalog's tables of both give
 letter	00A9	©	catalog, charts	machine ៙	by eye: a C in a circle, the Latin ©, in the charts of the six Thivet fonts (hunt/charts/sheets/thivet-*) and in Khmer Normal Letter's own glyph, as the catalog says; the labels' ៙ is a misreading of that drawing
 letter	00EE	ុ	catalog	machine ៉	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: one short stroke below, as the catalog says
 limon	0027	open		machine ៚; catalog ៚	by eye (this ruling): the fonts differ (a dash in one, an empty box in three); hunt/rulings/r6.png
@@ -163,6 +170,7 @@ limon	007E	none		machine ៹	by eye (this ruling): an ornament (the word limon i
 limon	00FF	open	-		no held font draws it; the catalog and Teuk Trey disagree
 limon	2022	*	catalog, machine	teuktrey ឫ	majority: 2 families against one (teuktrey)
 limon	20AC	open		catalog ៕; charts កា	by eye (this ruling): the fonts differ: two cuts of Sekmeas L1 draw >, the other Sekmeas faces …, the kb faces ៕ (hunt/charts-apply/render_limon.png), and Truth 11 the ligature កា (its file, drawn); no reading holds for the layout
+limon	00F9	open		machine ៑	by eye (this ruling): only Lemon S2D draws there, in its held build and in the catalog's (a raised bar, ៑ to the labels; hunt/recheck7-run/sheets/limon-u-grave.png), where the other Limon fonts draw nothing: one font's glyph is no reading of the layout, as for the catalog and the charts
 limon-b	007D	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 limon-b	00AD	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts draw different signs there (៍ in one, ឺ in another)
 limon-b	00BA	ូ	machine	catalog 9	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: a sign below the line in every font that fills it, not the digit 9
@@ -218,6 +226,15 @@ sekmeas08	0038	៨	eye	machine (its labels, not counted for this face)	by the re
 sekmeas08	00B2	ៀ	eye	machine (its labels, not counted for this face)	by the readers of sheet 17; the labels' ៗ is a misreading of this face
 sekmeas08	00C5	ឺ	eye	machine (its labels, not counted for this face)	by the readers of sheet 17
 sekmeas08	00DA	ូ	eye	machine (its labels, not counted for this face)	by the readers of sheet 17
+sekmeas-2006	002F	,	eye	machine ់	the drawing is a Latin sign that looks like ់ (a comma, as Limon R1's, Sekmeas B1 drawn beside Limon R1, hunt/sheets/layout19-*.png): the reading by eye, which names it, is followed (rule of look-alikes), as in limon
+sekmeas-2006	003E	.	eye		Latin signs only: a full stop, as Limon R1's (Sekmeas B1 drawn beside Limon R1, hunt/sheets/layout19-*.png)
+sekmeas-2006	005E	×	eye		Latin signs only: a thin cross, the multiplication sign, in all six fonts (hunt/sheets/layout19-6.png), where Limon has the digit 6
+sekmeas-2006	007B	“	eye	machine ៉	the drawing is a Latin sign that looks like ៉ (an opening quotation mark, as Limon R1's, Sekmeas B1 drawn beside Limon R1, hunt/sheets/layout19-*.png): the reading by eye is followed (rule of look-alikes), as in limon
+sekmeas-2006	007D	”	eye	machine ៉	the drawing is a Latin sign that looks like ៉ (a closing quotation mark, as Limon R1's, Sekmeas B1 drawn beside Limon R1, hunt/sheets/layout19-*.png): the reading by eye is followed (rule of look-alikes), as in limon
+sekmeas-2006	00A6	)	eye		Latin signs only: a closing parenthesis, as Limon R1's (Sekmeas B1 drawn beside Limon R1, hunt/sheets/layout19-*.png)
+sekmeas-2006	00AC	(	eye		Latin signs only: an opening parenthesis, as Limon R1's (Sekmeas B1 drawn beside Limon R1, hunt/sheets/layout19-*.png)
+sekmeas-2006	00BC	/	eye	machine ៸	the drawing is a Latin sign that looks like ៸ (a slash, as Limon R1's, Sekmeas B1 drawn beside Limon R1, hunt/sheets/layout19-*.png): the reading by eye is followed (rule of look-alikes)
+sekmeas-2006	00F7	+	eye	machine ្	the drawing is a Latin plus sign, as Limon R1's (Sekmeas B1 drawn beside Limon R1, hunt/sheets/layout19-*.png): the reading by eye is followed
 thom-toch	003F	្ប	catalog, machine	eye ្យ	majority: 2 families against one (eye)
 thom-toch	00C7	”	catalog, eye	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 thom-toch	00CD	ឬ	catalog, eye	machine ឫ	majority: the catalog and the readers of sheet 09 against the drawings (ឫ and ឬ are one stroke apart)

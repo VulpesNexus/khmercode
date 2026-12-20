@@ -125,6 +125,38 @@ test("habits of typing: shifters typed as the vowel below, ញ over a subscript,
   // an invisible space inside a cluster does not cut it
   assert.equal(K.toUnicode("រដ\u17D2ឋ\u200Bាភិបាល", "limon"), "រដ\u17D2ឋាភិបាល");
 });
+test("the words a dictionary knows weigh as much as the spelling model: its rating multiplies the score as it is", () => {
+  // A specimen line of 2008 typed in UT fonts: VriKHmer's table has nothing on _ (៍), which leaves the words broken,
+  // and the spelling model rates the broken words as more usual; Khmeroman's dictionaries know 92 % of the letters of
+  // that reading and all of Limon's. Weighed at half, as before, their rating left VriKHmer first.
+  const typed = "GnusSavrIy_esñh_dMbUgsßitenAkñúgebHdUgCaGmt³ Kµanéf¶bMePøc ".repeat(12).trim();
+  const khmer = "អនុស្សាវរីយ៍ស្នេហ៍ដំបូងស្ថិតនៅក្នុងបេះដូងជាអមតៈ គ្មានថ្ងៃបំភ្លេច";
+  assert.equal(K.toUnicode(typed, "limon-b").slice(0, khmer.length), khmer);
+  const vri = K.toUnicode(typed, "vri");
+  assert.ok(vri.startsWith("អនុស្សាវរីយ_ស្នេហ_"), vri.slice(0, 20));
+  const rate = k => (k === vri ? 0.92 : 1), plain = K.detect(typed, () => 1), rated = K.detect(typed, rate);
+  for (const d of rated) {
+    const p = plain.find(x => x.id === d.id).score;
+    assert.ok(Math.abs(d.score - p * rate(d.text)) < 1e-12, d.id);
+  }
+  const score = (list, id) => list.find(x => x.id === id).score;
+  assert.ok(score(plain, "vri") > score(plain, "limon") && score(rated, "vri") < score(rated, "limon"));
+});
+test("layouts of their own: the Center for Khmer Studies fonts, Sekmeas of 2006, Vihear beside Kuhear", () => {
+  // The CKS fonts draw consonants of a plain top stroke, for ា and the subscripts, on î Ô Ë Ï È Ì Î.
+  assert.equal(K.toUnicode("îar.Ôasa", "abc-zwsp-cks"), "ការ ភាសា");
+  assert.deepEqual([..."îÔËÏÈÌÎ"].map(k => K.layouts.get("abc-zwsp-cks").table[k]), [..."កភគចតឆធ"]);
+  assert.ok([..."îÔËÏÈÌÎ"].every(k => !K.layouts.get("abc-zwsp").table[k]));
+  // Sekmeas A, B, and C of 2006: ៗ ៛ on @ #, ប៉ៅ បៅ បា on & ( ), ៖ on ², where Limon has digits and ៗ
+  assert.equal(K.toUnicode("@#&()²", "sekmeas-2006"), "ៗ៛ប៉ៅបៅបា៖");
+  assert.equal(K.toUnicode("@#&()²", "limon"), "2379បៗ");
+  // Kuhear keeps ្ង សា ហ ឪ on / S â ‚; Vihear, Pnomthom, and Sampeuv draw FTC's ្ថ, ហ្នឹ, and ឱ there
+  for (const [k, kuhear, vihear] of [["/", "្ង", "្ថ"], ["â", "ហ", "ហ្នឹ"], ["‚", "ឪ", "ឱ"]]) {
+    assert.equal(K.layouts.get("kuhear").table[k], kuhear, k);
+    assert.equal(K.layouts.get("vihear").table[k], vihear, k);
+  }
+  assert.equal(K.layouts.get("kuhear").table.S, "សា");
+});
 test("the tables carry a grade for every code, and the rulings say how each dispute was settled", () => {
   const fs = require("node:fs"), path = require("node:path");
   const L = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "layouts.json"), "utf8"));

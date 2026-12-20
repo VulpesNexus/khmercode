@@ -231,7 +231,10 @@
   }
 
   // The layouts a text may be in, the likeliest first: [{ id, name, score, text }]. "judge" may rate the converted text
-  // from 0 to 1, for a caller that has a dictionary; without it the soundness of the spelling decides alone.
+  // from 0 to 1, for a caller that has a dictionary; without it the soundness of the spelling decides alone. The rating
+  // multiplies the score as it is: the spelling model can prefer a wrong reading of a short or repeated text (a line
+  // typed in UT fonts, which VriKHmer's table turns into signs the model finds more usual, with 92 % of the letters in
+  // known words against Limon's 100 %), and only the words the dictionaries know tell the two apart.
   function detect(text, judge) {
     const out = [], family = new Map();
     for (const L of layouts.values()) family.set(L.family, (family.get(L.family) || 0) + L.fonts.length);
@@ -244,12 +247,13 @@
       // A layout of a family that many fonts follow is the likelier one, other things nearly equal (the forms of ABC,
       // of Limon, count together); a draft is the less likely.
       const prior = (1 + 0.1 * Math.log10(1 + (family.get(L.family) || 0))) * (L.draft ? 0.95 : 1);
-      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs ? s.score * usual * prior * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? 0.5 + 0.5 * judge(khmer) : 1) : 0, text: khmer });
+      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs ? s.score * usual * prior * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? judge(khmer) : 1) : 0, text: khmer });
     }
-    // Layouts that read a text alike, within 1 % of the best reading, are told apart by being settled rather than
+    // Layouts that read a text alike, within 1.5 % of the best reading, are told apart by being settled rather than
     // drafts, then by how many fonts follow each: a layout of one font that reads a Limon text a hair better is
-    // not the likelier one.
-    const top = Math.max(0, ...out.map(o => o.score)), near = o => top > 0 && o.score >= top * 0.99;
+    // not the likelier one. (1 % until 2026-12-20, when the Limon family grew by 21 fonts and its prior put Truth a
+    // hair, 1.1 %, ahead of ABC on text typed in ABC's 1994 form.)
+    const top = Math.max(0, ...out.map(o => o.score)), near = o => top > 0 && o.score >= top * 0.985;
     return out.sort((a, b) => near(b) - near(a) || (near(a) && near(b) ? a.draft - b.draft || b.fonts - a.fonts : 0) || b.score - a.score);
   }
 
