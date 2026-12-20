@@ -4,7 +4,7 @@ Converts Khmer text typed with legacy fonts to Unicode, and works out the layout
 
 Before Unicode, Khmer was typed with fonts that drew Khmer signs on the codes of Latin letters. Copied out of an old document, such text reads `GkSrbBa©Úl`. Each family of fonts laid the signs out differently, so the same letters mean different Khmer in Limon, ABC, Khek, or FK.
 
-*Khmercode* holds a table for 38 layouts, read from 646 fonts by matching the drawing of each glyph to the same drawing in a Unicode Khmer font, and weighed code by code against the hand-made tables of other converters, readings by eye, and real text. Every code carries a grade. It finds the layout of a text by itself.
+*Khmercode* holds a table for 39 layouts, read from 654 fonts by matching the drawing of each glyph to the same drawing in a Unicode Khmer font, and weighed code by code against the hand-made tables of other converters, readings by eye, and real text. Every code carries a grade. It finds the layout of a text by itself.
 
 ## Use
 
@@ -34,6 +34,8 @@ In a page or a program, load *js/khmercode.js*, *data/layouts.js*, *data/model.j
 
 - *js/khmercode.js*: the converter, the reordering, and the detection
 - *data/layouts.js* and *data/layouts.json*: the tables, and for each code its grade
+- *data/pdf/watchtower.tsv*: the encoding of the Watch Tower Society's Khmer fonts, read from its PDFs (*docs/WATCHTOWER.md*); a table for a PDF reader, not a keyboard layout
+- *docs/WANTED.md*: the fonts identified but not found, with every known name, and what would help
 - *data/rulings.tsv*: every code where the witnesses disagreed, what was chosen, and how
 - *data/grouping.tsv*: which fonts follow which layout, and why
 - *data/witnesses/*: the hand-made tables and readings by eye the codes are weighed with
@@ -50,4 +52,4 @@ No font file is kept here. The fonts are old freeware and commercial work with n
 
 ## License
 
-The code and the tables are under the [MIT License](LICENSE). Codes that rest on the Khmer Converter of the KhmerOS project alone come from its tables (LGPL 2.1 or later), as do the converted tables in *data/witnesses/khmeros.tsv*; *data/witnesses/pan.tsv* and *teuktrey.tsv* are the tables of PAN Localization Cambodia and of the Teuk Trey converter, kept as evidence. The tables of khmerfonts.info (GPL 2 or later) were consulted as a witness and are not included; 833 of the 6,595 codes rest on their reading alone, each graded *single: catalog* in *data/layouts.json*, and are still to be confirmed against the drawings. *data/model.js* is counted over the words of Google's Khmer lexicon ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+The code and the tables are under the [MIT License](LICENSE). Codes that rest on the Khmer Converter of the KhmerOS project alone come from its tables (LGPL 2.1 or later), as do the converted tables in *data/witnesses/khmeros.tsv*; *data/witnesses/pan.tsv* and *teuktrey.tsv* are the tables of PAN Localization Cambodia and of the Teuk Trey converter, kept as evidence. The tables of khmerfonts.info (GPL 2 or later) were consulted as a witness and are not included; 844 of the 6,763 codes rest on their reading alone, each graded *single: catalog* in *data/layouts.json*, and are still to be confirmed against the drawings. *data/model.js* is counted over the words of Google's Khmer lexicon ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).

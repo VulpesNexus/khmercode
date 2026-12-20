@@ -1,0 +1,84 @@
+# Codes that occur in none of the 216 subsets. Every reading here is a GUESS from the alphabetical order, not a finding.
+half	code	hex	guess	reason
+01	14	0E	GUESS: ឍ	consonant between ឌ (13) and ណ (15)
+01	49	31	GUESS: ្ត	subscript between ្ណ (48) and ្ថ (50); the text writes ្ត with 44, the drawing ្ដ/្ត being one
+01	63	3F	GUESS: punctuation or sign	between the digits (53-62) and ។ (65)
+01	64	40	GUESS: punctuation or sign	between the digits (53-62) and ។ (65)
+01	70	46	GUESS: Latin punctuation	among the Latin punctuation 66-81 (: ; . , ? ! ( ) / - — –)
+01	71	47	GUESS: Latin punctuation	among the Latin punctuation 66-81 (: ; . , ? ! ( ) / - — –)
+01	74	4A	GUESS: Latin punctuation	among the Latin punctuation 66-81 (: ; . , ? ! ( ) / - — –)
+01	75	4B	GUESS: Latin punctuation	among the Latin punctuation 66-81 (: ; . , ? ! ( ) / - — –)
+01	94	5E	GUESS: ្ឡ	subscript between ្ហ (93) and ្អ (95)
+01	96	60	GUESS: a further subscript or ្ variant	after ្អ (95), before the vowels (97)
+01	109	6D	GUESS: ោ or ៅ (a vowel part)	between ៃ (108) and ំ (110), the place of ោ ៅ in the order
+01	112	70	GUESS: a vowel or sign part (e.g. ៈ or another part of a split vowel)	among the vowel parts and signs 97-113
+01	114	72	GUESS: a vowel or sign part (e.g. ៈ or another part of a split vowel)	among the vowel parts and signs 97-113
+01	115	73	GUESS: a vowel or sign part (e.g. ៈ or another part of a split vowel)	among the vowel parts and signs 97-113
+01	122	7A	GUESS: a Khmer punctuation sign (e.g. ៕ ៘ ៙ ៚ ៛)	among ៖ (121), ្ញ (124), ៗ (125)
+01	123	7B	GUESS: a Khmer punctuation sign (e.g. ៕ ៘ ៙ ៚ ៛)	among ៖ (121), ្ញ (124), ៗ (125)
+01	126	7E	GUESS: a Khmer punctuation sign (e.g. ៕ ៘ ៙ ៚ ៛)	among ៖ (121), ្ញ (124), ៗ (125)
+01	129	81	GUESS: punctuation or symbol	after the brackets (127-128), before the independent vowels (138)
+01	130	82	GUESS: punctuation or symbol	after the brackets (127-128), before the independent vowels (138)
+01	131	83	GUESS: punctuation or symbol	after the brackets (127-128), before the independent vowels (138)
+01	132	84	GUESS: punctuation or symbol	after the brackets (127-128), before the independent vowels (138)
+01	133	85	GUESS: punctuation or symbol	after the brackets (127-128), before the independent vowels (138)
+01	134	86	GUESS: punctuation or symbol	after the brackets (127-128), before the independent vowels (138)
+01	135	87	GUESS: punctuation or symbol	after the brackets (127-128), before the independent vowels (138)
+01	136	88	GUESS: punctuation or symbol	after the brackets (127-128), before the independent vowels (138)
+01	137	89	GUESS: punctuation or symbol	after the brackets (127-128), before the independent vowels (138)
+01	141	8D	GUESS: ឩ (or ឨ)	independent vowel between ឧ (140) and ឪ (142)
+01	147	93	GUESS: ឳ	after ឱ្យ (146), last independent vowel before ឫ (148)
+01	160	A0	GUESS: a sign (e.g. ៑ ៓ ៝)	after the signs 152-159, before the subscript + ុ series (163)
+01	161	A1	GUESS: a sign (e.g. ៑ ៓ ៝)	after the signs 152-159, before the subscript + ុ series (163)
+01	162	A2	GUESS: a sign (e.g. ៑ ៓ ៝)	after the signs 152-159, before the subscript + ុ series (163)
+01	163	A3	GUESS: ្កុ	subscript + ុ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	168	A8	GUESS: ្ឆុ	subscript + ុ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	170	AA	GUESS: ្ញុ	subscript + ុ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	172	AC	GUESS: ្ឋុ	subscript + ុ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	173	AD	GUESS: ្ឌុ	subscript + ុ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	174	AE	GUESS: ្ណុ	subscript + ុ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	177	B1	GUESS: ្ធុ	subscript + ុ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	179	B3	GUESS: ្ផុ	subscript + ុ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	181	B5	GUESS: ្ភុ	subscript + ុ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	184	B8	GUESS: ្វុ	subscript + ុ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	189	BD	GUESS: ្គូ	subscript + ូ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	192	C0	GUESS: ្ឆូ	subscript + ូ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	196	C4	GUESS: ្ឋូ	subscript + ូ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	198	C6	GUESS: ្ណូ	subscript + ូ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	199	C7	GUESS: ្ថូ	subscript + ូ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	203	CB	GUESS: ្ផូ	subscript + ូ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	204	CC	GUESS: ្ពូ	subscript + ូ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	212	D4	GUESS: ្ខួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	215	D7	GUESS: ្ចួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	216	D8	GUESS: ្ឆួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	218	DA	GUESS: ្ញួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	220	DC	GUESS: ្ឋួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	221	DD	GUESS: ្ឌួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	222	DE	GUESS: ្ណួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	223	DF	GUESS: ្ថួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	225	E1	GUESS: ្ធួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	227	E3	GUESS: ្ផួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	228	E4	GUESS: ្ពួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	229	E5	GUESS: ្ភួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	232	E8	GUESS: ្វួ	subscript + ួ series (163-186 ុ, 187-210 ូ, 211-234 ួ), same 24 subscripts in order
+01	239	EF	GUESS: a consonant with ៊ (as 235-238 ប៊ ស៊ ហ៊ អ៊), or ម៉-like	follows the consonant + ៊ forms
+01	241	F1	GUESS: a later addition (precomposed form or variant)	between ិ៍ (240) and ្ញុ (251): additions outside the alphabetical order
+01	242	F2	GUESS: a later addition (precomposed form or variant)	between ិ៍ (240) and ្ញុ (251): additions outside the alphabetical order
+01	243	F3	GUESS: a later addition (precomposed form or variant)	between ិ៍ (240) and ្ញុ (251): additions outside the alphabetical order
+01	244	F4	GUESS: a later addition (precomposed form or variant)	between ិ៍ (240) and ្ញុ (251): additions outside the alphabetical order
+01	245	F5	GUESS: a later addition (precomposed form or variant)	between ិ៍ (240) and ្ញុ (251): additions outside the alphabetical order
+01	246	F6	GUESS: a later addition (precomposed form or variant)	between ិ៍ (240) and ្ញុ (251): additions outside the alphabetical order
+01	247	F7	GUESS: a later addition (precomposed form or variant)	between ិ៍ (240) and ្ញុ (251): additions outside the alphabetical order
+01	248	F8	GUESS: a later addition (precomposed form or variant)	between ិ៍ (240) and ្ញុ (251): additions outside the alphabetical order
+01	249	F9	GUESS: a later addition (precomposed form or variant)	between ិ៍ (240) and ្ញុ (251): additions outside the alphabetical order
+01	250	FA	GUESS: a later addition (precomposed form or variant)	between ិ៍ (240) and ្ញុ (251): additions outside the alphabetical order
+02	1	01	GUESS: ា alone	before កា (2); the order gives consonant n + ា at n + 1, so 1 would be ា by itself
+02	15	0F	GUESS: ឍា	ligature between ឌា (14) and ណា (16)
+02	24	18	GUESS: ពា	ligature between ផា (23) and ភា (25); the text writes ពា with 47 instead
+02	35	23	GUESS: a further ligature with ា (e.g. an independent vowel + ា)	after អា (34), before ្បា (38)
+02	36	24	GUESS: a further ligature with ា (e.g. an independent vowel + ា)	after អា (34), before ្បា (38)
+02	37	25	GUESS: a further ligature with ា (e.g. an independent vowel + ា)	after អា (34), before ្បា (38)
+02	41	29	GUESS: a variant form near ញា/ញ (42, 47) or ្បា ្យា ្សា (38-40)	among the variant forms 38-51
+02	43	2B	GUESS: a variant form near ញា/ញ (42, 47) or ្បា ្យា ្សា (38-40)	among the variant forms 38-51
+02	44	2C	GUESS: a variant form near ញា/ញ (42, 47) or ្បា ្យា ្សា (38-40)	among the variant forms 38-51
+02	46	2E	GUESS: a variant form near ញា/ញ (42, 47) or ្បា ្យា ្សា (38-40)	among the variant forms 38-51

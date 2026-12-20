@@ -177,6 +177,14 @@ ABC-TEXT-11A	06df57aaa0972a94	abc-zwsp-1996	by file	0.94	111	abc-zwsp
 ABC-TEXT-11a	a9542036e0def3c1	abc-zwsp-1996	by file	0.94	110	
 ABC-TEXT-12A	3fb34befec6ae89a	abc-zwsp-1996	by file	0.95	87	abc-zwsp
 ABC-TEXT-12a	4e090e9cd634cf40	abc-zwsp-1996	by file	0.94	89	
+.Mondulkiri A	21b45a4925b24301	abc-zwsp-mondulkiri	by file	0.97	141	
+.Mondulkiri A Primer	856722e1662e5c87	abc-zwsp-mondulkiri	by file	0.97	140	
+.Mondulkiri A narrow	95ba8133a3e068b8	abc-zwsp-mondulkiri	by file	0.94	139	
+.Mondulkiri A space	161a0642216b2a5e	abc-zwsp-mondulkiri	by file	0.97	140	
+Khmer Mondulkiri A	8569eb10d4e3a85a	abc-zwsp-mondulkiri	by file	0.97	141	
+Khmer Mondulkiri A narrow	5cf595eac015933d	abc-zwsp-mondulkiri	by file	0.94	139	
+Khmer Mondulkiri A primer	dd4d34126d737076	abc-zwsp-mondulkiri	by file	0.97	140	
+Khmer Mondulkiri A space	077ac202f6bce5f4	abc-zwsp-mondulkiri	by file	0.97	141	
 ABC-TEXT-01	83db45b3fa4cbadb	abc-mac	group 15, by its Mac bytes	0.84	107	abc
 ABC-TEXT-04	ecb1abe546cbc032	abc-mac	group 11, by its Mac bytes	0.94	101	abc
 ABC-TEXT-05	d06b467fb1ca60d2	abc-mac	group 32, by its Mac bytes	0.92	105	abc

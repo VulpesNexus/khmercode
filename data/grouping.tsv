@@ -4,6 +4,7 @@ layout	abc2	ABC, 1994 form	the ABC fonts of 1994, ABC-TEXT-06 and ABC-TEXT-11 am
 layout	abc3	ABC-TEXT-24	ABC with ៌ on · instead of ’ (the KhmerOS table abc3)		abc
 layout	abc-zwsp	ABC Zero Space (2000)	ABC Zero Space 2.0, builds of December 2000: an invisible space on the space bar, ្ត on ¹		abc
 layout	abc-zwsp-1996	ABC Zero Space (1996 to January 2000)	the earlier zero-space builds (1996, 1997, January 2000): ខ្ញុំ on ¹, as plain ABC		abc
+layout	abc-zwsp-mondulkiri	Mondulkiri A (ABC Zero Space)	D. Kanjahn's Khmer Mondulkiri A fonts (SIL), 2002 to 2004: the earlier zero-space ABC (ខ្ញុំ on ¹, nothing on `), but the full stop on / and the comma on ¿, and an upper half of their own: the Latin digits 1 to 9 on • – — ˜ ™ š › œ ž, « » on “ ”, ៚ on ¸, ័ on î, and ៝ ឝ ឞ ៙ on è ê ì û		abc
 layout	abc-mac	ABC for the Macintosh	ABC fonts made for the Macintosh and converted to TrueType: the lower half as ABC, an upper half of its own; read by the Mac bytes		abc
 layout	limon	Limon	Limon Group (Sath SokhaMony, Chhit WornNarith), 1994; the Chhay, Apsara, KhmerSmart, and Sekmeas fonts follow it		limon
 layout	apsara	Apsara and Vorleak	the APSARA, VORLEAK, and NORLEAK fonts: Limon's letters, with ឫ ឬ ឭ ឮ ៖ on the shifted digit keys, as PAN's Apsara and Vorleak tables have them		limon
@@ -195,6 +196,14 @@ hash	61cf67d35ddbb5b6	abc2	L draws a part of ឡ (្ឃ); build of 1994-10-18
 hash	48616b5393293a42	abc-zwsp	zero-space build of 2000-12-27		
 hash	01c43fa8f0155a67	abc-zwsp	zero-space build of 2000-12-27		
 hash	cf617e0ef274b522	abc-zwsp	zero-space build of 2000-12-26		
+hash	8569eb10d4e3a85a	abc-zwsp-mondulkiri	Khmer Mondulkiri A, build of 2004-01-09		
+hash	21b45a4925b24301	abc-zwsp-mondulkiri	.Mondulkiri A, build of 2004-01-07		
+hash	856722e1662e5c87	abc-zwsp-mondulkiri	.Mondulkiri A Primer, build of 2003-06-12		
+hash	dd4d34126d737076	abc-zwsp-mondulkiri	Khmer Mondulkiri A primer, build of 2003-09-10		
+hash	161a0642216b2a5e	abc-zwsp-mondulkiri	.Mondulkiri A space, build of 2003-01-31; a visible space on the space bar, as on the full stop		
+hash	077ac202f6bce5f4	abc-zwsp-mondulkiri	Khmer Mondulkiri A space, build of 2003-09-10; its full stop is as narrow as its space bar		
+hash	95ba8133a3e068b8	abc-zwsp-mondulkiri	.Mondulkiri A narrow, build of 2003-02-14		
+hash	5cf595eac015933d	abc-zwsp-mondulkiri	Khmer Mondulkiri A narrow, build of 2003-09-10		
 hash	627e1ef34dc3091f	abc2	L draws a part of ឡ (្ប); build of 1994-10-20		
 hash	df74616058844004	abc2	L draws a part of ឡ (្ប); build of 1995-04-04		
 hash	cb9b51118168e723	abc3	ABC-TEXT-24		
