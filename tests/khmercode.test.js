@@ -83,6 +83,15 @@ test("every layout gives back the Khmer it was given, and is found again among i
     assert.equal(family(top), L.family, `${L.id} was taken for ${top}`);
   }
 });
+test("Courbevoie, known only from pictures of Khmer Courier Jyf, types the tailed letters as sequences and reads them back", () => {
+  const L = K.layouts.get("courbevoie");
+  assert.ok(L.fonts.length > 0 && L.fonts.every(f => f.endsWith("(pictures only)")), L.fonts.join());
+  // ឬ and ឮ are ប and ព with the tail on @; ឫ and ឭ take the short tail.
+  const khmer = "ឬ ឮ ឫ ឭ " + TEXT;
+  const legacy = K.toLegacy(khmer, "courbevoie");
+  assert.ok(legacy.startsWith("b@ p@ "), legacy);
+  assert.equal(K.toUnicode(legacy, "courbevoie"), khmer);
+});
 test("what is not legacy text is not taken for it", () => {
   for (const t of ["Hello world, this is English.", "ភាសាខ្មែរ", "3.14 + 2 = 5.14", "", "Bonjour, ça va ?", "été à côté de l’île", "iPhone and JavaScript", "https://example.org/a?b=1&c=2"]) assert.equal(K.looksLegacy(t), false, t);
   for (const t of ["GkSrbBa©Úl ¬lIm:Un¦", "´cg;eTApSar RBHraCaNacRkkm<úCa"]) assert.equal(K.looksLegacy(t), true, t);

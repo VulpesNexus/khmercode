@@ -171,6 +171,17 @@ def main():
                "tight": {f"{c:04X}": l for c, l in sorted(f["tight"].items())},
                "loose": {f"{c:04X}": [l, round(w, 3)] for c, (l, w) in sorted(f["loose"].items())}} for h, f in sorted(khm.items())}
     json.dump(per, open(os.path.join(out, "labels.json"), "w", encoding="utf8", newline="\n"), ensure_ascii=False, separators=(",", ":"))
+    # The fonts set aside before labeling, with what set each aside: letters like those of ordinary Latin fonts (a
+    # median likeness of 0.62 or more), fewer than 60 codes, or labels too unlike Khmer (a Khmer confidence under 0.30
+    # and fewer than 40 tight Khmer labels). A grouping row may still place one of them by eye.
+    aside = {}
+    for h in sorted(by):
+        if h in khm: continue
+        f = fonts.get(h)
+        why = ("Latin letters" if latin[h] >= 0.62 else "fewer than 60 codes") if f is None else "labels unlike Khmer"
+        aside[h] = {"name": nm(h), "codes": len(by[h]), "latin": round(latin[h], 3), "why": why}
+        if f: aside[h].update(khmer=round(f["khmer"], 3), tight_khmer=sum(1 for l in f["tight"].values() if isK(l)))
+    json.dump(aside, open(os.path.join(out, "aside.json"), "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=0)
     print(f"\n{sum(len(L['fonts']) for L in layouts)} fonts placed in {len(layouts)} layouts; {len(left)} Khmer-looking fonts unplaced")
 
 if __name__ == "__main__": main()

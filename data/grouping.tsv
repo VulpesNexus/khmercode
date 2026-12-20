@@ -10,7 +10,7 @@ layout	limon	Limon	Limon Group (Sath SokhaMony, Chhit WornNarith), 1994; the Chh
 layout	apsara	Apsara and Vorleak	the APSARA, VORLEAK, and NORLEAK fonts: Limon's letters, with ឫ ឬ ឭ ឮ ៖ on the shifted digit keys, as PAN's Apsara and Vorleak tables have them		limon
 layout	sekmeas08	Sekmeas08	Sekmeas08: Limon's letters, with signs of its own on the shifted digit keys (read by eye on sheet 17)		limon
 layout	limon-b	Limon, UT and Mrt fonts	the Limon faces of the UT Computer Center (UT, Mrt, LimonFant, LimonRound, LimonSample): ឪ and ឧ swapped between ] and «		limon
-layout	truth	Truth	the Truth fonts, a Limon layout; no font of it was found, so it rests on the tables and on real text		limon
+layout	truth	Truth (Wat Phnom T3, Truth-1, Truth-5)	the layout of Wat Phnom T3, a Limon layout with signs, not digits, on # $ & ( * @, and of the Truth-1 and Truth-5 faces seen in texts, which type ្ម on ~; it rests on Wat Phnom T3, the tables, and real text. DC-Cam's Truth 11 and Truth15, though named Truth, follow Limon		limon
 layout	khek	Khek	Khek Brothers (Kantol Khek), Anlongvill Khek and the other Khek faces; the Macintosh editions keep the same bytes		khek
 layout	new	Ekreach and the New fonts	Theodore Rith Heng (Om Mony), 1993-1994: Ekreach New, Kbach New, Taprom New, and the rest		new
 layout	baidok	Baidok	Baidok3D, the Baidok of the KhmerOS converter: the New layout but for a few codes of the upper half		new
@@ -38,6 +38,7 @@ layout	vri	VriKHmer	Shwebontha Software, 1998		vri
 layout	cks	CKS Moul	CKS Moul		cks
 layout	gocambodia	GoCambodia.com	the GoCambodia.com font		gocambodia
 layout	anlongvill	Anlongvill	Anlongvill (not a Khek face): a Limon lower half with ្ស and ្ថ swapped		anlongvill
+layout	courbevoie	Courbevoie (Khmer Courier Jyf)	the Courbevoie set of the khmerfonts.info catalog, read from the catalog's images of Khmer Courier Jyf; no font file is held. The catalog gives Khmer Courier, Chaktomukh, kbachmoule Regulier and Reussey, Khmer Reussey, and Khmer OCR-A the same table but for 11 entries, and Khmer Courier Normal but for 21		courbevoie
 group	1	abc	ABC fonts; split below into the forms of ABC		
 group	2	limon	Limon		
 group	3	new	Ekreach and the New fonts; their tables agree with the KhmerOS Baidok one on 94 % of the lower half and 98 % of the upper		
@@ -275,6 +276,11 @@ hash	b572181a82533e3f	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «
 hash	3da2dae380f663ea	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
 hash	e08b7ddd15916334	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
 hash	7f59dcb21207463a	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
+hash	4176eb488943042c	new	Vealsbev New, Om Mony's build of 1994 (cambodianview.com, 2007): ៛ on $, ឭ on %, × on +, ំ on ?, as the New fonts, not Baidok		
+hash	0fdf27070f6b0b84	new	Tuolkork New, Om Mony's build of 1994 (cambodianview.com, 2007): ៛ on $, ឭ on %, × on +, ំ on ?, as the New fonts, not Baidok		
+hash	d2893134c98a3507	new	Slakeit New, Om Mony's build of 1994 (cambodianview.com, 2007): ៛ on $, ឭ on %, × on +, ំ on ?, as the New fonts, not Baidok		
+hash	4915eeb47cdf6274	new	Uddong New, Om Mony's build of 1994 (cambodianview.com, 2007): ៛ on $, ឭ on %, × on +, ំ on ?, as the New fonts, not Baidok		
+hash	4926b5e8a2700508	limon	Truth 11 of DC-Cam, the TrueType conversion of 2004 of its Type 1 TRUTH11.PFB: set aside by the build as unlike Khmer (a thin slanted monoline face its labels misread: Khmer confidence 0.28, one tight Khmer label); read by eye from its drawings, as the Type 1 file is (data/witnesses/charts.tsv, truth11), it follows Limon: Latin digits on ! @ # $ % ^ & * (, the Limon logo on ~, ្ម on µ, ៕ on ¼, « » on { }	novote	
 font	Limon F1	limon	placed by its own codes		
 font	LimonF1	limon	placed by its own codes		
 font	LimonF7	limon	placed by its own codes		
@@ -298,7 +304,7 @@ font	A Rasmei Kampuchea Text	rasmei	placed by its own codes
 font	Preah Vihear	preah-vihear	placed by its own codes		
 font	Anlongvill	anlongvill	placed by its own codes		
 font	FTC333	ftc333	placed by its own codes		
-font	Wat Phnom T3	truth	signs, not digits, on $ & ( * @ #, as the Truth fonts of the catalog: a Truth face		
+font	Wat Phnom T3	truth	signs, not digits, on $ & ( * @ #, as the catalog's tables of the other Wat Phnom faces have them: the font the truth layout rests on
 font	Baidok3D_new	baidok	placed by its own codes		
 font	Baidok3D_no_space	baidok	placed by its own codes		
 font	APSARA	apsara	placed by its own codes		
@@ -309,7 +315,9 @@ font	APSARA_3	apsara	placed by its own codes
 font	APSARA_4	apsara	placed by its own codes		
 font	VORLEAK	apsara	placed by its own codes		
 font	NORLEAK	apsara	placed by its own codes		
-catalog	Wat Phnom T1	truth	a Truth face of the khmerfonts.info catalog, not held here: its table speaks for Truth		
-catalog	Wat Phnom T2	truth	a Truth face of the khmerfonts.info catalog, not held here: its table speaks for Truth		
-catalog	Wat Phnom T4	truth	a Truth face of the khmerfonts.info catalog, not held here: its table speaks for Truth		
-catalog	Wat Phnom T5	truth	a Truth face of the khmerfonts.info catalog, not held here: its table speaks for Truth		
+catalog	Wat Phnom T1	truth	a Wat Phnom face of the khmerfonts.info catalog, not held here: its table speaks for the truth layout
+catalog	Wat Phnom T2	truth	a Wat Phnom face of the khmerfonts.info catalog, not held here: its table speaks for the truth layout
+catalog	Wat Phnom T4	truth	a Wat Phnom face of the khmerfonts.info catalog, not held here: its table speaks for the truth layout
+catalog	Wat Phnom T5	truth	a Wat Phnom face of the khmerfonts.info catalog, not held here: its table speaks for the truth layout
+catalog	Khmer Courier Jyf	courbevoie	Khmer Courier Jyf (catalog 1679), not held here: its table speaks for Courbevoie, and the catalog's images of it were read		
+catalog	CKS Chrieng	kampot	Chrieng Siksacakr, which the catalog files as a Macintosh font under the name CKS Chrieng (catalog 438), not held here: its chart draws Kampot's outline on every code both have, so its table, keyed by the characters of Windows as the chart shows, speaks for Kampot	macfiled	

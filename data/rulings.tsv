@@ -10,6 +10,8 @@ abc-mac	00BC	open	-		as for DD
 abc-mac	00DD	open	-	catalog $; machine ៛	the Macintosh conversions are not drawn by the row sheets; the drawings and the catalog disagree
 abc-mac	00E5	open	-	catalog តិ៍; machine ំ	as for DD
 abc-mac	00EE	open	-	catalog ប៉ៅ; machine ៈ	as for DD
+abc-zwsp	002A	*		catalog ☆	by eye (this ruling): most held fonts draw an asterisk, a flower of six to eight petals, five a star and one a hexagram (hunt/charts-apply/render_abc-zwsp.png), and the chart of Mo.Kha.Sa.Chrieng an asterisk: the Latin *, which the catalog's ☆ names for the starred faces only
+abc-zwsp	002D	_	catalog	charts -	by eye (this ruling): every held font draws a short bar on the baseline, an underscore, as the catalog says (hunt/charts-apply/render_abc-zwsp.png); Mo.Kha.Sa.Chrieng's chart draws a hyphen there and the underscore on ¥, the other way round from the held fonts: a difference of that font
 abc-zwsp	00A1	~	khmeros, machine, teuktrey	catalog ˷	Latin signs only: the reading most families give (3 of 4)
 abc-zwsp	00B2	«	machine, teuktrey	catalog “	Latin signs only: the reading most families give (2 of 3)
 abc-zwsp	00B3	”	catalog	machine ៉; teuktrey »	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
@@ -84,6 +86,7 @@ fk	02DC	ប៉	catalog	khmeros ~	by eye (this ruling): the glyph drawn large bes
 fk	2013	-	catalog	machine ៑	the drawing is a Latin sign that looks like ៑: the tables, which name it, are followed (rule of look-alikes)
 fk	2122	ុំ	catalog	machine ៈ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: ំ above and ុ below, in FK1 and FK2
 ftc	0025	្ឋ	catalog, machine, pan, teuktrey	eye ្ធ	majority: 4 families against one (eye)
+ftc	002C	,	catalog, charts	machine ់	by eye: a comma on the baseline in the charts of the seven Om Mony faces of 1992 (hunt/charts/sheets/ommony-*), and in the held fonts, whose glyph reaches 39 to 74 units of 1000 below the baseline (ChrungA from −39 to 68), as the catalog says; the labels' ់ is the look-alike
 ftc	00AB	-	eye, teuktrey	catalog _; pan _	Latin signs only, as many for each (- and _): the readers of sheet 03 saw a hyphen
 ftc	00C8	ឱ	catalog, eye, machine	pan ៑	majority: 3 families against one (pan)
 ftc	00EB	“	catalog, pan	teuktrey «	Latin signs only: the reading most families give (2 of 3)
@@ -98,6 +101,16 @@ ftc333	00C1	!	catalog	machine វ	by eye (this ruling): the glyph drawn large be
 ftc333	00EB	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 gocambodia	0029	0	catalog	machine ០	the drawing is a Latin sign that looks like ០: the tables, which name it, are followed (rule of look-alikes)
 gocambodia	003E	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
+kampot	0023	ឲ	catalog, charts	machine ឱ្យ	by eye: ឲ alone, without the subscript យ, in Kampot's own glyph (on the baseline in its four fonts) and in the chart of Chrieng Siksacakr (hunt/charts/sheets/siksa-*), as the catalog says; the labels name the word ឲ្យ, whose ្យ is typed after it
+kampot	0040	open		catalog °; machine ំ	by eye: a small raised ring in Kampot and in the chart of Chrieng Siksacakr (hunt/charts/sheets/siksa-*), a drawing that cannot tell ° from ំ; the labels read the one, and the only table that names it, the catalog's of Chrieng Siksacakr, another font, the other, so the rule of look-alikes does not settle it
+kampot	0060	្ឈ	catalog, charts	machine ឈ	letter or subscript: the glyph reaches 493 units of 1000 below the baseline in Kampot's own drawing (median of its four fonts, against 0 to 9 for its letters), and hangs below the line in the chart of Chrieng Siksacakr, read by eye (hunt/charts/sheets/siksa-*), so it is the subscript, as the catalog's table of Chrieng Siksacakr says; the labels read the letter
+kampot	00A5	open		catalog ”; machine ៉	by eye: two raised strokes in Kampot and in the chart of Chrieng Siksacakr (hunt/charts/sheets/siksa-*), a drawing that cannot tell ” from ៉; the labels read the one, and the only table that names it, the catalog's of Chrieng Siksacakr, another font, the other, so the rule of look-alikes does not settle it
+kampot	00C5	្ឍ	catalog, charts	machine ឍ	letter or subscript: the glyph reaches 492 units of 1000 below the baseline in Kampot's own drawing (median of its four fonts, against 0 to 9 for its letters), and hangs below the line in the chart of Chrieng Siksacakr, read by eye (hunt/charts/sheets/siksa-*), so it is the subscript, as the catalog's table of Chrieng Siksacakr says; the labels read the letter
+kampot	00D2	្ស	catalog, charts	machine ស	letter or subscript: the glyph reaches 473 units of 1000 below the baseline in Kampot's own drawing (median of its four fonts, against 0 to 9 for its letters), and hangs below the line in the chart of Chrieng Siksacakr, read by eye (hunt/charts/sheets/siksa-*), so it is the subscript, as the catalog's table of Chrieng Siksacakr says; the labels read the letter
+kampot	00DA	្យ	catalog, charts	machine យ	letter or subscript: the glyph reaches 473 units of 1000 below the baseline in Kampot's own drawing (median of its four fonts, against 0 to 9 for its letters), and hangs below the line in the chart of Chrieng Siksacakr, read by eye (hunt/charts/sheets/siksa-*), so it is the subscript, as the catalog's table of Chrieng Siksacakr says; the labels read the letter
+kampot	00DF	្ប	catalog, charts	machine ប	letter or subscript: the glyph reaches 494 units of 1000 below the baseline in Kampot's own drawing (median of its four fonts, against 0 to 9 for its letters), and hangs below the line in the chart of Chrieng Siksacakr, read by eye (hunt/charts/sheets/siksa-*), so it is the subscript, as the catalog's table of Chrieng Siksacakr says; the labels read the letter
+kampot	00E6	open		catalog ៀ; machine ឿ	by eye: a vowel sign one stroke from either in Kampot and in the chart of Chrieng Siksacakr (hunt/charts/sheets/siksa-*), which cannot tell ៀ from ឿ at its size; the labels of Kampot's fonts read ឿ, and the catalog's table of Chrieng Siksacakr, another font, ៀ
+kampot	00E8	open		catalog ្ឧ; machine ័	by eye: the fonts differ: Kampot and its two bold faces draw a mark high above the line (័), Moolkhom and the chart of Chrieng Siksacakr a sign below the baseline (hunt/charts/sheets/siksa-*; the catalog's ្ឧ)
 kaohkong	00AD	ូ	catalog		by real text: the KSW texts read better with ូ there (93.3 % of their letters in known words) than with ួ (92.2 %), though ខ្លួន is once typed with it
 kaohkong	00BB	ាំ	catalog, khmeros	machine ៅ	majority: 2 families against one (machine)
 kaohkong	00BD	ុះ	khmeros	catalog ូះ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: ះ above and the short stroke of ុ below
@@ -135,6 +148,7 @@ kuhear	00AC	/	catalog	machine ៸	the drawing is a Latin sign that looks like �
 kuhear	00C8	ឍា	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: ឍ with ា joined, on the line (the catalog's ្ឍា is the form under the line)
 kuhear	0153	÷	catalog	machine ៖	the drawing is a Latin sign that looks like ៖: the tables, which name it, are followed (rule of look-alikes)
 kuhear	2122	-	catalog	machine ៑	the drawing is a Latin sign that looks like ៑: the catalog, which names it, is followed (rule of look-alikes)
+letter	00A9	©	catalog, charts	machine ៙	by eye: a C in a circle, the Latin ©, in the charts of the six Thivet fonts (hunt/charts/sheets/thivet-*) and in Khmer Normal Letter's own glyph, as the catalog says; the labels' ៙ is a misreading of that drawing
 letter	00EE	ុ	catalog	machine ៉	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: one short stroke below, as the catalog says
 limon	0027	open		machine ៚; catalog ៚	by eye (this ruling): the fonts differ (a dash in one, an empty box in three); hunt/rulings/r6.png
 limon	007B	“	catalog, khmeros, machine	teuktrey «	Latin signs only: the reading most families give (3 of 4)
@@ -142,6 +156,7 @@ limon	007D	”	catalog, khmeros	machine ៉; teuktrey »	the drawing is a Latin 
 limon	007E	none		machine ៹	by eye (this ruling): an ornament (the word limon in an oval) in the fonts that fill it; hunt/rulings/r6.png
 limon	00FF	open	-		no held font draws it; the catalog and Teuk Trey disagree
 limon	2022	*	catalog, machine	teuktrey ឫ	majority: 2 families against one (teuktrey)
+limon	20AC	open		catalog ៕; charts កា	by eye (this ruling): the fonts differ: two cuts of Sekmeas L1 draw >, the other Sekmeas faces …, the kb faces ៕ (hunt/charts-apply/render_limon.png), and Truth 11 the ligature កា (its file, drawn); no reading holds for the layout
 limon-b	007D	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 limon-b	00AD	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts draw different signs there (៍ in one, ឺ in another)
 limon-b	00BA	ូ	machine	catalog 9	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: a sign below the line in every font that fills it, not the digit 9
@@ -215,9 +230,9 @@ truth	0042 00A3	ឭ	khmeros	catalog ឮ	by real text: Truth texts write ឬ as b
 truth	0042 00A4	ឮ	khmeros	catalog ឭ	as for B£
 truth	0062 00A3	ឫ	khmeros	catalog ឬ	as for B£
 truth	0062 00A4	ឬ	khmeros	catalog ឫ	as for B£
-truth	007E	្ម		catalog ្ហ	by real text: ~ stands where ្ម belongs 46 times in the Truth texts (កម្ម, ខ្មែរ, ថ្មី, ប៉ុន្មាន); no Truth font is held to look at
+truth	007E	្ម		catalog ្ហ	by real text: ~ stands where ្ម belongs 46 times in the Truth texts (កម្ម, ខ្មែរ, ថ្មី, ប៉ុន្មាន), all in the texts set in the Truth-1 and Truth-5 faces, which are not held; Wat Phnom T3 draws ្ហ there, and DC-Cam's Truth 11 and Truth15, which follow Limon, the Limon logo
 truth	00AB	ឪ	catalog, khmeros	machine ឳ	majority: 2 families against one (machine)
-truth	00BC	/	catalog	khmeros ៕; machine ៸	the Truth face draws a slash (the labels read ៸, its look-alike), as the catalog says; the KhmerOS ៕ is not drawn
+truth	00BC	/	catalog	khmeros ៕; machine ៸	Wat Phnom T3 draws a slash (the labels read ៸, its look-alike), as the catalog says; the KhmerOS ៕ is not drawn here (DC-Cam's Truth 11 and Truth15, Limon fonts, draw ៕)
 truth	00C1	្គ	catalog, machine	khmeros ៛	majority: 2 families against one (khmeros)
 truth	00FA	ុ	catalog, khmeros	machine ៉	majority: 2 families against one (machine)
 vri	0053	្ស	catalog, eye	machine ស	letter or subscript: the glyph reaches -187 units of 1000 below the baseline in the median member font, so it is the subscript

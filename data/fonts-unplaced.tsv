@@ -89,7 +89,7 @@ Khek Sangker Bold Italic	3c9e7840d39565c3	khek	0.84	76	its labels agree with the
 Khmer Lumphat  Italic	718007e1f55d31eb	khek	0.85	92	its labels agree with the table on 85% of 92 codes
 Khmer Normal Moul	fd1a189d7619a236	letter	0.98	135	its letters differ from the table on r
 Khmer1	3cfcc6e2256bb8c3				Khmer1 draws the lower half only (76 codes) and agrees with no layout on 85 %
-Klbachmool Regular	9494f27a85d8b17f	ftc	0.95	139	its letters differ from the table on K b
+Klbachmool Regular	9494f27a85d8b17f	ftc	0.95	138	its letters differ from the table on K b
 Kuhear New	e1889bb99c5bd743	new	0.96	131	its letters differ from the table on f
 Lbumphat Regular	c241f6d637d81370	ftc	0.84	93	its labels agree with the table on 84% of 93 codes
 Limon F1	22337cd897be0744	limon	0.78	105	its labels agree with the table on 78% of 105 codes
@@ -118,9 +118,9 @@ Pnomthom	db505d029096641d	kuhear	0.75	115	its labels agree with the table on 75%
 Prak Regular	aabbbf9996dde881	abc-mac	0.83	92	its labels agree with the table on 83% of 92 codes
 Sakal New	c4de34abb0076524	new	0.83	66	its labels agree with the table on 83% of 66 codes
 Sampeuv	61af61b8eace6f24	kuhear	0.84	129	its labels agree with the table on 84% of 129 codes
-Sekmeas P1	876a6325f880d25a	limon	0.91	116	its letters differ from the table on É
-Sekmeas02	1be2d9722ae1e0be	limon	0.91	116	its letters differ from the table on É
-Sekmeas09	62755fa0b72a8dc6	limon	0.90	119	its letters differ from the table on É
+Sekmeas P1	876a6325f880d25a	limon	0.91	115	its letters differ from the table on É
+Sekmeas02	1be2d9722ae1e0be	limon	0.91	115	its letters differ from the table on É
+Sekmeas09	62755fa0b72a8dc6	limon	0.91	118	its letters differ from the table on É
 Sophat-A	84156dcbd2b7c483	new	0.82	73	its labels agree with the table on 82% of 73 codes
 Stung Treng	dc6bfa9254be3b09	kaohkong	0.82	100	its labels agree with the table on 82% of 100 codes
 Stung Treng	dd27479abea4bd4d	kaohkong	0.81	100	its labels agree with the table on 81% of 100 codes

@@ -285,28 +285,29 @@ LimonS5	f94b1662a7e2ef12	limon	group 2	0.97	124
 LimonS6	bb7ba96de0115b06	limon	group 2	0.98	123	
 LimonS7	2b6f5215d6a0ac9f	limon	group 2	0.93	121	
 RAVIKARAOKE	fd7877d6b3b11b4b	limon	group 2	0.93	134	
-Sekmeas L1	32b68c9a42d4df84	limon	group 2	0.95	128	
-Sekmeas L1	56c65edcc0693df1	limon	group 2	0.95	128	
-Sekmeas L1	760f6efb0052f799	limon	group 2	0.95	129	
-Sekmeas01	5660eac4f0aeb7ab	limon	group 2	0.95	128	
-Sekmeas03	0ecac61f53e3bc7a	limon	group 2	0.96	126	
-Sekmeas04	c102765564439173	limon	group 2	0.95	128	
-Sekmeas05i	3ce04fcfffc3d5fe	limon	group 2	0.85	95	
-Sekmeas06	857a82a61fb0a409	limon	group 2	0.95	129	
-Sekmeas07	f6fc000dc46a839a	limon	group 2	0.94	107	
-Sekmeas07i	daa78277449d276a	limon	group 2	0.93	101	
-Sekmeas09	d430179753c2e20b	limon	group 2	0.93	98	
+Sekmeas L1	32b68c9a42d4df84	limon	group 2	0.95	127	
+Sekmeas L1	56c65edcc0693df1	limon	group 2	0.95	127	
+Sekmeas L1	760f6efb0052f799	limon	group 2	0.95	128	
+Sekmeas01	5660eac4f0aeb7ab	limon	group 2	0.96	127	
+Sekmeas03	0ecac61f53e3bc7a	limon	group 2	0.97	125	
+Sekmeas04	c102765564439173	limon	group 2	0.96	127	
+Sekmeas05i	3ce04fcfffc3d5fe	limon	group 2	0.86	94	
+Sekmeas06	857a82a61fb0a409	limon	group 2	0.95	128	
+Sekmeas07	f6fc000dc46a839a	limon	group 2	0.95	106	
+Sekmeas07i	daa78277449d276a	limon	group 2	0.94	100	
+Sekmeas09	d430179753c2e20b	limon	group 2	0.94	97	
 ThoeunA1	79d7974e32b87fa9	limon	group 5	0.92	133	
+Truth    11	4926b5e8a2700508	limon	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Udaya_Kh	3f8b0b29ae51fff5	limon	group 5	0.91	79	
 Wat Phnom T1	267087ae00afc56a	limon	group 2	0.94	127	
 Wat Phnom T2	09854b4835223b51	limon	group 2	0.93	129	
 Wat Phnom T4	99b8610b62ce7982	limon	group 2	0.93	128	
 a2d1fcc95ee03ab1.ttf	a2d1fcc95ee03ab1	limon	group 5	0.97	128	
 beehive	e8b3455aea3a3233	limon	group 5	0.97	128	
-kb2	3912effcb9ccc90f	limon	group 2	0.93	109	
-kb2a	1d4fdc5f6fa55a1f	limon	group 2	0.94	113	
-kb3	21bd8e1f8223d3d7	limon	group 2	0.91	95	
-kb3a	a7768653a6a67c17	limon	group 2	0.89	92	
+kb2	3912effcb9ccc90f	limon	group 2	0.93	108	
+kb2a	1d4fdc5f6fa55a1f	limon	group 2	0.94	112	
+kb3	21bd8e1f8223d3d7	limon	group 2	0.90	94	
+kb3a	a7768653a6a67c17	limon	group 2	0.89	91	
 kh2004a	84d1a8b8ba082e90	limon	group 5	0.97	128	
 kh2004b	83e5fae043a8645b	limon	group 2	0.94	131	
 khmerzs	2345c847a15e96a4	limon	group 5	0.96	128	
@@ -450,6 +451,7 @@ Rachany New	6438660d814052ec	new	group 3	0.96	102
 Sampoeu New	fa70f2c9ab83b6f6	new	group 3	0.93	120	
 Samroang New	2450bb39cdd63e5c	new	group 3	0.93	120	
 Slakeit	4d6992ec57a81049	new	group 3	0.89	111	
+Slakeit New	d2893134c98a3507	new	by file	0.93	113	
 Sophat	c4e3b7ec35a83bd2	new	group 3	0.93	139	
 Sophat-B	78f2c505458afcb7	new	group 3	0.97	122	
 Sophat-C	b660db61a0c5e02e	new	group 3	0.93	120	
@@ -461,62 +463,65 @@ Taprom	fcf6b3d1586ce80b	new	group 3	0.96	133
 Taprom New	b8624bc48f220c53	new	group 3	0.97	133	
 Toukmeas New	5eb269de239fc2bb	new	group 3	0.93	131	
 Tuolkork	b456363ebb1c7b28	new	group 3	0.94	129	
+Tuolkork New	0fdf27070f6b0b84	new	by file	0.97	129	
 Uddong	8164c94ccec64b7c	new	group 3	0.94	126	
+Uddong New	4915eeb47cdf6274	new	by file	0.95	127	
+Vealsbev New	4176eb488943042c	new	by file	0.86	114	
 kb006	5ff61411d025d9ab	new	group 3	0.94	107	
 Baidok3D_new	a1b6228d910ee748	baidok	by name	0.95	141	
 Baidok3D_no_space	2c1ea675c9b06805	baidok	by name	0.95	141	
 Kuhear	02c31058b2086c31	kuhear	group 26	0.89	140	
-AWChrung	acd6257ffb498b2a	ftc	group 4	0.95	141	
-AWMoule	c25ee350c3168c48	ftc	group 4	0.96	138	
-BakheingA	06419b473cdb30d1	ftc	group 4	0.96	140	
-Batambang Medium	cc0a9b03f5bd17b8	ftc	group 4	0.96	138	
-BatambangA	4cf9ffa87bff3c7a	ftc	group 4	0.97	140	
+AWChrung	acd6257ffb498b2a	ftc	group 4	0.95	140	
+AWMoule	c25ee350c3168c48	ftc	group 4	0.96	137	
+BakheingA	06419b473cdb30d1	ftc	group 4	0.96	139	
+Batambang Medium	cc0a9b03f5bd17b8	ftc	group 4	0.96	137	
+BatambangA	4cf9ffa87bff3c7a	ftc	group 4	0.97	139	
 BbakheingA	079da3755f38252b	ftc	group 4	0.88	135	
-Bbatambang	0d0ac23a027321a1	ftc	group 4	0.98	140	
-BbatambangA	a85168ee83dfcbed	ftc	group 4	0.97	141	
-BhakheingA	56e6fb2937969ed0	ftc	group 4	0.92	132	
-Bhatambang	31c3cc82c258b9e5	ftc	group 4	0.94	123	
-Bhatambang	348ce83428fb689b	ftc	group 4	0.94	121	
-BhatambangA	863a4ddd7907754f	ftc	group 4	0.94	125	
+Bbatambang	0d0ac23a027321a1	ftc	group 4	0.98	139	
+BbatambangA	a85168ee83dfcbed	ftc	group 4	0.97	140	
+BhakheingA	56e6fb2937969ed0	ftc	group 4	0.92	131	
+Bhatambang	31c3cc82c258b9e5	ftc	group 4	0.94	122	
+Bhatambang	348ce83428fb689b	ftc	group 4	0.94	120	
+BhatambangA	863a4ddd7907754f	ftc	group 4	0.94	124	
 BlakheingA	577f4a79c4de38fe	ftc	group 4	0.88	135	
-Blatambang	1cfdb4ebb6110cc4	ftc	group 4	0.93	135	
-BlatambangA	0da95c7ff88a96da	ftc	group 4	0.92	136	
-BmakheingA	4f25e7aaa0c9bf0b	ftc	group 4	0.93	136	
-Bmatambang	a9393b696832aaa9	ftc	group 4	0.96	140	
-BmatambangA	e1887e231f0e89a9	ftc	group 4	0.96	141	
-ChrungA	4184bca3e3ec955e	ftc	group 4	0.99	139	
-ChrungB	0295b1b946b8e064	ftc	group 4	0.98	140	
-ChrungHA	29a1d7d69b2ff4e8	ftc	group 4	0.94	124	
-ChrungLA	0fee7aa6a3eaed02	ftc	group 4	0.93	135	
-ChrungLA	d8ba04a399affd11	ftc	group 4	0.93	134	
-ChrungMA	03332a6b4ba8eca6	ftc	group 4	0.96	140	
-FTC111	5881b977e1626d1a	ftc	group 4	0.98	131	
-FTC111	fb66886285914c06	ftc	group 4	0.97	134	
-FTC222 	b85a1989244fc120	ftc	group 4	0.96	139	
-FTC222 	c83559a042d10828	ftc	group 4	0.96	138	
-FTC444	af74de0a2da69b1c	ftc	group 4	0.86	97	
-ICS01	218fa7c5fd4c5e8e	ftc	group 4	0.96	135	
-Khbachmool Regular	758b42f250d26ae7	ftc	group 4	0.97	128	
-MoolsBA	49876e4e605f2554	ftc	group 4	0.99	137	
-MoolsHA	14e1c123b5f6a05e	ftc	group 4	0.95	119	
-MoolsIA	2889be1f0115734b	ftc	group 4	0.98	136	
-MoolsLA	f8c9616408c09933	ftc	group 4	0.98	132	
-MoolsMA	1ae822941e274a9b	ftc	group 4	0.98	136	
-Sbiemreap	20e8e047f96a9c59	ftc	group 4	0.98	136	
-SbiemreapA	d6c0f5dd02038c0c	ftc	group 4	0.98	138	
-Shiemreap	91e3dd91ee2ee4db	ftc	group 4	0.96	119	
-ShiemreapA	6a09c1d6f1a6e222	ftc	group 4	0.94	120	
-Siemreap Medium	40b1bca13913d417	ftc	group 4	0.96	135	
-SiemreapA	82f27e5258336108	ftc	group 4	0.97	137	
-Sliemreap	cc281c1b52032cdf	ftc	group 4	0.99	134	
-SliemreapA	f1bf2aea0a737a8e	ftc	group 4	0.97	133	
-Smiemreap	2c308f56699183f4	ftc	group 4	0.98	136	
-Smiemreap	cbfcf77a680665a1	ftc	group 4	0.98	136	
-SmiemreapA	d870e5ad09cc3e15	ftc	group 4	0.97	137	
-SovanMA	c778c245c439d4be	ftc	group 4	0.96	140	
-Taprum Regular	2332ce8565840ecf	ftc	group 4	0.99	140	
-Thaprum Regular	d7b703685dafbc1f	ftc	group 4	0.93	123	
-Tlaprum Regular	aa3ee66b88e2b531	ftc	group 4	0.92	134	
+Blatambang	1cfdb4ebb6110cc4	ftc	group 4	0.93	134	
+BlatambangA	0da95c7ff88a96da	ftc	group 4	0.92	135	
+BmakheingA	4f25e7aaa0c9bf0b	ftc	group 4	0.93	135	
+Bmatambang	a9393b696832aaa9	ftc	group 4	0.96	139	
+BmatambangA	e1887e231f0e89a9	ftc	group 4	0.96	140	
+ChrungA	4184bca3e3ec955e	ftc	group 4	0.99	138	
+ChrungB	0295b1b946b8e064	ftc	group 4	0.98	139	
+ChrungHA	29a1d7d69b2ff4e8	ftc	group 4	0.94	123	
+ChrungLA	0fee7aa6a3eaed02	ftc	group 4	0.93	134	
+ChrungLA	d8ba04a399affd11	ftc	group 4	0.92	133	
+ChrungMA	03332a6b4ba8eca6	ftc	group 4	0.96	139	
+FTC111	5881b977e1626d1a	ftc	group 4	0.98	130	
+FTC111	fb66886285914c06	ftc	group 4	0.97	133	
+FTC222 	b85a1989244fc120	ftc	group 4	0.96	138	
+FTC222 	c83559a042d10828	ftc	group 4	0.96	137	
+FTC444	af74de0a2da69b1c	ftc	group 4	0.86	96	
+ICS01	218fa7c5fd4c5e8e	ftc	group 4	0.96	134	
+Khbachmool Regular	758b42f250d26ae7	ftc	group 4	0.97	127	
+MoolsBA	49876e4e605f2554	ftc	group 4	0.99	136	
+MoolsHA	14e1c123b5f6a05e	ftc	group 4	0.95	118	
+MoolsIA	2889be1f0115734b	ftc	group 4	0.98	135	
+MoolsLA	f8c9616408c09933	ftc	group 4	0.98	131	
+MoolsMA	1ae822941e274a9b	ftc	group 4	0.98	135	
+Sbiemreap	20e8e047f96a9c59	ftc	group 4	0.98	135	
+SbiemreapA	d6c0f5dd02038c0c	ftc	group 4	0.98	137	
+Shiemreap	91e3dd91ee2ee4db	ftc	group 4	0.96	118	
+ShiemreapA	6a09c1d6f1a6e222	ftc	group 4	0.94	119	
+Siemreap Medium	40b1bca13913d417	ftc	group 4	0.96	134	
+SiemreapA	82f27e5258336108	ftc	group 4	0.97	136	
+Sliemreap	cc281c1b52032cdf	ftc	group 4	0.98	133	
+SliemreapA	f1bf2aea0a737a8e	ftc	group 4	0.97	132	
+Smiemreap	2c308f56699183f4	ftc	group 4	0.98	135	
+Smiemreap	cbfcf77a680665a1	ftc	group 4	0.98	135	
+SmiemreapA	d870e5ad09cc3e15	ftc	group 4	0.97	136	
+SovanMA	c778c245c439d4be	ftc	group 4	0.96	139	
+Taprum Regular	2332ce8565840ecf	ftc	group 4	0.99	139	
+Thaprum Regular	d7b703685dafbc1f	ftc	group 4	0.93	122	
+Tlaprum Regular	aa3ee66b88e2b531	ftc	group 4	0.92	133	
 FTC333	62404a613bf95820	ftc333	by name	0.97	145	
 FTC333	cb6f793247e5ae40	ftc333	by name	0.97	145	
 Battambang	6564690e7c46c79c	kaohkong	group 8	0.85	123	
@@ -630,17 +635,17 @@ CiC_KhmerN2	df5af9402b6b970d	cic	group 27	0.92	139
 CiC_KhmerR1	0f65e217c8896b27	cic	group 27	0.87	61	
 CiC_KhmerR2	4aacff371749008c	cic	group 22	0.94	140	
 CiC_KhmerR2	6fe8ba9e0eb5656c	cic	group 22	0.94	140	
-Kampot	fe0628419f64d23d	kampot	group 23	1.00	104	
-Kampot gras Medium	0a5f8a53df77d713	kampot	group 23	1.00	107	
-Kampot gras chhor	4ced9d809bed8192	kampot	group 23	1.00	107	
-Moolkhom	92c31ca5eea1dfe3	kampot	group 23	0.96	76	
+Kampot	fe0628419f64d23d	kampot	group 23	0.90	113	
+Kampot gras Medium	0a5f8a53df77d713	kampot	group 23	0.89	120	
+Kampot gras chhor	4ced9d809bed8192	kampot	group 23	0.90	121	
+Moolkhom	92c31ca5eea1dfe3	kampot	group 23	0.90	87	
 ABaphnom	a4ddf6fb66c81caa	aphnom	group 24	0.96	69	
 AMondulkiri	67df892632331ef7	aphnom	group 24	0.94	50	
 ASophalLight	0eff42317b2e677b	aphnom	group 24	0.94	83	
 ASophorn	20c76e6349513b86	aphnom	by name	0.90	72	
 AnieRoman	0c9c2189616410e7	aphnom	group 24	0.97	70	
-Khmer Light Letter	09c3802ebdcda0d9	letter	group 25	0.96	141	
-Khmer Normal Letter	b1feca0f31231fa1	letter	group 25	0.91	133	
+Khmer Light Letter	09c3802ebdcda0d9	letter	group 25	0.96	140	
+Khmer Normal Letter	b1feca0f31231fa1	letter	group 25	0.91	132	
 Angkor	ec295e5c0ae623de	angkor	group 29	0.95	178	
 Jay Varaman	c89cc47e0ea75c39	angkor	group 29	0.92	114	
 Preah Vihear	cdcdfbe00cacc0a1	preah-vihear	by name	0.92	106	

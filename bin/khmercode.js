@@ -18,7 +18,7 @@ if (opt.help) {
   process.exit(0);
 }
 if (opt.list) {
-  for (const L of K.layouts.values()) console.log(`${L.id.padEnd(10)} ${L.name}${L.draft ? " (draft)" : ""}${L.fonts.length ? ": " + count(L.fonts.length) : ""}`);
+  for (const L of K.layouts.values()) console.log(`${L.id.padEnd(10)} ${L.name}${L.draft ? " (draft)" : ""}${L.fonts.length ? ": " + count(L.fonts.length) + (L.fonts.every(f => f.endsWith("(pictures only)")) ? ", known from pictures only" : "") : ""}`);
   process.exit(0);
 }
 function count(n) { return n === 1 ? "1 font" : n + " fonts"; }

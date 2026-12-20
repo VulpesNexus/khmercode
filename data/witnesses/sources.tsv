@@ -45,3 +45,27 @@ eye	13	aksor	eye
 eye	14	vri	eye
 eye	17	sekmeas08	eye	Sekmeas08
 eye	16	cks	eye	CKS Moul
+charts	thivet_title_letter	letter	charts	Khmer Title Letter (catalog 680): the catalog's code chart of 2011
+charts	thivet_title_chrung	letter	charts	Khmer Title Chrung (681), code chart; its vowel marks are blurred dashes
+charts	thivet_bold_kveak	letter	charts	Khmer Bold Kveak (682), code chart
+charts	thivet_bold_kbach	letter	charts	Khmer Bold Kbach (683), code chart
+charts	thivet_normal_kveak	letter	charts	Khmer Normal Kveak (686), code chart
+charts	thivet_bold_chrung	letter	charts	Khmer Bold Chrung (687), code chart
+charts	apsara_light	limon	charts	ApsaraLight (441), code chart: Limon's keys, not those of the apsara layout
+charts	apsara_regular	limon	charts	ApsaraRegular (437), code chart
+charts	apsara_medium	limon	charts	ApsaraMedium (435), code chart
+charts	apsara_bold	limon	charts	ApsaraBold (436), code chart
+charts	chriengcks_regular	limon	charts	ChriengCKS-Regular (432), code chart
+charts	truth11	limon	charts	DC-Cam's Truth 11, the Type 1 file TRUTH11.PFB, drawn here: Limon's keys, not those of the truth layout
+charts	truth15	limon	charts	DC-Cam's Truth15, the Type 1 file TR______.PFB, drawn here
+charts	cwhrungs	ftc	charts	Cwhrungs Regular (461), Om Mony 1992, code chart
+charts	chrungs	ftc	charts	Chrungs Regular (462), code chart
+charts	cmhrungs	ftc	charts	Cmhrungs Regular (454), code chart
+charts	lmumphat	ftc	charts	Lmumphat Regular (458), code chart
+charts	llumphat	ftc	charts	Llumphat Regular (472), code chart
+charts	lhumphat	ftc	charts	Lhumphat Regular (473), code chart
+charts	kbachmool	ftc	charts	Kbachmool Regular (464), code chart
+charts	vealsbev_1993	new	charts	Vealsbev of 1993 (483), code chart, drawn at half the size of Vealsbev New
+charts	mokhasa_chrieng	abc-zwsp	charts	Mo.Kha.Sa.Chrieng (433), code chart: ្ត on ¹, the December 2000 form
+charts	chrieng_siksacakr	kampot	charts	Chrieng Siksacakr (438), code chart: Kampot's outline on every code both have
+charts	khmer_courier_jyf	courbevoie	charts	Khmer Courier Jyf (1679), the catalog's per-character images

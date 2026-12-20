@@ -19,6 +19,9 @@ Written here:
 - ommony-imp.tsv: the byte table of Paeak Khmer '98 from Ekreach New (Om Mony) to Aksor Khmer.
 - eye.tsv and eye-sheets.tsv: the readings by eye of eleven layouts of an earlier build, from large drawings, with
   the three fonts each sheet drew.
+- charts.tsv and charts-fonts.tsv: this work's readings of fonts known from pictures (the code charts and images the
+  old khmerfonts.info catalog drew from fonts it held, and the two Type 1 Truth fonts drawn from their files), cell by
+  cell, with the confidence of each reading, and the font, catalog ID, and source of each chart.
 """
 import sys, os, io, re, glob, json
 import xml.etree.ElementTree as ET
@@ -37,6 +40,28 @@ LINCHEAR = "hunt/transcoder/tables/ref_LinChear_cvt_ABC_2004.tsv"
 UNITYPE = "hunt/keyboards/maps/unitype_khmer_map_unicode_to_byte.tsv"
 OMMONY = "hunt/keyboards/maps/paeak98_ommony_imp_ekreach_to_aksor.tsv"
 SHEETS = "hunt/sheets"
+CHARTS = "hunt/charts"
+# The fonts read from pictures: the code charts (charmap.php, 2011) and per-character images (char.php, 2015 to 2018)
+# that the old khmerfonts.info catalog, then at selapa.net, drew from fonts on its server, as the Wayback Machine kept
+# them, and the two Type 1 Truth fonts, which the outlines of tools/outlines.py do not read, drawn here from their files.
+# Table of the work folder, font, catalog ID, what was read.
+CHART = "the catalog's code chart (charmap.php, 2011)"
+CHARTED = [
+    ("thivet_title_letter", "Khmer Title Letter", "680", CHART), ("thivet_title_chrung", "Khmer Title Chrung", "681", CHART),
+    ("thivet_bold_kveak", "Khmer Bold Kveak", "682", CHART), ("thivet_bold_kbach", "Khmer Bold Kbach", "683", CHART),
+    ("thivet_normal_kveak", "Khmer Normal Kveak", "686", CHART), ("thivet_bold_chrung", "Khmer Bold Chrung", "687", CHART),
+    ("apsara_light", "ApsaraLight", "441", CHART), ("apsara_regular", "ApsaraRegular", "437", CHART),
+    ("apsara_medium", "ApsaraMedium", "435", CHART), ("apsara_bold", "ApsaraBold", "436", CHART),
+    ("chriengcks_regular", "ChriengCKS-Regular", "432", CHART),
+    ("truth11", "Truth 11 (TRUTH11.PFB)", "", "the Type 1 file of DC-Cam, drawn here at 24 and 48 pixels to the em"),
+    ("truth15", "Truth15 (TR______.PFB)", "", "the Type 1 file of DC-Cam, drawn here at 24 and 48 pixels to the em"),
+    ("cwhrungs", "Cwhrungs Regular", "461", CHART), ("chrungs", "Chrungs Regular", "462", CHART),
+    ("cmhrungs", "Cmhrungs Regular", "454", CHART), ("lmumphat", "Lmumphat Regular", "458", CHART),
+    ("llumphat", "Llumphat Regular", "472", CHART), ("lhumphat", "Lhumphat Regular", "473", CHART),
+    ("kbachmool", "Kbachmool Regular", "464", CHART), ("vealsbev_1993", "Vealsbev (1993)", "483", CHART),
+    ("mokhasa_chrieng", "Mo.Kha.Sa.Chrieng", "433", CHART), ("chrieng_siksacakr", "Chrieng Siksacakr", "438", CHART),
+    ("khmer_courier_jyf", "Khmer Courier Jyf", "1679", "the catalog's 143 per-character images (char.php, 2018)"),
+]
 
 def char(b):
     try: return bytes([b]).decode("cp1252")
@@ -174,5 +199,20 @@ def main():
             rows.append((n, code(char(int(r["byte"], 16))), s, r["confidence"], r.get("note", "")))
     write(os.path.join(out, "eye.tsv"), ["sheet", "code", "sign", "confidence", "note"], rows)
     write(os.path.join(out, "eye-sheets.tsv"), ["sheet", "fonts"], sheets)
+    # ---- readings of the fonts known from pictures ----
+    # Only the cells drawn and read with high or medium confidence. The catalog's names of glyphs Unicode lacks stand
+    # for the subscript ញ under ញ, which reads as ្ញ, or for ornaments, which are no reading; so are the readings
+    # left undecided between two signs (°|ំ), the parts of sequences (tail(ឬ ឮ)), and a Latin sign on its own key.
+    rows = []
+    for t, font, cid, what in CHARTED:
+        cells = [r for r in tsv(os.path.join(W, CHARTS, t + ".tsv")) if r["status"] == "drawn" and r["confidence"] in ("high", "medium")]
+        common = max(set(r["note"] for r in cells), key=lambda n: sum(r["note"] == n for r in cells))
+        for r in cells:
+            s = "\u17D2ញ" if r["sign"].startswith("{coeng_nyo") else r["sign"]
+            k = char(int(r["code"], 16))
+            if not s or s == k or "{" in s or len(s) > 1 and re.search(r"[|(]", s): continue
+            rows.append((t, code(k), s, r["confidence"], "" if r["note"] == common else r["note"]))
+    write(os.path.join(out, "charts.tsv"), ["chart", "code", "sign", "confidence", "note"], rows)
+    write(os.path.join(out, "charts-fonts.tsv"), ["chart", "font", "catalog id", "read from"], CHARTED)
 
 if __name__ == "__main__": main()

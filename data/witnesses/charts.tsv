@@ -1,0 +1,3314 @@
+chart	code	sign	confidence	note
+thivet_title_letter	0030	០	high	Latin sign as the catalog names it; all six fonts and the letter font draw it alike
+thivet_title_letter	0031	១	high	
+thivet_title_letter	0032	២	high	
+thivet_title_letter	0033	៣	high	
+thivet_title_letter	0034	៤	high	
+thivet_title_letter	0035	៥	high	
+thivet_title_letter	0036	៦	high	
+thivet_title_letter	0037	៧	high	
+thivet_title_letter	0038	៨	high	
+thivet_title_letter	0039	៩	high	
+thivet_title_letter	0041	ក	high	
+thivet_title_letter	0042	ខ	high	
+thivet_title_letter	0043	គ	high	
+thivet_title_letter	0044	ឃ	high	
+thivet_title_letter	0045	ង	high	
+thivet_title_letter	0046	ច	high	
+thivet_title_letter	0047	ឆ	high	
+thivet_title_letter	0048	ជ	high	
+thivet_title_letter	0049	ឈ	high	
+thivet_title_letter	004A	ញ	high	
+thivet_title_letter	004B	ដ	high	
+thivet_title_letter	004C	ឋ	high	
+thivet_title_letter	004D	ឌ	high	
+thivet_title_letter	004E	ឍ	high	
+thivet_title_letter	004F	ណ	high	
+thivet_title_letter	0050	ត	high	
+thivet_title_letter	0051	ថ	high	
+thivet_title_letter	0052	ទ	high	
+thivet_title_letter	0053	ធ	high	
+thivet_title_letter	0054	ន	high	
+thivet_title_letter	0055	ប	high	
+thivet_title_letter	0056	ផ	high	
+thivet_title_letter	0057	ព	high	
+thivet_title_letter	0058	ភ	high	
+thivet_title_letter	0059	ម	high	
+thivet_title_letter	005A	យ	high	
+thivet_title_letter	0061	រ	high	
+thivet_title_letter	0062	ល	high	
+thivet_title_letter	0063	វ	high	
+thivet_title_letter	0064	ស	high	
+thivet_title_letter	0065	ហ	high	
+thivet_title_letter	0066	ឡ	high	
+thivet_title_letter	0067	អ	high	
+thivet_title_letter	0068	ឫ	high	
+thivet_title_letter	0069	្ឫ	medium	
+thivet_title_letter	006A	ឬ	high	
+thivet_title_letter	006B	ឭ	high	
+thivet_title_letter	006C	ឮ	high	
+thivet_title_letter	006D	ឥ	high	
+thivet_title_letter	006E	ឦ	high	
+thivet_title_letter	006F	ឧ	high	
+thivet_title_letter	0070	ឪ	high	
+thivet_title_letter	0071	ឯ	high	
+thivet_title_letter	0072	ឰ	high	
+thivet_title_letter	0073	ឱ	high	
+thivet_title_letter	0074	ឳ	high	
+thivet_title_letter	0075	ញ	high	
+thivet_title_letter	0076	ប	high	
+thivet_title_letter	0077	៊	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	0078	័	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	0079	៌	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	007A	៍	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00A1	.	high	full stop, as the letter table and the catalog say
+thivet_title_letter	00A4	៛	high	
+thivet_title_letter	00B2	។	high	
+thivet_title_letter	00B3	ៗ	high	
+thivet_title_letter	00B5	៚	high	
+thivet_title_letter	00B9	៚	high	
+thivet_title_letter	00BA	៚	high	
+thivet_title_letter	00BC	៎	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00BD	ឩ	high	
+thivet_title_letter	00BE	្ក	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00BF	្ខ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00C0	្គ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00C1	្ឃ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00C2	្ង	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00C3	្ច	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00C4	្ឆ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00C5	្ជ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00C6	្ឈ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00C7	្ញ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00C8	្ញ	medium	the wider subscript ញ that goes under ញ (catalog coeng_nyo.undernyo; letter table ្ញ): the same sign
+thivet_title_letter	00C9	្ដ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00CA	្ឋ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00CB	្ឌ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00CC	្ឍ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00CD	្ណ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00CE	្ត	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00CF	្ថ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00D0	្ទ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00D1	្ធ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00D2	្ន	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00D3	្ប	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00D4	្ផ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00D5	្ព	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00D6	្ភ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00D7	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00D8	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00D9	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00DA	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00DB	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00DC	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00DD	្ល	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00DE	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00DF	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00E0	្ស	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00E1	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00E2	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00E3	្អ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_letter	00E4	ា	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00E5	ិ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00E6	ិ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00E7	ី	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00E8	ី	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00E9	ឹ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00EA	ឹ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00EB	ឺ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00EC	ឺ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00ED	ុ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00EE	ុ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00EF	ូ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00F0	ូ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00F1	ួ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00F2	ួ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00F3	ឿ	medium	
+thivet_title_letter	00F4	ឿ	medium	
+thivet_title_letter	00F5	ៀ	medium	
+thivet_title_letter	00F6	ៀ	medium	
+thivet_title_letter	00F7	េ	medium	
+thivet_title_letter	00F8	ែ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00F9	ៃ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00FA	ៅ	medium	
+thivet_title_letter	00FB	ំ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00FC	ំ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_letter	00FD	៖	high	
+thivet_title_letter	00FE	ះ	medium	
+thivet_title_letter	00FF	ៈ	medium	
+thivet_title_chrung	0030	០	high	Latin sign as the catalog names it; all six fonts and the letter font draw it alike
+thivet_title_chrung	0031	១	high	
+thivet_title_chrung	0032	២	high	
+thivet_title_chrung	0033	៣	high	
+thivet_title_chrung	0034	៤	high	
+thivet_title_chrung	0035	៥	high	
+thivet_title_chrung	0036	៦	high	
+thivet_title_chrung	0037	៧	high	
+thivet_title_chrung	0038	៨	high	
+thivet_title_chrung	0039	៩	high	
+thivet_title_chrung	0041	ក	high	
+thivet_title_chrung	0042	ខ	high	
+thivet_title_chrung	0043	គ	high	
+thivet_title_chrung	0044	ឃ	high	
+thivet_title_chrung	0045	ង	high	
+thivet_title_chrung	0046	ច	high	
+thivet_title_chrung	0047	ឆ	high	
+thivet_title_chrung	0048	ជ	high	
+thivet_title_chrung	0049	ឈ	high	
+thivet_title_chrung	004A	ញ	high	
+thivet_title_chrung	004B	ដ	high	
+thivet_title_chrung	004C	ឋ	high	
+thivet_title_chrung	004D	ឌ	high	
+thivet_title_chrung	004E	ឍ	high	
+thivet_title_chrung	004F	ណ	high	
+thivet_title_chrung	0050	ត	high	
+thivet_title_chrung	0051	ថ	high	
+thivet_title_chrung	0052	ទ	high	
+thivet_title_chrung	0053	ធ	high	
+thivet_title_chrung	0054	ន	high	
+thivet_title_chrung	0055	ប	high	
+thivet_title_chrung	0056	ផ	high	
+thivet_title_chrung	0057	ព	high	
+thivet_title_chrung	0058	ភ	high	
+thivet_title_chrung	0059	ម	high	
+thivet_title_chrung	005A	យ	high	
+thivet_title_chrung	0061	រ	high	
+thivet_title_chrung	0062	ល	high	
+thivet_title_chrung	0063	វ	high	
+thivet_title_chrung	0064	ស	high	
+thivet_title_chrung	0065	ហ	high	
+thivet_title_chrung	0066	ឡ	high	
+thivet_title_chrung	0067	អ	high	
+thivet_title_chrung	0068	ឫ	high	
+thivet_title_chrung	0069	្ឫ	medium	
+thivet_title_chrung	006A	ឬ	high	
+thivet_title_chrung	006B	ឭ	high	
+thivet_title_chrung	006C	ឮ	high	
+thivet_title_chrung	006D	ឥ	high	
+thivet_title_chrung	006E	ឦ	high	
+thivet_title_chrung	006F	ឧ	high	
+thivet_title_chrung	0070	ឪ	high	
+thivet_title_chrung	0071	ឯ	high	
+thivet_title_chrung	0072	ឰ	high	
+thivet_title_chrung	0073	ឱ	high	
+thivet_title_chrung	0074	ឳ	high	
+thivet_title_chrung	0075	ញ	high	
+thivet_title_chrung	0076	ប	high	
+thivet_title_chrung	00A1	.	high	full stop, as the letter table and the catalog say
+thivet_title_chrung	00A4	៛	high	
+thivet_title_chrung	00B2	។	high	
+thivet_title_chrung	00B3	ៗ	high	
+thivet_title_chrung	00B5	៚	high	
+thivet_title_chrung	00B9	៚	high	
+thivet_title_chrung	00BA	៚	high	
+thivet_title_chrung	00BC	៎	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_title_chrung	00BD	ឩ	high	
+thivet_title_chrung	00BE	្ក	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00BF	្ខ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00C0	្គ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00C1	្ឃ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00C2	្ង	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00C3	្ច	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00C4	្ឆ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00C5	្ជ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00C6	្ឈ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00C7	្ញ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00C8	្ញ	medium	the wider subscript ញ that goes under ញ (catalog coeng_nyo.undernyo; letter table ្ញ): the same sign
+thivet_title_chrung	00C9	្ដ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00CA	្ឋ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00CB	្ឌ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00CC	្ឍ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00CD	្ណ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00CE	្ត	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00CF	្ថ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00D0	្ទ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00D1	្ធ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00D2	្ន	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00D3	្ប	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00D4	្ផ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00D5	្ព	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00D6	្ភ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00D7	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00D8	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00D9	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00DA	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00DB	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00DC	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00DD	្ល	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00DE	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00DF	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00E0	្ស	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00E1	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00E2	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00E3	្អ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_title_chrung	00F3	ឿ	medium	
+thivet_title_chrung	00F4	ឿ	medium	
+thivet_title_chrung	00F5	ៀ	medium	
+thivet_title_chrung	00F6	ៀ	medium	
+thivet_title_chrung	00F7	េ	medium	
+thivet_title_chrung	00FA	ៅ	medium	
+thivet_title_chrung	00FD	៖	high	
+thivet_title_chrung	00FE	ះ	medium	
+thivet_title_chrung	00FF	ៈ	medium	
+thivet_bold_kveak	0030	០	high	Latin sign as the catalog names it; all six fonts and the letter font draw it alike
+thivet_bold_kveak	0031	១	high	
+thivet_bold_kveak	0032	២	high	
+thivet_bold_kveak	0033	៣	high	
+thivet_bold_kveak	0034	៤	high	
+thivet_bold_kveak	0035	៥	high	
+thivet_bold_kveak	0036	៦	high	
+thivet_bold_kveak	0037	៧	high	
+thivet_bold_kveak	0038	៨	high	
+thivet_bold_kveak	0039	៩	high	
+thivet_bold_kveak	0041	ក	high	
+thivet_bold_kveak	0042	ខ	high	
+thivet_bold_kveak	0043	គ	high	
+thivet_bold_kveak	0044	ឃ	high	
+thivet_bold_kveak	0045	ង	high	
+thivet_bold_kveak	0046	ច	high	
+thivet_bold_kveak	0047	ឆ	high	
+thivet_bold_kveak	0048	ជ	high	
+thivet_bold_kveak	0049	ឈ	high	
+thivet_bold_kveak	004A	ញ	high	
+thivet_bold_kveak	004B	ដ	high	
+thivet_bold_kveak	004C	ឋ	high	
+thivet_bold_kveak	004D	ឌ	high	
+thivet_bold_kveak	004E	ឍ	high	
+thivet_bold_kveak	004F	ណ	high	
+thivet_bold_kveak	0050	ត	high	
+thivet_bold_kveak	0051	ថ	high	
+thivet_bold_kveak	0052	ទ	high	
+thivet_bold_kveak	0053	ធ	high	
+thivet_bold_kveak	0054	ន	high	
+thivet_bold_kveak	0055	ប	high	
+thivet_bold_kveak	0056	ផ	high	
+thivet_bold_kveak	0057	ព	high	
+thivet_bold_kveak	0058	ភ	high	
+thivet_bold_kveak	0059	ម	high	
+thivet_bold_kveak	005A	យ	high	
+thivet_bold_kveak	0061	រ	high	
+thivet_bold_kveak	0062	ល	high	
+thivet_bold_kveak	0063	វ	high	
+thivet_bold_kveak	0064	ស	high	
+thivet_bold_kveak	0065	ហ	high	
+thivet_bold_kveak	0066	ឡ	high	
+thivet_bold_kveak	0067	អ	high	
+thivet_bold_kveak	0068	ឫ	high	
+thivet_bold_kveak	0069	្ឫ	medium	
+thivet_bold_kveak	006A	ឬ	high	
+thivet_bold_kveak	006B	ឭ	high	
+thivet_bold_kveak	006C	ឮ	high	
+thivet_bold_kveak	006D	ឥ	high	
+thivet_bold_kveak	006E	ឦ	high	
+thivet_bold_kveak	006F	ឧ	high	
+thivet_bold_kveak	0070	ឪ	high	
+thivet_bold_kveak	0071	ឯ	high	
+thivet_bold_kveak	0072	ឰ	high	
+thivet_bold_kveak	0073	ឱ	high	
+thivet_bold_kveak	0074	ឳ	high	
+thivet_bold_kveak	0075	ញ	high	
+thivet_bold_kveak	0076	ប	high	
+thivet_bold_kveak	0077	៊	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	0078	័	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	0079	៌	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	007A	៍	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00A4	៛	high	
+thivet_bold_kveak	00B2	។	high	
+thivet_bold_kveak	00B3	ៗ	high	
+thivet_bold_kveak	00B5	៚	high	
+thivet_bold_kveak	00B9	៚	high	
+thivet_bold_kveak	00BA	៚	high	
+thivet_bold_kveak	00BC	៎	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00BD	ឩ	high	
+thivet_bold_kveak	00BE	្ក	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00BF	្ខ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00C0	្គ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00C1	្ឃ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00C2	្ង	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00C3	្ច	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00C4	្ឆ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00C5	្ជ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00C6	្ឈ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00C7	្ញ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00C8	្ញ	medium	the wider subscript ញ that goes under ញ (catalog coeng_nyo.undernyo; letter table ្ញ): the same sign
+thivet_bold_kveak	00C9	្ដ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00CA	្ឋ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00CB	្ឌ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00CC	្ឍ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00CD	្ណ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00CE	្ត	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00CF	្ថ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00D0	្ទ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00D1	្ធ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00D2	្ន	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00D3	្ប	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00D4	្ផ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00D5	្ព	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00D6	្ភ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00D7	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00D8	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00D9	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00DA	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00DB	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00DC	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00DD	្ល	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00DE	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00DF	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00E0	្ស	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00E1	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00E2	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00E3	្អ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kveak	00E4	ា	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00E5	ិ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00E6	ិ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00E7	ី	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00E8	ី	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00E9	ឹ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00EA	ឹ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00EB	ឺ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00EC	ឺ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00ED	ុ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00EE	ុ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00EF	ូ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00F0	ូ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00F1	ួ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00F2	ួ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00F3	ឿ	medium	
+thivet_bold_kveak	00F4	ឿ	medium	
+thivet_bold_kveak	00F5	ៀ	medium	
+thivet_bold_kveak	00F6	ៀ	medium	
+thivet_bold_kveak	00F7	េ	medium	
+thivet_bold_kveak	00F8	ែ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00F9	ៃ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00FA	ៅ	medium	
+thivet_bold_kveak	00FB	ំ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00FC	ំ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kveak	00FD	៖	high	
+thivet_bold_kveak	00FE	ះ	medium	
+thivet_bold_kveak	00FF	ៈ	medium	
+thivet_bold_kbach	0030	០	high	Latin sign as the catalog names it; all six fonts and the letter font draw it alike
+thivet_bold_kbach	0031	១	high	
+thivet_bold_kbach	0032	២	high	
+thivet_bold_kbach	0033	៣	high	
+thivet_bold_kbach	0034	៤	high	
+thivet_bold_kbach	0035	៥	high	
+thivet_bold_kbach	0036	៦	high	
+thivet_bold_kbach	0037	៧	high	
+thivet_bold_kbach	0038	៨	high	
+thivet_bold_kbach	0039	៩	high	
+thivet_bold_kbach	0041	ក	high	
+thivet_bold_kbach	0042	ខ	high	
+thivet_bold_kbach	0043	គ	high	
+thivet_bold_kbach	0044	ឃ	high	
+thivet_bold_kbach	0045	ង	high	
+thivet_bold_kbach	0046	ច	high	
+thivet_bold_kbach	0047	ឆ	high	
+thivet_bold_kbach	0048	ជ	high	
+thivet_bold_kbach	0049	ឈ	high	
+thivet_bold_kbach	004A	ញ	high	
+thivet_bold_kbach	004B	ដ	high	
+thivet_bold_kbach	004C	ឋ	high	
+thivet_bold_kbach	004D	ឌ	high	
+thivet_bold_kbach	004E	ឍ	high	
+thivet_bold_kbach	004F	ណ	high	
+thivet_bold_kbach	0050	ត	high	
+thivet_bold_kbach	0051	ថ	high	
+thivet_bold_kbach	0052	ទ	high	
+thivet_bold_kbach	0053	ធ	high	
+thivet_bold_kbach	0054	ន	high	
+thivet_bold_kbach	0055	ប	high	
+thivet_bold_kbach	0056	ផ	high	
+thivet_bold_kbach	0057	ព	high	
+thivet_bold_kbach	0058	ភ	high	
+thivet_bold_kbach	0059	ម	high	
+thivet_bold_kbach	005A	យ	high	
+thivet_bold_kbach	0061	រ	high	
+thivet_bold_kbach	0062	ល	high	
+thivet_bold_kbach	0063	វ	high	
+thivet_bold_kbach	0064	ស	high	
+thivet_bold_kbach	0065	ហ	high	
+thivet_bold_kbach	0066	ឡ	high	
+thivet_bold_kbach	0067	អ	high	
+thivet_bold_kbach	0068	ឫ	high	
+thivet_bold_kbach	0069	្ឫ	medium	
+thivet_bold_kbach	006A	ឬ	high	
+thivet_bold_kbach	006B	ឭ	high	
+thivet_bold_kbach	006C	ឮ	high	
+thivet_bold_kbach	006D	ឥ	high	
+thivet_bold_kbach	006E	ឦ	high	
+thivet_bold_kbach	006F	ឧ	high	
+thivet_bold_kbach	0070	ឪ	high	
+thivet_bold_kbach	0071	ឯ	high	
+thivet_bold_kbach	0072	ឰ	high	
+thivet_bold_kbach	0073	ឱ	high	
+thivet_bold_kbach	0074	ឳ	high	
+thivet_bold_kbach	0075	ញ	high	
+thivet_bold_kbach	0076	ប	high	
+thivet_bold_kbach	0077	៊	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	0078	័	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	0079	៌	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	007A	៍	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00A4	៛	high	
+thivet_bold_kbach	00B2	។	high	
+thivet_bold_kbach	00B3	ៗ	high	
+thivet_bold_kbach	00B5	៚	high	
+thivet_bold_kbach	00B9	៚	high	
+thivet_bold_kbach	00BA	៚	high	
+thivet_bold_kbach	00BC	៎	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00BD	ឩ	high	
+thivet_bold_kbach	00BE	្ក	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00BF	្ខ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00C0	្គ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00C1	្ឃ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00C2	្ង	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00C3	្ច	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00C4	្ឆ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00C5	្ជ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00C6	្ឈ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00C7	្ញ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00C8	្ញ	medium	the wider subscript ញ that goes under ញ (catalog coeng_nyo.undernyo; letter table ្ញ): the same sign
+thivet_bold_kbach	00C9	្ដ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00CA	្ឋ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00CB	្ឌ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00CC	្ឍ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00CD	្ណ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00CE	្ត	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00CF	្ថ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00D0	្ទ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00D1	្ធ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00D2	្ន	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00D3	្ប	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00D4	្ផ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00D5	្ព	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00D6	្ភ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00D7	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00D8	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00D9	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00DA	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00DB	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00DC	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00DD	្ល	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00DE	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00DF	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00E0	្ស	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00E1	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00E2	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00E3	្អ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_kbach	00E4	ា	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00E5	ិ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00E6	ិ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00E7	ី	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00E8	ី	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00E9	ឹ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00EA	ឹ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00EB	ឺ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00EC	ឺ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00ED	ុ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00EE	ុ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00EF	ូ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00F0	ូ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00F1	ួ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00F2	ួ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00F3	ឿ	medium	
+thivet_bold_kbach	00F4	ឿ	medium	
+thivet_bold_kbach	00F5	ៀ	medium	
+thivet_bold_kbach	00F6	ៀ	medium	
+thivet_bold_kbach	00F7	េ	medium	
+thivet_bold_kbach	00F8	ែ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00F9	ៃ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00FA	ៅ	medium	
+thivet_bold_kbach	00FB	ំ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00FC	ំ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_kbach	00FD	៖	high	
+thivet_bold_kbach	00FE	ះ	medium	
+thivet_bold_kbach	00FF	ៈ	medium	
+thivet_normal_kveak	0030	០	high	Latin sign as the catalog names it; all six fonts and the letter font draw it alike
+thivet_normal_kveak	0031	១	high	
+thivet_normal_kveak	0032	២	high	
+thivet_normal_kveak	0033	៣	high	
+thivet_normal_kveak	0034	៤	high	
+thivet_normal_kveak	0035	៥	high	
+thivet_normal_kveak	0036	៦	high	
+thivet_normal_kveak	0037	៧	high	
+thivet_normal_kveak	0038	៨	high	
+thivet_normal_kveak	0039	៩	high	
+thivet_normal_kveak	0041	ក	high	
+thivet_normal_kveak	0042	ខ	high	
+thivet_normal_kveak	0043	គ	high	
+thivet_normal_kveak	0044	ឃ	high	
+thivet_normal_kveak	0045	ង	high	
+thivet_normal_kveak	0046	ច	high	
+thivet_normal_kveak	0047	ឆ	high	
+thivet_normal_kveak	0048	ជ	high	
+thivet_normal_kveak	0049	ឈ	high	
+thivet_normal_kveak	004A	ញ	high	
+thivet_normal_kveak	004B	ដ	high	
+thivet_normal_kveak	004C	ឋ	high	
+thivet_normal_kveak	004D	ឌ	high	
+thivet_normal_kveak	004E	ឍ	high	
+thivet_normal_kveak	004F	ណ	high	
+thivet_normal_kveak	0050	ត	high	
+thivet_normal_kveak	0051	ថ	high	
+thivet_normal_kveak	0052	ទ	high	
+thivet_normal_kveak	0053	ធ	high	
+thivet_normal_kveak	0054	ន	high	
+thivet_normal_kveak	0055	ប	high	
+thivet_normal_kveak	0056	ផ	high	
+thivet_normal_kveak	0057	ព	high	
+thivet_normal_kveak	0058	ភ	high	
+thivet_normal_kveak	0059	ម	high	
+thivet_normal_kveak	005A	យ	high	
+thivet_normal_kveak	0061	រ	high	
+thivet_normal_kveak	0062	ល	high	
+thivet_normal_kveak	0063	វ	high	
+thivet_normal_kveak	0064	ស	high	
+thivet_normal_kveak	0065	ហ	high	
+thivet_normal_kveak	0066	ឡ	high	
+thivet_normal_kveak	0067	អ	high	
+thivet_normal_kveak	0068	ឫ	high	
+thivet_normal_kveak	0069	្ឫ	medium	
+thivet_normal_kveak	006A	ឬ	high	
+thivet_normal_kveak	006B	ឭ	high	
+thivet_normal_kveak	006C	ឮ	high	
+thivet_normal_kveak	006D	ឥ	high	
+thivet_normal_kveak	006E	ឦ	high	
+thivet_normal_kveak	006F	ឧ	high	
+thivet_normal_kveak	0070	ឪ	high	
+thivet_normal_kveak	0071	ឯ	high	
+thivet_normal_kveak	0072	ឰ	high	
+thivet_normal_kveak	0073	ឱ	high	
+thivet_normal_kveak	0074	ឳ	high	
+thivet_normal_kveak	0075	ញ	high	
+thivet_normal_kveak	0076	ប	high	
+thivet_normal_kveak	0077	៊	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	0078	័	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	0079	៌	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	007A	៍	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00A4	៛	high	
+thivet_normal_kveak	00B2	។	high	
+thivet_normal_kveak	00B3	ៗ	high	
+thivet_normal_kveak	00B5	៚	high	
+thivet_normal_kveak	00B9	៚	high	
+thivet_normal_kveak	00BA	៚	high	
+thivet_normal_kveak	00BC	៎	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00BD	ឩ	high	
+thivet_normal_kveak	00BE	្ក	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00BF	្ខ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00C0	្គ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00C1	្ឃ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00C2	្ង	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00C3	្ច	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00C4	្ឆ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00C5	្ជ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00C6	្ឈ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00C7	្ញ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00C8	្ញ	medium	the wider subscript ញ that goes under ញ (catalog coeng_nyo.undernyo; letter table ្ញ): the same sign
+thivet_normal_kveak	00C9	្ដ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00CA	្ឋ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00CB	្ឌ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00CC	្ឍ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00CD	្ណ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00CE	្ត	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00CF	្ថ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00D0	្ទ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00D1	្ធ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00D2	្ន	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00D3	្ប	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00D4	្ផ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00D5	្ព	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00D6	្ភ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00D7	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00D8	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00D9	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00DA	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00DB	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00DC	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00DD	្ល	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00DE	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00DF	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00E0	្ស	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00E1	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00E2	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00E3	្អ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_normal_kveak	00E4	ា	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00E5	ិ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00E6	ិ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00E7	ី	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00E8	ី	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00E9	ឹ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00EA	ឹ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00EB	ឺ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00EC	ឺ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00ED	ុ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00EE	ុ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00EF	ូ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00F0	ូ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00F1	ួ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00F2	ួ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00F3	ឿ	medium	
+thivet_normal_kveak	00F4	ឿ	medium	
+thivet_normal_kveak	00F5	ៀ	medium	
+thivet_normal_kveak	00F6	ៀ	medium	
+thivet_normal_kveak	00F7	េ	medium	
+thivet_normal_kveak	00F8	ែ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00F9	ៃ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00FA	ៅ	medium	
+thivet_normal_kveak	00FB	ំ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00FC	ំ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_normal_kveak	00FD	៖	high	
+thivet_normal_kveak	00FE	ះ	medium	
+thivet_normal_kveak	00FF	ៈ	medium	
+thivet_bold_chrung	0030	០	high	Latin sign as the catalog names it; all six fonts and the letter font draw it alike
+thivet_bold_chrung	0031	១	high	
+thivet_bold_chrung	0032	២	high	
+thivet_bold_chrung	0033	៣	high	
+thivet_bold_chrung	0034	៤	high	
+thivet_bold_chrung	0035	៥	high	
+thivet_bold_chrung	0036	៦	high	
+thivet_bold_chrung	0037	៧	high	
+thivet_bold_chrung	0038	៨	high	
+thivet_bold_chrung	0039	៩	high	
+thivet_bold_chrung	0041	ក	high	
+thivet_bold_chrung	0042	ខ	high	
+thivet_bold_chrung	0043	គ	high	
+thivet_bold_chrung	0044	ឃ	high	
+thivet_bold_chrung	0045	ង	high	
+thivet_bold_chrung	0046	ច	high	
+thivet_bold_chrung	0047	ឆ	high	
+thivet_bold_chrung	0048	ជ	high	
+thivet_bold_chrung	0049	ឈ	high	
+thivet_bold_chrung	004A	ញ	high	
+thivet_bold_chrung	004B	ដ	high	
+thivet_bold_chrung	004C	ឋ	high	
+thivet_bold_chrung	004D	ឌ	high	
+thivet_bold_chrung	004E	ឍ	high	
+thivet_bold_chrung	004F	ណ	high	
+thivet_bold_chrung	0050	ត	high	
+thivet_bold_chrung	0051	ថ	high	
+thivet_bold_chrung	0052	ទ	high	
+thivet_bold_chrung	0053	ធ	high	
+thivet_bold_chrung	0054	ន	high	
+thivet_bold_chrung	0055	ប	high	
+thivet_bold_chrung	0056	ផ	high	
+thivet_bold_chrung	0057	ព	high	
+thivet_bold_chrung	0058	ភ	high	
+thivet_bold_chrung	0059	ម	high	
+thivet_bold_chrung	005A	យ	high	
+thivet_bold_chrung	0061	រ	high	
+thivet_bold_chrung	0062	ល	high	
+thivet_bold_chrung	0063	វ	high	
+thivet_bold_chrung	0064	ស	high	
+thivet_bold_chrung	0065	ហ	high	
+thivet_bold_chrung	0066	ឡ	high	
+thivet_bold_chrung	0067	អ	high	
+thivet_bold_chrung	0068	ឫ	high	
+thivet_bold_chrung	0069	្ឫ	medium	
+thivet_bold_chrung	006A	ឬ	high	
+thivet_bold_chrung	006B	ឭ	high	
+thivet_bold_chrung	006C	ឮ	high	
+thivet_bold_chrung	006D	ឥ	high	
+thivet_bold_chrung	006E	ឦ	high	
+thivet_bold_chrung	006F	ឧ	high	
+thivet_bold_chrung	0070	ឪ	high	
+thivet_bold_chrung	0071	ឯ	high	
+thivet_bold_chrung	0072	ឰ	high	
+thivet_bold_chrung	0073	ឱ	high	
+thivet_bold_chrung	0074	ឳ	high	
+thivet_bold_chrung	0075	ញ	high	
+thivet_bold_chrung	0076	ប	high	
+thivet_bold_chrung	0077	៊	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	0078	័	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	0079	៌	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	007A	៍	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00A1	.	high	full stop, as the letter table and the catalog say
+thivet_bold_chrung	00A4	៛	high	
+thivet_bold_chrung	00B2	។	high	
+thivet_bold_chrung	00B3	ៗ	high	
+thivet_bold_chrung	00B5	៚	high	
+thivet_bold_chrung	00B9	៚	high	
+thivet_bold_chrung	00BA	៚	high	
+thivet_bold_chrung	00BC	៎	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00BD	ឩ	high	
+thivet_bold_chrung	00BE	្ក	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00BF	្ខ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00C0	្គ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00C1	្ឃ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00C2	្ង	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00C3	្ច	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00C4	្ឆ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00C5	្ជ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00C6	្ឈ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00C7	្ញ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00C8	្ញ	medium	the wider subscript ញ that goes under ញ (catalog coeng_nyo.undernyo; letter table ្ញ): the same sign
+thivet_bold_chrung	00C9	្ដ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00CA	្ឋ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00CB	្ឌ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00CC	្ឍ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00CD	្ណ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00CE	្ត	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00CF	្ថ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00D0	្ទ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00D1	្ធ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00D2	្ន	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00D3	្ប	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00D4	្ផ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00D5	្ព	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00D6	្ភ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00D7	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00D8	្ម	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00D9	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00DA	្យ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00DB	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00DC	្រ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00DD	្ល	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00DE	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00DF	្វ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00E0	្ស	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00E1	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00E2	្ហ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00E3	្អ	medium	subscript, 6 to 9 pixels high: consistent with the letter font's drawing; ្ដ and ្ត not distinguishable
+thivet_bold_chrung	00E4	ា	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00E5	ិ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00E6	ិ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00E7	ី	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00E8	ី	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00E9	ឹ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00EA	ឹ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00EB	ឺ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00EC	ឺ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00ED	ុ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00EE	ុ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00EF	ូ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00F0	ូ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00F1	ួ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00F2	ួ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00F3	ឿ	medium	
+thivet_bold_chrung	00F4	ឿ	medium	
+thivet_bold_chrung	00F5	ៀ	medium	
+thivet_bold_chrung	00F6	ៀ	medium	
+thivet_bold_chrung	00F7	េ	medium	
+thivet_bold_chrung	00F8	ែ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00F9	ៃ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00FA	ៅ	medium	
+thivet_bold_chrung	00FB	ំ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00FC	ំ	medium	small mark above or below: consistent with the letter font's drawing at the same code, too small to be read independently (ិ ី ឹ ឺ differ by one or two pixels)
+thivet_bold_chrung	00FD	៖	high	
+thivet_bold_chrung	00FE	ះ	medium	
+thivet_bold_chrung	00FF	ៈ	medium	
+apsara_light	0021	1	high	
+apsara_light	0023	3	high	
+apsara_light	0024	4	high	
+apsara_light	0025	5	high	
+apsara_light	0026	7	high	
+apsara_light	0028	9	high	
+apsara_light	0029	ប	high	
+apsara_light	002A	8	high	
+apsara_light	002B	៎	medium	
+apsara_light	002C	្ប	medium	
+apsara_light	002E	។	high	
+apsara_light	002F	,	high	
+apsara_light	0030	០	high	
+apsara_light	0031	១	high	
+apsara_light	0032	២	high	
+apsara_light	0033	៣	high	
+apsara_light	0034	៤	high	
+apsara_light	0035	៥	high	
+apsara_light	0036	៦	high	
+apsara_light	0037	៧	high	
+apsara_light	0038	៨	high	
+apsara_light	0039	៩	high	
+apsara_light	003A	៉	medium	
+apsara_light	003B	់	medium	
+apsara_light	003C	្ព	medium	
+apsara_light	003E	.	high	
+apsara_light	0040	2	high	
+apsara_light	0041	ៅ	medium	
+apsara_light	0042	ព	high	
+apsara_light	0043	ជ	high	
+apsara_light	0044	ឌ	high	
+apsara_light	0045	ែ	medium	
+apsara_light	0046	ធ	high	
+apsara_light	0047	អ	high	
+apsara_light	0048	ះ	medium	
+apsara_light	0049	ី	medium	
+apsara_light	004A	្ញ	medium	
+apsara_light	004B	គ	high	
+apsara_light	004C	ឡ	high	
+apsara_light	004D	ំ	medium	
+apsara_light	004E	ណ	high	
+apsara_light	004F	ឿ	medium	
+apsara_light	0050	ភ	high	
+apsara_light	0051	ឈ	high	
+apsara_light	0052	្រ	medium	
+apsara_light	0053	្ស	medium	
+apsara_light	0054	ទ	high	
+apsara_light	0055	ូ	medium	
+apsara_light	0056	្វ	medium	
+apsara_light	0057	ឺ	medium	
+apsara_light	0058	ឃ	high	
+apsara_light	0059	ួ	medium	
+apsara_light	005A	ឍ	high	
+apsara_light	005B	ឱ្យ	high	
+apsara_light	005C	ឥ	high	
+apsara_light	005D	ឧ	high	
+apsara_light	005E	6	high	
+apsara_light	005F	៍	medium	
+apsara_light	0060	៛	high	
+apsara_light	0061	ា	medium	
+apsara_light	0062	ប	high	
+apsara_light	0063	ច	high	
+apsara_light	0064	ដ	high	
+apsara_light	0065	េ	medium	
+apsara_light	0066	ថ	high	
+apsara_light	0067	ង	high	
+apsara_light	0068	ហ	high	
+apsara_light	0069	ិ	medium	
+apsara_light	006A	ញ	high	
+apsara_light	006B	ក	high	
+apsara_light	006C	ល	high	
+apsara_light	006D	ម	high	
+apsara_light	006E	ន	high	
+apsara_light	006F	ៀ	medium	
+apsara_light	0070	ផ	high	
+apsara_light	0071	ឆ	high	
+apsara_light	0072	រ	high	
+apsara_light	0073	ស	high	
+apsara_light	0074	ត	high	
+apsara_light	0075	ុ	medium	
+apsara_light	0076	វ	high	
+apsara_light	0077	ឹ	medium	
+apsara_light	0078	ខ	high	
+apsara_light	0079	យ	high	
+apsara_light	007A	ឋ	high	
+apsara_light	007B	«	high	a left guillemet in all four (the catalog's «); limon and apsara tables have “ (ruled), Limon S1 draws a small dash there
+apsara_light	007C	ឦ	high	
+apsara_light	007D	»	high	a right guillemet in all four (the catalog's »); limon and apsara tables have ” (ruled)
+apsara_light	007E	៕	medium	a loop with two strokes, the shape of ៕ (catalog); Limon S1 draws its oval logo there (limon leaves ~ out of the table as an ornament)
+apsara_light	00A1	!	high	
+apsara_light	00A2	្ជ	medium	
+apsara_light	00A5	្អ	medium	
+apsara_light	00A6	)	high	
+apsara_light	00A7	្ធ	medium	
+apsara_light	00A9	្ច	medium	
+apsara_light	00AB	ឪ	high	
+apsara_light	00AC	(	high	
+apsara_light	00AE	្រ	medium	
+apsara_light	00B0	%	high	
+apsara_light	00B2	ៗ	high	
+apsara_light	00B3	ៈ	medium	
+apsara_light	00B4	ខ្ញុំ	high	
+apsara_light	00B5	្ម	medium	
+apsara_light	00B6	្ង	medium	
+apsara_light	00B9	៛	high	
+apsara_light	00BB	ឱ	high	
+apsara_light	00BC	/	high	
+apsara_light	00BD	័	medium	
+apsara_light	00BE	៏	medium	
+apsara_light	00BF	ំ	medium	
+apsara_light	00C1	្គ	medium	
+apsara_light	00C4	្ឈ	medium	
+apsara_light	00C5	ឺ	medium	
+apsara_light	00C6	្ឍ	medium	
+apsara_light	00C7	្ឃ	medium	
+apsara_light	00C8	÷	high	a Latin division sign (catalog ÷); limon is silent
+apsara_light	00C9	ឯ	high	
+apsara_light	00CD	ី	medium	
+apsara_light	00D0	្ឌ	medium	
+apsara_light	00D1	្ណ	medium	
+apsara_light	00D3	ឿ	medium	
+apsara_light	00D6	្ភ	medium	
+apsara_light	00D7	ិ៍	medium	
+apsara_light	00D8	្ញ	high	
+apsara_light	00DA	ូ	medium	
+apsara_light	00DC	ួ	medium	
+apsara_light	00DE	្ទ	medium	
+apsara_light	00DF	្ថ	medium	
+apsara_light	00E1	្ក	medium	
+apsara_light	00E4	្ឆ	medium	
+apsara_light	00E5	ឹ	medium	
+apsara_light	00E6	្ឋ	medium	
+apsara_light	00E7	្ខ	medium	
+apsara_light	00E9	ៃ	medium	
+apsara_light	00ED	ិ	medium	
+apsara_light	00F0	្ហ	medium	
+apsara_light	00F1	្ន	medium	
+apsara_light	00F3	ៀ	medium	
+apsara_light	00F6	្ផ	medium	
+apsara_light	00F7	+	high	
+apsara_light	00F8	្ល	medium	
+apsara_light	00FA	ុ	medium	
+apsara_light	00FC	្យ	medium	
+apsara_light	00FE	្ត	medium	
+apsara_regular	0021	1	high	
+apsara_regular	0023	3	high	
+apsara_regular	0024	4	high	
+apsara_regular	0025	5	high	
+apsara_regular	0026	7	high	
+apsara_regular	0028	9	high	
+apsara_regular	0029	ប	high	
+apsara_regular	002A	8	high	
+apsara_regular	002B	៎	medium	
+apsara_regular	002C	្ប	medium	
+apsara_regular	002E	។	high	
+apsara_regular	002F	,	high	
+apsara_regular	0030	០	high	
+apsara_regular	0031	១	high	
+apsara_regular	0032	២	high	
+apsara_regular	0033	៣	high	
+apsara_regular	0034	៤	high	
+apsara_regular	0035	៥	high	
+apsara_regular	0036	៦	high	
+apsara_regular	0037	៧	high	
+apsara_regular	0038	៨	high	
+apsara_regular	0039	៩	high	
+apsara_regular	003A	៉	medium	
+apsara_regular	003B	់	medium	
+apsara_regular	003C	្ព	medium	
+apsara_regular	003E	.	high	
+apsara_regular	0040	2	high	
+apsara_regular	0041	ៅ	medium	
+apsara_regular	0042	ព	high	
+apsara_regular	0043	ជ	high	
+apsara_regular	0044	ឌ	high	
+apsara_regular	0045	ែ	medium	
+apsara_regular	0046	ធ	high	
+apsara_regular	0047	អ	high	
+apsara_regular	0048	ះ	medium	
+apsara_regular	0049	ី	medium	
+apsara_regular	004A	្ញ	medium	
+apsara_regular	004B	គ	high	
+apsara_regular	004C	ឡ	high	
+apsara_regular	004D	ំ	medium	
+apsara_regular	004E	ណ	high	
+apsara_regular	004F	ឿ	medium	
+apsara_regular	0050	ភ	high	
+apsara_regular	0051	ឈ	high	
+apsara_regular	0052	្រ	medium	
+apsara_regular	0053	្ស	medium	
+apsara_regular	0054	ទ	high	
+apsara_regular	0055	ូ	medium	
+apsara_regular	0056	្វ	medium	
+apsara_regular	0057	ឺ	medium	
+apsara_regular	0058	ឃ	high	
+apsara_regular	0059	ួ	medium	
+apsara_regular	005A	ឍ	high	
+apsara_regular	005B	ឱ្យ	high	
+apsara_regular	005C	ឥ	high	
+apsara_regular	005D	ឧ	high	
+apsara_regular	005E	6	high	
+apsara_regular	005F	៍	medium	
+apsara_regular	0060	៛	high	
+apsara_regular	0061	ា	medium	
+apsara_regular	0062	ប	high	
+apsara_regular	0063	ច	high	
+apsara_regular	0064	ដ	high	
+apsara_regular	0065	េ	medium	
+apsara_regular	0066	ថ	high	
+apsara_regular	0067	ង	high	
+apsara_regular	0068	ហ	high	
+apsara_regular	0069	ិ	medium	
+apsara_regular	006A	ញ	high	
+apsara_regular	006B	ក	high	
+apsara_regular	006C	ល	high	
+apsara_regular	006D	ម	high	
+apsara_regular	006E	ន	high	
+apsara_regular	006F	ៀ	medium	
+apsara_regular	0070	ផ	high	
+apsara_regular	0071	ឆ	high	
+apsara_regular	0072	រ	high	
+apsara_regular	0073	ស	high	
+apsara_regular	0074	ត	high	
+apsara_regular	0075	ុ	medium	
+apsara_regular	0076	វ	high	
+apsara_regular	0077	ឹ	medium	
+apsara_regular	0078	ខ	high	
+apsara_regular	0079	យ	high	
+apsara_regular	007A	ឋ	high	
+apsara_regular	007B	«	high	a left guillemet in all four (the catalog's «); limon and apsara tables have “ (ruled), Limon S1 draws a small dash there
+apsara_regular	007C	ឦ	high	
+apsara_regular	007D	»	high	a right guillemet in all four (the catalog's »); limon and apsara tables have ” (ruled)
+apsara_regular	007E	៕	medium	a loop with two strokes, the shape of ៕ (catalog); Limon S1 draws its oval logo there (limon leaves ~ out of the table as an ornament)
+apsara_regular	00A1	!	high	
+apsara_regular	00A2	្ជ	medium	
+apsara_regular	00A5	្អ	medium	
+apsara_regular	00A6	)	high	
+apsara_regular	00A7	្ធ	medium	
+apsara_regular	00A9	្ច	medium	
+apsara_regular	00AB	ឪ	high	
+apsara_regular	00AC	(	high	
+apsara_regular	00AE	្រ	medium	
+apsara_regular	00B0	%	high	
+apsara_regular	00B2	ៗ	high	
+apsara_regular	00B3	ៈ	medium	
+apsara_regular	00B4	ខ្ញុំ	high	
+apsara_regular	00B5	្ម	medium	
+apsara_regular	00B6	្ង	medium	
+apsara_regular	00B9	៛	high	
+apsara_regular	00BB	ឱ	high	
+apsara_regular	00BC	/	high	
+apsara_regular	00BD	័	medium	
+apsara_regular	00BE	៏	medium	
+apsara_regular	00BF	ំ	medium	
+apsara_regular	00C1	្គ	medium	
+apsara_regular	00C4	្ឈ	medium	
+apsara_regular	00C5	ឺ	medium	
+apsara_regular	00C6	្ឍ	medium	
+apsara_regular	00C7	្ឃ	medium	
+apsara_regular	00C8	÷	high	a Latin division sign (catalog ÷); limon is silent
+apsara_regular	00C9	ឯ	high	
+apsara_regular	00CD	ី	medium	
+apsara_regular	00D0	្ឌ	medium	
+apsara_regular	00D1	្ណ	medium	
+apsara_regular	00D3	ឿ	medium	
+apsara_regular	00D6	្ភ	medium	
+apsara_regular	00D7	ិ៍	medium	
+apsara_regular	00D8	្ញ	high	
+apsara_regular	00DA	ូ	medium	
+apsara_regular	00DC	ួ	medium	
+apsara_regular	00DE	្ទ	medium	
+apsara_regular	00DF	្ថ	medium	
+apsara_regular	00E1	្ក	medium	
+apsara_regular	00E4	្ឆ	medium	
+apsara_regular	00E5	ឹ	medium	
+apsara_regular	00E6	្ឋ	medium	
+apsara_regular	00E7	្ខ	medium	
+apsara_regular	00E9	ៃ	medium	
+apsara_regular	00ED	ិ	medium	
+apsara_regular	00F0	្ហ	medium	
+apsara_regular	00F1	្ន	medium	
+apsara_regular	00F3	ៀ	medium	
+apsara_regular	00F6	្ផ	medium	
+apsara_regular	00F7	+	high	
+apsara_regular	00F8	្ល	medium	
+apsara_regular	00FA	ុ	medium	
+apsara_regular	00FC	្យ	medium	
+apsara_regular	00FE	្ត	medium	
+apsara_medium	0021	1	high	
+apsara_medium	0023	3	high	
+apsara_medium	0024	4	high	
+apsara_medium	0025	5	high	
+apsara_medium	0026	7	high	
+apsara_medium	0028	9	high	
+apsara_medium	0029	ប	high	
+apsara_medium	002A	8	high	
+apsara_medium	002B	៎	medium	
+apsara_medium	002C	្ប	medium	
+apsara_medium	002E	។	high	
+apsara_medium	002F	,	high	
+apsara_medium	0030	០	high	
+apsara_medium	0031	១	high	
+apsara_medium	0032	២	high	
+apsara_medium	0033	៣	high	
+apsara_medium	0034	៤	high	
+apsara_medium	0035	៥	high	
+apsara_medium	0036	៦	high	
+apsara_medium	0037	៧	high	
+apsara_medium	0038	៨	high	
+apsara_medium	0039	៩	high	
+apsara_medium	003A	៉	medium	
+apsara_medium	003B	់	medium	
+apsara_medium	003C	្ព	medium	
+apsara_medium	003E	.	high	
+apsara_medium	0040	2	high	
+apsara_medium	0041	ៅ	medium	
+apsara_medium	0042	ព	high	
+apsara_medium	0043	ជ	high	
+apsara_medium	0044	ឌ	high	
+apsara_medium	0045	ែ	medium	
+apsara_medium	0046	ធ	high	
+apsara_medium	0047	អ	high	
+apsara_medium	0048	ះ	medium	
+apsara_medium	0049	ី	medium	
+apsara_medium	004A	្ញ	medium	
+apsara_medium	004B	គ	high	
+apsara_medium	004C	ឡ	high	
+apsara_medium	004D	ំ	medium	
+apsara_medium	004E	ណ	high	
+apsara_medium	004F	ឿ	medium	
+apsara_medium	0050	ភ	high	
+apsara_medium	0051	ឈ	high	
+apsara_medium	0052	្រ	medium	
+apsara_medium	0053	្ស	medium	
+apsara_medium	0054	ទ	high	
+apsara_medium	0055	ូ	medium	
+apsara_medium	0056	្វ	medium	
+apsara_medium	0057	ឺ	medium	
+apsara_medium	0058	ឃ	high	
+apsara_medium	0059	ួ	medium	
+apsara_medium	005A	ឍ	high	
+apsara_medium	005B	ឱ្យ	high	
+apsara_medium	005C	ឥ	high	
+apsara_medium	005D	ឧ	high	
+apsara_medium	005E	6	high	
+apsara_medium	005F	៍	medium	
+apsara_medium	0060	៛	high	
+apsara_medium	0061	ា	medium	
+apsara_medium	0062	ប	high	
+apsara_medium	0063	ច	high	
+apsara_medium	0064	ដ	high	
+apsara_medium	0065	េ	medium	
+apsara_medium	0066	ថ	high	
+apsara_medium	0067	ង	high	
+apsara_medium	0068	ហ	high	
+apsara_medium	0069	ិ	medium	
+apsara_medium	006A	ញ	high	
+apsara_medium	006B	ក	high	
+apsara_medium	006C	ល	high	
+apsara_medium	006D	ម	high	
+apsara_medium	006E	ន	high	
+apsara_medium	006F	ៀ	medium	
+apsara_medium	0070	ផ	high	
+apsara_medium	0071	ឆ	high	
+apsara_medium	0072	រ	high	
+apsara_medium	0073	ស	high	
+apsara_medium	0074	ត	high	
+apsara_medium	0075	ុ	medium	
+apsara_medium	0076	វ	high	
+apsara_medium	0077	ឹ	medium	
+apsara_medium	0078	ខ	high	
+apsara_medium	0079	យ	high	
+apsara_medium	007A	ឋ	high	
+apsara_medium	007B	«	high	a left guillemet in all four (the catalog's «); limon and apsara tables have “ (ruled), Limon S1 draws a small dash there
+apsara_medium	007C	ឦ	high	
+apsara_medium	007D	»	high	a right guillemet in all four (the catalog's »); limon and apsara tables have ” (ruled)
+apsara_medium	007E	៕	medium	a loop with two strokes, the shape of ៕ (catalog); Limon S1 draws its oval logo there (limon leaves ~ out of the table as an ornament)
+apsara_medium	00A1	!	high	
+apsara_medium	00A2	្ជ	medium	
+apsara_medium	00A5	្អ	medium	
+apsara_medium	00A6	)	high	
+apsara_medium	00A7	្ធ	medium	
+apsara_medium	00A9	្ច	medium	
+apsara_medium	00AB	ឪ	high	
+apsara_medium	00AC	(	high	
+apsara_medium	00AE	្រ	medium	
+apsara_medium	00B0	%	high	
+apsara_medium	00B2	ៗ	high	
+apsara_medium	00B3	ៈ	medium	
+apsara_medium	00B4	ខ្ញុំ	high	
+apsara_medium	00B5	្ម	medium	
+apsara_medium	00B6	្ង	medium	
+apsara_medium	00B9	៛	high	
+apsara_medium	00BB	ឱ	high	
+apsara_medium	00BC	/	high	
+apsara_medium	00BD	័	medium	
+apsara_medium	00BE	៏	medium	
+apsara_medium	00BF	ំ	medium	
+apsara_medium	00C1	្គ	medium	
+apsara_medium	00C4	្ឈ	medium	
+apsara_medium	00C5	ឺ	medium	
+apsara_medium	00C6	្ឍ	medium	
+apsara_medium	00C7	្ឃ	medium	
+apsara_medium	00C8	÷	high	a Latin division sign (catalog ÷); limon is silent
+apsara_medium	00C9	ឯ	high	
+apsara_medium	00CD	ី	medium	
+apsara_medium	00D0	្ឌ	medium	
+apsara_medium	00D1	្ណ	medium	
+apsara_medium	00D3	ឿ	medium	
+apsara_medium	00D6	្ភ	medium	
+apsara_medium	00D7	ិ៍	medium	
+apsara_medium	00D8	្ញ	high	
+apsara_medium	00DA	ូ	medium	
+apsara_medium	00DC	ួ	medium	
+apsara_medium	00DE	្ទ	medium	
+apsara_medium	00DF	្ថ	medium	
+apsara_medium	00E1	្ក	medium	
+apsara_medium	00E4	្ឆ	medium	
+apsara_medium	00E5	ឹ	medium	
+apsara_medium	00E6	្ឋ	medium	
+apsara_medium	00E7	្ខ	medium	
+apsara_medium	00E9	ៃ	medium	
+apsara_medium	00ED	ិ	medium	
+apsara_medium	00F0	្ហ	medium	
+apsara_medium	00F1	្ន	medium	
+apsara_medium	00F3	ៀ	medium	
+apsara_medium	00F6	្ផ	medium	
+apsara_medium	00F7	+	high	
+apsara_medium	00F8	្ល	medium	
+apsara_medium	00FA	ុ	medium	
+apsara_medium	00FC	្យ	medium	
+apsara_medium	00FE	្ត	medium	
+apsara_bold	0021	1	high	
+apsara_bold	0023	3	high	
+apsara_bold	0024	4	high	
+apsara_bold	0025	5	high	
+apsara_bold	0026	7	high	
+apsara_bold	0028	9	high	
+apsara_bold	0029	ប	high	
+apsara_bold	002A	8	high	
+apsara_bold	002B	៎	medium	
+apsara_bold	002C	្ប	medium	
+apsara_bold	002E	។	high	
+apsara_bold	002F	,	high	
+apsara_bold	0030	០	high	
+apsara_bold	0031	១	high	
+apsara_bold	0032	២	high	
+apsara_bold	0033	៣	high	
+apsara_bold	0034	៤	high	
+apsara_bold	0035	៥	high	
+apsara_bold	0036	៦	high	
+apsara_bold	0037	៧	high	
+apsara_bold	0038	៨	high	
+apsara_bold	0039	៩	high	
+apsara_bold	003A	៉	medium	
+apsara_bold	003B	់	medium	
+apsara_bold	003C	្ព	medium	
+apsara_bold	003E	.	high	
+apsara_bold	0040	2	high	
+apsara_bold	0041	ៅ	medium	
+apsara_bold	0042	ព	high	
+apsara_bold	0043	ជ	high	
+apsara_bold	0044	ឌ	high	
+apsara_bold	0045	ែ	medium	
+apsara_bold	0046	ធ	high	
+apsara_bold	0047	អ	high	
+apsara_bold	0048	ះ	medium	
+apsara_bold	0049	ី	medium	
+apsara_bold	004A	្ញ	medium	
+apsara_bold	004B	គ	high	
+apsara_bold	004C	ឡ	high	
+apsara_bold	004D	ំ	medium	
+apsara_bold	004E	ណ	high	
+apsara_bold	004F	ឿ	medium	
+apsara_bold	0050	ភ	high	
+apsara_bold	0051	ឈ	high	
+apsara_bold	0052	្រ	medium	
+apsara_bold	0053	្ស	medium	
+apsara_bold	0054	ទ	high	
+apsara_bold	0055	ូ	medium	
+apsara_bold	0056	្វ	medium	
+apsara_bold	0057	ឺ	medium	
+apsara_bold	0058	ឃ	high	
+apsara_bold	0059	ួ	medium	
+apsara_bold	005A	ឍ	high	
+apsara_bold	005B	ឱ្យ	high	
+apsara_bold	005C	ឥ	high	
+apsara_bold	005D	ឧ	high	
+apsara_bold	005E	6	high	
+apsara_bold	005F	៍	medium	
+apsara_bold	0060	៛	high	
+apsara_bold	0061	ា	medium	
+apsara_bold	0062	ប	high	
+apsara_bold	0063	ច	high	
+apsara_bold	0064	ដ	high	
+apsara_bold	0065	េ	medium	
+apsara_bold	0066	ថ	high	
+apsara_bold	0067	ង	high	
+apsara_bold	0068	ហ	high	
+apsara_bold	0069	ិ	medium	
+apsara_bold	006A	ញ	high	
+apsara_bold	006B	ក	high	
+apsara_bold	006C	ល	high	
+apsara_bold	006D	ម	high	
+apsara_bold	006E	ន	high	
+apsara_bold	006F	ៀ	medium	
+apsara_bold	0070	ផ	high	
+apsara_bold	0071	ឆ	high	
+apsara_bold	0072	រ	high	
+apsara_bold	0073	ស	high	
+apsara_bold	0074	ត	high	
+apsara_bold	0075	ុ	medium	
+apsara_bold	0076	វ	high	
+apsara_bold	0077	ឹ	medium	
+apsara_bold	0078	ខ	high	
+apsara_bold	0079	យ	high	
+apsara_bold	007A	ឋ	high	
+apsara_bold	007B	«	high	a left guillemet in all four (the catalog's «); limon and apsara tables have “ (ruled), Limon S1 draws a small dash there
+apsara_bold	007C	ឦ	high	
+apsara_bold	007D	»	high	a right guillemet in all four (the catalog's »); limon and apsara tables have ” (ruled)
+apsara_bold	007E	៕	medium	a loop with two strokes, the shape of ៕ (catalog); Limon S1 draws its oval logo there (limon leaves ~ out of the table as an ornament)
+apsara_bold	00A1	!	high	
+apsara_bold	00A2	្ជ	medium	
+apsara_bold	00A5	្អ	medium	
+apsara_bold	00A6	)	high	
+apsara_bold	00A7	្ធ	medium	
+apsara_bold	00A9	្ច	medium	
+apsara_bold	00AB	ឪ	high	
+apsara_bold	00AC	(	high	
+apsara_bold	00AE	្រ	medium	
+apsara_bold	00B0	%	high	
+apsara_bold	00B2	ៗ	high	
+apsara_bold	00B3	ៈ	medium	
+apsara_bold	00B4	ខ្ញុំ	high	
+apsara_bold	00B5	្ម	medium	
+apsara_bold	00B6	្ង	medium	
+apsara_bold	00B9	៛	high	
+apsara_bold	00BB	ឱ	high	
+apsara_bold	00BC	/	high	
+apsara_bold	00BD	័	medium	
+apsara_bold	00BE	៏	medium	
+apsara_bold	00BF	ំ	medium	
+apsara_bold	00C1	្គ	medium	
+apsara_bold	00C4	្ឈ	medium	
+apsara_bold	00C5	ឺ	medium	
+apsara_bold	00C6	្ឍ	medium	
+apsara_bold	00C7	្ឃ	medium	
+apsara_bold	00C8	÷	high	a Latin division sign (catalog ÷); limon is silent
+apsara_bold	00C9	ឯ	high	
+apsara_bold	00CD	ី	medium	
+apsara_bold	00D0	្ឌ	medium	
+apsara_bold	00D1	្ណ	medium	
+apsara_bold	00D3	ឿ	medium	
+apsara_bold	00D6	្ភ	medium	
+apsara_bold	00D7	ិ៍	medium	
+apsara_bold	00D8	្ញ	high	
+apsara_bold	00DA	ូ	medium	
+apsara_bold	00DC	ួ	medium	
+apsara_bold	00DE	្ទ	medium	
+apsara_bold	00DF	្ថ	medium	
+apsara_bold	00E1	្ក	medium	
+apsara_bold	00E4	្ឆ	medium	
+apsara_bold	00E5	ឹ	medium	
+apsara_bold	00E6	្ឋ	medium	
+apsara_bold	00E7	្ខ	medium	
+apsara_bold	00E9	ៃ	medium	
+apsara_bold	00ED	ិ	medium	
+apsara_bold	00F0	្ហ	medium	
+apsara_bold	00F1	្ន	medium	
+apsara_bold	00F3	ៀ	medium	
+apsara_bold	00F6	្ផ	medium	
+apsara_bold	00F7	+	high	
+apsara_bold	00F8	្ល	medium	
+apsara_bold	00FA	ុ	medium	
+apsara_bold	00FC	្យ	medium	
+apsara_bold	00FE	្ត	medium	
+chriengcks_regular	0021	1	high	
+chriengcks_regular	0023	3	high	
+chriengcks_regular	0024	4	high	
+chriengcks_regular	0025	5	high	
+chriengcks_regular	0026	7	high	
+chriengcks_regular	0028	9	high	
+chriengcks_regular	0029	ប	high	
+chriengcks_regular	002A	8	high	
+chriengcks_regular	002B	៎	medium	
+chriengcks_regular	002C	្ប	medium	
+chriengcks_regular	002E	។	high	
+chriengcks_regular	002F	,	high	
+chriengcks_regular	0030	០	high	
+chriengcks_regular	0031	១	high	
+chriengcks_regular	0032	២	high	
+chriengcks_regular	0033	៣	high	
+chriengcks_regular	0034	៤	high	
+chriengcks_regular	0035	៥	high	
+chriengcks_regular	0036	៦	high	
+chriengcks_regular	0037	៧	high	
+chriengcks_regular	0038	៨	high	
+chriengcks_regular	0039	៩	high	
+chriengcks_regular	003A	៉	medium	
+chriengcks_regular	003B	់	medium	
+chriengcks_regular	003C	្ព	medium	
+chriengcks_regular	003E	.	high	
+chriengcks_regular	0040	2	high	
+chriengcks_regular	0041	ៅ	medium	
+chriengcks_regular	0042	ព	high	
+chriengcks_regular	0043	ជ	high	
+chriengcks_regular	0044	ឌ	high	
+chriengcks_regular	0045	ែ	medium	
+chriengcks_regular	0046	ធ	high	
+chriengcks_regular	0047	អ	high	
+chriengcks_regular	0048	ះ	medium	
+chriengcks_regular	0049	ី	medium	
+chriengcks_regular	004A	្ញ	medium	
+chriengcks_regular	004B	គ	high	
+chriengcks_regular	004C	ឡ	high	
+chriengcks_regular	004D	ំ	medium	
+chriengcks_regular	004E	ណ	high	
+chriengcks_regular	004F	ឿ	medium	
+chriengcks_regular	0050	ភ	high	
+chriengcks_regular	0051	ឈ	high	
+chriengcks_regular	0052	្រ	medium	
+chriengcks_regular	0053	្ស	medium	
+chriengcks_regular	0054	ទ	high	
+chriengcks_regular	0055	ូ	medium	
+chriengcks_regular	0056	្វ	medium	
+chriengcks_regular	0057	ឺ	medium	
+chriengcks_regular	0058	ឃ	high	
+chriengcks_regular	0059	ួ	medium	
+chriengcks_regular	005A	ឍ	high	
+chriengcks_regular	005B	ឲ្យ	high	
+chriengcks_regular	005C	ឥ	high	
+chriengcks_regular	005D	ឧ	high	
+chriengcks_regular	005E	6	high	
+chriengcks_regular	005F	៍	medium	
+chriengcks_regular	0060	៛	high	
+chriengcks_regular	0061	ា	medium	
+chriengcks_regular	0062	ប	high	
+chriengcks_regular	0063	ច	high	
+chriengcks_regular	0064	ដ	high	
+chriengcks_regular	0065	េ	medium	
+chriengcks_regular	0066	ថ	high	
+chriengcks_regular	0067	ង	high	
+chriengcks_regular	0068	ហ	high	
+chriengcks_regular	0069	ិ	medium	
+chriengcks_regular	006A	ញ	high	
+chriengcks_regular	006B	ក	high	
+chriengcks_regular	006C	ល	high	
+chriengcks_regular	006D	ម	high	
+chriengcks_regular	006E	ន	high	
+chriengcks_regular	006F	ៀ	medium	
+chriengcks_regular	0070	ផ	high	
+chriengcks_regular	0071	ឆ	high	
+chriengcks_regular	0072	រ	high	
+chriengcks_regular	0073	ស	high	
+chriengcks_regular	0074	ត	high	
+chriengcks_regular	0075	ុ	medium	
+chriengcks_regular	0076	វ	high	
+chriengcks_regular	0077	ឹ	medium	
+chriengcks_regular	0078	ខ	high	
+chriengcks_regular	0079	យ	high	
+chriengcks_regular	007A	ឋ	high	
+chriengcks_regular	007B	«	high	a left guillemet (catalog «); limon has “ (ruled)
+chriengcks_regular	007C	ឦ	high	
+chriengcks_regular	007D	»	high	a right guillemet (catalog »); limon has ” (ruled)
+chriengcks_regular	007E	៕	medium	the shape of ៕ (catalog); Limon S1 draws its logo there
+chriengcks_regular	00A1	!	high	
+chriengcks_regular	00A2	្ជ	medium	
+chriengcks_regular	00A3	្ញ	medium	
+chriengcks_regular	00A5	្អ	medium	
+chriengcks_regular	00A6	)	high	
+chriengcks_regular	00A7	្ធ	medium	
+chriengcks_regular	00A9	្ច	medium	
+chriengcks_regular	00AB	ឪ	high	
+chriengcks_regular	00AC	(	high	
+chriengcks_regular	00AE	្រ	medium	
+chriengcks_regular	00B0	%	high	
+chriengcks_regular	00B2	ៗ	high	
+chriengcks_regular	00B3	ៈ	medium	
+chriengcks_regular	00B4	ខ្ញុំ	high	
+chriengcks_regular	00B5	្ម	medium	
+chriengcks_regular	00B6	្ង	medium	
+chriengcks_regular	00B9	៛	high	
+chriengcks_regular	00BB	ឱ	high	
+chriengcks_regular	00BC	/	high	
+chriengcks_regular	00BD	័	medium	
+chriengcks_regular	00BE	៏	medium	
+chriengcks_regular	00BF	ំ	medium	
+chriengcks_regular	00C1	្គ	medium	
+chriengcks_regular	00C4	្ឈ	medium	
+chriengcks_regular	00C5	ឺ	medium	
+chriengcks_regular	00C6	្ឍ	medium	
+chriengcks_regular	00C7	្ឃ	medium	
+chriengcks_regular	00C8	÷	high	a Latin division sign (catalog ÷); limon is silent
+chriengcks_regular	00C9	ឯ	high	
+chriengcks_regular	00CD	ី	medium	
+chriengcks_regular	00D0	្ឌ	medium	
+chriengcks_regular	00D1	្ណ	medium	
+chriengcks_regular	00D3	ឿ	medium	
+chriengcks_regular	00D6	្ភ	medium	
+chriengcks_regular	00D7	ិ៍	medium	
+chriengcks_regular	00D8	្ញ	high	
+chriengcks_regular	00DA	ូ	medium	
+chriengcks_regular	00DC	ួ	medium	
+chriengcks_regular	00DE	្ទ	medium	
+chriengcks_regular	00DF	្ថ	medium	
+chriengcks_regular	00E1	្ក	medium	
+chriengcks_regular	00E4	្ឆ	medium	
+chriengcks_regular	00E5	ឹ	medium	
+chriengcks_regular	00E6	្ឋ	medium	
+chriengcks_regular	00E7	្ខ	medium	
+chriengcks_regular	00E9	ៃ	medium	
+chriengcks_regular	00ED	ិ	medium	
+chriengcks_regular	00F0	្ហ	medium	
+chriengcks_regular	00F1	្ន	medium	
+chriengcks_regular	00F3	ៀ	medium	
+chriengcks_regular	00F6	្ផ	medium	
+chriengcks_regular	00F7	+	high	
+chriengcks_regular	00F8	្ល	medium	
+chriengcks_regular	00FA	ុ	medium	
+chriengcks_regular	00FC	្យ	medium	
+chriengcks_regular	00FE	្ត	medium	
+truth11	0021	1	high	
+truth11	0023	3	high	
+truth11	0024	4	high	
+truth11	0025	5	high	
+truth11	0026	7	high	
+truth11	0028	9	high	
+truth11	0029	ប	high	
+truth11	002A	8	high	
+truth11	002B	៎	high	
+truth11	002C	្ប	high	
+truth11	002E	។	high	
+truth11	002F	,	high	
+truth11	0030	០	high	
+truth11	0031	១	high	
+truth11	0032	២	high	
+truth11	0033	៣	high	
+truth11	0034	៤	high	
+truth11	0035	៥	high	
+truth11	0036	៦	high	
+truth11	0037	៧	high	
+truth11	0038	៨	high	
+truth11	0039	៩	high	
+truth11	003A	៉	high	
+truth11	003B	់	high	
+truth11	003C	្ព	high	
+truth11	003E	.	high	
+truth11	0040	2	high	
+truth11	0041	ៅ	high	
+truth11	0042	ព	high	
+truth11	0043	ជ	high	
+truth11	0044	ឌ	high	
+truth11	0045	ែ	high	
+truth11	0046	ធ	high	
+truth11	0047	អ	high	
+truth11	0048	ះ	high	
+truth11	0049	ី	high	
+truth11	004A	្ញ	high	
+truth11	004B	គ	high	
+truth11	004C	ឡ	high	
+truth11	004D	ំ	high	
+truth11	004E	ណ	high	
+truth11	004F	ឿ	high	
+truth11	0050	ភ	high	
+truth11	0051	ឈ	high	
+truth11	0052	្រ	high	
+truth11	0053	្ស	high	
+truth11	0054	ទ	high	
+truth11	0055	ូ	high	
+truth11	0056	្វ	high	
+truth11	0057	ឺ	high	
+truth11	0058	ឃ	high	
+truth11	0059	ួ	high	
+truth11	005A	ឍ	high	
+truth11	005B	ឲ្យ	high	
+truth11	005C	ឥ	high	
+truth11	005D	ឧ	high	
+truth11	005E	6	high	
+truth11	005F	៍	high	
+truth11	0060	៛	high	៛ in both (catalog ៛, limon ៛); truth has ្ល
+truth11	0061	ា	high	
+truth11	0062	ប	high	
+truth11	0063	ច	high	
+truth11	0064	ដ	high	
+truth11	0065	េ	high	
+truth11	0066	ថ	high	
+truth11	0067	ង	high	
+truth11	0068	ហ	high	
+truth11	0069	ិ	high	
+truth11	006A	ញ	high	
+truth11	006B	ក	high	
+truth11	006C	ល	high	
+truth11	006D	ម	high	
+truth11	006E	ន	high	
+truth11	006F	ៀ	high	
+truth11	0070	ផ	high	
+truth11	0071	ឆ	high	
+truth11	0072	រ	high	
+truth11	0073	ស	high	
+truth11	0074	ត	high	
+truth11	0075	ុ	high	
+truth11	0076	វ	high	
+truth11	0077	ឹ	high	
+truth11	0078	ខ	high	
+truth11	0079	យ	high	
+truth11	007A	ឋ	high	
+truth11	007B	«	high	
+truth11	007C	ឦ	high	
+truth11	007D	»	high	
+truth11	20AC	កា	high	
+truth11	0081	គា	high	
+truth11	008D	ភា	high	
+truth11	017D	មា	high	
+truth11	008F	យា	high	
+truth11	0090	្យា	high	
+truth11	2018	៊	high	
+truth11	2019	៌	high	
+truth11	009D	៚	high	
+truth11	017E	៙	high	
+truth11	00A0	៕	high	៕ on the no-break space (catalog ៕); Truth15 maps nothing there
+truth11	00A1	!	high	
+truth11	00A2	្ជ	high	
+truth11	00A3	្ញ	medium	the short (£) and the long (¤) tail, drawn as Limon S1 draws them (limon ្ញ and ្ញុ; truth ្ញ on ¤); the Truth texts also type b¤ for ឬ
+truth11	00A4	្ញុ	medium	the short (£) and the long (¤) tail, drawn as Limon S1 draws them (limon ្ញ and ្ញុ; truth ្ញ on ¤); the Truth texts also type b¤ for ឬ
+truth11	00A5	្អ	high	
+truth11	00A6	)	high	
+truth11	00A7	្ធ	high	
+truth11	00A9	្ច	high	
+truth11	00AB	ឪ	high	
+truth11	00AC	(	high	
+truth11	00AE	្រ	high	
+truth11	00B0	%	high	
+truth11	00B2	ៗ	high	
+truth11	00B3	ៈ	high	
+truth11	00B4	ខ្ញុំ	high	
+truth11	00B5	្ម	high	the subscript ម in both (catalog, limon, and truth ្ម)
+truth11	00B6	្ង	high	
+truth11	00B9	៛	high	
+truth11	00BB	ឱ	high	
+truth11	00BC	៕	high	៕ in both (catalog ៕); truth and limon have /
+truth11	00BD	័	high	
+truth11	00BE	៏	high	
+truth11	00BF	ំ	high	
+truth11	00C1	្គ	high	the subscript គ in both (catalog, truth, limon ្គ)
+truth11	00C4	្ឈ	high	
+truth11	00C5	ឺ	high	
+truth11	00C6	្ឍ	high	
+truth11	00C7	្ឃ	high	
+truth11	00C9	ឯ	high	
+truth11	00CD	ី	high	
+truth11	00D0	្ឌ	high	
+truth11	00D1	្ណ	high	
+truth11	00D2	្ត	high	
+truth11	00D3	ឿ	high	
+truth11	00D6	្ភ	high	
+truth11	00D7	ិ៍	high	
+truth11	00D8	្ញ	high	
+truth11	00DA	ូ	high	
+truth11	00DC	ួ	high	
+truth11	00DE	្ទ	high	
+truth11	00DF	្ថ	high	
+truth11	00E1	្ក	high	
+truth11	00E4	្ឆ	high	
+truth11	00E5	ឹ	high	
+truth11	00E6	្ឋ	high	
+truth11	00E7	្ខ	high	
+truth11	00E9	ៃ	high	
+truth11	00EB	្ស	high	
+truth11	00ED	ិ	high	
+truth11	00EF	◌	high	
+truth11	00F0	្ហ	high	
+truth11	00F1	្ន	high	
+truth11	00F3	ៀ	high	
+truth11	00F6	្ផ	high	
+truth11	00F7	+	high	
+truth11	00F8	្ល	high	
+truth11	00F9	„	medium	a raised double comma (the catalog says „)
+truth11	00FA	ុ	high	
+truth11	00FC	្យ	high	
+truth11	00FE	្ត	high	
+truth15	0021	1	high	
+truth15	0023	3	high	
+truth15	0024	4	high	
+truth15	0025	5	high	
+truth15	0026	7	high	
+truth15	0028	9	high	
+truth15	0029	ប	high	
+truth15	002A	8	high	
+truth15	002B	៎	high	
+truth15	002C	្ប	high	
+truth15	002E	។	high	
+truth15	002F	,	high	
+truth15	0030	០	high	
+truth15	0031	១	high	
+truth15	0032	២	high	
+truth15	0033	៣	high	
+truth15	0034	៤	high	
+truth15	0035	៥	high	
+truth15	0036	៦	high	
+truth15	0037	៧	high	
+truth15	0038	៨	high	
+truth15	0039	៩	high	
+truth15	003A	៉	high	
+truth15	003B	់	high	
+truth15	003C	្ព	high	
+truth15	003E	.	high	
+truth15	0040	2	high	
+truth15	0041	ៅ	high	
+truth15	0042	ព	high	
+truth15	0043	ជ	high	
+truth15	0044	ឌ	high	
+truth15	0045	ែ	high	
+truth15	0046	ធ	high	
+truth15	0047	អ	high	
+truth15	0048	ះ	high	
+truth15	0049	ី	high	
+truth15	004A	្ញ	high	
+truth15	004B	គ	high	
+truth15	004C	ឡ	high	
+truth15	004D	ំ	high	
+truth15	004E	ណ	high	
+truth15	004F	ឿ	high	
+truth15	0050	ភ	high	
+truth15	0051	ឈ	high	
+truth15	0052	្រ	high	
+truth15	0053	្ស	high	
+truth15	0054	ទ	high	
+truth15	0055	ូ	high	
+truth15	0056	្វ	high	
+truth15	0057	ឺ	high	
+truth15	0058	ឃ	high	
+truth15	0059	ួ	high	
+truth15	005A	ឍ	high	
+truth15	005B	ឲ្យ	high	
+truth15	005C	ឥ	high	
+truth15	005D	ឧ	high	
+truth15	005E	6	high	
+truth15	005F	៍	high	
+truth15	0060	៛	high	៛ in both (catalog ៛, limon ៛); truth has ្ល
+truth15	0061	ា	high	
+truth15	0062	ប	high	
+truth15	0063	ច	high	
+truth15	0064	ដ	high	
+truth15	0065	េ	high	
+truth15	0066	ថ	high	
+truth15	0067	ង	high	
+truth15	0068	ហ	high	
+truth15	0069	ិ	high	
+truth15	006A	ញ	high	
+truth15	006B	ក	high	
+truth15	006C	ល	high	
+truth15	006D	ម	high	
+truth15	006E	ន	high	
+truth15	006F	ៀ	high	
+truth15	0070	ផ	high	
+truth15	0071	ឆ	high	
+truth15	0072	រ	high	
+truth15	0073	ស	high	
+truth15	0074	ត	high	
+truth15	0075	ុ	high	
+truth15	0076	វ	high	
+truth15	0077	ឹ	high	
+truth15	0078	ខ	high	
+truth15	0079	យ	high	
+truth15	007A	ឋ	high	
+truth15	007B	«	high	
+truth15	007C	ឦ	high	
+truth15	007D	»	high	
+truth15	2018	៊	high	
+truth15	2019	៌	high	
+truth15	00A1	!	high	
+truth15	00A2	្ជ	high	
+truth15	00A3	្ញ	medium	the short (£) and the long (¤) tail, drawn as Limon S1 draws them (limon ្ញ and ្ញុ; truth ្ញ on ¤); the Truth texts also type b¤ for ឬ
+truth15	00A4	្ញុ	medium	the short (£) and the long (¤) tail, drawn as Limon S1 draws them (limon ្ញ and ្ញុ; truth ្ញ on ¤); the Truth texts also type b¤ for ឬ
+truth15	00A5	្អ	high	
+truth15	00A6	)	high	
+truth15	00A7	្ធ	high	
+truth15	00A9	្ច	high	
+truth15	00AB	ឪ	high	
+truth15	00AC	(	high	
+truth15	00AE	្រ	high	
+truth15	00B0	%	high	
+truth15	00B2	ៗ	high	
+truth15	00B3	ៈ	high	
+truth15	00B4	ខ្ញុំ	high	
+truth15	00B6	្ង	high	
+truth15	00B9	៛	high	
+truth15	00BB	ឱ	high	
+truth15	00BC	៕	high	៕ in both (catalog ៕); truth and limon have /
+truth15	00BD	័	high	
+truth15	00BE	៏	high	
+truth15	00BF	ំ	high	
+truth15	00C4	្ឈ	high	
+truth15	00C5	ឺ	high	
+truth15	00C6	្ឍ	high	
+truth15	00C7	្ឃ	high	
+truth15	00C9	ឯ	high	
+truth15	00CD	ី	high	
+truth15	00D0	្ឌ	high	
+truth15	00D1	្ណ	high	
+truth15	00D3	ឿ	high	
+truth15	00D6	្ភ	high	
+truth15	00D7	ិ៍	high	
+truth15	00D8	្ញ	high	
+truth15	00DA	ូ	high	
+truth15	00DC	ួ	high	
+truth15	00DE	្ទ	high	
+truth15	00DF	្ថ	high	
+truth15	00E1	្ក	high	
+truth15	00E4	្ឆ	high	
+truth15	00E5	ឹ	high	
+truth15	00E6	្ឋ	high	
+truth15	00E7	្ខ	high	
+truth15	00E9	ៃ	high	
+truth15	00ED	ិ	high	
+truth15	00F0	្ហ	high	
+truth15	00F1	្ន	high	
+truth15	00F3	ៀ	high	
+truth15	00F6	្ផ	high	
+truth15	00F7	+	high	
+truth15	00F8	្ល	high	
+truth15	00FA	ុ	high	
+truth15	00FB	៙	high	
+truth15	00FC	្យ	high	
+truth15	00FE	្ត	high	
+cwhrungs	0021	្ស	medium	
+cwhrungs	0022	៉	medium	
+cwhrungs	0023	្ក	medium	
+cwhrungs	0024	្ហ	medium	
+cwhrungs	0025	្ឋ	medium	
+cwhrungs	0026	្ខ	medium	
+cwhrungs	0027	់	medium	
+cwhrungs	0028	្ច	medium	
+cwhrungs	0029	្អ	medium	
+cwhrungs	002A	៏	medium	
+cwhrungs	002B	ួ	medium	
+cwhrungs	002D	ុ	medium	
+cwhrungs	002E	។	high	
+cwhrungs	002F	្ថ	medium	
+cwhrungs	0030	្ញ	high	
+cwhrungs	0031	្ត	medium	
+cwhrungs	0032	្យ	medium	
+cwhrungs	0033	្ប	medium	
+cwhrungs	0034	្វ	medium	
+cwhrungs	0035	្ព	medium	
+cwhrungs	0036	្ញ	medium	
+cwhrungs	0037	្ល	medium	
+cwhrungs	0038	្ទ	medium	
+cwhrungs	0039	្ជ	medium	
+cwhrungs	003A	ៈ	medium	
+cwhrungs	003B	ឥ	high	
+cwhrungs	003C	្ឆ	medium	
+cwhrungs	003D	្ណ	medium	
+cwhrungs	003E	័	medium	
+cwhrungs	003F	្ធ	medium	
+cwhrungs	0040	្ឌ	medium	
+cwhrungs	0041	ៅ	medium	
+cwhrungs	0042	ព	high	
+cwhrungs	0043	ជ	high	
+cwhrungs	0044	ឌ	high	
+cwhrungs	0045	ែ	medium	
+cwhrungs	0046	ធ	high	
+cwhrungs	0047	អ	high	
+cwhrungs	0048	ះ	medium	
+cwhrungs	0049	ី	medium	
+cwhrungs	004A	ញ	high	
+cwhrungs	004B	គ	high	
+cwhrungs	004C	ឡ	high	
+cwhrungs	004D	ំ	medium	
+cwhrungs	004E	ណ	high	
+cwhrungs	004F	ឿ	medium	
+cwhrungs	0050	ភ	high	
+cwhrungs	0051	ឈ	high	
+cwhrungs	0052	្រ	medium	
+cwhrungs	0053	ឯ	high	
+cwhrungs	0054	ទ	high	
+cwhrungs	0055	ូ	medium	
+cwhrungs	0056	បា	high	
+cwhrungs	0057	ឺ	medium	
+cwhrungs	0058	ឃ	high	
+cwhrungs	0059	ួ	medium	
+cwhrungs	005A	្ផ	medium	
+cwhrungs	005B	ឱ្យ	high	
+cwhrungs	005C	ៃ	medium	
+cwhrungs	005D	្ឈ	medium	
+cwhrungs	005E	្ង	medium	
+cwhrungs	005F	៍	medium	
+cwhrungs	0060	្ម	medium	
+cwhrungs	0061	ា	medium	
+cwhrungs	0062	ប	high	
+cwhrungs	0063	ច	high	
+cwhrungs	0064	ដ	high	
+cwhrungs	0065	េ	medium	
+cwhrungs	0066	ថ	high	
+cwhrungs	0067	ង	high	
+cwhrungs	0068	ហ	high	
+cwhrungs	0069	ិ	medium	
+cwhrungs	006A	ញ	high	
+cwhrungs	006B	ក	high	
+cwhrungs	006C	ល	high	
+cwhrungs	006D	ម	high	
+cwhrungs	006E	ន	high	
+cwhrungs	006F	ៀ	medium	
+cwhrungs	0070	ផ	high	
+cwhrungs	0071	ឆ	high	
+cwhrungs	0072	រ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+cwhrungs	0073	ស	high	
+cwhrungs	0074	ត	high	
+cwhrungs	0075	ុ	medium	
+cwhrungs	0076	វ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+cwhrungs	0077	ឹ	medium	
+cwhrungs	0078	ខ	high	
+cwhrungs	0079	យ	high	
+cwhrungs	007A	ឋ	high	
+cwhrungs	007B	្គ	medium	
+cwhrungs	007C	ូ	medium	
+cwhrungs	007D	ខ្ញុំ	high	
+cwhrungs	007E	្ន	medium	
+cwhrungs	00A1	៎	medium	
+cwhrungs	00A2	១	high	
+cwhrungs	00A3	២	high	
+cwhrungs	00A4	័	medium	
+cwhrungs	00A5	្រ	medium	
+cwhrungs	00A7	៣	high	
+cwhrungs	00A8	៌	medium	
+cwhrungs	00A9	៨	high	
+cwhrungs	00AC	=	high	an equals sign (catalog =); ftc has +
+cwhrungs	00AD	ុ	medium	
+cwhrungs	00AE	៧	high	
+cwhrungs	00AF	ឦ	high	
+cwhrungs	00B0	០	high	
+cwhrungs	00B4	៊	medium	
+cwhrungs	00B5	ឱ	high	
+cwhrungs	00B6	៥	high	
+cwhrungs	00B7	៤	high	
+cwhrungs	00BB	០	high	
+cwhrungs	00BF	ឧ	high	
+cwhrungs	00C1	!	high	
+cwhrungs	00C2	ប៉ៅ	high	
+cwhrungs	00C6	ឭ	high	
+cwhrungs	00C8	ឱ	high	
+cwhrungs	00CA	ឪ	high	
+cwhrungs	00CB	៊	medium	
+cwhrungs	00CC	៩	high	
+cwhrungs	00CD	ឬ	high	
+cwhrungs	00CE	បៅ	high	
+cwhrungs	00CF	=	high	
+cwhrungs	00D2	?	high	
+cwhrungs	00D3	ឍ	high	
+cwhrungs	00D4	ៗ	high	
+cwhrungs	00D8	ឫ	high	
+cwhrungs	00D9	្ឃ	medium	
+cwhrungs	00DA	ឫ	high	
+cwhrungs	00DB	្ឍ	medium	
+cwhrungs	00DF	៦	high	
+cwhrungs	00E6	ឮ	high	
+cwhrungs	00ED	”	medium	a raised double quote (catalog ”, ftc ”); ftc333's ្ញ is not drawn
+cwhrungs	00F8	រ្តិ៍	high	the ligature រ្តិ៍ (catalog and ftc); FTC333 draws a disc there
+chrungs	0021	្ស	medium	
+chrungs	0022	៉	medium	
+chrungs	0023	្ក	medium	
+chrungs	0024	្ហ	medium	
+chrungs	0025	្ឋ	medium	
+chrungs	0026	្ខ	medium	
+chrungs	0027	់	medium	
+chrungs	0028	្ច	medium	
+chrungs	0029	្អ	medium	
+chrungs	002A	៏	medium	
+chrungs	002B	ួ	medium	
+chrungs	002D	ុ	medium	
+chrungs	002E	។	high	
+chrungs	002F	្ថ	medium	
+chrungs	0030	្ញ	high	
+chrungs	0031	្ត	medium	
+chrungs	0032	្យ	medium	
+chrungs	0033	្ប	medium	
+chrungs	0034	្វ	medium	
+chrungs	0035	្ព	medium	
+chrungs	0036	្ញ	medium	
+chrungs	0037	្ល	medium	
+chrungs	0038	្ទ	medium	
+chrungs	0039	្ជ	medium	
+chrungs	003A	ៈ	medium	
+chrungs	003B	ឥ	high	
+chrungs	003C	្ឆ	medium	
+chrungs	003D	្ណ	medium	
+chrungs	003E	័	medium	
+chrungs	003F	្ធ	medium	
+chrungs	0040	្ឌ	medium	
+chrungs	0041	ៅ	medium	
+chrungs	0042	ព	high	
+chrungs	0043	ជ	high	
+chrungs	0044	ឌ	high	
+chrungs	0045	ែ	medium	
+chrungs	0046	ធ	high	
+chrungs	0047	អ	high	
+chrungs	0048	ះ	medium	
+chrungs	0049	ី	medium	
+chrungs	004A	ញ	high	
+chrungs	004B	គ	high	
+chrungs	004C	ឡ	high	
+chrungs	004D	ំ	medium	
+chrungs	004E	ណ	high	
+chrungs	004F	ឿ	medium	
+chrungs	0050	ភ	high	
+chrungs	0051	ឈ	high	
+chrungs	0052	្រ	medium	
+chrungs	0053	ឯ	high	
+chrungs	0054	ទ	high	
+chrungs	0055	ូ	medium	
+chrungs	0056	បា	high	
+chrungs	0057	ឺ	medium	
+chrungs	0058	ឃ	high	
+chrungs	0059	ួ	medium	
+chrungs	005A	្ផ	medium	
+chrungs	005B	ឱ្យ	high	
+chrungs	005C	ៃ	medium	
+chrungs	005D	្ឈ	medium	
+chrungs	005E	្ង	medium	
+chrungs	005F	៍	medium	
+chrungs	0060	្ម	medium	
+chrungs	0061	ា	medium	
+chrungs	0062	ប	high	
+chrungs	0063	ច	high	
+chrungs	0064	ដ	high	
+chrungs	0065	េ	medium	
+chrungs	0066	ថ	high	
+chrungs	0067	ង	high	
+chrungs	0068	ហ	high	
+chrungs	0069	ិ	medium	
+chrungs	006A	ញ	high	
+chrungs	006B	ក	high	
+chrungs	006C	ល	high	
+chrungs	006D	ម	high	
+chrungs	006E	ន	high	
+chrungs	006F	ៀ	medium	
+chrungs	0070	ផ	high	
+chrungs	0071	ឆ	high	
+chrungs	0072	រ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+chrungs	0073	ស	high	
+chrungs	0074	ត	high	
+chrungs	0075	ុ	medium	
+chrungs	0076	វ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+chrungs	0077	ឹ	medium	
+chrungs	0078	ខ	high	
+chrungs	0079	យ	high	
+chrungs	007A	ឋ	high	
+chrungs	007B	្គ	medium	
+chrungs	007C	ូ	medium	
+chrungs	007D	ខ្ញុំ	high	
+chrungs	007E	្ន	medium	
+chrungs	00A1	៎	medium	
+chrungs	00A2	១	high	
+chrungs	00A3	២	high	
+chrungs	00A4	័	medium	
+chrungs	00A5	្រ	medium	
+chrungs	00A7	៣	high	
+chrungs	00A8	៌	medium	
+chrungs	00A9	៨	high	
+chrungs	00AC	=	high	an equals sign (catalog =); ftc has +
+chrungs	00AD	ុ	medium	
+chrungs	00AE	៧	high	
+chrungs	00AF	ឦ	high	
+chrungs	00B0	០	high	
+chrungs	00B4	៊	medium	
+chrungs	00B5	ឱ	high	
+chrungs	00B6	៥	high	
+chrungs	00B7	៤	high	
+chrungs	00BB	០	high	
+chrungs	00BF	ឧ	high	
+chrungs	00C1	!	high	
+chrungs	00C2	ប៉ៅ	high	
+chrungs	00C6	ឭ	high	
+chrungs	00C8	ឱ	high	
+chrungs	00CA	ឪ	high	
+chrungs	00CB	៊	medium	
+chrungs	00CC	៩	high	
+chrungs	00CD	ឬ	high	
+chrungs	00CE	បៅ	high	
+chrungs	00CF	=	high	
+chrungs	00D2	?	high	
+chrungs	00D3	ឍ	high	
+chrungs	00D4	ៗ	high	
+chrungs	00D8	ឫ	high	
+chrungs	00D9	្ឃ	medium	
+chrungs	00DA	ឫ	high	
+chrungs	00DB	្ឍ	medium	
+chrungs	00DF	៦	high	
+chrungs	00E6	ឮ	high	
+chrungs	00ED	”	medium	a raised double quote (catalog ”, ftc ”); ftc333's ្ញ is not drawn
+chrungs	00F8	រ្តិ៍	high	the ligature រ្តិ៍ (catalog and ftc); FTC333 draws a disc there
+cmhrungs	0021	្ស	medium	
+cmhrungs	0022	៉	medium	
+cmhrungs	0023	្ក	medium	
+cmhrungs	0024	្ហ	medium	
+cmhrungs	0025	្ឋ	medium	
+cmhrungs	0026	្ខ	medium	
+cmhrungs	0027	់	medium	
+cmhrungs	0028	្ច	medium	
+cmhrungs	0029	្អ	medium	
+cmhrungs	002A	៏	medium	
+cmhrungs	002B	ួ	medium	
+cmhrungs	002D	ុ	medium	
+cmhrungs	002E	។	high	
+cmhrungs	002F	្ថ	medium	
+cmhrungs	0030	្ញ	high	
+cmhrungs	0031	្ត	medium	
+cmhrungs	0032	្យ	medium	
+cmhrungs	0033	្ប	medium	
+cmhrungs	0034	្វ	medium	
+cmhrungs	0035	្ព	medium	
+cmhrungs	0036	្ញ	medium	
+cmhrungs	0037	្ល	medium	
+cmhrungs	0038	្ទ	medium	
+cmhrungs	0039	្ជ	medium	
+cmhrungs	003A	ៈ	medium	
+cmhrungs	003B	ឥ	high	
+cmhrungs	003C	្ឆ	medium	
+cmhrungs	003D	្ណ	medium	
+cmhrungs	003E	័	medium	
+cmhrungs	003F	្ធ	medium	
+cmhrungs	0040	្ឌ	medium	
+cmhrungs	0041	ៅ	medium	
+cmhrungs	0042	ព	high	
+cmhrungs	0043	ជ	high	
+cmhrungs	0044	ឌ	high	
+cmhrungs	0045	ែ	medium	
+cmhrungs	0046	ធ	high	
+cmhrungs	0047	អ	high	
+cmhrungs	0048	ះ	medium	
+cmhrungs	0049	ី	medium	
+cmhrungs	004A	ញ	high	
+cmhrungs	004B	គ	high	
+cmhrungs	004C	ឡ	high	
+cmhrungs	004D	ំ	medium	
+cmhrungs	004E	ណ	high	
+cmhrungs	004F	ឿ	medium	
+cmhrungs	0050	ភ	high	
+cmhrungs	0051	ឈ	high	
+cmhrungs	0052	្រ	medium	
+cmhrungs	0053	ឯ	high	
+cmhrungs	0054	ទ	high	
+cmhrungs	0055	ូ	medium	
+cmhrungs	0056	បា	high	
+cmhrungs	0057	ឺ	medium	
+cmhrungs	0058	ឃ	high	
+cmhrungs	0059	ួ	medium	
+cmhrungs	005A	្ផ	medium	
+cmhrungs	005B	ឱ្យ	high	
+cmhrungs	005C	ៃ	medium	
+cmhrungs	005D	្ឈ	medium	
+cmhrungs	005E	្ង	medium	
+cmhrungs	005F	៍	medium	
+cmhrungs	0060	្ម	medium	
+cmhrungs	0061	ា	medium	
+cmhrungs	0062	ប	high	
+cmhrungs	0063	ច	high	
+cmhrungs	0064	ដ	high	
+cmhrungs	0065	េ	medium	
+cmhrungs	0066	ថ	high	
+cmhrungs	0067	ង	high	
+cmhrungs	0068	ហ	high	
+cmhrungs	0069	ិ	medium	
+cmhrungs	006A	ញ	high	
+cmhrungs	006B	ក	high	
+cmhrungs	006C	ល	high	
+cmhrungs	006D	ម	high	
+cmhrungs	006E	ន	high	
+cmhrungs	006F	ៀ	medium	
+cmhrungs	0070	ផ	high	
+cmhrungs	0071	ឆ	high	
+cmhrungs	0072	រ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+cmhrungs	0073	ស	high	
+cmhrungs	0074	ត	high	
+cmhrungs	0075	ុ	medium	
+cmhrungs	0076	វ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+cmhrungs	0077	ឹ	medium	
+cmhrungs	0078	ខ	high	
+cmhrungs	0079	យ	high	
+cmhrungs	007A	ឋ	high	
+cmhrungs	007B	្គ	medium	
+cmhrungs	007C	ូ	medium	
+cmhrungs	007D	ខ្ញុំ	high	
+cmhrungs	007E	្ន	medium	
+cmhrungs	00A1	៎	medium	
+cmhrungs	00A2	១	high	
+cmhrungs	00A3	២	high	
+cmhrungs	00A4	័	medium	
+cmhrungs	00A5	្រ	medium	
+cmhrungs	00A7	៣	high	
+cmhrungs	00A8	៌	medium	
+cmhrungs	00A9	៨	high	
+cmhrungs	00AC	=	high	an equals sign (catalog =); ftc has +
+cmhrungs	00AD	ុ	medium	
+cmhrungs	00AE	៧	high	
+cmhrungs	00AF	ឦ	high	
+cmhrungs	00B0	០	high	
+cmhrungs	00B4	៊	medium	
+cmhrungs	00B5	ឱ	high	
+cmhrungs	00B6	៥	high	
+cmhrungs	00B7	៤	high	
+cmhrungs	00BB	០	high	
+cmhrungs	00BF	ឧ	high	
+cmhrungs	00C1	!	high	
+cmhrungs	00C2	ប៉ៅ	high	
+cmhrungs	00C6	ឭ	high	
+cmhrungs	00C8	ឱ	high	
+cmhrungs	00CA	ឪ	high	
+cmhrungs	00CB	៊	medium	
+cmhrungs	00CC	៩	high	
+cmhrungs	00CD	ឬ	high	
+cmhrungs	00CE	បៅ	high	
+cmhrungs	00CF	=	high	
+cmhrungs	00D2	?	high	
+cmhrungs	00D3	ឍ	high	
+cmhrungs	00D4	ៗ	high	
+cmhrungs	00D8	ឫ	high	
+cmhrungs	00D9	្ឃ	medium	
+cmhrungs	00DA	ឫ	high	
+cmhrungs	00DB	្ឍ	medium	
+cmhrungs	00DF	៦	high	
+cmhrungs	00E6	ឮ	high	
+cmhrungs	00ED	”	medium	a raised double quote (catalog ”, ftc ”); ftc333's ្ញ is not drawn
+cmhrungs	00F8	រ្តិ៍	high	the ligature រ្តិ៍ (catalog and ftc); FTC333 draws a disc there
+lmumphat	0021	្ស	medium	
+lmumphat	0022	៉	medium	
+lmumphat	0023	្ក	medium	
+lmumphat	0024	្ហ	medium	
+lmumphat	0025	្ឋ	medium	
+lmumphat	0026	្ខ	medium	
+lmumphat	0027	់	medium	
+lmumphat	0028	្ច	medium	
+lmumphat	0029	្អ	medium	
+lmumphat	002A	៏	medium	
+lmumphat	002B	ួ	medium	
+lmumphat	002D	ុ	medium	
+lmumphat	002E	។	high	
+lmumphat	002F	្ថ	medium	
+lmumphat	0030	្ញ	high	
+lmumphat	0031	្ត	medium	
+lmumphat	0032	្យ	medium	
+lmumphat	0033	្ប	medium	
+lmumphat	0034	្វ	medium	
+lmumphat	0035	្ព	medium	
+lmumphat	0036	្ញ	medium	
+lmumphat	0037	្ល	medium	
+lmumphat	0038	្ទ	medium	
+lmumphat	0039	្ជ	medium	
+lmumphat	003A	ៈ	medium	
+lmumphat	003B	ឥ	high	
+lmumphat	003C	្ឆ	medium	
+lmumphat	003D	្ណ	medium	
+lmumphat	003E	័	medium	
+lmumphat	003F	្ធ	medium	
+lmumphat	0040	្ឌ	medium	
+lmumphat	0041	ៅ	medium	
+lmumphat	0042	ព	high	
+lmumphat	0043	ជ	high	
+lmumphat	0044	ឌ	high	
+lmumphat	0045	ែ	medium	
+lmumphat	0046	ធ	high	
+lmumphat	0047	អ	high	
+lmumphat	0048	ះ	medium	
+lmumphat	0049	ី	medium	
+lmumphat	004A	ញ	high	
+lmumphat	004B	គ	high	
+lmumphat	004C	ឡ	high	
+lmumphat	004D	ំ	medium	
+lmumphat	004E	ណ	high	
+lmumphat	004F	ឿ	medium	
+lmumphat	0050	ភ	high	
+lmumphat	0051	ឈ	high	
+lmumphat	0052	្រ	medium	
+lmumphat	0053	ឯ	high	
+lmumphat	0054	ទ	high	
+lmumphat	0055	ូ	medium	
+lmumphat	0056	បា	high	
+lmumphat	0057	ឺ	medium	
+lmumphat	0058	ឃ	high	
+lmumphat	0059	ួ	medium	
+lmumphat	005A	្ផ	medium	
+lmumphat	005B	ឲ្យ	high	
+lmumphat	005C	ៃ	medium	
+lmumphat	005D	្ឈ	medium	
+lmumphat	005E	្ង	medium	
+lmumphat	005F	៍	medium	
+lmumphat	0060	្ម	medium	
+lmumphat	0061	ា	medium	
+lmumphat	0062	ប	high	
+lmumphat	0063	ច	high	
+lmumphat	0064	ដ	high	
+lmumphat	0065	េ	medium	
+lmumphat	0066	ថ	high	
+lmumphat	0067	ង	high	
+lmumphat	0068	ហ	high	
+lmumphat	0069	ិ	medium	
+lmumphat	006A	ញ	high	
+lmumphat	006B	ក	high	
+lmumphat	006C	ល	high	
+lmumphat	006D	ម	high	
+lmumphat	006E	ន	high	
+lmumphat	006F	ៀ	medium	
+lmumphat	0070	ផ	high	
+lmumphat	0071	ឆ	high	
+lmumphat	0072	រ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+lmumphat	0073	ស	high	
+lmumphat	0074	ត	high	
+lmumphat	0075	ុ	medium	
+lmumphat	0076	វ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+lmumphat	0077	ឹ	medium	
+lmumphat	0078	ខ	high	
+lmumphat	0079	យ	high	
+lmumphat	007A	ឋ	high	
+lmumphat	007B	្គ	medium	
+lmumphat	007C	ូ	medium	
+lmumphat	007D	ខ្ញុំ	high	
+lmumphat	007E	្ន	medium	
+lmumphat	00A1	៎	medium	
+lmumphat	00A2	១	high	
+lmumphat	00A3	២	high	
+lmumphat	00A4	័	medium	
+lmumphat	00A5	្រ	medium	
+lmumphat	00A7	៣	high	
+lmumphat	00A8	៌	medium	
+lmumphat	00A9	៨	high	
+lmumphat	00AC	●	high	a large black disc (catalog ● for these three); ftc has +
+lmumphat	00AD	ុ	medium	
+lmumphat	00AE	៧	high	
+lmumphat	00AF	ឦ	high	
+lmumphat	00B0	០	high	
+lmumphat	00B4	៊	medium	
+lmumphat	00B5	ឱ	high	
+lmumphat	00B6	៥	high	
+lmumphat	00B7	៤	high	
+lmumphat	00BB	០	high	
+lmumphat	00BF	ឧ	high	
+lmumphat	00C1	!	high	
+lmumphat	00C2	ប៉ៅ	high	
+lmumphat	00C6	ឭ	high	
+lmumphat	00C8	ឱ	high	
+lmumphat	00CA	ឪ	high	
+lmumphat	00CB	៊	medium	
+lmumphat	00CC	៩	high	
+lmumphat	00CD	ឬ	high	
+lmumphat	00CF	≈	medium	two wavy bars (the catalog says =, as for the Chrung faces)
+lmumphat	00D2	?	high	
+lmumphat	00D3	ឍ	high	
+lmumphat	00D4	ៗ	high	
+lmumphat	00D8	ឫ	high	
+lmumphat	00D9	្ឃ	medium	
+lmumphat	00DA	ឫ	high	
+lmumphat	00DB	្ឍ	medium	
+lmumphat	00DF	៦	high	
+lmumphat	00E6	ឮ	high	
+lmumphat	00E7	្ភ	medium	
+lmumphat	00ED	”	medium	a raised double quote (catalog ”, ftc ”); ftc333's ្ញ is not drawn
+lmumphat	00F8	រ្តិ៍	high	the ligature រ្តិ៍ (catalog and ftc); FTC333 draws a disc there
+llumphat	0021	្ស	medium	
+llumphat	0022	៉	medium	
+llumphat	0023	្ក	medium	
+llumphat	0024	្ហ	medium	
+llumphat	0025	្ឋ	medium	
+llumphat	0026	្ខ	medium	
+llumphat	0027	់	medium	
+llumphat	0028	្ច	medium	
+llumphat	0029	្អ	medium	
+llumphat	002A	៏	medium	
+llumphat	002B	ួ	medium	
+llumphat	002D	ុ	medium	
+llumphat	002E	។	high	
+llumphat	002F	្ថ	medium	
+llumphat	0030	្ញ	high	
+llumphat	0031	្ត	medium	
+llumphat	0032	្យ	medium	
+llumphat	0033	្ប	medium	
+llumphat	0034	្វ	medium	
+llumphat	0035	្ព	medium	
+llumphat	0036	្ញ	medium	
+llumphat	0037	្ល	medium	
+llumphat	0038	្ទ	medium	
+llumphat	0039	្ជ	medium	
+llumphat	003A	ៈ	medium	
+llumphat	003B	ឥ	high	
+llumphat	003C	្ឆ	medium	
+llumphat	003D	្ណ	medium	
+llumphat	003E	័	medium	
+llumphat	003F	្ធ	medium	
+llumphat	0040	្ឌ	medium	
+llumphat	0041	ៅ	medium	
+llumphat	0042	ព	high	
+llumphat	0043	ជ	high	
+llumphat	0044	ឌ	high	
+llumphat	0045	ែ	medium	
+llumphat	0046	ធ	high	
+llumphat	0047	អ	high	
+llumphat	0048	ះ	medium	
+llumphat	0049	ី	medium	
+llumphat	004A	ញ	high	
+llumphat	004B	គ	high	
+llumphat	004C	ឡ	high	
+llumphat	004D	ំ	medium	
+llumphat	004E	ណ	high	
+llumphat	004F	ឿ	medium	
+llumphat	0050	ភ	high	
+llumphat	0051	ឈ	high	
+llumphat	0052	្រ	medium	
+llumphat	0053	ឯ	high	
+llumphat	0054	ទ	high	
+llumphat	0055	ូ	medium	
+llumphat	0056	បា	high	
+llumphat	0057	ឺ	medium	
+llumphat	0058	ឃ	high	
+llumphat	0059	ួ	medium	
+llumphat	005A	្ផ	medium	
+llumphat	005B	ឲ្យ	high	
+llumphat	005C	ៃ	medium	
+llumphat	005D	្ឈ	medium	
+llumphat	005E	្ង	medium	
+llumphat	005F	៍	medium	
+llumphat	0060	្ម	medium	
+llumphat	0061	ា	medium	
+llumphat	0062	ប	high	
+llumphat	0063	ច	high	
+llumphat	0064	ដ	high	
+llumphat	0065	េ	medium	
+llumphat	0066	ថ	high	
+llumphat	0067	ង	high	
+llumphat	0068	ហ	high	
+llumphat	0069	ិ	medium	
+llumphat	006A	ញ	high	
+llumphat	006B	ក	high	
+llumphat	006C	ល	high	
+llumphat	006D	ម	high	
+llumphat	006E	ន	high	
+llumphat	006F	ៀ	medium	
+llumphat	0070	ផ	high	
+llumphat	0071	ឆ	high	
+llumphat	0072	រ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+llumphat	0073	ស	high	
+llumphat	0074	ត	high	
+llumphat	0075	ុ	medium	
+llumphat	0076	វ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+llumphat	0077	ឹ	medium	
+llumphat	0078	ខ	high	
+llumphat	0079	យ	high	
+llumphat	007A	ឋ	high	
+llumphat	007B	្គ	medium	
+llumphat	007C	ូ	medium	
+llumphat	007D	ខ្ញុំ	high	
+llumphat	007E	្ន	medium	
+llumphat	00A1	៎	medium	
+llumphat	00A2	១	high	
+llumphat	00A3	២	high	
+llumphat	00A4	័	medium	
+llumphat	00A5	្រ	medium	
+llumphat	00A7	៣	high	
+llumphat	00A8	៌	medium	
+llumphat	00A9	៨	high	
+llumphat	00AC	●	high	a large black disc (catalog ● for these three); ftc has +
+llumphat	00AD	ុ	medium	
+llumphat	00AE	៧	high	
+llumphat	00AF	ឦ	high	
+llumphat	00B0	០	high	
+llumphat	00B4	៊	medium	
+llumphat	00B5	ឱ	high	
+llumphat	00B6	៥	high	
+llumphat	00B7	៤	high	
+llumphat	00BB	០	high	
+llumphat	00BF	ឧ	high	
+llumphat	00C1	!	high	
+llumphat	00C2	ប៉ៅ	high	
+llumphat	00C6	ឭ	high	
+llumphat	00C8	ឱ	high	
+llumphat	00CA	ឪ	high	
+llumphat	00CB	៊	medium	
+llumphat	00CC	៩	high	
+llumphat	00CD	ឬ	high	
+llumphat	00CF	≈	medium	two wavy bars (the catalog says =, as for the Chrung faces)
+llumphat	00D2	?	high	
+llumphat	00D3	ឍ	high	
+llumphat	00D4	ៗ	high	
+llumphat	00D8	ឫ	high	
+llumphat	00D9	្ឃ	medium	
+llumphat	00DA	ឫ	high	
+llumphat	00DB	្ឍ	medium	
+llumphat	00DF	៦	high	
+llumphat	00E6	ឮ	high	
+llumphat	00E7	្ភ	medium	
+llumphat	00ED	”	medium	a raised double quote (catalog ”, ftc ”); ftc333's ្ញ is not drawn
+llumphat	00F8	រ្តិ៍	high	the ligature រ្តិ៍ (catalog and ftc); FTC333 draws a disc there
+lhumphat	0021	្ស	medium	
+lhumphat	0022	៉	medium	
+lhumphat	0023	្ក	medium	
+lhumphat	0024	្ហ	medium	
+lhumphat	0025	្ឋ	medium	
+lhumphat	0026	្ខ	medium	
+lhumphat	0027	់	medium	
+lhumphat	0028	្ច	medium	
+lhumphat	0029	្អ	medium	
+lhumphat	002A	៏	medium	
+lhumphat	002B	ួ	medium	
+lhumphat	002D	ុ	medium	
+lhumphat	002E	។	high	
+lhumphat	002F	្ថ	medium	
+lhumphat	0030	្ញ	high	
+lhumphat	0031	្ត	medium	
+lhumphat	0032	្យ	medium	
+lhumphat	0033	្ប	medium	
+lhumphat	0034	្វ	medium	
+lhumphat	0035	្ព	medium	
+lhumphat	0036	្ញ	medium	
+lhumphat	0037	្ល	medium	
+lhumphat	0038	្ទ	medium	
+lhumphat	0039	្ជ	medium	
+lhumphat	003A	ៈ	medium	
+lhumphat	003B	ឥ	high	
+lhumphat	003C	្ឆ	medium	
+lhumphat	003D	្ណ	medium	
+lhumphat	003E	័	medium	
+lhumphat	003F	្ធ	medium	
+lhumphat	0040	្ឌ	medium	
+lhumphat	0041	ៅ	medium	
+lhumphat	0042	ព	high	
+lhumphat	0043	ជ	high	
+lhumphat	0044	ឌ	high	
+lhumphat	0045	ែ	medium	
+lhumphat	0046	ធ	high	
+lhumphat	0047	អ	high	
+lhumphat	0048	ះ	medium	
+lhumphat	0049	ី	medium	
+lhumphat	004A	ញ	high	
+lhumphat	004B	គ	high	
+lhumphat	004C	ឡ	high	
+lhumphat	004D	ំ	medium	
+lhumphat	004E	ណ	high	
+lhumphat	004F	ឿ	medium	
+lhumphat	0050	ភ	high	
+lhumphat	0051	ឈ	high	
+lhumphat	0052	្រ	medium	
+lhumphat	0053	ឯ	high	
+lhumphat	0054	ទ	high	
+lhumphat	0055	ូ	medium	
+lhumphat	0056	បា	high	
+lhumphat	0057	ឺ	medium	
+lhumphat	0058	ឃ	high	
+lhumphat	0059	ួ	medium	
+lhumphat	005A	្ផ	medium	
+lhumphat	005B	ឲ្យ	high	
+lhumphat	005C	ៃ	medium	
+lhumphat	005D	្ឈ	medium	
+lhumphat	005E	្ង	medium	
+lhumphat	005F	៍	medium	
+lhumphat	0060	្ម	medium	
+lhumphat	0061	ា	medium	
+lhumphat	0062	ប	high	
+lhumphat	0063	ច	high	
+lhumphat	0064	ដ	high	
+lhumphat	0065	េ	medium	
+lhumphat	0066	ថ	high	
+lhumphat	0067	ង	high	
+lhumphat	0068	ហ	high	
+lhumphat	0069	ិ	medium	
+lhumphat	006A	ញ	high	
+lhumphat	006B	ក	high	
+lhumphat	006C	ល	high	
+lhumphat	006D	ម	high	
+lhumphat	006E	ន	high	
+lhumphat	006F	ៀ	medium	
+lhumphat	0070	ផ	high	
+lhumphat	0071	ឆ	high	
+lhumphat	0072	រ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+lhumphat	0073	ស	high	
+lhumphat	0074	ត	high	
+lhumphat	0075	ុ	medium	
+lhumphat	0076	វ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+lhumphat	0077	ឹ	medium	
+lhumphat	0078	ខ	high	
+lhumphat	0079	យ	high	
+lhumphat	007A	ឋ	high	
+lhumphat	007B	្គ	medium	
+lhumphat	007C	ូ	medium	
+lhumphat	007D	ខ្ញុំ	high	
+lhumphat	007E	្ន	medium	
+lhumphat	00A1	៎	medium	
+lhumphat	00A2	១	high	
+lhumphat	00A3	២	high	
+lhumphat	00A4	័	medium	
+lhumphat	00A5	្រ	medium	
+lhumphat	00A7	៣	high	
+lhumphat	00A8	៌	medium	
+lhumphat	00A9	៨	high	
+lhumphat	00AC	●	high	a large black disc (catalog ● for these three); ftc has +
+lhumphat	00AD	ុ	medium	
+lhumphat	00AE	៧	high	
+lhumphat	00AF	ឦ	high	
+lhumphat	00B0	០	high	
+lhumphat	00B4	៊	medium	
+lhumphat	00B5	ឱ	high	
+lhumphat	00B6	៥	high	
+lhumphat	00B7	៤	high	
+lhumphat	00BB	០	high	
+lhumphat	00BF	ឧ	high	
+lhumphat	00C1	!	high	
+lhumphat	00C2	ប៉ៅ	high	
+lhumphat	00C6	ឭ	high	
+lhumphat	00C8	ឱ	high	
+lhumphat	00CA	ឪ	high	
+lhumphat	00CB	៊	medium	
+lhumphat	00CC	៩	high	
+lhumphat	00CD	ឬ	high	
+lhumphat	00CF	≈	medium	two wavy bars (the catalog says =, as for the Chrung faces)
+lhumphat	00D2	?	high	
+lhumphat	00D3	ឍ	high	
+lhumphat	00D4	ៗ	high	
+lhumphat	00D8	ឫ	high	
+lhumphat	00D9	្ឃ	medium	
+lhumphat	00DA	ឫ	high	
+lhumphat	00DB	្ឍ	medium	
+lhumphat	00DF	៦	high	
+lhumphat	00E6	ឮ	high	
+lhumphat	00E7	្ភ	medium	
+lhumphat	00ED	”	medium	a raised double quote (catalog ”, ftc ”); ftc333's ្ញ is not drawn
+lhumphat	00F8	រ្តិ៍	high	the ligature រ្តិ៍ (catalog and ftc); FTC333 draws a disc there
+kbachmool	0021	្ស	medium	
+kbachmool	0022	៉	medium	
+kbachmool	0023	្ក	medium	
+kbachmool	0024	្ហ	medium	
+kbachmool	0025	្ឋ	medium	
+kbachmool	0026	្ខ	medium	
+kbachmool	0027	់	medium	
+kbachmool	0028	្ច	medium	
+kbachmool	0029	្អ	medium	
+kbachmool	002A	៏	medium	
+kbachmool	002B	ួ	medium	
+kbachmool	002D	ុ	medium	
+kbachmool	002E	។	high	
+kbachmool	002F	្ថ	medium	
+kbachmool	0030	្ញ	high	
+kbachmool	0031	្ត	medium	
+kbachmool	0032	្យ	medium	
+kbachmool	0033	្ប	medium	
+kbachmool	0034	្វ	medium	
+kbachmool	0035	្ព	medium	
+kbachmool	0036	្ញ	medium	
+kbachmool	0037	្ល	medium	
+kbachmool	0038	្ទ	medium	
+kbachmool	0039	្ជ	medium	
+kbachmool	003A	ៈ	medium	
+kbachmool	003B	ឥ	high	
+kbachmool	003C	្ឆ	medium	
+kbachmool	003D	្ណ	medium	
+kbachmool	003E	័	medium	
+kbachmool	003F	្ធ	medium	
+kbachmool	0040	្ឌ	medium	
+kbachmool	0041	ៅ	medium	
+kbachmool	0042	ព	high	
+kbachmool	0043	ជ	high	
+kbachmool	0044	ឌ	high	
+kbachmool	0045	ែ	medium	
+kbachmool	0046	ធ	high	
+kbachmool	0047	អ	high	
+kbachmool	0048	ះ	medium	
+kbachmool	0049	ី	medium	
+kbachmool	004A	ញ	high	
+kbachmool	004B	គ	high	
+kbachmool	004C	ឡ	high	
+kbachmool	004D	ំ	medium	
+kbachmool	004E	ណ	high	
+kbachmool	004F	ឿ	medium	
+kbachmool	0050	ភ	high	
+kbachmool	0051	ឈ	high	
+kbachmool	0052	្រ	medium	
+kbachmool	0053	ឯ	high	
+kbachmool	0054	ទ	high	
+kbachmool	0055	ូ	medium	
+kbachmool	0056	បា	high	
+kbachmool	0057	ឺ	medium	
+kbachmool	0058	ឃ	high	
+kbachmool	0059	ួ	medium	
+kbachmool	005A	្ផ	medium	
+kbachmool	005B	ឱ្យ	high	
+kbachmool	005C	ៃ	medium	
+kbachmool	005D	្ឈ	medium	
+kbachmool	005E	្ង	medium	
+kbachmool	005F	៍	medium	
+kbachmool	0060	្ម	medium	
+kbachmool	0061	ា	medium	
+kbachmool	0062	ប	high	
+kbachmool	0063	ច	high	
+kbachmool	0064	ដ	high	
+kbachmool	0065	េ	medium	
+kbachmool	0066	ថ	high	
+kbachmool	0067	ង	high	
+kbachmool	0068	ហ	high	
+kbachmool	0069	ិ	medium	
+kbachmool	006A	ញ	high	
+kbachmool	006B	ក	high	
+kbachmool	006C	ល	high	
+kbachmool	006D	ម	high	
+kbachmool	006E	ន	high	
+kbachmool	006F	ៀ	medium	
+kbachmool	0070	ផ	high	
+kbachmool	0071	ឆ	high	
+kbachmool	0072	រ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+kbachmool	0073	ស	high	
+kbachmool	0074	ត	high	
+kbachmool	0075	ុ	medium	
+kbachmool	0076	វ	medium	រ and វ: the small loop that tells វ from រ is one or two pixels in these faces; read with the catalog and the ftc table
+kbachmool	0077	ឹ	medium	
+kbachmool	0078	ខ	high	
+kbachmool	0079	យ	high	
+kbachmool	007A	ឋ	high	
+kbachmool	007B	្គ	medium	
+kbachmool	007C	ូ	medium	
+kbachmool	007D	ខ្ញុំ	high	
+kbachmool	007E	្ន	medium	
+kbachmool	00A1	៎	medium	
+kbachmool	00A2	១	high	
+kbachmool	00A3	២	high	
+kbachmool	00A4	័	medium	
+kbachmool	00A5	្រ	medium	
+kbachmool	00A7	៣	high	
+kbachmool	00A8	៌	medium	
+kbachmool	00A9	៨	high	
+kbachmool	00AD	ុ	medium	
+kbachmool	00AE	៧	high	
+kbachmool	00AF	ឦ	high	
+kbachmool	00B0	០	high	
+kbachmool	00B4	៊	medium	
+kbachmool	00B5	ឱ	high	
+kbachmool	00B6	៥	high	
+kbachmool	00B7	៤	high	
+kbachmool	00BB	០	high	
+kbachmool	00BF	ឧ	high	
+kbachmool	00C1	!	high	
+kbachmool	00C2	ប៉ៅ	high	
+kbachmool	00C6	ឭ	high	
+kbachmool	00C8	ឱ	high	
+kbachmool	00CA	ឪ	high	
+kbachmool	00CB	៊	medium	
+kbachmool	00CC	៩	high	
+kbachmool	00CD	ឬ	high	
+kbachmool	00CE	បៅ	high	
+kbachmool	00D2	?	high	
+kbachmool	00D3	ឍ	high	
+kbachmool	00D4	ៗ	high	
+kbachmool	00D8	ឫ	high	
+kbachmool	00D9	្ឃ	medium	
+kbachmool	00DA	ឫ	high	
+kbachmool	00DB	្ឍ	medium	
+kbachmool	00DF	៦	high	
+kbachmool	00E6	ឮ	high	
+kbachmool	00E7	្ភ	medium	
+kbachmool	00ED	”	medium	a raised double quote (catalog ”, ftc ”); ftc333's ្ញ is not drawn
+kbachmool	00F8	រ្តិ៍	high	the ligature រ្តិ៍ (catalog and ftc); FTC333 draws a disc there
+vealsbev_1993	0023	ឫ	medium	
+vealsbev_1993	0024	៛	medium	the codes that tell new from baidok: ៛ ឭ × ំ % ប៉ៅ, as new (baidok has ្ហ ្វ, ៖, ឭ, ;)
+vealsbev_1993	0025	ឭ	medium	the codes that tell new from baidok: ៛ ឭ × ំ % ប៉ៅ, as new (baidok has ្ហ ្វ, ៖, ឭ, ;)
+vealsbev_1993	0026	័	medium	
+vealsbev_1993	0028	៌	medium	
+vealsbev_1993	0029	៊	medium	
+vealsbev_1993	002A	៏	medium	
+vealsbev_1993	002B	×	medium	the codes that tell new from baidok: ៛ ឭ × ំ % ប៉ៅ, as new (baidok has ្ហ ្វ, ៖, ឭ, ;)
+vealsbev_1993	002C	្ក	medium	
+vealsbev_1993	002E	។	medium	
+vealsbev_1993	002F	?	medium	
+vealsbev_1993	0030	០	medium	
+vealsbev_1993	0031	១	medium	
+vealsbev_1993	0032	២	medium	
+vealsbev_1993	0033	៣	medium	
+vealsbev_1993	0034	៤	medium	
+vealsbev_1993	0035	៥	medium	
+vealsbev_1993	0036	៦	medium	
+vealsbev_1993	0037	៧	medium	
+vealsbev_1993	0038	៨	medium	
+vealsbev_1993	0039	៩	medium	
+vealsbev_1993	003A	បា	medium	
+vealsbev_1993	003B	ៈ	medium	
+vealsbev_1993	003C	្គ	medium	
+vealsbev_1993	003D	+	medium	
+vealsbev_1993	003E	ៗ	medium	
+vealsbev_1993	003F	ំ	medium	the codes that tell new from baidok: ៛ ឭ × ំ % ប៉ៅ, as new (baidok has ្ហ ្វ, ៖, ឭ, ;)
+vealsbev_1993	0040	៎	medium	
+vealsbev_1993	0041	ៅ	medium	
+vealsbev_1993	0042	ព	medium	
+vealsbev_1993	0043	ជ	medium	
+vealsbev_1993	0044	ឌ	medium	
+vealsbev_1993	0045	ែ	medium	
+vealsbev_1993	0046	ឍ	medium	
+vealsbev_1993	0047	អ	medium	
+vealsbev_1993	0048	ះ	medium	
+vealsbev_1993	0049	ី	medium	
+vealsbev_1993	004A	ពា	medium	the tailless ញ (ruled ពា in new)
+vealsbev_1993	004B	គ	medium	
+vealsbev_1993	004C	ឡ	medium	
+vealsbev_1993	004D	ំ	medium	
+vealsbev_1993	004E	ណ	medium	
+vealsbev_1993	004F	ឱ	medium	
+vealsbev_1993	0050	ភ	medium	
+vealsbev_1993	0051	ឈ	medium	
+vealsbev_1993	0052	្រ	medium	
+vealsbev_1993	0053	្ស	medium	
+vealsbev_1993	0054	ទ	medium	
+vealsbev_1993	0055	ូ	medium	
+vealsbev_1993	0056	្វ	medium	
+vealsbev_1993	0057	ឺ	medium	
+vealsbev_1993	0058	ឃ	medium	
+vealsbev_1993	0059	ួ	medium	
+vealsbev_1993	005A	ធ	medium	
+vealsbev_1993	005B	ៀ	medium	
+vealsbev_1993	005C	្ញ	medium	
+vealsbev_1993	005D	ឿ	medium	
+vealsbev_1993	0061	ា	medium	
+vealsbev_1993	0062	ប	medium	
+vealsbev_1993	0063	ច	medium	
+vealsbev_1993	0064	ដ	medium	
+vealsbev_1993	0065	េ	medium	
+vealsbev_1993	0066	ឋ	medium	
+vealsbev_1993	0067	ង	medium	
+vealsbev_1993	0068	ហ	medium	
+vealsbev_1993	0069	ិ	medium	
+vealsbev_1993	006A	ញ	medium	
+vealsbev_1993	006B	ក	medium	
+vealsbev_1993	006C	ល	medium	
+vealsbev_1993	006D	ម	medium	
+vealsbev_1993	006E	ន	medium	
+vealsbev_1993	006F	ឱ្យ	medium	
+vealsbev_1993	0070	ផ	medium	
+vealsbev_1993	0071	ឆ	medium	
+vealsbev_1993	0072	រ	medium	
+vealsbev_1993	0073	ស	medium	
+vealsbev_1993	0074	ត	medium	
+vealsbev_1993	0075	ុ	medium	
+vealsbev_1993	0076	វ	medium	
+vealsbev_1993	0077	ឹ	medium	
+vealsbev_1993	0078	ខ	medium	
+vealsbev_1993	0079	យ	medium	
+vealsbev_1993	007A	ថ	medium	
+vealsbev_1993	007B	ៀ	medium	
+vealsbev_1993	007C	្ប	medium	
+vealsbev_1993	007D	ឿ	medium	
+vealsbev_1993	00A1	្ខ	medium	
+vealsbev_1993	00A2	្ជ	medium	
+vealsbev_1993	00A3	%	medium	the codes that tell new from baidok: ៛ ឭ × ំ % ប៉ៅ, as new (baidok has ្ហ ្វ, ៖, ឭ, ;)
+vealsbev_1993	00A4	ឦ	medium	
+vealsbev_1993	00A5	ិ៍	medium	
+vealsbev_1993	00A6	្ញ	medium	
+vealsbev_1993	00A7	៕	medium	
+vealsbev_1993	00A8	៉	medium	
+vealsbev_1993	00A9	្ច	medium	
+vealsbev_1993	00AB	ឥ	medium	
+vealsbev_1993	00AC	្ព	medium	
+vealsbev_1993	00AE	្រ	medium	
+vealsbev_1993	00B0	ប៉ៅ	medium	the codes that tell new from baidok: ៛ ឭ × ំ % ប៉ៅ, as new (baidok has ្ហ ្វ, ៖, ឭ, ;)
+vealsbev_1993	00B2	“	medium	
+vealsbev_1993	00B3	”	medium	
+vealsbev_1993	00B4	់	medium	
+vealsbev_1993	00B5	្ម	medium	
+vealsbev_1993	00B6	បៅ	medium	
+vealsbev_1993	00B9	្ឃ	medium	
+vealsbev_1993	00BB	ឮ	medium	
+vealsbev_1993	00BC	រ្តិ៍	medium	
+vealsbev_1993	00BD	វ៉	medium	
+vealsbev_1993	00BE	៍	medium	
+vealsbev_1993	00BF	្ឍ	medium	
+vealsbev_1993	00C1	្អ	medium	
+vealsbev_1993	00C4	្ឈ	medium	
+vealsbev_1993	00C5	ឺ	medium	
+vealsbev_1993	00C6	្ធ	medium	
+vealsbev_1993	00C9	ឯ	medium	
+vealsbev_1993	00CD	ី	medium	
+vealsbev_1993	00D0	្ឌ	medium	
+vealsbev_1993	00D1	្ណ	medium	
+vealsbev_1993	00D6	្ភ	medium	
+vealsbev_1993	00D7	=	medium	
+vealsbev_1993	00D8	្ហ	medium	
+vealsbev_1993	00DA	ូ	medium	
+vealsbev_1993	00DC	ួ	medium	
+vealsbev_1993	00DE	្ទ	medium	
+vealsbev_1993	00DF	ឬ	medium	
+vealsbev_1993	00E1	្ង	medium	
+vealsbev_1993	00E4	្ឆ	medium	
+vealsbev_1993	00E6	្ថ	medium	
+vealsbev_1993	00E9	ៃ	medium	
+vealsbev_1993	00ED	ិ	medium	
+vealsbev_1993	00F0	្ឋ	medium	
+vealsbev_1993	00F1	្ន	medium	
+vealsbev_1993	00F3	ឧ	medium	
+vealsbev_1993	00F6	្ផ	medium	
+vealsbev_1993	00F7	៖	medium	
+vealsbev_1993	00F8	្ល	medium	
+vealsbev_1993	00FA	ុ	medium	
+vealsbev_1993	00FC	្យ	medium	
+vealsbev_1993	00FE	្ត	medium	
+mokhasa_chrieng	0023	ិ៍	medium	
+mokhasa_chrieng	0024	៛	medium	
+mokhasa_chrieng	0026	័	medium	
+mokhasa_chrieng	002B	៎	medium	
+mokhasa_chrieng	002C	្ប	medium	
+mokhasa_chrieng	002F	,	medium	
+mokhasa_chrieng	0030	០	medium	
+mokhasa_chrieng	0031	១	medium	
+mokhasa_chrieng	0032	២	medium	
+mokhasa_chrieng	0033	៣	medium	
+mokhasa_chrieng	0034	៤	medium	
+mokhasa_chrieng	0035	៥	medium	
+mokhasa_chrieng	0036	៦	medium	
+mokhasa_chrieng	0037	៧	medium	
+mokhasa_chrieng	0038	៨	medium	
+mokhasa_chrieng	0039	៩	medium	
+mokhasa_chrieng	003A	្គ	medium	
+mokhasa_chrieng	003B	្ក	medium	
+mokhasa_chrieng	003C	្ព	medium	
+mokhasa_chrieng	003D	+	medium	
+mokhasa_chrieng	003E	។	medium	
+mokhasa_chrieng	0040	ៗ	medium	
+mokhasa_chrieng	0041	ៅ	medium	
+mokhasa_chrieng	0042	ព	medium	
+mokhasa_chrieng	0043	ជ	medium	
+mokhasa_chrieng	0044	ឌ	medium	
+mokhasa_chrieng	0045	ែ	medium	
+mokhasa_chrieng	0046	ធ	medium	
+mokhasa_chrieng	0047	អ	medium	
+mokhasa_chrieng	0048	្ហ	medium	
+mokhasa_chrieng	0049	ី	medium	
+mokhasa_chrieng	004A	្ញ	medium	
+mokhasa_chrieng	004B	គ	medium	
+mokhasa_chrieng	004C	ឡ	medium	
+mokhasa_chrieng	004D	ំ	medium	
+mokhasa_chrieng	004E	ណ	medium	
+mokhasa_chrieng	004F	ឿ	medium	
+mokhasa_chrieng	0050	ភ	medium	
+mokhasa_chrieng	0051	ឈ	medium	
+mokhasa_chrieng	0052	្រ	medium	
+mokhasa_chrieng	0053	្ថ	medium	
+mokhasa_chrieng	0054	ទ	medium	
+mokhasa_chrieng	0055	ូ	medium	
+mokhasa_chrieng	0056	្វ	medium	
+mokhasa_chrieng	0057	ឺ	medium	
+mokhasa_chrieng	0058	ឃ	medium	
+mokhasa_chrieng	0059	ួ	medium	
+mokhasa_chrieng	005A	ឍ	medium	
+mokhasa_chrieng	005B	ឲ្យ	medium	
+mokhasa_chrieng	005C	ឭ	medium	
+mokhasa_chrieng	005D	ឪ	medium	
+mokhasa_chrieng	005E	៕	medium	
+mokhasa_chrieng	005F	៍	medium	
+mokhasa_chrieng	0061	ា	medium	
+mokhasa_chrieng	0062	ប	medium	
+mokhasa_chrieng	0063	ច	medium	
+mokhasa_chrieng	0064	ដ	medium	
+mokhasa_chrieng	0065	េ	medium	
+mokhasa_chrieng	0066	ថ	medium	
+mokhasa_chrieng	0067	ង	medium	
+mokhasa_chrieng	0068	ហ	medium	
+mokhasa_chrieng	0069	ិ	medium	
+mokhasa_chrieng	006A	ញ	medium	
+mokhasa_chrieng	006B	ក	medium	
+mokhasa_chrieng	006C	ល	medium	
+mokhasa_chrieng	006D	ម	medium	
+mokhasa_chrieng	006E	ន	medium	
+mokhasa_chrieng	006F	ៀ	medium	
+mokhasa_chrieng	0070	ផ	medium	
+mokhasa_chrieng	0071	ឆ	medium	
+mokhasa_chrieng	0072	រ	medium	
+mokhasa_chrieng	0073	ស	medium	
+mokhasa_chrieng	0074	ត	medium	
+mokhasa_chrieng	0075	ុ	medium	
+mokhasa_chrieng	0076	វ	medium	
+mokhasa_chrieng	0077	ឹ	medium	
+mokhasa_chrieng	0078	ខ	medium	
+mokhasa_chrieng	0079	យ	medium	
+mokhasa_chrieng	007A	ឋ	medium	
+mokhasa_chrieng	007B	ឱ	medium	
+mokhasa_chrieng	007C	ឮ	medium	
+mokhasa_chrieng	007D	ឥ	medium	
+mokhasa_chrieng	007E	្ដ	medium	a small subscript (catalog ្ត on ~, ្ឡ on ª); abc-zwsp has nothing on ~ and 9 on ª
+mokhasa_chrieng	00A1	~	medium	
+mokhasa_chrieng	00A2	្ជ	medium	
+mokhasa_chrieng	00A3	ៈ	medium	
+mokhasa_chrieng	00A5	_	medium	
+mokhasa_chrieng	00A6	ឬ	medium	
+mokhasa_chrieng	00A7	្ធ	medium	
+mokhasa_chrieng	00A8	៉	medium	
+mokhasa_chrieng	00A9	្ច	medium	
+mokhasa_chrieng	00AA	្ឡ	medium	a small subscript (catalog ្ត on ~, ្ឡ on ª); abc-zwsp has nothing on ~ and 9 on ª
+mokhasa_chrieng	00AB	ឧ	medium	
+mokhasa_chrieng	00AC	ឫ	medium	
+mokhasa_chrieng	00AE	្រ	medium	
+mokhasa_chrieng	00B0	ំ	medium	
+mokhasa_chrieng	00B2	«	high	« and » (catalog; abc-zwsp has « on ²)
+mokhasa_chrieng	00B3	»	high	« and » (catalog; abc-zwsp has « on ²)
+mokhasa_chrieng	00B4	់	medium	
+mokhasa_chrieng	00B5	្ម	medium	
+mokhasa_chrieng	00B6	្ង	medium	
+mokhasa_chrieng	00B9	្ត	high	the subscript ត (catalog ្ត), the December 2000 zero-space form (abc-zwsp), not ខ្ញុំ (abc-zwsp-1996)
+mokhasa_chrieng	00BB	ឦ	medium	
+mokhasa_chrieng	00BC	ះ	medium	
+mokhasa_chrieng	00BD	៖	medium	
+mokhasa_chrieng	00BE	៏	medium	
+mokhasa_chrieng	00BF	.	medium	
+mokhasa_chrieng	00C1	បៅ	medium	
+mokhasa_chrieng	00C4	្ឈ	medium	
+mokhasa_chrieng	00C5	ឺ	medium	
+mokhasa_chrieng	00C6	្ឍ	medium	
+mokhasa_chrieng	00C7	្ឃ	medium	
+mokhasa_chrieng	00C9	ឯ	medium	
+mokhasa_chrieng	00CD	ី	medium	
+mokhasa_chrieng	00D0	្ឌ	medium	
+mokhasa_chrieng	00D1	្ណ	medium	
+mokhasa_chrieng	00D3	ឿ	medium	
+mokhasa_chrieng	00D6	្ភ	medium	
+mokhasa_chrieng	00D8	្ញ	medium	
+mokhasa_chrieng	00DA	ូ	medium	
+mokhasa_chrieng	00DC	ួ	medium	
+mokhasa_chrieng	00DE	្ទ	medium	
+mokhasa_chrieng	00DF	្ស	medium	
+mokhasa_chrieng	00E1	បា	medium	
+mokhasa_chrieng	00E4	្ឆ	medium	
+mokhasa_chrieng	00E5	ឹ	medium	
+mokhasa_chrieng	00E6	្ឋ	medium	
+mokhasa_chrieng	00E7	្ខ	medium	
+mokhasa_chrieng	00E9	ៃ	medium	
+mokhasa_chrieng	00ED	ិ	medium	
+mokhasa_chrieng	00F0	្អ	medium	
+mokhasa_chrieng	00F1	្ន	medium	
+mokhasa_chrieng	00F3	ៀ	medium	
+mokhasa_chrieng	00F6	្ផ	medium	
+mokhasa_chrieng	00F7	=	medium	
+mokhasa_chrieng	00F8	្ល	medium	
+mokhasa_chrieng	00FA	ុ	medium	
+mokhasa_chrieng	00FC	្យ	medium	
+mokhasa_chrieng	00FE	្ត	medium	
+chrieng_siksacakr	0021	៏	medium	
+chrieng_siksacakr	0022	៉	medium	
+chrieng_siksacakr	0023	ឲ	medium	ឲ alone, as Kampot draws it (catalog ឲ; kampot ឱ្យ)
+chrieng_siksacakr	0024	បា	medium	
+chrieng_siksacakr	0025	ដ៏	medium	
+chrieng_siksacakr	0026	៊	medium	
+chrieng_siksacakr	0027	់	medium	
+chrieng_siksacakr	002A	បៅ	medium	
+chrieng_siksacakr	0030	០	medium	
+chrieng_siksacakr	0031	១	medium	
+chrieng_siksacakr	0032	២	medium	
+chrieng_siksacakr	0033	៣	medium	
+chrieng_siksacakr	0034	៤	medium	
+chrieng_siksacakr	0035	៥	medium	
+chrieng_siksacakr	0036	៦	medium	
+chrieng_siksacakr	0037	៧	medium	
+chrieng_siksacakr	0038	៨	medium	
+chrieng_siksacakr	0039	៩	medium	
+chrieng_siksacakr	003A	ៈ	medium	
+chrieng_siksacakr	003B	។	medium	
+chrieng_siksacakr	0041	ៅ	medium	
+chrieng_siksacakr	0042	ផ	medium	
+chrieng_siksacakr	0043	ឆ	medium	
+chrieng_siksacakr	0044	ឋ	medium	
+chrieng_siksacakr	0045	ែ	medium	
+chrieng_siksacakr	0046	ធ	medium	
+chrieng_siksacakr	0047	អ	medium	
+chrieng_siksacakr	0048	ះ	medium	
+chrieng_siksacakr	0049	ី	medium	
+chrieng_siksacakr	004A	ញ	medium	
+chrieng_siksacakr	004B	ខ	medium	
+chrieng_siksacakr	004C	ឡ	medium	
+chrieng_siksacakr	004D	ំ	medium	
+chrieng_siksacakr	004E	ណ	medium	
+chrieng_siksacakr	004F	ឺ	medium	
+chrieng_siksacakr	0050	ភ	medium	
+chrieng_siksacakr	0051	ឃ	medium	
+chrieng_siksacakr	0052	ៀ	medium	
+chrieng_siksacakr	0053	ឝ	medium	
+chrieng_siksacakr	0054	ថ	medium	
+chrieng_siksacakr	0055	ូ	medium	
+chrieng_siksacakr	0056	ប៉ៅ	medium	
+chrieng_siksacakr	0057	ឿ	medium	
+chrieng_siksacakr	0058	ឈ	medium	
+chrieng_siksacakr	0059	ួ	medium	
+chrieng_siksacakr	005A	ឍ	medium	
+chrieng_siksacakr	005B	×	medium	
+chrieng_siksacakr	005C	៎	medium	
+chrieng_siksacakr	005D	ឫ	medium	
+chrieng_siksacakr	005E	្ឫ	medium	
+chrieng_siksacakr	005F	ឥ	medium	
+chrieng_siksacakr	0060	្ឈ	medium	a subscript hanging below the baseline, as Kampot's own glyph on the code (catalog ្ឈ ្ឍ ្ស ្យ ្ប); the kampot table, read from the drawings alone, has the letters ឈ ឍ ស យ ប
+chrieng_siksacakr	0061	ា	medium	
+chrieng_siksacakr	0062	ប	medium	
+chrieng_siksacakr	0063	ច	medium	
+chrieng_siksacakr	0064	ដ	medium	
+chrieng_siksacakr	0065	េ	medium	
+chrieng_siksacakr	0066	ទ	medium	
+chrieng_siksacakr	0067	ង	medium	
+chrieng_siksacakr	0068	ហ	medium	
+chrieng_siksacakr	0069	ិ	medium	
+chrieng_siksacakr	006A	ញ	medium	
+chrieng_siksacakr	006B	ក	medium	
+chrieng_siksacakr	006C	ល	medium	
+chrieng_siksacakr	006D	ម	medium	
+chrieng_siksacakr	006E	ន	medium	
+chrieng_siksacakr	006F	ឹ	medium	
+chrieng_siksacakr	0070	ព	medium	
+chrieng_siksacakr	0071	គ	medium	
+chrieng_siksacakr	0072	រ	medium	
+chrieng_siksacakr	0073	ស	medium	
+chrieng_siksacakr	0074	ត	medium	
+chrieng_siksacakr	0075	ុ	medium	
+chrieng_siksacakr	0076	វ	medium	
+chrieng_siksacakr	0077	ឿ	medium	
+chrieng_siksacakr	0078	ជ	medium	
+chrieng_siksacakr	0079	យ	medium	
+chrieng_siksacakr	007A	ឌ	medium	
+chrieng_siksacakr	007B	ឪ	medium	
+chrieng_siksacakr	007D	ឬ	medium	
+chrieng_siksacakr	007E	្ន	medium	
+chrieng_siksacakr	00A1	ឱ	medium	
+chrieng_siksacakr	00A2	្ឆ	medium	
+chrieng_siksacakr	00A3	្ល	medium	
+chrieng_siksacakr	00A4	្រ	medium	
+chrieng_siksacakr	00A7	័	medium	
+chrieng_siksacakr	00A8	្ព	medium	
+chrieng_siksacakr	00A9	្ច	medium	
+chrieng_siksacakr	00AA	ូ	medium	
+chrieng_siksacakr	00AB	ឰ	medium	
+chrieng_siksacakr	00AC	្ល	medium	
+chrieng_siksacakr	00AE	្រ	medium	
+chrieng_siksacakr	00B1	៎	medium	
+chrieng_siksacakr	00B4	⸰	medium	
+chrieng_siksacakr	00B5	្ម	medium	
+chrieng_siksacakr	00B6	ឯ	medium	
+chrieng_siksacakr	00B7	្ធ	medium	
+chrieng_siksacakr	00B8	្ឳ	medium	
+chrieng_siksacakr	00BA	ុ	medium	
+chrieng_siksacakr	00BB	្ឫ	medium	
+chrieng_siksacakr	00BF	ប៉ា	medium	
+chrieng_siksacakr	00C0	្ស	medium	
+chrieng_siksacakr	00C1	ឰ	medium	
+chrieng_siksacakr	00C2	្ឌ	medium	
+chrieng_siksacakr	00C3	្ឥ	medium	
+chrieng_siksacakr	00C4	«	medium	
+chrieng_siksacakr	00C5	្ឍ	medium	a subscript hanging below the baseline, as Kampot's own glyph on the code (catalog ្ឈ ្ឍ ្ស ្យ ្ប); the kampot table, read from the drawings alone, has the letters ឈ ឍ ស យ ប
+chrieng_siksacakr	00C6	្ឞ	medium	
+chrieng_siksacakr	00C7	ឳ	medium	
+chrieng_siksacakr	00C8	្ក	medium	
+chrieng_siksacakr	00C9	្ឝ	medium	
+chrieng_siksacakr	00CA	ឞា	medium	
+chrieng_siksacakr	00CB	្ខ	medium	
+chrieng_siksacakr	00CC	្ហ	medium	
+chrieng_siksacakr	00CD	្ញ	medium	
+chrieng_siksacakr	00CE	្ហ	medium	
+chrieng_siksacakr	00CF	្ញ	medium	
+chrieng_siksacakr	00D0	៙៉	medium	
+chrieng_siksacakr	00D1	្វ	medium	
+chrieng_siksacakr	00D2	្ស	medium	a subscript hanging below the baseline, as Kampot's own glyph on the code (catalog ្ឈ ្ឍ ្ស ្យ ្ប); the kampot table, read from the drawings alone, has the letters ឈ ឍ ស យ ប
+chrieng_siksacakr	00D3	ឝ	medium	
+chrieng_siksacakr	00D4	ឞៅ	medium	
+chrieng_siksacakr	00D5	្ស	medium	
+chrieng_siksacakr	00D6	[	medium	
+chrieng_siksacakr	00D8	ិ៍	medium	
+chrieng_siksacakr	00D9	%	medium	
+chrieng_siksacakr	00DA	្យ	medium	a subscript hanging below the baseline, as Kampot's own glyph on the code (catalog ្ឈ ្ឍ ្ស ្យ ្ប); the kampot table, read from the drawings alone, has the letters ឈ ឍ ស យ ប
+chrieng_siksacakr	00DB	!	medium	
+chrieng_siksacakr	00DC	]	medium	
+chrieng_siksacakr	00DD	ឝ	medium	
+chrieng_siksacakr	00DE	|	medium	
+chrieng_siksacakr	00DF	្ប	medium	a subscript hanging below the baseline, as Kampot's own glyph on the code (catalog ្ឈ ្ឍ ្ស ្យ ្ប); the kampot table, read from the drawings alone, has the letters ឈ ឍ ស យ ប
+chrieng_siksacakr	00E0	៍	medium	
+chrieng_siksacakr	00E1	ឱ	medium	
+chrieng_siksacakr	00E2	៝	medium	
+chrieng_siksacakr	00E3	៍	medium	
+chrieng_siksacakr	00E4	»	medium	
+chrieng_siksacakr	00E5	ឨ	medium	
+chrieng_siksacakr	00E7	៌	medium	
+chrieng_siksacakr	00E9	ៗ	medium	
+chrieng_siksacakr	00EA	ៃ	medium	
+chrieng_siksacakr	00EB	ឦ	medium	
+chrieng_siksacakr	00EC	៉	medium	
+chrieng_siksacakr	00ED	្ជ្ញ	medium	
+chrieng_siksacakr	00EF	គ	medium	
+chrieng_siksacakr	00F0	៙៉	medium	
+chrieng_siksacakr	00F1	ោ	medium	
+chrieng_siksacakr	00F2	្ឧ	medium	
+chrieng_siksacakr	00F4	“	medium	
+chrieng_siksacakr	00F5	ៃ	medium	
+chrieng_siksacakr	00F6	្ដ	medium	
+chrieng_siksacakr	00F7	។	medium	
+chrieng_siksacakr	00F8	ឲ្យ	medium	
+chrieng_siksacakr	00F9	ក៏	medium	
+chrieng_siksacakr	00FA	្ឯ	medium	
+chrieng_siksacakr	00FB	ូ	medium	
+chrieng_siksacakr	00FC	ូ	medium	
+chrieng_siksacakr	00FD	ឳ	medium	
+chrieng_siksacakr	00FE	‖	medium	
+chrieng_siksacakr	00FF	្ស	medium	
+khmer_courier_jyf	0022	៉	medium	two raised commas: the catalog's ៉, though a Latin ” is drawn alike
+khmer_courier_jyf	0023	៎	high	
+khmer_courier_jyf	0024	ភ	high	
+khmer_courier_jyf	0026	ី	high	
+khmer_courier_jyf	0027	់	high	
+khmer_courier_jyf	002C	ុ	high	
+khmer_courier_jyf	0030	០	high	
+khmer_courier_jyf	0031	១	high	
+khmer_courier_jyf	0032	២	high	
+khmer_courier_jyf	0033	៣	high	
+khmer_courier_jyf	0034	៤	high	
+khmer_courier_jyf	0035	៥	high	
+khmer_courier_jyf	0036	៦	high	
+khmer_courier_jyf	0037	៧	high	
+khmer_courier_jyf	0038	៨	high	
+khmer_courier_jyf	0039	៩	high	
+khmer_courier_jyf	003A	ះ	high	
+khmer_courier_jyf	003B	ូ	high	
+khmer_courier_jyf	0041	្អ	high	
+khmer_courier_jyf	0042	្ប	high	
+khmer_courier_jyf	0043	្ក	high	
+khmer_courier_jyf	0044	្ដ	high	
+khmer_courier_jyf	0045	្ឃ	high	
+khmer_courier_jyf	0046	្ផ	high	
+khmer_courier_jyf	0047	្ង	high	
+khmer_courier_jyf	0048	្ហ	high	
+khmer_courier_jyf	0049	្ច	high	
+khmer_courier_jyf	004A	្ជ	high	
+khmer_courier_jyf	004B	្ខ	high	
+khmer_courier_jyf	004C	្ល	high	
+khmer_courier_jyf	004D	្ម	high	
+khmer_courier_jyf	004E	្ន	high	
+khmer_courier_jyf	004F	្ថ	high	
+khmer_courier_jyf	0050	្ព	high	
+khmer_courier_jyf	0051	្គ	high	
+khmer_courier_jyf	0052	្រ	high	
+khmer_courier_jyf	0053	្ស	high	
+khmer_courier_jyf	0054	ឥ	high	
+khmer_courier_jyf	0055	្ណ	high	
+khmer_courier_jyf	0056	្វ	high	
+khmer_courier_jyf	0057	្ឈ	high	
+khmer_courier_jyf	0058	្ទ	high	
+khmer_courier_jyf	0059	្យ	high	
+khmer_courier_jyf	005A	្ធ	high	
+khmer_courier_jyf	005B	ឿ	high	
+khmer_courier_jyf	005C	៏	high	
+khmer_courier_jyf	005D	ៀ	high	
+khmer_courier_jyf	005E	៍	high	
+khmer_courier_jyf	005F	ឹ	high	
+khmer_courier_jyf	0060	ៃ	medium	the high curl alone, typed after េ to make ៃ (catalog ៃ on both; sequences é` and é½ ៃ)
+khmer_courier_jyf	0061	អ	high	
+khmer_courier_jyf	0062	ប	high	
+khmer_courier_jyf	0063	ក	high	
+khmer_courier_jyf	0064	ដ	high	
+khmer_courier_jyf	0065	ឃ	high	
+khmer_courier_jyf	0066	ផ	high	
+khmer_courier_jyf	0067	ង	high	
+khmer_courier_jyf	0068	ហ	high	
+khmer_courier_jyf	0069	ច	high	
+khmer_courier_jyf	006A	ជ	high	
+khmer_courier_jyf	006B	ខ	high	
+khmer_courier_jyf	006C	ល	high	
+khmer_courier_jyf	006D	ម	high	
+khmer_courier_jyf	006E	ន	high	
+khmer_courier_jyf	006F	ថ	high	
+khmer_courier_jyf	0070	ព	high	
+khmer_courier_jyf	0071	គ	high	
+khmer_courier_jyf	0072	រ	high	
+khmer_courier_jyf	0073	ស	high	
+khmer_courier_jyf	0074	ត	high	
+khmer_courier_jyf	0075	ណ	high	
+khmer_courier_jyf	0076	វ	high	
+khmer_courier_jyf	0077	ឈ	high	
+khmer_courier_jyf	0078	ទ	high	
+khmer_courier_jyf	0079	យ	high	
+khmer_courier_jyf	007A	ធ	high	
+khmer_courier_jyf	007B	៊	high	
+khmer_courier_jyf	007C	ៈ	high	
+khmer_courier_jyf	007D	ញ្ញ	high	
+khmer_courier_jyf	007E	៌	high	
+khmer_courier_jyf	0192	*	high	
+khmer_courier_jyf	00A0	ំ	high	a small raised ring on the no-break space: ំ (catalog)
+khmer_courier_jyf	00A3	្ភ	high	
+khmer_courier_jyf	00A4	បា	high	
+khmer_courier_jyf	00A7	។	high	
+khmer_courier_jyf	00B0	ំ	high	
+khmer_courier_jyf	00B2	ិ	high	
+khmer_courier_jyf	00B5	ួ	high	
+khmer_courier_jyf	00B7	.	high	
+khmer_courier_jyf	00BD	ៃ	medium	the high curl alone, typed after េ to make ៃ (catalog ៃ on both; sequences é` and é½ ៃ)
+khmer_courier_jyf	00C2	្ឆ	high	
+khmer_courier_jyf	00C4	ឪ	high	
+khmer_courier_jyf	00C8	៖	high	
+khmer_courier_jyf	00CA	្រ	high	
+khmer_courier_jyf	00CB	្ឌ	high	
+khmer_courier_jyf	00CE	ឱ	high	
+khmer_courier_jyf	00CF	្ឍ	high	
+khmer_courier_jyf	00D4	្ញ	high	
+khmer_courier_jyf	00D6	ៀ	high	
+khmer_courier_jyf	00DB	្ឋ	high	
+khmer_courier_jyf	00DC	ឿ	high	
+khmer_courier_jyf	00E0	ា	high	
+khmer_courier_jyf	00E2	ឆ	high	
+khmer_courier_jyf	00E4	ឧ	high	
+khmer_courier_jyf	00E7	ឺ	high	
+khmer_courier_jyf	00E8	័	high	
+khmer_courier_jyf	00E9	េ	high	
+khmer_courier_jyf	00EA	ឯ	high	
+khmer_courier_jyf	00EB	ឌ	high	
+khmer_courier_jyf	00EE	ខ្ញុំ	high	
+khmer_courier_jyf	00EF	ុ	high	
+khmer_courier_jyf	00F2	្ត	high	
+khmer_courier_jyf	00F3	ញ	high	the tailless ញ (catalog ញ; sequence óÔ ញ with the subscript ញ on Ô)
+khmer_courier_jyf	00F4	ញ	high	
+khmer_courier_jyf	00F5	៛	high	
+khmer_courier_jyf	00F6	ូ	high	
+khmer_courier_jyf	00F7	ឦ	high	
+khmer_courier_jyf	00F8	ឳ	high	
+khmer_courier_jyf	00FA	ឍ	high	
+khmer_courier_jyf	00FB	ឋ	high	
+khmer_courier_jyf	00FC	ួ	high	
+khmer_courier_jyf	00FD	ឲ្យ	high	
+khmer_courier_jyf	00FE	៕	high	
+khmer_courier_jyf	00FF	ៗ	high	
