@@ -20,7 +20,7 @@ So each legacy glyph is matched to a near-identical drawing in a Unicode font, a
 
 ## Which character is which
 
-A legacy text is made of the characters that the bytes 21 to FF become when Windows reads them in code page 1252: byte 80 is €, not U+0080. A font says what it draws for a character in up to three tables, and they do not mean the same thing: a Unicode table is read as it is, while a symbol table holds bytes and a Macintosh table bytes of Mac Roman. The first version read all three alike, which put the wrong sign on part of the upper range; agreement of FK with its older table went from 84 % to 98 % once this was right.
+A legacy text is made of the characters that the bytes 21 to FF become when Windows reads them in code page 1252: byte 80 is €, not U+0080. A font says what it draws for a character in up to three tables, and they do not mean the same thing: a Unicode table is read as it is, while a symbol table holds bytes and a Macintosh table bytes of Mac Roman. The first version read all three alike, which put the wrong sign on part of the upper range; agreement of FK with its older table went from 84 % to 98 % once this was right. Some symbol fonts list their symbol area (F020 to F0FF) under the Unicode platform as well; such a table, with no character of a text and no Khmer in it, is read as a symbol table (since 2026-12-20: before, VriKHmer CB and CN and 48 other fonts, all of them read with no code, were left out; no font read with codes reads otherwise).
 
 ## Latin among the Khmer
 
@@ -34,7 +34,7 @@ Readings are compared once normalized: ឣ is អ and ឤ អា, ោ and ើ ar
 
 A code is *agreed* when two families or more give one sign and none another, *single* when one family alone gives it, *ruled* when they disagree and a decision is recorded in *data/rulings.tsv*, and *open* when it cannot be settled: it is then left out of the table. Decisions are taken by the drawing, looked at large beside the candidate signs; by real text, converting it with each candidate and counting the words the dictionaries know; by a clear majority of families against one; by the depth of the glyph below the baseline, between a letter and its subscript; and, where the drawing is a Latin sign that looks like a Khmer one, by the tables that name it.
 
-A font belongs to a layout when its labels agree with the table on 85 % of the codes both give, and no letter differs but for the pairs one stroke apart the labels confuse. Fonts converted from the Macintosh show their glyphs at the characters their Mac bytes are in Mac Roman, and are read by those bytes.
+A font belongs to a layout when its labels agree with the table on 85 % of the codes both give, and no letter differs but for the pairs one stroke apart the labels confuse. Fonts converted from the Macintosh show their glyphs at the characters their Mac bytes are in Mac Roman, and are read by those bytes. A PDF typeset on the Macintosh gives its text as the characters its bytes are in Mac Roman, not as the bytes: the Khek table is also kept so keyed (`khek-mac`), the same signs and grades, so that such a text is found and converted as it is extracted; other text from the Macintosh is given by its bytes, read as Windows-1252.
 
 ## Fonts known from pictures
 
@@ -48,6 +48,10 @@ The fonts known from pictures are listed in *data/fonts-charted.tsv*, with the a
 
 A font embedded in a PDF, even as a subset, is read through the encoding the PDF gives it: each code of the text names a glyph. Its drawings are looked at large beside the same font's other glyphs and beside held fonts, and recorded as a reading by eye; the text it sets, converted with each candidate sign, is a witness of its own, *real text*. The fonts of the Center for Khmer Studies are known so, with the chart and catalog table of one of them, and make a layout of their own though no file is held.
 
+A PDF names a font, not a file, and one name may stand for two fonts: a commentary of 2008 embeds two subsets named Bidokk1, one on ABC's keys for its first pages and one on Limon's for the rest. So a text is taken font program by font program, or page by page where the names agree, and not by name alone.
+
+Where no table reads a PDF's text, its layout is read from the subsets as from a font: each glyph is drawn as the pipeline draws it and matched with the glyphs of the Unicode Khmer fonts (the labels of *tools/build.py*), every code is then looked at large beside its label and read by eye, and the text is converted with each reading, without it, and with the rival readings. A reading by eye that the drawing alone does not decide (a letter one stroke from another, the length of a hook) is not recorded as one: the code rests on the text alone, so that an eye guided by the text does not count as a second witness. Banteaymeanchey-Normal and AngkorVat-Normal, two Macintosh fonts of a PDF of 2014, are known so.
+
 ## From the order of writing to the order of Unicode
 
 A legacy text keeps signs as they are written on the line. A vowel written left of its consonant (េ, ែ, ៃ) and the subscript រ come before it, and a vowel in two parts is typed as its parts: ោ is េ before the consonant and ា after. The converter puts each of these after its consonant, joins the parts, and orders the signs of a cluster as Unicode does: subscripts, with រ last, then the shifter, the vowel, and the other signs.
@@ -60,3 +64,4 @@ Three spellings are settled by rule, because one drawing stands for two things: 
 - **Identical outlines.** Comparing outlines point for point matched only four fonts. A reissue is rarely a copy: points move by a unit, or the scale changes.
 - **A dictionary's rating weighed at half.** Until 2026-12-20 the share of known letters only moved a score between half and whole, and the spelling model could still prefer a reading whose words a missing sign had broken (a line typed in UT fonts read as VriKHmer, which has nothing on _). It now multiplies the score as it is.
 - **Soundness of the spelling alone** does not find the layout of a text: a wrong layout often yields signs that could be Khmer. How usual each sign is after the one before it does.
+- **A layout of consonants on the small letters** reads any Latin as Khmer clusters: base64, read with the layout of Banteaymeanchey-Normal, is a string of consonants and subscripts that the spelling model finds usual enough. Khmer prose writes a vowel sign on more than one consonant in six, so since 2026-12-20 a reading of a dozen consonants or more with fewer is weighed down in proportion.

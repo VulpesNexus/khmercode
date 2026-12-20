@@ -164,3 +164,36 @@ test("the tables carry a grade for every code, and the rulings say how each disp
   const rulings = fs.readFileSync(path.join(__dirname, "..", "data", "rulings.tsv"), "utf8").trim().split("\n").slice(1).map(r => r.split("\t"));
   for (const r of rulings) assert.ok(r.length === 6 && r[2] && r[5], r.join(" | "));
 });
+test("text a PDF of the Macintosh editions of Khek gives, as Mac Roman characters, is found as Khek and read", () => {
+  // The Mac editions of Khek keep the bytes of the Windows fonts; a PDF typeset on the Macintosh gives each byte as the
+  // character it is in Mac Roman, so the text holds é where the bytes, read in Windows-1252, hold Ž. khek-mac is the
+  // Khek table keyed so.
+  const W1252 = new TextDecoder("windows-1252"), MAC = new TextDecoder("macintosh"), back = new Map();
+  for (let b = 0x80; b <= 0xFF; b++) back.set(W1252.decode(Uint8Array.of(b)), MAC.decode(Uint8Array.of(b)));
+  const khek = K.toLegacy(TEXT, "khek"), mac = [...khek].map(c => back.get(c) ?? c).join("");
+  assert.notEqual(mac, khek);
+  assert.equal(K.toUnicode(mac, "khek-mac"), K.toUnicode(khek, "khek"));
+  assert.equal(family(K.detect(mac)[0].id), "khek");
+  for (const [k, s] of Object.entries(K.layouts.get("khek").table)) assert.equal(K.layouts.get("khek-mac").table[[...k].map(c => back.get(c) ?? c).join("")], s, k);
+});
+test("letters that a layout of consonants on the small letters reads as Khmer whatever they are are not taken for text", () => {
+  // Banteaymeanchey-Normal (a PDF of 2014, read by its Mac bytes): ពេលដែល and ព្រះអង្គច័ន្ទ as typed.
+  assert.equal(K.toUnicode("(k,¤<,", "banteaymeanchey"), "ពេលដែល");
+  assert.equal(K.toUnicode("Nk¿$tEqçpI", "banteaymeanchey"), "ព្រះអង្គច័ន្ទ");
+  // Base64 reads there as a dozen consonants and more without a vowel sign: no prose, so no layout is offered.
+  const top = K.detect("aGVsbG8gd29ybGQgdGhpcyBpcyBiYXNlNjQ=")[0];
+  assert.ok(top.score < 0.12, `${top.id} ${top.score}`);
+  const legacy = K.toLegacy(TEXT, "banteaymeanchey");
+  assert.equal(family(K.detect(legacy)[0].id), "banteaymeanchey");
+  // Text with no vowel sign at all is still ranked: the consonants of the alphabet, typed in Limon, are found as Limon.
+  const letters = K.toLegacy("ក ខ គ ឃ ង ច ឆ ជ ឈ ញ ដ ឋ ឌ ឍ ណ ត ថ ទ ធ ន ប ផ ព ភ ម យ រ ល វ ស ហ ឡ អ", "limon"), found = K.detect(letters)[0];
+  assert.ok(found.score > 0 && family(found.id) === "limon", `${found.id} ${found.score}`);
+});
+test("an underscore left between Khmer letters is a key the layout has nothing for, and counts against the reading", () => {
+  assert.ok(K.soundness("ក_ខ").score < 1);
+  // The specimen line typed in UT fonts: VriKHmer, which gained two fonts on 2026-12-20, leaves _ (៍) inside the words;
+  // Limon reads them whole, and comes first with the dictionaries' rating.
+  const typed = "GnusSavrIy_esñh_dMbUgsßitenAkñúgebHdUgCaGmt³ Kµanéf¶bMePøc", vri = K.toUnicode(typed, "vri");
+  const rated = K.detect(typed, k => (k === vri ? 0.92 : 1)), score = id => rated.find(x => x.id === id).score;
+  assert.ok(score("limon") > score("vri"), `${score("limon")} ${score("vri")}`);
+});

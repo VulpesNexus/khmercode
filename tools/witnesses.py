@@ -46,8 +46,10 @@ UNITYPE = "hunt/keyboards/maps/unitype_khmer_map_unicode_to_byte.tsv"
 OMMONY = "hunt/keyboards/maps/paeak98_ommony_imp_ekreach_to_aksor.tsv"
 SHEETS = "hunt/sheets"
 CHARTS = "hunt/charts"
-# Codes settled by real text: the text of the Center for Khmer Studies book of 2008 (desktop batch 5).
-REALTEXT = ["hunt/desktop/batch5/data/realtext-codes.tsv"]
+# Codes settled by real text: the text of the Center for Khmer Studies book of 2008 (desktop batch 5), and the texts of
+# desktop batch 6 (the five readers of the Center for Khmer Studies and the Moul they set, Ekreach New, the Macintosh Khek
+# books read by their Mac bytes, three Limon-family texts, and the text of P34 in Banteaymeanchey-Normal).
+REALTEXT = ["hunt/desktop/batch5/data/realtext-codes.tsv", "hunt/desktop/batch6/data/realtext-codes8.tsv"]
 # The fonts read from pictures: the code charts (charmap.php, 2011) and per-character images (char.php, 2015 to 2018)
 # that the old khmerfonts.info catalog, then at selapa.net, drew from fonts on its server, as the Wayback Machine kept
 # them, and the two Type 1 Truth fonts, which the outlines of tools/outlines.py do not read, drawn here from their files.

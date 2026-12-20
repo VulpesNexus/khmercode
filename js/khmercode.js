@@ -175,8 +175,9 @@
   // How much a text looks like Khmer once converted: 1 is flawless. Counts what Khmer does not write: a mark with
   // nothing to sit on, a subscript under nothing, two vowels on one letter, and Latin letters left over.
   // A sign that Khmer does not write between two letters. Khmer leaves no space between words, so the signs that
-  // often stand there are left out: the repetition sign, the stops, and brackets.
-  const INWORD = /^[\u17D8-\u17DC\u17F0-\u17F9;:!?'"=+*&^%$#@~`|\\/\u00A1-\u00AA\u00AC-\u00BA\u00BC-\u00BF\u00D7\u00F7\u2018-\u2026]$/;
+  // often stand there are left out: the repetition sign, the stops, and brackets. The underscore counts since
+  // 2026-12-20: a layout that has nothing for a key typed inside words (VriKHmer on the _ of ៍) leaves it there.
+  const INWORD = /^[\u17D8-\u17DC\u17F0-\u17F9;:!?'"=+*&^%$#@~`|\\/_\u00A1-\u00AA\u00AC-\u00BA\u00BC-\u00BF\u00D7\u00F7\u2018-\u2026]$/;
   const inKhmer = u => u && (isBase(u) || isSub(u) || isMark(u));
   function soundness(khmer) {
     const us = units(khmer);
@@ -237,7 +238,11 @@
   // known words against Limon's 100 %), and only the words the dictionaries know tell the two apart.
   function detect(text, judge) {
     const out = [], family = new Map();
-    for (const L of layouts.values()) family.set(L.family, (family.get(L.family) || 0) + L.fonts.length);
+    // A font listed under two tables of one family (the Khek fonts of the Macintosh, keyed by bytes and by characters)
+    // counts once.
+    const named = new Map();
+    for (const L of layouts.values()) { if (!named.has(L.family)) named.set(L.family, new Set()); for (const f of L.fonts) named.get(L.family).add(f); }
+    for (const [k, v] of named) family.set(k, v.size);
     for (const L of layouts.values()) {
       const khmer = toUnicode(text, L), s = soundness(khmer);
       // The spelling model turns into a factor: 1 at -12 and above, 0 at -40 and below.
@@ -247,7 +252,14 @@
       // A layout of a family that many fonts follow is the likelier one, other things nearly equal (the forms of ABC,
       // of Limon, count together); a draft is the less likely.
       const prior = (1 + 0.1 * Math.log10(1 + (family.get(L.family) || 0))) * (L.draft ? 0.95 : 1);
-      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs ? s.score * usual * prior * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? judge(khmer) : 1) : 0, text: khmer });
+      // Khmer prose writes a vowel sign on more than one consonant in six (the fewest in the first 1,500 characters of
+      // every real text checked, read with its layout, is 0.18 over a dozen consonants or more): a dozen consonants or
+      // more with fewer are no prose, but letters that a layout with the consonants on the small letters and their
+      // subscripts on the capitals reads as Khmer whatever they are (base64, an identifier). Added on 2026-12-20. The
+      // weight never falls under 0.3: a list of abbreviations or the alphabet, typed in a legacy font, has no vowel
+      // sign at all, and must still be ranked and offered.
+      const vowels = (khmer.match(/[\u17B6-\u17C5]/g) || []).length, bare = s.bases >= 12 ? Math.max(0.3, Math.min(1, vowels / s.bases / 0.15)) : 1;
+      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs ? s.score * usual * prior * bare * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? judge(khmer) : 1) : 0, text: khmer });
     }
     // Layouts that read a text alike, within 1.5 % of the best reading, are told apart by being settled rather than
     // drafts, then by how many fonts follow each: a layout of one font that reads a Limon text a hair better is

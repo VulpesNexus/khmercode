@@ -6,3 +6,120 @@ cks-2008	00CF	ច	537	before ា or a subscript; converted with ច, +0.260 poin
 cks-2008	00C8	ត	482	before ា or a subscript; converted with ត, +0.075 points of letters in known words over the Mo.Kha.Sa.Chrieng text, with ព +0.006
 cks-2008	00CC	ឆ	383	before ា or a subscript; converted with ឆ, +0.044 points of letters in known words over the Mo.Kha.Sa.Chrieng text, with ឈ -0.629
 cks-2008	00CE	ធ	218	before ា or a subscript; converted with ធ, +0.006 points of letters in known words over the Mo.Kha.Sa.Chrieng text, with ឋ -0.205
+cks-readers	00EE	ក	5595	before ា or a subscript; leaving it out costs 0.199 points of letters in known words over the Mo.Kha.Sa.Chrieng text of the five readers, គ for it 0.458
+cks-readers	00D4	ភ	2342	before ា or a subscript; leaving it out costs 0.051 points of letters in known words over the Mo.Kha.Sa.Chrieng text of the five readers, ព for it 0.521
+cks-readers	00CB	គ	1897	before ា or a subscript; leaving it out costs 0.112 points of letters in known words over the Mo.Kha.Sa.Chrieng text of the five readers, ក for it 0.322
+cks-readers	00CF	ច	830	before ា or a subscript; leaving it out costs 0.083 points of letters in known words over the Mo.Kha.Sa.Chrieng text of the five readers, ជ for it 0.053
+cks-readers	00C8	ត	1336	before ា or a subscript; leaving it out costs 0.071 points of letters in known words over the Mo.Kha.Sa.Chrieng text of the five readers, ព for it 0.065
+cks-readers	00CC	ឆ	1195	before ា or a subscript; leaving it out costs 0.026 points of letters in known words over the Mo.Kha.Sa.Chrieng text of the five readers, ឈ for it 0.401
+cks-readers	00CE	ធ	512	before ា or a subscript; leaving it out costs 0.005 points of letters in known words over the Mo.Kha.Sa.Chrieng text of the five readers, ឋ for it 0.109
+cks-readers	00EB	្ឋ	53	in គេហដ្ឋាន, មូលដ្ឋាន, រដ្ឋ: converted with ្ឋ, +0.023 points over the catalog's ្ឯ, which no word holds (+0.000), and over ឋ (+0.015)
+cks-moul	0153	ត	3	the glyph Moolkhom draws here is the one the Moul subsets of the readers draw on È, which their text reads ត: leaving it out costs 0.032 points, ព for it 0.018
+cks-moul	203A	ឆ	17	the glyph Moolkhom draws here is the one the Moul subsets of the readers draw on Ì, which their text reads ឆ: leaving it out costs 0.058 points, ឈ for it 0.234
+cks-moul	2039	ច	5	the glyph Moolkhom draws here is the one the Moul subsets of the readers draw on Ï, which their text reads ច: leaving it out costs 0.039 points, ជ for it 0.036
+cks-moul	00E6	ៀ	85	the glyph Moolkhom draws here is the one the Moul subsets of the readers draw on o, which their text reads ៀ: the right part of ៀ: ឿ for it costs 0.786 points, leaving it out 0.492
+new-p36	007E	ក្នុ	484	in ក្នុង throughout; ក្ន for it costs 2.251 points of letters in known words, ក្នុង 1.993
+khek-mac-books	008D	្ច	898	in អស្ចារ្យ, និច្ច: leaving it out costs 0.482 points of letters in known words over the three books read by their Mac bytes, ្ជ for it 0.861, ្ឆ 0.872
+limon-batch6	0042 004A	ឭ	48	in រំឭក: read letter by letter it costs 0.018 points of letters in known words over the three texts, ឮ for it 0.008
+limon-batch6	0062 004A	ឫ	61	in ឫទ្ធិ, ហឫទ័យ: read letter by letter it costs 0.028 points, ឬ for it 0.010
+p34	0021	៏	19	502 letters in known words in the 19 words that type it, 458 without it, ៍ for it 464
+p34	0022	ឹ	147	2885 letters in known words in the 145 words that type it, 2249 without it, ិ for it 2489
+p34	0024	អ	456	7101 letters in known words in the 427 words that type it, 5689 without it, េ for it 5220
+p34	0026	ិ	1161	15627 letters in known words in the 957 words that type it, 10906 without it, ា for it 13181
+p34	0027	ឺ	63	517 letters in known words in the 63 words that type it, 348 without it, ឹ for it 432
+p34	0028	េ	2147	23795 letters in known words in the 1594 words that type it, 19786 without it, ៴ for it 19786
+p34	0029	ា	4085	33748 letters in known words in the 2452 words that type it, 19647 without it, ំ for it 21382
+p34	002A	្អ	5	88 letters in known words in the 5 words that type it, 63 without it, ា for it 82
+p34	002B	្ហ	11	310 letters in known words in the 10 words that type it, 254 without it, ំ for it 232
+p34	002C	ល	934	13515 letters in known words in the 801 words that type it, 10387 without it, ិ for it 10253
+p34	002E	្វ	103	2266 letters in known words in the 100 words that type it, 1886 without it, ា for it 1930
+p34	002F	្ស	246	4344 letters in known words in the 233 words that type it, 3520 without it, ស for it 3848
+p34	003A	ស	1590	19140 letters in known words in the 1344 words that type it, 13896 without it, េ for it 12678
+p34	003B	វ	578	8189 letters in known words in the 519 words that type it, 5851 without it, ា for it 5916
+p34	003C	ដ	627	10964 letters in known words in the 560 words that type it, 8574 without it, េ for it 8736
+p34	003D	ហ	381	5087 letters in known words in the 378 words that type it, 4101 without it, ា for it 4108
+p34	003E	្ត	215	3936 letters in known words in the 209 words that type it, 2657 without it, ា for it 2726
+p34	003F	្ល	207	3824 letters in known words in the 200 words that type it, 2848 without it, ្ថ for it 2646
+p34	0040	ឿ	23	196 letters in known words in the 23 words that type it, 192 without it, ៀ for it 191
+p34	0041	្ក	85	1617 letters in known words in the 82 words that type it, 1175 without it, េ for it 1218
+p34	0042	្យ	96	1621 letters in known words in the 96 words that type it, 1172 without it, យ for it 1089
+p34	0043	្ឍ	4	113 letters in known words in the 4 words that type it, 77 without it, ឍ for it 101
+p34	0044	្ជ	64	1361 letters in known words in the 64 words that type it, 1034 without it, ំ for it 1061
+p34	0045	្គ	115	2093 letters in known words in the 114 words that type it, 1712 without it, ់ for it 1615
+p34	0047	្ញ	11	223 letters in known words in the 11 words that type it, 160 without it, ិ for it 181
+p34	0048	្ប	98	1983 letters in known words in the 95 words that type it, 1403 without it, ប for it 1671
+p34	0049	្ទ	66	1394 letters in known words in the 65 words that type it, 1056 without it, ា for it 1051
+p34	004B	្ព	126	2199 letters in known words in the 125 words that type it, 1770 without it, ្ភ for it 1422
+p34	004C	្ភ	25	236 letters in known words in the 25 words that type it, 88 without it, ្ក for it 86
+p34	004D	្ម	333	6700 letters in known words in the 302 words that type it, 5489 without it, េ for it 5530
+p34	004E	្រ	872	14545 letters in known words in the 715 words that type it, 11435 without it, េ for it 11642
+p34	004F	្ធ	87	1546 letters in known words in the 86 words that type it, 1146 without it, ា for it 1220
+p34	0050	្ន	404	7575 letters in known words in the 381 words that type it, 5441 without it, ា for it 6233
+p34	0051	្ច	52	1278 letters in known words in the 51 words that type it, 991 without it, ំ for it 1016
+p34	0052	្ឃ	11	215 letters in known words in the 11 words that type it, 192 without it, ឃ for it 204
+p34	0053	្ឆ	26	284 letters in known words in the 26 words that type it, 208 without it, េ for it 180
+p34	0054	្ង	54	1261 letters in known words in the 54 words that type it, 1130 without it, ា for it 1127
+p34	0055	្ថ	60	1186 letters in known words in the 60 words that type it, 920 without it, ា for it 977
+p34	0056	្ណ	31	236 letters in known words in the 31 words that type it, 123 without it, ណ for it 161
+p34	0057	្ឋ	130	2683 letters in known words in the 128 words that type it, 1835 without it, ំ for it 2090
+p34	0058	្ឌ	31	677 letters in known words in the 29 words that type it, 571 without it, ខា for it 617
+p34	0059	្ត	299	4759 letters in known words in the 286 words that type it, 3471 without it, ា for it 3744
+p34	005A	្ខ	19	342 letters in known words in the 19 words that type it, 287 without it, ខ for it 310
+p34	005C	ៈ	423	2022 letters in known words in the 415 words that type it, 1780 without it, ៖ for it 1780
+p34	0061	ក	2405	26398 letters in known words in the 1773 words that type it, 18286 without it, គ for it 18089
+p34	0062	យ	701	10576 letters in known words in the 600 words that type it, 8633 without it, ា for it 8438
+p34	0064	ជ	875	13319 letters in known words in the 747 words that type it, 10971 without it, ផ for it 11918
+p34	0065	គ	420	7281 letters in known words in the 395 words that type it, 6193 without it, ក for it 6504
+p34	0066	ឈ	62	941 letters in known words in the 61 words that type it, 710 without it, េ for it 650
+p34	0067	ញ	163	3125 letters in known words in the 155 words that type it, 2671 without it, ា for it 2666
+p34	0068	ប	1195	17551 letters in known words in the 925 words that type it, 12824 without it, ា for it 12481
+p34	0069	ទ	829	12137 letters in known words in the 653 words that type it, 9706 without it, ា for it 9434
+p34	006A	ផ	115	2206 letters in known words in the 107 words that type it, 1847 without it, ជ for it 1784
+p34	006B	ព	658	11271 letters in known words in the 561 words that type it, 8985 without it, េ for it 8712
+p34	006C	ភ	305	5495 letters in known words in the 294 words that type it, 4765 without it, ំ for it 4407
+p34	006D	ម	1725	21032 letters in known words in the 1432 words that type it, 15343 without it, ប for it 15803
+p34	006E	រ	1488	20435 letters in known words in the 1127 words that type it, 15722 without it, ា for it 15222
+p34	006F	ធ	263	5136 letters in known words in the 249 words that type it, 4191 without it, ច for it 4212
+p34	0070	ន	2450	25354 letters in known words in the 1883 words that type it, 17616 without it, ា for it 18009
+p34	0071	ច	570	9302 letters in known words in the 517 words that type it, 7547 without it, ា for it 7171
+p34	0072	ឃ	25	476 letters in known words in the 24 words that type it, 403 without it, ិ for it 394
+p34	0073	ឆ	178	3028 letters in known words in the 175 words that type it, 2395 without it, ច for it 2286
+p34	0074	ង	1287	16890 letters in known words in the 1083 words that type it, 13010 without it, ឯ for it 13529
+p34	0075	ថ	203	3227 letters in known words in the 197 words that type it, 2633 without it, ា for it 2464
+p34	0076	ណ	432	7372 letters in known words in the 402 words that type it, 6017 without it, លា for it 6382
+p34	0077	ឋ	2	57 letters in known words in the 2 words that type it, 51 without it, េ for it 46
+p34	0078	ឌ	32	256 letters in known words in the 31 words that type it, 174 without it, ា for it 192
+p34	0079	ត	1282	17560 letters in known words in the 1067 words that type it, 12874 without it, គ for it 12938
+p34	007A	ខ	419	7655 letters in known words in the 401 words that type it, 5966 without it, ា for it 5570
+p34	007C	ួ	79	1667 letters in known words in the 76 words that type it, 1195 without it, ្ផ for it 1040
+p34	201A	ិ៍	12	258 letters in known words in the 12 words that type it, 198 without it, ិ for it 218
+p34	02C6	ំ	850	13186 letters in known words in the 744 words that type it, 10175 without it, ា for it 11663
+p34	008D	៍	31	792 letters in known words in the 31 words that type it, 642 without it, ៎ for it 751
+p34	017D	ី	1159	15483 letters in known words in the 969 words that type it, 12056 without it, ា for it 13091
+p34	008F	ៃ	163	2533 letters in known words in the 161 words that type it, 2118 without it, េ for it 2169
+p34	0090	ឧ	138	1074 letters in known words in the 138 words that type it, 469 without it, ឩ for it 473
+p34	201D	ៀ	156	2031 letters in known words in the 155 words that type it, 1957 without it, ឿ for it 1695
+p34	2022	ៀ	4	52 letters in known words in the 4 words that type it, 40 without it, ឿ for it 32
+p34	2122	ៀ	44	1068 letters in known words in the 43 words that type it, 1040 without it, ឿ for it 969
+p34	009D	ឡ	97	1402 letters in known words in the 96 words that type it, 1142 without it, ល for it 1374
+p34	00A1	ៅ	373	6153 letters in known words in the 362 words that type it, 6035 without it, ា for it 6127
+p34	00A4	ែ	507	8936 letters in known words in the 464 words that type it, 7654 without it, េ for it 8599
+p34	00A6	៌	13	298 letters in known words in the 13 words that type it, 232 without it, ៏ for it 233
+p34	00B5	ូ	343	5783 letters in known words in the 327 words that type it, 4622 without it, ុ for it 4843
+p34	00BC	ឫ	3	27 letters in known words in the 3 words that type it, 12 without it, ឬ for it 15
+p34	00BF	ះ	365	7211 letters in known words in the 343 words that type it, 5860 without it, ា for it 6438
+p34	00C2	ួ	352	5755 letters in known words in the 326 words that type it, 4289 without it, ុ for it 5429
+p34	00C8	៊	73	602 letters in known words in the 72 words that type it, 455 without it, ៉ for it 416
+p34	00CE	ឲ្យ	68	1455 letters in known words in the 67 words that type it, 1251 without it, ឡ for it 1015
+p34	00CF	ឲ្យ	22	896 letters in known words in the 22 words that type it, 830 without it, ឡ for it 743
+p34	00D4	់	696	10928 letters in known words in the 592 words that type it, 8963 without it, ា for it 9897
+p34	00D5	៉	196	2213 letters in known words in the 188 words that type it, 1682 without it, ៊ for it 1587
+p34	00E4	ុ	277	5142 letters in known words in the 266 words that type it, 3454 without it, ូ for it 3634
+p34	00E7	័	121	2110 letters in known words in the 115 words that type it, 1559 without it, ា for it 1776
+p34	00E8	ឮ	1	4 letters in known words in the 1 words that type it, 3 without it, ឭ for it 3
+p34	00ED	បា	491	8919 letters in known words in the 460 words that type it, 7476 without it, េ for it 7307
+p34	00EE	ូ	147	2856 letters in known words in the 145 words that type it, 2324 without it, ុ for it 2100
+p34	00F2	ឥ	42	662 letters in known words in the 42 words that type it, 467 without it, តិ for it 467
+p34	00F4	ុ	847	10852 letters in known words in the 775 words that type it, 8559 without it, ូ for it 8677
+p34	00F5	្រ	83	2004 letters in known words in the 82 words that type it, 1387 without it, ា for it 1600
+p34	00DE	ញ្ញ	73	803 letters in known words in the 73 words that type it, 564 without it, ញ for it 588

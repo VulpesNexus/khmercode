@@ -18,6 +18,7 @@ pan	VORLEAK	apsara	pan	PAN's Vorleak table, the same layout as its Apsara one
 pan	fk	fk	khmeros	as for ABC
 pan	khek	khek	pan	PAN's Khek table differs from the KhmerOS one on ten codes, among them the subscripts ជ and ផ: independent
 pan	BattSiem	ftc	pan	PAN's table for the Battambang, Siemreap, Bakheing, and Chrung faces, which follow FTC
+unitype	UT	unitype	makers	UniType's own Khmer.map (Unicode to the bytes of the UT fonts), read from the bytes back to Unicode
 teuktrey	ABC_TEXT1-10(23-24)	abc	teuktrey
 teuktrey	ABC_TEXT11-22	abc	teuktrey
 teuktrey	ABC_HEAD1-8	abc	teuktrey
@@ -47,6 +48,7 @@ eye	17	sekmeas08	eye	Sekmeas08
 eye	16	cks	eye	CKS Moul
 eye	18	abc-zwsp-cks	eye	the Type 1 subsets of Mo.Kha.Sa.Chrieng, EkasarYong, and KhmerBaley embedded in the Center for Khmer Studies book of 2008: the seven consonants of the upper half, » on ³, and the hyphen
 eye	19	sekmeas-2006	eye	Sekmeas B1 beside Limon R1, every code; the shifted digit row in all six Sekmeas fonts of 2006
+eye	20	banteaymeanchey	eye	the Type 1 subset of Banteaymeanchey-Normal embedded in a PDF of 2014 (P34 of desktop batch 6), every code, by its Mac Roman glyph name; readings the drawing alone does not decide are marked unsure and count as the text's
 charts	thivet_title_letter	letter	charts	Khmer Title Letter (catalog 680): the catalog's code chart of 2011
 charts	thivet_title_chrung	letter	charts	Khmer Title Chrung (681), code chart; its vowel marks are blurred dashes
 charts	thivet_bold_kveak	letter	charts	Khmer Bold Kveak (682), code chart
@@ -72,3 +74,9 @@ charts	mokhasa_chrieng	abc-zwsp-cks	charts	Mo.Kha.Sa.Chrieng (433), code chart: 
 charts	chrieng_siksacakr	kampot	charts	Chrieng Siksacakr (438), code chart: Kampot's outline on every code both have
 charts	khmer_courier_jyf	courbevoie	charts	Khmer Courier Jyf (1679), the catalog's per-character images
 realtext	cks-2008	abc-zwsp-cks	realtext	the text of the Center for Khmer Studies book of 2008 (about 310,000 characters in the six CKS fonts), converted with each candidate sign
+realtext	cks-readers	abc-zwsp-cks	realtext	the five readers of the Center for Khmer Studies of 2008 to 2010 (desktop batch 6), about 1.5 million characters in Mo.Kha.Sa.Chrieng
+realtext	cks-moul	kampot	realtext	the text those readers set in their Moul, which is Moolkhom's drawings on the keys of the CKS fonts: Moolkhom's code of each glyph, read as the text reads the Moul's
+realtext	new-p36	new	realtext	a book of 2005 in Ekreach New (desktop batch 6), 147,000 letters
+realtext	khek-mac-books	khek	realtext	three books typeset on the Macintosh in Khek fonts (desktop batch 6), read by their Mac bytes, 717,000 letters
+realtext	limon-batch6	limon	realtext	three texts of desktop batch 6 in Limon-family fonts: Bidokk1 (P56), Wat Phnom T1 to T4 (P35), Truth 11 (P08)
+realtext	p34	banteaymeanchey	realtext	the text of a PDF of 2014 (P34 of desktop batch 6) in Banteaymeanchey-Normal, read by its Mac bytes, 45,000 letters

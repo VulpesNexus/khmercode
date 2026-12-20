@@ -2083,3 +2083,139 @@ sheet	code	sign	confidence	note
 19	00FE	្ត	likely	drawn as Limon R1 draws it
 19	2018	៊	likely	drawn as Limon R1 draws it
 19	2019	៌	likely	drawn as Limon R1 draws it
+20	0021	៏	likely	a small closed curl above the line, beside the open one on 8D (៍)
+20	0022	ឹ	likely	the arc of ិ closed in a loop on the right
+20	0024	អ	sure	
+20	0026	ិ	sure	the arc above
+20	0027		unsure	not decided by eye, the text reads ឺ: the arc with a loop and a second stroke; ឹ or ឺ
+20	0028	េ	sure	the vowel left of the consonant
+20	0029	ា	sure	
+20	002A	្អ	likely	
+20	002B	្ហ	likely	
+20	002C	ល	sure	
+20	002E	្វ	likely	
+20	002F		unsure	not decided by eye, the text reads ្ស: a tall stem with a subscript below; ្ស or ស
+20	0030	០	sure	a Khmer digit
+20	0031	១	sure	a Khmer digit
+20	0032	២	sure	a Khmer digit
+20	0033	៣	sure	a Khmer digit
+20	0034	៤	sure	a Khmer digit
+20	0035	៥	sure	a Khmer digit
+20	0036	៦	sure	a Khmer digit
+20	0037	៧	sure	a Khmer digit
+20	0038	៨	sure	a Khmer digit
+20	0039	៩	sure	a Khmer digit
+20	003A	ស	sure	
+20	003B	វ	sure	
+20	003C	ដ	sure	
+20	003D	ហ	sure	
+20	003E	្ត	sure	the subscript ត, as on Y
+20	003F		unsure	not decided by eye, the text reads ្ល: a small ល below the line; ្ល or ្ថ
+20	0040	ឿ	likely	the right part of ឿ, its top curled
+20	0041	្ក	sure	
+20	0042		unsure	not decided by eye, the text reads ្យ: a hook from the top of the line to below it; យ or ្យ
+20	0043		unsure	not decided by eye, the text reads ្ឍ: four times in the text
+20	0044	្ជ	sure	
+20	0045	្គ	sure	
+20	0047	្ញ	sure	the wavy subscript ញ
+20	0048	្ប	likely	
+20	0049	្ទ	sure	
+20	004B	្ព	likely	two humps and a loop below the line
+20	004C		unsure	not decided by eye, the text reads ្ភ: close to the subscript ក on A
+20	004D	្ម	sure	
+20	004E	្រ	sure	the bracket left of the consonant
+20	004F	្ធ	sure	
+20	0050	្ន	sure	
+20	0051	្ច	sure	
+20	0052	្ឃ	likely	
+20	0053	្ឆ	sure	
+20	0054	្ង	sure	
+20	0055	្ថ	sure	
+20	0056	្ណ	sure	
+20	0057	្ឋ	sure	
+20	0058	្ឌ	sure	
+20	0059	្ត	sure	
+20	005A		unsure	not decided by eye, the text reads ្ខ: a small ខ below the line; ខ or ្ខ
+20	005C	ៈ	likely	two round dots
+20	005F	-	sure	a dash at mid height
+20	0061	ក	sure	
+20	0062	យ	sure	
+20	0064	ជ	sure	
+20	0065	គ	sure	
+20	0066	ឈ	sure	
+20	0067	ញ	sure	
+20	0068	ប	sure	
+20	0069	ទ	sure	
+20	006A	ផ	sure	
+20	006B	ព	sure	
+20	006C	ភ	sure	
+20	006D	ម	sure	
+20	006E	រ	sure	
+20	006F	ធ	sure	
+20	0070	ន	sure	
+20	0071	ច	sure	
+20	0072	ឃ	sure	
+20	0073	ឆ	sure	
+20	0074	ង	sure	
+20	0075	ថ	sure	
+20	0076	ណ	sure	
+20	0077	ឋ	sure	
+20	0078	ឌ	sure	
+20	0079	ត	sure	
+20	007A	ខ	sure	
+20	007B	(	sure	
+20	007C	ួ	likely	a small w below the line
+20	007D	)	sure	
+20	201A	ិ៍	likely	the arc of ិ with the curl of ៍
+20	02C6	ំ	sure	
+20	008D	៍	likely	an open curl above the line
+20	017D	ី	sure	
+20	008F	ៃ	sure	
+20	0090	ឧ	sure	
+20	201D	ៀ	sure	the right part of ៀ
+20	2022	ៀ	likely	a longer right part of ៀ
+20	2122		unsure	not decided by eye, the text reads ៀ: the right part of ៀ or ឿ, with a small curl
+20	009D	ឡ	sure	
+20	00A0	ឯ	sure	not typed in the text
+20	00A1	ៅ	sure	the right part of ៅ
+20	00A4	ែ	sure	
+20	00A6	៌	likely	a small hook above the line
+20	00A8	«	sure	
+20	00AF	៖	likely	two rings, stacked
+20	00B0	?	sure	
+20	00B5		unsure	not decided by eye, the text reads ូ: a small u below the line; ុ or ូ
+20	00B6	•	sure	a round bullet
+20	00B9		unsure	not decided by eye, the text reads ឱ: once in the text
+20	00BA	…	sure	three dots
+20	00BB		unsure	not decided by eye, the text reads ឬ: ឫ or ឬ, a short tail
+20	00BC		unsure	not decided by eye, the text reads ឫ: ឫ or ឬ, a longer tail
+20	00BF	ះ	sure	
+20	00C0	,	sure	a comma on the baseline
+20	00C1	!	sure	
+20	00C2	ួ	sure	
+20	00C4	ញ	sure	ញ without its lower stroke, the form above a subscript
+20	00C7	ៗ	sure	
+20	00C8	៊	likely	a wavy stroke above the line
+20	00C9	.	sure	a full stop on the baseline
+20	00CE	ឲ្យ	likely	ឲ with the subscript យ
+20	00CF		unsure	not decided by eye, the text reads ឲ្យ: ឱ or ឲ with the subscript យ, or ឡ
+20	00D0	៕	sure	
+20	00D1	។	sure	
+20	00D2	“	sure	
+20	00D3	”	sure	
+20	00D4	់	sure	a short stroke above the line
+20	00D5	៉	sure	two short strokes above the line
+20	00D6	/	sure	
+20	00D9		unsure	not decided by eye, the text reads ឦ: once in the text
+20	00DE	ញ្ញ	sure	ញ above its subscript, under the glyph name fi
+20	00E2	»	sure	
+20	00E4		unsure	not decided by eye, the text reads ុ: a short stroke below the line
+20	00E7	័	sure	
+20	00E8		unsure	not decided by eye, the text reads ឮ: once in the text; ឭ or ឮ
+20	00EC		unsure	not decided by eye, the text reads ួ: once in the text
+20	00ED	បា	sure	ប and ា drawn joined
+20	00EE		unsure	not decided by eye, the text reads ូ: a small u below the line; ុ or ូ
+20	00EF		unsure	not decided by eye, the text reads ៀ: once in the text
+20	00F2		unsure	not decided by eye, the text reads ឥ: ត with a curl on top: ឥ
+20	00F4		unsure	not decided by eye, the text reads ុ: a short stroke below the line
+20	00F5	្រ	sure	a taller bracket

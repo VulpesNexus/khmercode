@@ -255,11 +255,13 @@ Lemon S2D	42bf9b8958320281	limon	by file	0.90	100
 Lemon S2D	f66ee46c3785e33b	limon	group 2	0.90	101	
 Limon F2	b17e1f20559d8dcc	limon	group 2	0.97	127	
 Limon F2	ee1c3bbb84dfcad5	limon	group 2	0.97	127	
+Limon F2	ff68d1dfdd1bad41	limon	by file	0.97	127	
 Limon F3	368dab279e21de8b	limon	group 5	0.97	127	
 Limon F3	4b3c5a792884b0cc	limon	by file	0.97	127	
 Limon F3	b5e5a14a3a36a220	limon	group 5	0.97	127	
 Limon F5	23543a1473ea8468	limon	group 2	0.87	105	
 Limon F5	b867f51b2bd45b89	limon	group 2	0.87	105	
+Limon F5	b914d29c85db9961	limon	by file	0.87	106	
 Limon F6	2533ea4b7dcb7917	limon	by file	0.86	118	
 Limon F6	8001d4e2d06ef150	limon	group 5	0.86	118	
 Limon F6	f5c404242b700886	limon	group 5	0.86	118	
@@ -283,7 +285,9 @@ Limon R4	f532aee03e0c9e05	limon	group 2	0.89	73
 Limon R5	4f4c2ec2a6460b32	limon	group 2	0.91	124	
 Limon R5	d2c714a88c36f1ee	limon	by file	0.91	121	
 Limon R5	f7b95ed770b244cf	limon	group 2	0.91	124	
+Limon S0	4a9b26b4f932e961	limon	by file	0.96	116	
 Limon S0	fdbf199a837d63f8	limon	group 5	0.96	116	
+Limon S1	094cf3bdaa740904	limon	by file	0.97	128	
 Limon S1	6f55a24740bdfb08	limon	group 5	0.97	128	
 Limon S1	f8db4e37459b3b81	limon	group 5	0.97	128	
 Limon S1 L	8c0e50e394736680	limon	group 5	0.97	128	
@@ -295,6 +299,7 @@ Limon S4	8e57c306b6cc1db5	limon	group 5	0.95	128
 Limon S4	b7253ab8a479920a	limon	group 2	0.96	128	
 Limon S4	f1646c7d8f09406c	limon	group 2	0.95	128	
 Limon S4 Karaoke Takeo	5d523104900c2645	limon	group 5	0.92	130	
+Limon S5	757c7fee9030b5ec	limon	by file	0.98	124	
 Limon S5	c71c12b276f4fe5a	limon	group 2	0.98	124	
 Limon S5	eed1d2fcb9c4fca6	limon	group 2	0.98	124	
 Limon S6	2da0472f20bf255b	limon	by file	0.98	124	
@@ -303,21 +308,26 @@ Limon S6	cfe30a9ac94dc975	limon	group 2	0.98	123
 Limon S7	84153ca18ffeb5b4	limon	by file	0.95	123	
 Limon S7	aba087d2a6ac9f1f	limon	group 2	0.94	121	
 Limon S7	e64cf5292805c469	limon	group 2	0.93	121	
+LimonF2	4ff5b1ce7a202c88	limon	by file	0.97	127	
 LimonF2	a0f91a9fb15a6b5c	limon	group 2	0.98	126	
 LimonF3	3e7611abcb338af3	limon	by file	0.96	128	
 LimonF3	a782ca94909197ed	limon	group 5	0.97	127	
 LimonF5	9fcb121e48768d2b	limon	by file	0.88	105	
 LimonF5	ba727fed70e05bf9	limon	group 2	0.87	105	
+LimonF6	443c8b0c5fdb2999	limon	by file	0.87	119	
 LimonF6	57b230653c992076	limon	group 5	0.87	119	
+LimonF8	7d008461f52b6df5	limon	by file	0.92	117	
 LimonR1	7b746aa45f138ecc	limon	by file	0.94	131	
 LimonR1	8cd0536b23132349	limon	group 2	0.94	130	
 LimonR2	593be3fa04b51f5f	limon	group 2	0.95	126	
+LimonR2	7d8ac6d04349dc7e	limon	by file	0.96	126	
 LimonR3	e9a093e0878b592a	limon	by file	0.89	109	
 LimonR3	eb96a2948c150f2b	limon	group 2	0.88	110	
 LimonR4	04821a3664bfd51c	limon	group 2	0.88	74	
 LimonR4	29df80978e50b6e2	limon	by file	0.89	73	
 LimonR5	ba2bf92cf4d0fc72	limon	group 2	0.91	124	
 LimonS1	a806edc09fb6e94d	limon	group 5	0.96	128	
+LimonS1	b4ffbff28a244943	limon	by file	0.97	128	
 LimonS3	242f44a68201c6ca	limon	group 2	0.89	108	
 LimonS3	d46314bf25279ddd	limon	by file	0.89	109	
 LimonS4	99bf4eaa4148e9ca	limon	by file	0.95	128	
@@ -345,6 +355,7 @@ Sipar Style 6	4ca0bd2a6e51fd94	limon	by file	0.87	119
 Sipar Style 8	9161a5757c7ae09e	limon	by file	0.92	117	
 Sipar Text 3	bb8bd66d07c371b0	limon	by file	0.89	108	
 ThoeunA1	79d7974e32b87fa9	limon	group 5	0.92	133	
+Truth	191df73a80fa3921	limon	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Truth    11	4926b5e8a2700508	limon	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Udaya_Kh	3f8b0b29ae51fff5	limon	group 5	0.91	79	
 VATHANA	c0db07e5dc66a6f3	limon	by file	0.92	123	
@@ -360,6 +371,8 @@ kb3	21bd8e1f8223d3d7	limon	group 2	0.90	94
 kb3a	a7768653a6a67c17	limon	group 2	0.89	91	
 kh2004a	84d1a8b8ba082e90	limon	group 5	0.97	128	
 kh2004b	83e5fae043a8645b	limon	group 2	0.94	131	
+kheang	80e7fd01e9763576	limon	by file	0.93	68	
+kheang 01	3d72c9907c3395af	limon	by file	0.87	55	
 khmerzs	2345c847a15e96a4	limon	group 5	0.96	128	
 APSARA	327b271fd7d82bb4	apsara	by name	0.93	80	
 APSARA-ROUND	853b9e5b98867042	apsara	by name	0.91	94	
@@ -484,6 +497,7 @@ Ekreach New	efd8015a51bffa3d	new	group 3	0.96	142
 Ekreach Regular	3539e0222b06d5b2	new	group 3	0.94	126	
 Ekreach Regular	db9b7ca16bf8d396	new	group 3	0.96	141	
 Ekreach V3	618d141cc9c8a898	new	group 3	0.96	142	
+Ekreach V3	9a14966075165ca7	new	by file	0.96	137	
 Kasskeo	8420197a99917e1b	new	group 3	0.94	126	
 Kasskeo New	58c7cc416c11c62e	new	group 3	0.94	126	
 Kassotin	201b244ffcc0cbdf	new	group 3	0.95	131	
@@ -518,7 +532,9 @@ Takeo Regular	f621ffa76191e30a	new	group 3	0.91	123
 Taprom	e07b1f9bb7079cbb	new	group 3	0.97	133	
 Taprom	fcf6b3d1586ce80b	new	group 3	0.96	133	
 Taprom New	b8624bc48f220c53	new	group 3	0.97	133	
+Toukmeas	19528556dba2174e	new	by file	0.92	131	
 Toukmeas New	5eb269de239fc2bb	new	group 3	0.93	131	
+Tuolkork	07565bb66f94ab54	new	by file	0.94	128	
 Tuolkork	b456363ebb1c7b28	new	group 3	0.94	129	
 Tuolkork New	0fdf27070f6b0b84	new	by file	0.97	129	
 Uddong	8164c94ccec64b7c	new	group 3	0.94	126	
@@ -535,21 +551,26 @@ Kuhear	02c31058b2086c31	kuhear	group 26	0.89	140
 Vihear Regular	a028913bf2ad8201	vihear	by file	0.94	135	
 AWChrung	acd6257ffb498b2a	ftc	group 4	0.95	140	
 AWMoule	c25ee350c3168c48	ftc	group 4	0.96	137	
+Bakheing Regular	2797ce423b4e4933	ftc	by file	0.96	139	
 BakheingA	06419b473cdb30d1	ftc	group 4	0.96	139	
 Batambang	b334febb38b973ed	ftc	by file	0.98	139	
 Batambang Medium	cc0a9b03f5bd17b8	ftc	group 4	0.96	137	
 BatambangA	4cf9ffa87bff3c7a	ftc	group 4	0.97	139	
+Bbakheing Regular	8d403121b285f551	ftc	by file	0.90	134	
 BbakheingA	079da3755f38252b	ftc	group 4	0.88	135	
 Bbatambang	0d0ac23a027321a1	ftc	group 4	0.98	139	
 BbatambangA	a85168ee83dfcbed	ftc	group 4	0.97	140	
+Bhakheing Regular	026bddf8d402bbad	ftc	by file	0.91	132	
 BhakheingA	56e6fb2937969ed0	ftc	group 4	0.92	131	
 Bhatambang	1b4cd4959729fe10	ftc	by file	0.97	139	
 Bhatambang	31c3cc82c258b9e5	ftc	group 4	0.94	122	
 Bhatambang	348ce83428fb689b	ftc	group 4	0.94	120	
 BhatambangA	863a4ddd7907754f	ftc	group 4	0.94	124	
+Blakheing Regular	771682a5790ec429	ftc	by file	0.91	136	
 BlakheingA	577f4a79c4de38fe	ftc	group 4	0.88	135	
 Blatambang	1cfdb4ebb6110cc4	ftc	group 4	0.93	134	
 BlatambangA	0da95c7ff88a96da	ftc	group 4	0.92	135	
+Bmakheing Regular	862e505cc18478ba	ftc	by file	0.93	135	
 BmakheingA	4f25e7aaa0c9bf0b	ftc	group 4	0.93	135	
 Bmatambang	a9393b696832aaa9	ftc	group 4	0.96	139	
 BmatambangA	e1887e231f0e89a9	ftc	group 4	0.96	140	
@@ -572,6 +593,7 @@ Khbachmool Regular	758b42f250d26ae7	ftc	group 4	0.97	127
 Lhumphat Regular	ccfe049ce2883a3c	ftc	by file	0.92	124	
 Llumphat Regular	a194b26f74820737	ftc	by file	0.97	133	
 Lmumphat Regular	5e1a82a3203f4944	ftc	by file	0.95	129	
+Lumphat Regular	36d02ed486ff8aae	ftc	by file	0.97	130	
 MoolsBA	49876e4e605f2554	ftc	group 4	0.99	136	
 MoolsHA	14e1c123b5f6a05e	ftc	group 4	0.95	118	
 MoolsIA	2889be1f0115734b	ftc	group 4	0.98	135	
@@ -603,6 +625,7 @@ Thaprum Regular	d7b703685dafbc1f	ftc	group 4	0.93	122
 Tlaprum Regular	aa3ee66b88e2b531	ftc	group 4	0.92	133	
 FTC333	62404a613bf95820	ftc333	by name	0.97	145	
 FTC333	cb6f793247e5ae40	ftc333	by name	0.97	145	
+Battambang	33112d29d96964b8	kaohkong	by file	0.87	121	
 Battambang	6564690e7c46c79c	kaohkong	group 8	0.85	123	
 KSW Kom Pot	04b41e08673d451c	kaohkong	group 8	0.85	101	
 KSW Kompong Cham	63cf771d689f9355	kaohkong	group 8	0.92	136	
@@ -638,6 +661,7 @@ A Rasmei Kampuchea Text	d6325aed4798e9aa	rasmei	by name	0.91	116
 Kh-Anlongvill Khek	7b79a6b551440937	cfc	by file	0.91	140	
 Kh-Kham Samnar	1701ba6f75529ac6	cfc	group 7	0.96	146	
 Kh-Kham Samnar	e2621d41d085dbb4	cfc	group 7	0.96	146	
+Kh-Koh Nou Roman	e345e9ee91571ac7	cfc	by file	0.97	142	
 Kh-Koh Russey	8f214d0ba2eff486	cfc	group 7	0.96	141	
 Kh-Koh Russey Roman	a935bda0260b6493	cfc	group 7	0.96	141	
 Kh-Koh Tral  Regular Roman	10572cfc295a8d4f	cfc	group 7	0.89	119	
@@ -651,16 +675,19 @@ Kh-KohRongSL	cc0413ec75cdbe73	cfc	group 7	0.97	142
 Kh-KohTang	104ecd47ea646f3e	cfc	group 7	0.86	104	
 Kh-KohTang	cfee8f2ea89a6940	cfc	group 7	0.86	104	
 Kh-KohTang	f8307bcf299483c4	cfc	group 7	0.86	104	
+Kh-KohTang Roman	1b7aa3b612bbc6ca	cfc	by file	0.89	99	
 Kh-KohTang Roman	ea5eecfcbcf994de	cfc	group 7	0.86	104	
 Kh-KohTral	b288b5983e5d88ef	cfc	group 7	0.89	119	
 Kh-Kramoun Sar	b7736ecf47c425a0	cfc	group 7	0.96	143	
 Kh-KramounSar	7f64a013bb1f6cd2	cfc	group 7	0.96	143	
-Kh-Meat Chrouk Roman	d9c0ea543e9fbf8a	cfc	group 7	0.92	137	
+Kh-Meat Chrouk Roman	d9c0ea543e9fbf8a	cfc	group 7	0.92	138	
 Kh-MeatChrouk	ca375f2f953af554	cfc	group 7	0.92	137	
 Kh-PreahTrapaing	3c99ec41c86ad413	cfc	group 7	0.97	146	
 Kh-PreahTrapaing	9014db01a01faef7	cfc	group 7	0.97	146	
+Kh-PreahTrapaing Regular	69784b333ed5d8bb	cfc	by file	0.98	146	
 Kh-Preynokor	555c213b7fb50fd4	cfc	group 7	0.95	145	
 Kh-Preynokor	62827ceef9993826	cfc	group 7	0.95	145	
+Kh-Srok Khleang	2c804d26fe4411c7	cfc	by file	0.93	149	
 Kh-TSKanTout	2bba8fd5db1f3dfa	cfc	group 7	0.95	146	
 Kh-TSKanTout	f0419da2497e9662	cfc	group 7	0.95	146	
 Kh-TSKiriRom	f4a56a76f79de2e9	cfc	group 7	0.93	133	
@@ -670,6 +697,7 @@ Kh-TSMeKong	ac2504138a6fc022	cfc	group 7	0.92	116
 Angkor Thom	9187ca286ec0c579	thom-toch	group 10	0.92	124	
 Angkor Thom Italic	576e9b8d3f2eef80	thom-toch	group 10	0.88	92	
 Angkor Toch	761d224b877702b9	thom-toch	group 10	0.94	133	
+Apsara Thom	1d1d8f374c5546ba	thom-toch	by file	0.88	118	
 Apsara Thom	3b4b0da3085362b3	thom-toch	by file	0.88	114	
 Apsara Thom	50294cd18c6d37c0	thom-toch	by file	0.87	108	
 Apsara Thom	e68dae2ed283c670	thom-toch	group 10	0.89	120	
@@ -718,10 +746,10 @@ CiC_KhmerN2	df5af9402b6b970d	cic	group 27	0.92	139
 CiC_KhmerR1	0f65e217c8896b27	cic	group 27	0.87	61	
 CiC_KhmerR2	4aacff371749008c	cic	group 22	0.94	140	
 CiC_KhmerR2	6fe8ba9e0eb5656c	cic	group 22	0.94	140	
-Kampot	fe0628419f64d23d	kampot	group 23	0.90	113	
-Kampot gras Medium	0a5f8a53df77d713	kampot	group 23	0.89	120	
-Kampot gras chhor	4ced9d809bed8192	kampot	group 23	0.90	121	
-Moolkhom	92c31ca5eea1dfe3	kampot	group 23	0.90	87	
+Kampot	fe0628419f64d23d	kampot	group 23	0.89	114	
+Kampot gras Medium	0a5f8a53df77d713	kampot	group 23	0.88	121	
+Kampot gras chhor	4ced9d809bed8192	kampot	group 23	0.89	122	
+Moolkhom	92c31ca5eea1dfe3	kampot	group 23	0.90	88	
 ABaphnom	a4ddf6fb66c81caa	aphnom	group 24	0.96	69	
 AMondulkiri	67df892632331ef7	aphnom	group 24	0.94	50	
 ASophalLight	0eff42317b2e677b	aphnom	group 24	0.94	83	
@@ -744,7 +772,11 @@ Khmer Mondulkiri K	7427b78c4eb7588c	kscii	group 30	0.96	169
 Aksor Khmer	e3332a8b4993a9ed	aksor	group 33	0.96	140	
 Aksor Khmer Moul	b4244add1682c8ce	aksor	group 33	0.92	155	
 VriKHmer CB Bold	17275fec25a8adb8	vri	by name	0.90	93	
+VriKHmer CB Bold	8f1c3233bfe16eaf	vri	by file	0.89	95	
+VriKHmer CN Normal	a7926b2df26a8f68	vri	by file	0.89	114	
 VriKHmer CN Normal	d9f5627fb64968cf	vri	by name	0.90	112	
+UT Khmer Aksardai	1413810bd1724c6e	unitype	by file	0.93	131	
+UT Khmer Angkor	73ef29467fa62d53	unitype	by file	0.88	95	
 CKS Moul	eb87551b560db2ca	cks	group 39	0.95	77	
 GoCambodia.com	418480a4af042d96	gocambodia	group 35	0.98	129	
 Anlongvill	13946ef749f92a36	anlongvill	by name	0.99	123	

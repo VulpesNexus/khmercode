@@ -18,7 +18,10 @@ if (opt.help) {
   process.exit(0);
 }
 if (opt.list) {
-  for (const L of K.layouts.values()) console.log(`${L.id.padEnd(10)} ${L.name}${L.draft ? " (draft)" : ""}${L.fonts.length ? ": " + count(L.fonts.length) + (L.fonts.every(f => f.endsWith("(pictures only)")) ? ", known from pictures only" : "") : ""}`);
+  // A layout no held font follows lists the fonts it is known from: by pictures, or by the subsets a PDF embeds.
+  const known = fs => fs.every(f => f.endsWith("(pictures only)")) ? ", known from pictures only" : fs.every(f => f.endsWith("(known from a PDF)")) ? ", known from a PDF only"
+    : fs.every(f => /\((pictures only|known from a PDF)\)$/.test(f)) ? ", known from pictures and PDFs only" : "";
+  for (const L of K.layouts.values()) console.log(`${L.id.padEnd(10)} ${L.name}${L.draft ? " (draft)" : ""}${L.fonts.length ? ": " + count(L.fonts.length) + known(L.fonts) : ""}`);
   process.exit(0);
 }
 function count(n) { return n === 1 ? "1 font" : n + " fonts"; }

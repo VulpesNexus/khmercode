@@ -82,20 +82,21 @@ Hangmeas Toch Italic	fbe0baa32786b7d8	thom-toch	0.80	83	its labels agree with th
 KSW Battambang	83e8923df5bc1d01	kaohkong	0.83	115	its labels agree with the table on 83% of 115 codes
 KSW Kaoh Kong	54f1487c6c29dec9	kaohkong	0.85	98	its labels agree with the table on 85% of 98 codes
 KSW Stung Treng	10beb25cb150dc4b	kaohkong	0.82	98	its labels agree with the table on 82% of 98 codes
-Kh-Koh Tres Roman	1fa3263be86b7b38	cfc	0.82	108	its labels agree with the table on 82% of 108 codes
-Kh-KohAchSes Regular	027c0784d6b256d1	cfc	0.95	144	its letters differ from the table on j
-Kh-KohAchSes Regular	dd6408c79a327292	cfc	0.95	144	its letters differ from the table on j
-Kh-KohTres	4e704a723df951df	cfc	0.83	108	its labels agree with the table on 83% of 108 codes
-Kh-Po Leu Roman	c5a1762f0dc79631	cfc	0.90	147	its letters differ from the table on ¥
-Kh-PoLeu	07b9d02c38e667d6	cfc	0.92	144	its letters differ from the table on ¥
-Kh-Stra Slek Ritk	e5ebedd1787eb30a	cfc	0.76	62	its labels agree with the table on 76% of 62 codes
-Kh-StraSlekRitk	79d92e2ffc222155	cfc	0.76	59	its labels agree with the table on 76% of 59 codes
+Kh-Koh Tres Roman	1fa3263be86b7b38	cfc	0.83	109	its labels agree with the table on 83% of 109 codes
+Kh-KohAchSes Regular	027c0784d6b256d1	cfc	0.95	146	its letters differ from the table on j
+Kh-KohAchSes Regular	dd6408c79a327292	cfc	0.95	146	its letters differ from the table on j
+Kh-KohTres	4e704a723df951df	cfc	0.83	109	its labels agree with the table on 83% of 109 codes
+Kh-Po Leu Roman	c5a1762f0dc79631	cfc	0.91	148	its letters differ from the table on ¥
+Kh-PoLeu	07b9d02c38e667d6	cfc	0.92	145	its letters differ from the table on ¥
+Kh-Stra Slek Ritk	e5ebedd1787eb30a	cfc	0.75	63	its labels agree with the table on 75% of 63 codes
+Kh-StraSlekRitk	79d92e2ffc222155	cfc	0.75	60	its labels agree with the table on 75% of 60 codes
 Khek Samreth Italic	f92841b684bea887	khek	0.84	61	its labels agree with the table on 84% of 61 codes
 Khek Sangker Bold Italic	3c9e7840d39565c3	khek	0.84	76	its labels agree with the table on 84% of 76 codes
 Khmer Lumphat  Italic	718007e1f55d31eb	khek	0.85	92	its labels agree with the table on 85% of 92 codes
 Khmer Normal Moul	fd1a189d7619a236	letter	0.98	136	its letters differ from the table on r
 Khmer Title Chrung	adfc50cdebe85073	letter	0.69	78	its labels agree with the table on 69% of 78 codes
 Khmer1	3cfcc6e2256bb8c3				Khmer1 draws the lower half only (76 codes) and agrees with no layout on 85 %
+Khmer1	e7d079b7126fdf37				Khmer1 (khmerfonts.info, ID 542): the catalog's build of Khmer1, 76 of its 94 codes drawn point for point as the held one; it draws the lower half only, and like the held one agrees with no layout on 85 %
 Klbachmool Regular	9494f27a85d8b17f	ftc	0.95	138	its letters differ from the table on K b
 Kuhear New	e1889bb99c5bd743	new	0.96	131	its letters differ from the table on f
 Lbumphat Regular	c241f6d637d81370	ftc	0.84	93	its labels agree with the table on 84% of 93 codes
@@ -105,6 +106,7 @@ Limon F1	5aca198ffc6036a7	limon	0.78	103	its labels agree with the table on 78% 
 Limon F1	646a57d52c037ab1	limon	0.77	102	its labels agree with the table on 77% of 102 codes
 Limon F4	bf1ce5e3d3664730				Limon F4, ABC-FANCY-4, and CHHAY STYLE 4, display faces whose drawings the labels misread: 58 to 63 % with any layout
 Limon F4	dd69419b735b2d43				Limon F4, ABC-FANCY-4, and CHHAY STYLE 4, display faces whose drawings the labels misread: 58 to 63 % with any layout
+Limon F4	f6be759fe48ae4b3	limon	0.62	73	its labels agree with the table on 62% of 73 codes
 Limon F7	32a1064d6a5cbae4	limon	0.82	76	its labels agree with the table on 82% of 76 codes
 Limon F7	8fde0c61e959db86	limon	0.83	77	its labels agree with the table on 83% of 77 codes
 Limon F7	e36ad25a31787af9	limon	0.83	77	its labels agree with the table on 83% of 77 codes

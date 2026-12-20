@@ -4,7 +4,7 @@ Converts Khmer text typed with legacy fonts to Unicode, and works out the layout
 
 Before Unicode, Khmer was typed with fonts that drew Khmer signs on the codes of Latin letters. Copied out of an old document, such text reads `GkSrbBa©Úl`. Each family of fonts laid the signs out differently, so the same letters mean different Khmer in Limon, ABC, Khek, or FK.
 
-*Khmercode* holds a table for 43 layouts, read from 749 fonts by matching the drawing of each glyph to the same drawing in a Unicode Khmer font, from 10 more known only from pictures of their glyphs, and from fonts embedded in a book, and weighed code by code against the hand-made tables of other converters, readings by eye, and real text. Every code carries a grade. It finds the layout of a text by itself.
+*Khmercode* holds a table for 45 layouts, read from 781 fonts by matching the drawing of each glyph to the same drawing in a Unicode Khmer font, from 10 more known only from pictures of their glyphs, and from fonts embedded in PDFs, and weighed code by code against the hand-made tables of other converters, readings by eye, and real text. Every code carries a grade. It finds the layout of a text by itself.
 
 ## Use
 
@@ -25,10 +25,10 @@ In a page or a program, load *js/khmercode.js*, *data/layouts.js*, *data/model.j
 
 - A text is taken for one layout. A document that mixes fonts has to be converted in parts.
 - Layouts that differ on a few codes only (Limon and Truth, the forms of ABC) cannot be told apart from a short text. The one more fonts follow is proposed.
-- Two layouts are drafts, resting on one kind of evidence: see `--list`. Courbevoie rests on pictures of one font, Khmer Courier Jyf, and its table; the layout of the Center for Khmer Studies fonts on the fonts a book of 2008 embeds, its text, and the chart and table of one of them. Some codes of each layout are left open (*data/layouts.json*).
+- Two layouts are drafts, resting on one kind of evidence: see `--list`. Three others are no drafts but are known without a font file: Courbevoie rests on pictures of one font, Khmer Courier Jyf, and its table; the layout of the Center for Khmer Studies fonts on the fonts six books of 2008 to 2010 embed, their text, and the chart and table of one of them; that of Banteaymeanchey-Normal (`banteaymeanchey`) on the fonts one PDF of 2014 embeds and its text. Some codes of each layout are left open (*data/layouts.json*).
 - Latin text inside a legacy document is converted with the rest.
-- Text made on a Macintosh must be given by its bytes, read as Windows-1252.
-- The conversion was checked on 4.0 million letters of real text in FK, Truth, Limon and its Chhay, Sekmeas, Pisnulok, and Thoeun faces, Ekreach New, Khek, Kaoh Kong, FTC, and the fonts of the Center for Khmer Studies: 97.4 % of the letters fall in words the dictionaries know (98.35 % without a Buddhist dictionary whose Pali terms they mostly lack). The other layouts were only checked on text sent through each and back.
+- Text made on a Macintosh must be given by its bytes, read as Windows-1252. Text a PDF of the Macintosh editions of Khek gives, as Mac Roman characters, is read as it is (`khek-mac`).
+- The conversion was checked on 8.95 million letters of real text in FK, Truth, Limon and its Chhay, Sekmeas, Pisnulok, Thoeun, Truth 11, Wat Phnom, and Bidokk1 faces, Ekreach New, Khek (on Windows and the Macintosh), Kaoh Kong, FTC, the fonts of the Center for Khmer Studies, and Banteaymeanchey-Normal: 97.1 % of the letters fall in words the dictionaries know (97.5 % without a Buddhist dictionary whose Pali terms they mostly lack). The other layouts were only checked on text sent through each and back.
 
 ## What is here
 
@@ -53,4 +53,4 @@ No font file is kept here. The fonts are old freeware and commercial work with n
 
 ## License
 
-The code and the tables are under the [MIT License](LICENSE). Codes that rest on the Khmer Converter of the KhmerOS project alone come from its tables (LGPL 2.1 or later), as do the converted tables in *data/witnesses/khmeros.tsv*; *data/witnesses/pan.tsv* and *teuktrey.tsv* are the tables of PAN Localization Cambodia and of the Teuk Trey converter, kept as evidence. The tables of khmerfonts.info (GPL 2 or later) were consulted as a witness and are not included; 981 of the 7,535 codes rest on their reading alone, each graded *single: catalog* in *data/layouts.json*, and are still to be confirmed against the drawings. The pictures the catalog drew from its fonts are not included either; *data/witnesses/charts.tsv* holds this project's own readings of them. *data/model.js* is counted over the words of Google's Khmer lexicon ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+The code and the tables are under the [MIT License](LICENSE). Codes that rest on the Khmer Converter of the KhmerOS project alone come from its tables (LGPL 2.1 or later), as do the converted tables in *data/witnesses/khmeros.tsv*; *data/witnesses/pan.tsv* and *teuktrey.tsv* are the tables of PAN Localization Cambodia and of the Teuk Trey converter, kept as evidence. The tables of khmerfonts.info (GPL 2 or later) were consulted as a witness and are not included; 1,014 of the 7,873 codes (and 8 of the 184 that `khek-mac` repeats) rest on their reading alone, each graded *single: catalog* in *data/layouts.json*, and are still to be confirmed against the drawings. The pictures the catalog drew from its fonts are not included either; *data/witnesses/charts.tsv* holds this project's own readings of them. *data/model.js* is counted over the words of Google's Khmer lexicon ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).

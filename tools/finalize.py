@@ -13,7 +13,11 @@ Inputs:
   build set aside, which is then listed without voting; a "notkhmer" row leaves out a font that draws no Khmer at all;
   a "catalog" row names a font of the catalog not held here whose table speaks for a layout ("macfiled" where the
   catalog files it as a Macintosh font but keys it by the characters of Windows), or names it by its catalog ID
-  (#433) where the catalog gives one name to fonts of different layouts;
+  (#433) where the catalog gives one name to fonts of different layouts; a "pdf" row names a font known only from the
+  subsets a PDF embeds, listed with a layout no held font follows; a layout row whose reading is "macroman:<layout>"
+  is that layout keyed by the characters of Mac Roman, as a PDF typeset on the Macintosh gives its text (each code's
+  bytes read in Mac Roman rather than in Windows-1252), with the same signs and grades, and the fonts of that layout
+  read by their Mac bytes;
 - data/witnesses/*.tsv, written by tools/witnesses.py, and data/witnesses/sources.tsv, which says which table, sheet,
   or chart speaks for which layout and to which family of witnesses it belongs;
 - the tables of khmerfonts.info, one for each font, from where they are (--catalog): they stay outside the repository,
@@ -34,7 +38,8 @@ left out. A Latin reading of the drawings, and an unsure reading by eye, can agr
 A font stays in its layout when its labels agree with the table on 85 % of the codes both give, and no letter differs
 but for the pairs one stroke apart; the others are listed in data/fonts-unplaced.tsv, and the tables weighed again
 without them. The fonts known from pictures are listed in data/fonts-charted.tsv, with how well their readings agree
-with the table of their layout; a layout no held font follows names them, marked "(pictures only)".
+with the table of their layout; a layout no held font follows names them, marked "(pictures only)", and the fonts
+known from PDF subsets, marked "(known from a PDF)".
 
 --propose writes the codes still disputed, with each family's reading, for a decision to be added to the rulings.
 """
@@ -69,6 +74,13 @@ def mac(c):
     try: return bytes([c.encode("mac_roman")[0]]).decode("cp1252")
     except (UnicodeEncodeError, UnicodeDecodeError): return None
 
+def macroman(c):
+    """A character of a legacy text as the character its byte is in Mac Roman: the key a PDF typeset on the Macintosh
+    gives for it."""
+    try: b = c.encode("cp1252")[0]
+    except UnicodeEncodeError: b = ord(c)
+    return bytes([b]).decode("mac_roman") if b < 0x100 else c
+
 def tsv(path):
     if not os.path.exists(path): return []
     rows = [l.split("\t") for l in open(path, encoding="utf8").read().splitlines() if l.strip() and not l.startswith("#")]
@@ -102,6 +114,11 @@ def main():
     # marks one the catalog files as a Macintosh font while keying its table by the characters of Windows.
     for r in G:
         if r["kind"] == "catalog": lay[r["layout"]].setdefault("catalog_names", []).append((r["key"], "macfiled" if r.get("reading") == "macfiled" else "win"))
+    for r in G:
+        if r["kind"] == "layout" and r.get("reading", "").startswith("macroman:"): lay[r["key"]]["macroman"] = r["reading"].split(":", 1)[1]
+    pdf = collections.defaultdict(list)          # layout -> fonts known only from the subsets a PDF embeds
+    for r in G:
+        if r["kind"] == "pdf": pdf[r["layout"]].append(r["key"])
     order = [r["key"] for r in G if r["kind"] == "layout"]
     place, reading = {}, {}         # hash -> (layout or "-", how); hash -> "mac" for Macintosh conversions
     for h, f in labels.items():
@@ -196,6 +213,16 @@ def main():
       out, propose_rows, report = [], [], []
       for lid in order:
           L = lay[lid]; hs = sorted(members.get(lid, []), key=lambda h: (labels[h]["name"], h)); n = len(hs)
+          if L.get("macroman"):
+              # The same layout keyed by Mac Roman characters: derived from the layout weighed before it.
+              b = next(x for x in out if x["id"] == L["macroman"]); mk = lambda k: "".join(macroman(c) for c in k)
+              entry = {"id": lid, "name": L["name"], "family": L["family"],
+                       "fonts": sorted(labels[h]["name"] for h in members.get(L["macroman"], []) if reading.get(h) == "mac"), "twins": 0,
+                       "table": dict(sorted((mk(k), s) for k, s in b["table"].items())), "marked": {mk(k): g for k, g in b["marked"].items()},
+                       "count": dict(b["count"]), "draft": b["draft"], "older": b["older"], "grades": {mk(k): g for k, g in b["grades"].items()},
+                       "open": {mk(k): w for k, w in b["open"].items()}, "catalog": {y: sorted(mk(k) for k in v) for y, v in b["catalog"].items()},
+                       "singles": dict(b["singles"]), "_final": {}}
+              out.append(entry); report.append(f"{lid}: {L['macroman']} keyed by Mac Roman characters, {len(entry['table'])} codes"); continue
           votes = collections.defaultdict(collections.Counter)
           for h in hs:
               # A font whose drawings the labels misread is placed by eye and does not vote.
@@ -303,7 +330,8 @@ def main():
           draft = settled == 0 or count["single"] * 2 > settled
           older = any(g == "single:khmeros" for g in grade.values())
           # A layout no held font follows names the fonts it is known from, marked as known from pictures only.
-          fonts = sorted(labels[h]["name"] for h in hs) or sorted(c["font"] + " (pictures only)" for c in charted if chart_layout.get(c["chart"]) == lid and not c.get("held"))
+          fonts = sorted(labels[h]["name"] for h in hs) or sorted([c["font"] + " (pictures only)" for c in charted if chart_layout.get(c["chart"]) == lid and not c.get("held")]
+                                                                  + [f + " (known from a PDF)" for f in pdf.get(lid, [])])
           entry = {"id": lid, "name": L["name"], "family": L["family"], "fonts": fonts,
                    "twins": sum(1 for h in hs if sum(1 for l in labels[h]["tight"].values() if isK(l)) >= 40),
                    "table": dict(sorted(table.items())), "marked": {k: g for k, g in sorted(grade.items()) if g != "agreed" and k in table},

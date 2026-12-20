@@ -36,6 +36,12 @@ def textmap(f):
         elif t.platformID == 1:
             for c, g in t.cmap.items():
                 if 0x21 <= c <= 0xFF: mac.setdefault(c, g)
+    # Some symbol fonts list their symbol area (F020 to F0FF) under the Unicode platform as well (VriKHmer CB and CN):
+    # a "Unicode" table with no character of a text in it and no Khmer, but codes of that area, is a symbol table too.
+    if uni and not any(c in CP1252 or 0x1780 <= c <= 0x17FF for c in uni) and any(0xF021 <= c <= 0xF0FF for c in uni):
+        for c, g in uni.items():
+            if 0xF021 <= c <= 0xF0FF: sym.setdefault(c - 0xF000, g)
+        uni = {}
     if uni: return {c: g for c, g in uni.items() if c in CP1252}, False, uni
     by = sym or mac
     return {c: by[b] for c, b in CP1252.items() if b in by}, bool(sym), {}
