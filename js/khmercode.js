@@ -18,7 +18,7 @@
     // sequence, then the lowest code.
     const back = new Map(), rank = c => (c.length > 1 ? 4 : /[A-Za-z0-9]/.test(c) ? 0 : c < "\u0080" ? 1 : 2) * 0x10000 + c.codePointAt(0);
     for (const [c, s] of Object.entries(table)) if (!back.has(s) || rank(c) < rank(back.get(s))) back.set(s, c);
-    layouts.set(l.id, { id: l.id, name: l.name, family: l.family || l.id, draft: !!l.draft, fonts: l.fonts || [], table, back, max: Math.max(1, ...Object.keys(table).map(k => k.length)) });
+    layouts.set(l.id, { id: l.id, name: l.name, family: l.family || l.id, parent: l.parent || null, draft: !!l.draft, fonts: l.fonts || [], table, back, max: Math.max(1, ...Object.keys(table).map(k => k.length)) });
   }
 
   const isBase = u => u.length === 1 && u >= "\u1780" && u <= "\u17B3";
@@ -220,6 +220,9 @@
     // Addresses are full of symbols and are not text.
     let plain = head.replace(/\b(?:https?:\/\/|www\.)\S+/g, " ");
     if (plain.includes("@")) plain = plain.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, " ");
+    // Leaders (a sign three times or more, spaced or not: the dots of a table of contents, which Limon types as > > >)
+    // are no writing either, and would thin out the signs that are. Added on 2026-12-21.
+    plain = plain.replace(/([^\sA-Za-z0-9])(?:\s*\1){2,}/g, " ");
     const t = plain.replace(/\s+/g, "");
     if (t.length < 8 || (t.match(/[A-Za-z]/g) || []).length < 3) return false;
     // What ordinary writing has does not count: accented letters, quotation marks and apostrophes, a colon or a comma
@@ -265,8 +268,21 @@
     // drafts, then by how many fonts follow each: a layout of one font that reads a Limon text a hair better is
     // not the likelier one. (1 % until 2026-12-20, when the Limon family grew by 21 fonts and its prior put Truth a
     // hair, 1.1 %, ahead of ABC on text typed in ABC's 1994 form.)
+    // Families are ranked so; within a family, the reading that scores higher comes first, a settled layout before a
+    // draft within 1.5 % of the family's best, and on a true tie the layout a variant extends: the forms of one family
+    // read most texts alike, and the one with more fonts is not the likelier for that (since 2026-12-21). The first
+    // reading of each family comes in the order of the families, then the others by score.
     const top = Math.max(0, ...out.map(o => o.score)), near = o => top > 0 && o.score >= top * 0.985;
-    return out.sort((a, b) => near(b) - near(a) || (near(a) && near(b) ? a.draft - b.draft || b.fonts - a.fonts : 0) || b.score - a.score);
+    const fam = o => layouts.get(o.id).family, rank = new Map(), best = new Map();
+    for (const o of [...out].sort((a, b) => near(b) - near(a) || (near(a) && near(b) ? a.draft - b.draft || b.fonts - a.fonts : 0) || b.score - a.score))
+      if (!rank.has(fam(o))) rank.set(fam(o), rank.size);
+    for (const o of out) best.set(fam(o), Math.max(best.get(fam(o)) || 0, o.score));
+    const close = o => o.score >= best.get(fam(o)) * 0.985, variantOf = (a, b) => layouts.get(a.id).parent === b.id;
+    const within = (a, b) => close(b) - close(a) || (close(a) && close(b) ? a.draft - b.draft : 0) || b.score - a.score || variantOf(a, b) - variantOf(b, a);
+    const lead = new Map();
+    for (const o of out) if (!lead.has(fam(o)) || within(o, lead.get(fam(o))) < 0) lead.set(fam(o), o);
+    const first = o => lead.get(fam(o)) === o;
+    return out.sort((a, b) => first(b) - first(a) || (first(a) && first(b) ? rank.get(fam(a)) - rank.get(fam(b)) : b.score - a.score));
   }
 
   const api = { addLayout, setModel, setSpelling, layouts, units, reorder, draw, toUnicode, toLegacy, soundness, likelihood, looksLegacy, detect };

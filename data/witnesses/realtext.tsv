@@ -123,3 +123,6 @@ p34	00F2	ឥ	42	662 letters in known words in the 42 words that type it, 467 wit
 p34	00F4	ុ	847	10852 letters in known words in the 775 words that type it, 8559 without it, ូ for it 8677
 p34	00F5	្រ	83	2004 letters in known words in the 82 words that type it, 1387 without it, ា for it 1600
 p34	00DE	ញ្ញ	73	803 letters in known words in the 73 words that type it, 564 without it, ញ for it 588
+limon-batch89	0042 0061 00D8	ញ្ញ	1750	in 1735 words, 98.8 % of whose letters the dictionaries know (ប្រាជ្ញា, ញ្ញ in compounds); read letter by letter, the rule of ញ over a subscript gives the same
+limon-batch89	0020 00B3	 ៖	1110	after a label and before what it names: លេខកូដ (270), ខ្លឹមសារ (258), ទោសបន្ថែម (121); the dictionaries do not judge punctuation; written with the no-break space before it, as the KhmerOS table has it
+limon-batch89	002E 006C 002E	៘	68	at the end of a list, after its last item, as ៘ (etc.) is written

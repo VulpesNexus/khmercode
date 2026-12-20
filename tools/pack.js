@@ -13,7 +13,7 @@ const older = new Set(JSON.parse(fs.readFileSync(D + "/data/layouts.json", "utf8
 let n = 0;
 for (const L of K.layouts.values()) {
   if (L.draft) continue;
-  out.push("  K.addLayout(" + JSON.stringify({ id: L.id, name: L.name, family: L.family, older: older.has(L.id) || undefined, fonts: new Array(L.fonts.length).fill(0), table: L.table }) + ");"); n++;
+  out.push("  K.addLayout(" + JSON.stringify({ id: L.id, name: L.name, family: L.family, parent: L.parent || undefined, older: older.has(L.id) || undefined, fonts: new Array(L.fonts.length).fill(0), table: L.table }) + ");"); n++;
 }
 out.push("  K.setModel(" + model + ");", "  K.setSpelling(" + spelling + ");", "})(typeof Khmercode === \"undefined\" ? null : Khmercode);", "");
 fs.writeFileSync(process.argv[3], out.join("\n"));

@@ -21,7 +21,17 @@ if (opt.list) {
   // A layout no held font follows lists the fonts it is known from: by pictures, or by the subsets a PDF embeds.
   const known = fs => fs.every(f => f.endsWith("(pictures only)")) ? ", known from pictures only" : fs.every(f => f.endsWith("(known from a PDF)")) ? ", known from a PDF only"
     : fs.every(f => /\((pictures only|known from a PDF)\)$/.test(f)) ? ", known from pictures and PDFs only" : "";
-  for (const L of K.layouts.values()) console.log(`${L.id.padEnd(10)} ${L.name}${L.draft ? " (draft)" : ""}${L.fonts.length ? ": " + count(L.fonts.length) + known(L.fonts) : ""}`);
+  // A variant names the layout it extends; a draft says what most of its codes rest on: one family of witnesses each.
+  const J = new Map(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "layouts.json"), "utf8")).map(l => [l.id, l]));
+  const FAMILY = { machine: "the drawings", catalog: "the catalog", eye: "a reading by eye", charts: "charts", twin: "a twin", khmeros: "KhmerOS", teuktrey: "Teuk Trey", realtext: "real text" };
+  const rests = l => Object.entries(l.singles || {}).sort((a, b) => b[1] - a[1]).map(([f, n]) => `${n} on ${FAMILY[f] || f} alone`).join(", ");
+  const about = L => {
+    const l = J.get(L.id), parts = [];
+    if (l && l.extends) parts.push(`a variant of ${l.extends}`);
+    if (L.draft) parts.push(l ? `draft: of its ${Object.keys(l.table).length} codes, ${rests(l)}` : "draft");
+    return parts.length ? ` (${parts.join("; ")})` : "";
+  };
+  for (const L of K.layouts.values()) console.log(`${L.id.padEnd(10)} ${L.name}${about(L)}${L.fonts.length ? ": " + count(L.fonts.length) + known(L.fonts) : ""}`);
   process.exit(0);
 }
 function count(n) { return n === 1 ? "1 font" : n + " fonts"; }

@@ -80,3 +80,6 @@ realtext	new-p36	new	realtext	a book of 2005 in Ekreach New (desktop batch 6), 1
 realtext	khek-mac-books	khek	realtext	three books typeset on the Macintosh in Khek fonts (desktop batch 6), read by their Mac bytes, 717,000 letters
 realtext	limon-batch6	limon	realtext	three texts of desktop batch 6 in Limon-family fonts: Bidokk1 (P56), Wat Phnom T1 to T4 (P35), Truth 11 (P08)
 realtext	p34	banteaymeanchey	realtext	the text of a PDF of 2014 (P34 of desktop batch 6) in Banteaymeanchey-Normal, read by its Mac bytes, 45,000 letters
+eye	21	mornmon	catalog	MORN_MON A01, B04, and C01, each code looked at large beside the catalog's reading of them; the reading was in view, so the two are not independent: the reading counts with the catalog, as one family, where the catalog reads the code, and as a reading by eye only where it does not or reads it otherwise
+twin	khmer1	khmer1	twin	the two builds of Khmer1, drawn as FK1 Medium draws other codes: each code read as the sign fk has on the code drawn the same
+realtext	limon-batch89	limon	realtext	the Limon texts of desktop batches 8 and 9 (twelve PDFs, about 1.07 million letters), counted (recheck9-run/measure9.json)

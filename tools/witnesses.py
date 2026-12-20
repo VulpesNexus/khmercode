@@ -17,8 +17,7 @@ Written here:
 - makers.tsv: tables made by the makers of fonts or of their software: Lin Chear's ABC converter (2004) and UniType's
   Khmer.map (Unicode to the byte of the UT fonts).
 - ommony-imp.tsv: the byte table of Paeak Khmer '98 from Ekreach New (Om Mony) to Aksor Khmer.
-- eye.tsv and eye-sheets.tsv: the readings by eye of eleven layouts of an earlier build, from large drawings, with
-  the three fonts each sheet drew.
+- eye.tsv and eye-sheets.tsv: the readings by eye of the sheets, from large drawings, with the fonts each sheet drew.
 - charts.tsv and charts-fonts.tsv: this work's readings of fonts known from pictures (the code charts and images the
   old khmerfonts.info catalog drew from fonts it held, and the two Type 1 Truth fonts drawn from their files), cell by
   cell, with the confidence of each reading, and the font, catalog ID, and source of each chart. When the font's own
@@ -27,6 +26,9 @@ Written here:
   pictures.
 - realtext.tsv: codes settled by real text typed in the fonts of a layout, with how often the text types each and how
   the sign was decided (counts only: the texts stay in the work folder).
+- twin.tsv: codes of fonts drawn as a held font of another layout, code for code at other codes (Khmer1 is FK1's
+  drawings on other keys): each code where every font of the group draws the picture of one code of the twin, with the
+  sign the twin's layout has there.
 """
 import sys, os, io, re, glob, json
 import xml.etree.ElementTree as ET
@@ -48,8 +50,11 @@ SHEETS = "hunt/sheets"
 CHARTS = "hunt/charts"
 # Codes settled by real text: the text of the Center for Khmer Studies book of 2008 (desktop batch 5), and the texts of
 # desktop batch 6 (the five readers of the Center for Khmer Studies and the Moul they set, Ekreach New, the Macintosh Khek
-# books read by their Mac bytes, three Limon-family texts, and the text of P34 in Banteaymeanchey-Normal).
-REALTEXT = ["hunt/desktop/batch5/data/realtext-codes.tsv", "hunt/desktop/batch6/data/realtext-codes8.tsv"]
+# books read by their Mac bytes, three Limon-family texts, and the text of P34 in Banteaymeanchey-Normal), and the Limon
+# texts of desktop batches 8 and 9.
+REALTEXT = ["hunt/desktop/batch5/data/realtext-codes.tsv", "hunt/desktop/batch6/data/realtext-codes8.tsv", "hunt/desktop/batch9/data/realtext-codes9.tsv"]
+# Fonts read through a twin (hunt/tools/twin9.py and twinwit9.py of the work folder).
+TWIN = ["hunt/recheck9-run/twin-codes9.tsv"]
 # The fonts read from pictures: the code charts (charmap.php, 2011) and per-character images (char.php, 2015 to 2018)
 # that the old khmerfonts.info catalog, then at selapa.net, drew from fonts on its server, as the Wayback Machine kept
 # them, and the two Type 1 Truth fonts, which the outlines of tools/outlines.py do not read, drawn here from their files.
@@ -234,5 +239,10 @@ def main():
     for p in REALTEXT:
         for r in tsv(os.path.join(W, p)): rows.append((r["text"], r["code"], r["sign"], r["times"], r["how"]))
     write(os.path.join(out, "realtext.tsv"), ["text", "code", "sign", "times", "how"], rows)
+    # ---- twins ----
+    rows = []
+    for p in TWIN:
+        for r in tsv(os.path.join(W, p)): rows.append((r["twin"], r["code"], r["sign"], r["how"]))
+    write(os.path.join(out, "twin.tsv"), ["twin", "code", "sign", "how"], rows)
 
 if __name__ == "__main__": main()

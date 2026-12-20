@@ -197,3 +197,52 @@ test("an underscore left between Khmer letters is a key the layout has nothing f
   const rated = K.detect(typed, k => (k === vri ? 0.92 : 1)), score = id => rated.find(x => x.id === id).score;
   assert.ok(score("limon") > score("vri"), `${score("limon")} ${score("vri")}`);
 });
+test("headings with dot leaders are taken for legacy text, and a table of contents in English is not", () => {
+  // Limon types the dots of a table of contents as > (its full stop), spaced.
+  assert.equal(K.looksLegacy("bBa¢IGkSrkat; " + "> ".repeat(60) + "9 sMrg;GtßbT " + "> ".repeat(60) + "11"), true);
+  assert.equal(K.looksLegacy("Contents\nChapter 1 Introduction " + ". ".repeat(40) + "5\nChapter 2 Methods " + ".".repeat(40) + "12"), false);
+  assert.equal(K.looksLegacy("Table des matières\nIntroduction " + ". ".repeat(30) + "3"), false);
+  for (const t of ["| col | col |\n|-----|-----|\n| a | b |", "Title\n=====\n\nSome text *** here", "<<<<<<< HEAD\nfoo\n=======\nbar\n>>>>>>> branch"]) assert.equal(K.looksLegacy(t), false, t);
+});
+test("Limon text that types b¤ for ឬ and )a for បា is read so by the Sekmeas fonts of 2006, and found as Limon", () => {
+  // The six fonts draw J, £, and ¤ as Limon R1 does, the tails b takes to make ឫ and ឬ; they draw បា on ), which
+  // Limon text types before a, and the two ា are one.
+  const line = "eyIg)aneTApSar b¤ eTAsala edIm,IrkSa)anmitþPkþirbs;eyIg";
+  assert.equal(K.toUnicode(line, "sekmeas-2006"), K.toUnicode(line, "limon"));
+  assert.equal(K.toUnicode(line, "limon"), "យើងបានទៅផ្សារ ឬ ទៅសាលា ដើម្បីរក្សាបានមិត្តភក្ដិរបស់យើង");
+  assert.equal(K.detect(line, k => (k === K.toUnicode(line, "limon") ? 1 : 0.9))[0].id, "limon");
+});
+test("Limon text with ឬ ឫ ឮ ៗ and ្ស is found as Limon and read back as it was, by the Sekmeas fonts of 2005 too", () => {
+  // The Sekmeas fonts of 2005 draw ៗ on ² and ្ស on S as Limon does; their layout differs on the shifted digit keys.
+  // Limon text types ឬ as b¤, ឫ as bJ, and ឮ as B¤. The judge stands for a dictionary that knows the words.
+  const khmer = "ថ្ងៃនេះ យើងទៅផ្សារ ឬ ទៅសាលារៀន ជាមួយមិត្តភក្ដិ។ នៅតាមផ្លូវ យើងឮសំឡេងក្មេងៗ លេងសើចយ៉ាងសប្បាយ ហើយឃើញដើមឫស្សីខ្ពស់ៗ នៅមាត់ទន្លេ។ លោកគ្រូបានប្រាប់ថា ការសិក្សាជាកិច្ចការសំខាន់ សម្រាប់កុមារទាំងអស់ ទោះបីជាអ្នកមាន ឬ អ្នកក្រក៏ដោយ។";
+  const typed = K.toLegacy(khmer, "limon").replace(/–/g, "b¤").replace(/˜/g, "B¤");
+  assert.ok(typed.includes("b¤") && typed.includes("bJ") && typed.includes("B¤") && typed.includes("²") && typed.includes("pS"), typed);
+  const known = new Set(khmer.split(/[\s។]+/)), judge = k => { const w = k.split(/[\s។]+/).filter(Boolean); return w.filter(x => known.has(x)).length / w.length; };
+  const top = K.detect(typed, judge)[0];
+  assert.equal(family(top.id), "limon", top.id);
+  assert.equal(K.toUnicode(typed, top.id), khmer, top.id);
+  for (const id of ["limon", "sekmeas08"]) assert.equal(K.toUnicode(typed, id), khmer, id);
+});
+test("a variant is the table of the layout it extends but for the codes ruled for it, those its witnesses dispute, and those that layout leaves open", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const L = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "layouts.json"), "utf8")).map(l => [l.id, l]));
+  const ruled = new Set(fs.readFileSync(path.join(__dirname, "..", "data", "rulings.tsv"), "utf8").trim().split("\n").slice(1).map(r => r.split("\t")).map(r => r[0] + " " + r[1]));
+  const hex = k => [...k].map(c => c.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")).join(" ");
+  const variants = Object.values(L).filter(l => l.extends);
+  assert.ok(variants.length >= 8);
+  for (const v of variants) for (const k of new Set([...Object.keys(v.table), ...Object.keys(L[v.extends].table)])) {
+    if (ruled.has(v.id + " " + hex(k))) continue;
+    const mine = v.table[k], theirs = L[v.extends].table[k];
+    if (mine !== undefined && theirs !== undefined) assert.equal(mine, theirs, `${v.id} ${k}`);
+    // a code of that layout the variant leaves out is disputed by the variant's own witnesses, and listed as open
+    else if (mine === undefined) assert.ok(k in v.open, `${v.id} ${k}`);
+  }
+  // ABC's own fonts converted from the Macintosh draw ខ្ញុំ on `, where the Macintosh fonts of other makers draw រ្តិ៍.
+  assert.equal(K.layouts.get("abc-mac-abc").table["`"], "ខ្ញុំ");
+  assert.equal(K.layouts.get("abc-mac").table["`"], "រ្តិ៍");
+});
+test("Khmer1: FK1's drawings on keys of their own", () => {
+  assert.equal(K.toUnicode("kak pSar", "khmer1"), "កាក ផ្សារ");
+  assert.equal(K.toUnicode(K.toLegacy("ខ្មែរ", "khmer1"), "khmer1"), "ខ្មែរ");
+});
