@@ -142,8 +142,30 @@
   }
   const after = khmer => subscripts(khmer)
     // ឡ was often typed as ទ with a subscript ប, which draws the same and is no cluster of Khmer.
-    .replace(/ទ\u17D2ប/gu, "ឡ");
-  const toUnicode = (text, layout) => after(reorder(draw(text, layout)));
+    .replace(/ទ\u17D2ប/gu, "ឡ")
+    // A subscript ក right after ័ and a consonant other than ក and ង spells no Khmer word (ល័ក្ក, បល្ល័ង្ក, ស័ង្កសី are the
+    // only ones the dictionaries have): one source of zero-space ABC text, the Open Forum's digest of 2001 to 2004, types
+    // its key after ័ and the final consonant 432 times of 460 (ព័ន្ធ as ព័ន្ក្ធ, កងទ័ព as កងទ័ព្ក), where it draws
+    // under that consonant and shows no more. Since 2026-12-21; no other text checked has it.
+    .replace(/(\u17D0[\u1780-\u17A2])\u17D2ក/gu, (m, a) => (a[1] === "ក" || a[1] === "ង" ? m : a));
+  // Text -> Unicode. "report", an object, is given what a reader may want to know of the conversion: how many ៈ end a
+  // word (wordFinalVisarga). The fonts draw ៈ and the colon ៖ alike and typists type both with the key of ៈ; the
+  // converter reads that key as ៈ at the end of a word too (no rule tried does better on every kind of text:
+  // docs/FINDINGS.md), so a page can say how many of those it read, which may be colons.
+  // Text already in Khmer Unicode is left as it is, whatever layout or font name is given: half or more of its letters
+  // are of the Khmer block, or a fifth or more and the rest does not look like legacy text (a few Khmer letters left over
+  // in a legacy text do not make it Unicode, nor does a Unicode quotation after a legacy page: a CFC page of 2001).
+  function isKhmerUnicode(text) {
+    const head = String(text).slice(0, 4000), k = (head.match(/[\u1780-\u17FF]/g) || []).length;
+    const all = k + (head.match(/[A-Za-z\u00C0-\u00FF]/g) || []).length;
+    return k >= 3 && (k >= 0.5 * all || k >= 0.2 * all && !looksLegacy(head.replace(/[\u1780-\u17FF\u200B-\u200D]+/g, " ")));
+  }
+  function toUnicode(text, layout, report) {
+    if (isKhmerUnicode(text)) { if (report && typeof report === "object") { report.unicode = true; report.wordFinalVisarga = 0; } return text; }
+    const out = after(reorder(draw(text, layout)));
+    if (report && typeof report === "object") report.wordFinalVisarga = (out.match(/[\u1780-\u17D3]\u17C8(?![\u1780-\u17D3])/gu) || []).length;
+    return out;
+  }
 
   // Unicode -> legacy text: each cluster in the order of writing, then each sign as the layout's character for it.
   const UNSPLIT = { "ោ": ["េ", "ា"], "ើ": ["េ", "ី"], "ៅ": ["េ", "ៅ"], "ឿ": ["េ", "ឿ"], "ៀ": ["េ", "ៀ"] };
@@ -152,7 +174,12 @@
     let out = "";
     // The fonts draw the subscripts ដ and ត alike, so a layout may list only one of them.
     const alike = s => s === COENG + "ដ" ? COENG + "ត" : s === COENG + "ត" ? COENG + "ដ" : null;
-    const put = s => { out += L.back.get(s) ?? L.back.get(alike(s)) ?? (s.length > 1 ? [...s].map(c => L.back.get(c) ?? c).join("") : s); };
+    // A sign no key types is written as it is, but not where the layout reads that character as another sign: an
+    // underscore, which most layouts read as ៍, is then written with the hyphen, the low bar the fonts draw on -, where
+    // the layout reads - as itself (since 2026-12-21: - is no underscore in ABC and Apsara any more).
+    const STAND_IN = { "_": "-" };
+    const as = c => L.back.get(c) ?? (L.table[c] !== undefined && STAND_IN[c] && L.table[STAND_IN[c]] === undefined ? STAND_IN[c] : c);
+    const put = s => { out += L.back.get(s) ?? L.back.get(alike(s)) ?? (s.length > 1 ? [...s].map(as).join("") : as(s)); };
     for (let i = 0; i < us.length;) {
       if (!isBase(us[i])) { put(us[i++]); continue; }
       let j = i + 1;
@@ -213,24 +240,70 @@
   // Whether a text may be Khmer typed with a legacy font: Latin letters with signs inside the words and capitals
   // after small letters. Its beginning is enough to tell, and it keeps the check quick on any length of text.
   const SIGN = "\\u00A2-\\u00AA\\u00AC-\\u00BA\\u00BC-\\u00BE\\u00D7\\u00F7\\u201A\\u201E-\\u203A\\u03BC<>{}\\[\\]|\\\\^~`@#$%&*=+";
-  const BESIDE = new RegExp(`[A-Za-z][${SIGN}]|[${SIGN}][A-Za-z]`, "g");
+  // Letters, the accented ones of Windows-1252 among them: the CFC Kh- fonts draw Khmer on Ú Ý Ô Á (since 2026-12-21).
+  const LATIN = "A-Za-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u00FF";
+  const BESIDE = new RegExp(`[${LATIN}][${SIGN}]|[${SIGN}][${LATIN}]`, "g");
+  const CP1252_HIGH = "€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008DŽ\u008F\u0090‘’“”•–—˜™š›œ\u009DžŸ";
+  // Whether a text is UTF-8 read as Windows-1252 (Ã© for é): its characters, taken back to bytes, decode as UTF-8 with
+  // two characters of more than one byte at least.
+  function utf8Misread(s) {
+    const bytes = [];
+    for (const c of s) {
+      const u = c.codePointAt(0), k = CP1252_HIGH.indexOf(c);
+      if (u < 0x80 || u >= 0xA0 && u <= 0xFF) bytes.push(u); else if (k >= 0) bytes.push(0x80 + k); else return false;
+    }
+    let multi = 0, bad = 0;
+    for (let i = 0; i < bytes.length;) {
+      const b = bytes[i], n = b < 0x80 ? 0 : b >= 0xC2 && b <= 0xDF ? 1 : b >= 0xE0 && b <= 0xEF ? 2 : b >= 0xF0 && b <= 0xF4 ? 3 : -1;
+      let ok = n >= 0;
+      for (let j = 1; ok && j <= n; j++) ok = bytes[i + j] >= 0x80 && bytes[i + j] <= 0xBF;
+      if (!ok) { bad++; i++; continue; }
+      if (n) multi++;
+      i += n + 1;
+    }
+    return multi >= 3 && multi >= 3 * bad;
+  }
+  // Tokens that are no writing: hexadecimal hashes and numbers (with a digit and a letter, 7 or more), base64 (ending in =,
+  // or 16 or more of its alphabet whose kind of character changes at nearly every step), groups of hexadecimal digits
+  // (MAC and IPv6 addresses), serials and identifiers of letters and digits by turns (A1b2C3, K2a9-B7c3-D1e5).
+  const kinds = w => { let n = 0; for (let i = 1; i < w.length; i++) { const k = c => /[a-z]/.test(c) ? 0 : /[A-Z]/.test(c) ? 1 : /[0-9]/.test(c) ? 2 : 3; n += k(w[i]) !== k(w[i - 1]); } return n / Math.max(1, w.length - 1); };
+  function noWriting(w0) {
+    const w = w0.replace(/^[(#[{"'«“]+|[)\]}.,;:!?"'»”]+$/g, "").replace(/^0x/i, "");
+    if (/^[0-9a-f]{7,}$/i.test(w) && /[0-9]/.test(w) && /[a-f]/i.test(w)) return true;
+    if (/^[A-Za-z0-9+/]{4,}={1,2}$/.test(w)) return true;
+    if (w.length >= 16 && /^[A-Za-z0-9+/=_-]+$/.test(w) && /[a-z]/.test(w) && /[A-Z]/.test(w) && /[0-9]/.test(w) && (w.length >= 40 || kinds(w) >= 0.45)) return true;
+    if (/^[0-9a-f]{0,4}(:[0-9a-f]{0,4}){2,}$/i.test(w) && /[0-9a-f]/i.test(w)) return true;
+    if (/^([A-Za-z][0-9]){3,}[A-Za-z]?$|^([0-9][A-Za-z]){3,}[0-9]?$/.test(w)) return true;
+    if (/^[A-Za-z0-9]{2,8}(-[A-Za-z0-9]{2,8}){1,}$/.test(w) && w.split("-").every(g => /[0-9]/.test(g) && /[A-Za-z]/.test(g))) return true;
+    return false;
+  }
   function looksLegacy(text) {
     const head = text.slice(0, 4000);
     if (/[\u1780-\u17FF]/.test(head)) return false;
-    // Addresses are full of symbols and are not text.
-    let plain = head.replace(/\b(?:https?:\/\/|www\.)\S+/g, " ");
+    // UTF-8 read as Windows-1252 is no legacy text, though it is full of signs among letters (since 2026-12-21).
+    if (utf8Misread(head)) return false;
+    // Addresses are full of symbols and are not text, and neither are abbreviations joined by an ampersand (R&D, M&E),
+    // nor the entities of HTML (&eacute;, &#8220;), nor units (µm, °C, m²).
+    let plain = head.replace(/\b(?:https?:\/\/|www\.)\S+/g, " ").replace(/\b[A-Z]{1,4}&[A-Z]{1,4}\b/g, " ").replace(/&(?:[a-z]+|#[0-9]+);/gi, " ")
+      .replace(/(?:[0-9]\s?)(?:µ[a-zA-Z]{0,2}|°[CFK]?|[kcdm]?m[²³])(?![A-Za-z])/g, " ");
     if (plain.includes("@")) plain = plain.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, " ");
     // Leaders (a sign three times or more, spaced or not: the dots of a table of contents, which Limon types as > > >)
     // are no writing either, and would thin out the signs that are. Added on 2026-12-21.
     plain = plain.replace(/([^\sA-Za-z0-9])(?:\s*\1){2,}/g, " ");
-    const t = plain.replace(/\s+/g, "");
+    plain = plain.replace(/\S+/g, w => noWriting(w) ? " " : w);
+    // Numbers are neither letters nor signs: a table of figures among the words does not thin out the signs.
+    const t = plain.replace(/\s+/g, "").replace(/[0-9]+(?:[.,/:][0-9]+)*/g, "");
     if (t.length < 8 || (t.match(/[A-Za-z]/g) || []).length < 3) return false;
     // What ordinary writing has does not count: accented letters, quotation marks and apostrophes, a colon or a comma
-    // at the end of a word, a sign of money or of arithmetic standing by itself, digits after a name.
+    // at the end of a word, a sign of money or of arithmetic standing by itself.
     const beside = (plain.match(BESIDE) || []).length;
     const inside = (plain.match(/[A-Za-z][;:,](?=[A-Za-z\u00A2-\u00FF])/g) || []).length;
-    const mixed = (plain.match(/[a-z][A-Z]|[A-Z]{2}[a-z]/g) || []).length;
-    const n = beside + inside + mixed;
+    // A capital after a small letter, accented ones included, which no Latin writing has inside a word.
+    const mixed = (plain.match(/[a-z\u00DF-\u00F6\u00F8-\u00FF][A-Z\u00C0-\u00D6\u00D8-\u00DE]|[A-Z]{2}[a-z]/g) || []).length;
+    // A digit between a letter and a small letter, as FK and Khmer1 type signs on the digit keys (tpg9pgosf); formulas and
+    // model numbers put capitals after their digits (H2O, B2B). Since 2026-12-21: the FK texts were all missed before.
+    const digit = (plain.match(/[A-Za-z][0-9](?=[a-z])/g) || []).length;
+    const n = beside + inside + mixed + digit;
     return n >= 2 && n / t.length > 0.12;
   }
 
@@ -239,8 +312,20 @@
   // multiplies the score as it is: the spelling model can prefer a wrong reading of a short or repeated text (a line
   // typed in UT fonts, which VriKHmer's table turns into signs the model finds more usual, with 92 % of the letters in
   // known words against Limon's 100 %), and only the words the dictionaries know tell the two apart.
+  // The characters of a text that no key of a table reads, inside a word (a character other than a space on each side):
+  // a key the table has nothing for is evidence against that table for this text.
+  function unread(text, L) {
+    let n = 0;
+    for (let i = 0; i < text.length;) {
+      let m = Math.min(L.max, text.length - i);
+      for (; m > 0; m--) if (L.table[text.substr(i, m)] !== undefined) break;
+      if (!m) { if (!/\s|\u200B/.test(text[i]) && /\S/.test(text[i - 1] || " ") && /\S/.test(text[i + 1] || " ")) n++; m = 1; }
+      i += m;
+    }
+    return n;
+  }
   function detect(text, judge) {
-    const out = [], family = new Map();
+    const out = [], family = new Map(), unicode = isKhmerUnicode(text);
     // A font listed under two tables of one family (the Khek fonts of the Macintosh, keyed by bytes and by characters)
     // counts once.
     const named = new Map();
@@ -262,30 +347,65 @@
       // weight never falls under 0.3: a list of abbreviations or the alphabet, typed in a legacy font, has no vowel
       // sign at all, and must still be ranked and offered.
       const vowels = (khmer.match(/[\u17B6-\u17C5]/g) || []).length, bare = s.bases >= 12 ? Math.max(0.3, Math.min(1, vowels / s.bases / 0.15)) : 1;
-      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs ? s.score * usual * prior * bare * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? judge(khmer) : 1) : 0, text: khmer });
+      // Text already in Khmer Unicode is in no legacy layout.
+      const judged = judge ? judge(khmer) : null;
+      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs && !unicode ? s.score * usual * prior * bare * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? judged : 1) : 0,
+        text: khmer, unread: unread(text, L), judged });
     }
     // Layouts that read a text alike, within 1.5 % of the best reading, are told apart by being settled rather than
     // drafts, then by how many fonts follow each: a layout of one font that reads a Limon text a hair better is
     // not the likelier one. (1 % until 2026-12-20, when the Limon family grew by 21 fonts and its prior put Truth a
     // hair, 1.1 %, ahead of ABC on text typed in ABC's 1994 form.)
-    // Families are ranked so; within a family, the reading that scores higher comes first, a settled layout before a
-    // draft within 1.5 % of the family's best, and on a true tie the layout a variant extends: the forms of one family
-    // read most texts alike, and the one with more fonts is not the likelier for that (since 2026-12-21). The first
-    // reading of each family comes in the order of the families, then the others by score.
+    // Families are ranked so. Within a family, readings within 1 % of the family's best come first, and among them, by
+    // what the text shows: a settled layout before a draft; the one that leaves fewer characters unread (keys its table
+    // has nothing for); the one the caller's judge rates higher, by any margin; the one more fonts follow; and on an exact
+    // tie the layout a variant extends. The raw score is left out within that 1 %: the forms of one family read the first
+    // characters of most texts alike and differ on keys a text may type only later (Limon text, which limon-b reads 0.3 %
+    // better at its start for a full stop it reads ។, reads 99.2 % with limon and 88.8 % with limon-b over its length).
+    // Weighed on 2,589 texts of the lists on 2026-12-21 (the first 1,500 characters, the dictionaries as judge; the
+    // layout of the text first, the share of known letters of the reading chosen over the first 30,000 characters, and
+    // the characters it reads otherwise than the text's own layout): this order 2,433 texts, 98.342 %, 0.605 %; the
+    // higher score first whatever the margin, as at the last commit, 2,143, 98.317 %, 1.412 %; the number of fonts
+    // alone, 2,438, 98.344 %, 0.607 %; with the score above 0.3 % or 0.5 % before the fonts, 2,407 or 2,432, 0.818 % or
+    // 0.617 %. Below 0.3 % the higher score is no evidence: the text's own layout is the higher one 20 to 51 % of the time.
+    // The first reading of each family comes in the order of the families, then the others by score.
     const top = Math.max(0, ...out.map(o => o.score)), near = o => top > 0 && o.score >= top * 0.985;
     const fam = o => layouts.get(o.id).family, rank = new Map(), best = new Map();
     for (const o of [...out].sort((a, b) => near(b) - near(a) || (near(a) && near(b) ? a.draft - b.draft || b.fonts - a.fonts : 0) || b.score - a.score))
       if (!rank.has(fam(o))) rank.set(fam(o), rank.size);
     for (const o of out) best.set(fam(o), Math.max(best.get(fam(o)) || 0, o.score));
-    const close = o => o.score >= best.get(fam(o)) * 0.985, variantOf = (a, b) => layouts.get(a.id).parent === b.id;
-    const within = (a, b) => close(b) - close(a) || (close(a) && close(b) ? a.draft - b.draft : 0) || b.score - a.score || variantOf(a, b) - variantOf(b, a);
+    const close = o => best.get(fam(o)) > 0 && o.score >= best.get(fam(o)) * 0.99, variantOf = (a, b) => layouts.get(a.id).parent === b.id;
+    const judgedBetter = (a, b) => a.judged !== null && b.judged !== null && Math.abs(a.judged - b.judged) > 1e-5 ? b.judged - a.judged : 0;
+    const within = (a, b) => close(b) - close(a) ||
+      (close(a) && close(b) ? a.draft - b.draft || a.unread - b.unread || judgedBetter(a, b) || b.fonts - a.fonts || (a.score === b.score ? variantOf(a, b) - variantOf(b, a) : 0) : 0) ||
+      b.score - a.score || variantOf(a, b) - variantOf(b, a);
     const lead = new Map();
     for (const o of out) if (!lead.has(fam(o)) || within(o, lead.get(fam(o))) < 0) lead.set(fam(o), o);
     const first = o => lead.get(fam(o)) === o;
     return out.sort((a, b) => first(b) - first(a) || (first(a) && first(b) ? rank.get(fam(a)) - rank.get(fam(b)) : b.score - a.score));
   }
 
-  const api = { addLayout, setModel, setSpelling, layouts, units, reorder, draw, toUnicode, toLegacy, soundness, likelihood, looksLegacy, detect };
+  // Font names (data/names.js): a caller that knows the font a text was typed in may take its layout without detection.
+  // A name is looked up by its key: lower case, without spaces, hyphens, underscores, full stops, and commas, without the
+  // tag of a PDF subset (ABCDEF+LimonS1), and without the style words at its end (LimonS1-Bold, LimonS1,Italic, Khek
+  // Sangker BoldItalic, Siemreap Regular), as tools/names.py keys the list. A name that stands for several layouts, or
+  // for a Unicode font as well, gives no layout: fontInfo says which layouts it may be (to restrict detection to them)
+  // and why. A table is chosen so, never a conversion forced: toUnicode leaves Khmer Unicode text as it is.
+  let names = new Map();
+  function setNames(n) { names = new Map(Object.entries(n)); }
+  const STYLE = /(bolditalic|boldoblique|italic|oblique|bold|regular|normal|roman|book|plain)$/;
+  function fontKey(name) {
+    let k = String(name).trim().replace(/^[A-Z]{6}\+/, "").replace(/[\s\-_.,]+/g, "").toLowerCase();
+    while (STYLE.test(k) && k.replace(STYLE, "")) k = k.replace(STYLE, "");
+    return k;
+  }
+  function fontInfo(name) {
+    const k = fontKey(name), e = names.get(k);
+    return e ? { name: k, layout: e[0] || null, layouts: e[1], ambiguous: e[2] || null } : null;
+  }
+  const layoutOfFont = name => { const e = fontInfo(name); return e && e.layout && layouts.has(e.layout) ? e.layout : null; };
+
+  const api = { addLayout, setModel, setSpelling, setNames, layouts, units, reorder, draw, toUnicode, toLegacy, soundness, likelihood, looksLegacy, isKhmerUnicode, detect, fontInfo, layoutOfFont };
   root.Khmercode = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -1,40 +1,40 @@
 font	sha256 (16)	layout	placed	agreement	codes compared	same name in
 ABC-FANCY-01	0435f225491c28b3	abc	group 1	0.95	104	abc-mac-abc
 ABC-FANCY-02	f1fa627d8c7d77a5	abc	group 1	0.86	93	abc-mac-abc
-ABC-FANCY-03	fffcfd699e60f68d	abc	group 1	0.86	96	abc-mac-abc
+ABC-FANCY-03	fffcfd699e60f68d	abc	group 1	0.87	95	abc-mac-abc
 ABC-FANCY-04	164269bf8c672cfc	abc	by file, by eye	0.66	74	abc-mac-abc
 ABC-FANCY-04	d1f5ebd0f35d8efd	abc	by file, by eye	0.66	73	abc-mac-abc
 ABC-FANCY-05	66e3a21748ade91a	abc	by file, by eye	0.85	99	abc-mac-abc
 ABC-FANCY-06	269e82901f2e92b8	abc	by file, by eye	0.78	88	abc-mac-abc
 ABC-FANCY-07	20317ee223015f45	abc	group 1	0.95	73	abc-mac-abc
 ABC-FANCY-07	7e7aae9a75899128	abc	group 1	0.95	73	abc-mac-abc
-ABC-FANCY-08	376f8bda3eee7474	abc	group 1	0.97	119	abc-mac-abc
+ABC-FANCY-08	376f8bda3eee7474	abc	group 1	0.97	118	abc-mac-abc
 ABC-FANCY-09	0e4a598caecc15ea	abc	by file, by eye, set aside by the build (labels unlike Khmer)		0	abc-mac-abc
 ABC-FANCY-11	40b6a3ed5f983ce2	abc	group 1	0.88	89	
 ABC-FANCY-12	335499a5a1436a75	abc	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 ABC-FANCY-12	cf28c87d9d2b9c18	abc	group 1	0.90	111	
 ABC-FANCY-13	066d312402a98a25	abc	by file, by eye, set aside by the build (labels unlike Khmer)		0	
-ABC-FANCY-14	77a2083c914f21a4	abc	group 1	0.87	69	
-ABC-FANCY-8	634dbf223bd0350e	abc	group 1	0.88	95	
-ABC-FANCY-9	f31a6fd6d4c2735a	abc	group 1	0.91	75	
-ABC-HEAD-02	275a875601fcf269	abc	group 1	0.86	79	abc-mac-abc
-ABC-HEAD-02	623c4c9a19abbce1	abc	group 1	0.86	81	abc-mac-abc
-ABC-HEAD-02	f8405c425aa87e3f	abc	group 1	0.87	82	abc-mac-abc
-ABC-HEAD-03	466a0934ad5b6c4d	abc	group 1	0.92	104	abc-mac-abc
-ABC-HEAD-04	07424166957709c4	abc	group 1	0.88	69	abc-mac-abc
-ABC-HEAD-04	53d35150839622f0	abc	group 1	0.90	69	abc-mac-abc
-ABC-HEAD-05	9854d445f7e51d3a	abc	group 1	0.89	61	abc-mac-abc
+ABC-FANCY-14	77a2083c914f21a4	abc	group 1	0.88	68	
+ABC-FANCY-8	634dbf223bd0350e	abc	group 1	0.89	94	
+ABC-FANCY-9	f31a6fd6d4c2735a	abc	group 1	0.92	74	
+ABC-HEAD-02	275a875601fcf269	abc	group 1	0.87	78	abc-mac-abc
+ABC-HEAD-02	623c4c9a19abbce1	abc	group 1	0.88	80	abc-mac-abc
+ABC-HEAD-02	f8405c425aa87e3f	abc	group 1	0.88	81	abc-mac-abc
+ABC-HEAD-03	466a0934ad5b6c4d	abc	group 1	0.93	103	abc-mac-abc
+ABC-HEAD-04	07424166957709c4	abc	group 1	0.90	68	abc-mac-abc
+ABC-HEAD-04	53d35150839622f0	abc	group 1	0.91	68	abc-mac-abc
+ABC-HEAD-05	9854d445f7e51d3a	abc	group 1	0.90	60	abc-mac-abc
 ABC-HEAD-06	65367512c97944f4	abc	group 1	0.98	129	abc-mac-abc
-ABC-TEXT-01	75b91c5f06232939	abc	group 1	0.94	136	abc-mac-abc
-ABC-TEXT-02	49c231c43233d32b	abc	group 1	0.88	147	abc-mac-abc
-ABC-TEXT-03	3cd1f6a26adb73de	abc	group 1	0.95	132	abc-mac-abc
-ABC-TEXT-03	d60ae87c55850218	abc	group 1	0.95	132	abc-mac-abc
-ABC-TEXT-04	c387b016cc4e773b	abc	group 1	0.98	125	abc-mac-abc
-ABC-TEXT-04	db517029a655bc09	abc	group 1	0.98	125	abc-mac-abc
-ABC-TEXT-05	369dcc06bab7866e	abc	group 1	0.97	131	abc-mac-abc
-ABC-TEXT-05	6732312dd37880c3	abc	group 1	0.97	131	abc-mac-abc
+ABC-TEXT-01	75b91c5f06232939	abc	group 1	0.95	135	abc-mac-abc
+ABC-TEXT-02	49c231c43233d32b	abc	group 1	0.89	146	abc-mac-abc
+ABC-TEXT-03	3cd1f6a26adb73de	abc	group 1	0.96	131	abc-mac-abc
+ABC-TEXT-03	d60ae87c55850218	abc	group 1	0.96	131	abc-mac-abc
+ABC-TEXT-04	c387b016cc4e773b	abc	group 1	0.99	124	abc-mac-abc
+ABC-TEXT-04	db517029a655bc09	abc	group 1	0.99	124	abc-mac-abc
+ABC-TEXT-05	369dcc06bab7866e	abc	group 1	0.98	130	abc-mac-abc
+ABC-TEXT-05	6732312dd37880c3	abc	group 1	0.98	130	abc-mac-abc
 ABC-TEXT-07	0a6b129f38c1d277	abc	group 1	0.94	120	abc-mac-abc
-ABC-TEXT-08	f36a855c354fea4d	abc	group 1	0.89	103	abc-mac-abc
+ABC-TEXT-08	f36a855c354fea4d	abc	group 1	0.90	102	abc-mac-abc
 ABC-TEXT-09	342c618207f74dab	abc	group 1	0.96	99	abc-mac-abc
 ABC-TEXT-10	6d8b264a1ecb368f	abc	group 1	0.97	119	abc-mac-abc, abc2
 ABC-TEXT-10	ca07063585c55a59	abc	group 1	0.97	117	abc-mac-abc, abc2
@@ -42,30 +42,30 @@ ABC-TEXT-12	115c7d437cfcf719	abc	group 1	0.95	87	abc-mac-abc, abc2
 ABC-TEXT-13	cb2e98698fdc2d1a	abc	group 1	0.98	130	abc-mac-abc, abc2
 ABC-TEXT-14	148c877da5e4fc4f	abc	group 1	0.90	103	abc-mac-abc
 ABC-TEXT-14	f338d3d802906e67	abc	group 1	0.91	105	abc-mac-abc
-ABC-TEXT-15	897378a045751c90	abc	group 1	0.91	125	abc-mac-abc
-ABC-TEXT-15	d24c7bc591227c09	abc	by file, by eye	0.78	51	abc-mac-abc
-ABC-TEXT-16	5f79576c4a0e2b56	abc	group 1	0.93	119	abc-mac-abc, abc2
+ABC-TEXT-15	897378a045751c90	abc	group 1	0.92	124	abc-mac-abc
+ABC-TEXT-15	d24c7bc591227c09	abc	by file, by eye	0.80	50	abc-mac-abc
+ABC-TEXT-16	5f79576c4a0e2b56	abc	group 1	0.94	118	abc-mac-abc, abc2
 ABC-TEXT-17	0d72f815de981f55	abc	group 1	0.97	123	abc-mac-abc, abc2
-ABC-TEXT-18	9d24937eaf333b55	abc	by file, by eye	0.85	91	abc-mac-abc
-ABC-TEXT-18	bd0c4d63acab0140	abc	by file, by eye	0.84	85	abc-mac-abc
+ABC-TEXT-18	9d24937eaf333b55	abc	by file, by eye	0.86	90	abc-mac-abc
+ABC-TEXT-18	bd0c4d63acab0140	abc	by file, by eye	0.85	84	abc-mac-abc
 ABC-TEXT-19	801eb26989f888ea	abc	group 1	0.96	134	abc-mac-abc
 ABC-TEXT-19	ff8d12d00805f079	abc	group 1	0.96	134	abc-mac-abc
-ABC-TEXT-20	98bf9bf88a54b617	abc	group 1	0.90	109	abc-mac-abc
+ABC-TEXT-20	98bf9bf88a54b617	abc	group 1	0.91	108	abc-mac-abc
 ABC-TEXT-21	9f23fdabb233d876	abc	group 1	0.87	124	abc-mac-abc
-ABC-TEXT-23	329e47864ff621a9	abc	group 1	0.87	89	
+ABC-TEXT-23	329e47864ff621a9	abc	group 1	0.88	88	
 ABC-FANCY-1	1fdd51171b403353	abc2	by file, by eye	0.82	96	
-ABC-FANCY-10	9e98907a1665bd4f	abc2	by file, by eye	0.78	65	abc-mac-abc
-ABC-FANCY-2	cf8a0f1528d1e30f	abc2	by file, by eye	0.79	105	
+ABC-FANCY-10	9e98907a1665bd4f	abc2	by file, by eye	0.80	64	abc-mac-abc
+ABC-FANCY-2	cf8a0f1528d1e30f	abc2	by file, by eye	0.80	104	
 ABC-FANCY-3	ba09e41c961172b7	abc2	by file	0.86	103	
-ABC-FANCY-4	a9b7116dad764e42	abc2	by file, by eye	0.64	72	
-ABC-FANCY-5	b78b1104798a8460	abc2	by file	0.91	124	
-ABC-FANCY-6	9dd108fa4ed5394e	abc2	by file	0.87	112	
+ABC-FANCY-4	a9b7116dad764e42	abc2	by file, by eye	0.65	71	
+ABC-FANCY-5	b78b1104798a8460	abc2	by file	0.92	123	
+ABC-FANCY-6	9dd108fa4ed5394e	abc2	by file	0.87	111	
 ABC-FANCY-7	42cfe490f33680c3	abc2	by file	0.90	84	
-ABC-FANCY-FIVE	41299ccb882b61c6	abc2	by file	0.92	118	
-ABC-FANCY-FOUR	291b8b7584e15f8a	abc2	by file, by eye	0.63	73	
+ABC-FANCY-FIVE	41299ccb882b61c6	abc2	by file	0.93	117	
+ABC-FANCY-FOUR	291b8b7584e15f8a	abc2	by file, by eye	0.64	72	
 ABC-FANCY-ONE	512816d400e18ec1	abc2	by file, by eye	0.78	79	
 ABC-FANCY-SEVEN	35d68ae59de49063	abc2	by file	0.90	84	
-ABC-FANCY-SIX	28853919fcf3dbe6	abc2	by file	0.87	112	
+ABC-FANCY-SIX	28853919fcf3dbe6	abc2	by file	0.87	111	
 ABC-FANCY-THREE	275dcbc90a94db50	abc2	by file	0.85	102	
 ABC-FANCY-TWO	d8169212585c200e	abc2	by file, by eye	0.84	92	
 ABC-HEAD-01	804831800984a676	abc2	by file, by eye	0.84	70	
@@ -76,13 +76,13 @@ ABC-HEAD-3	3592abac3f7f7520	abc2	by file	0.95	133
 ABC-HEAD-4	85a0068c97e5b00e	abc2	by file	0.95	123	
 ABC-HEAD-5	2cbee8be01e8b44b	abc2	by file	0.92	83	
 ABC-HEAD-6	c3ad6505dedcd5f5	abc2	by file	0.96	128	
-ABC-HEAD-7	0d6d233c47ac7546	abc2	by file, by eye	0.83	59	
+ABC-HEAD-7	0d6d233c47ac7546	abc2	by file, by eye	0.84	58	
 ABC-HEAD-FOUR	fabfc0cf86e8f942	abc2	by file	0.97	125	
 ABC-HEAD-ONE	5316c9c041c6d289	abc2	by file	0.97	172	
 ABC-HEAD-SIX	1d4a3863f8e0b425	abc2	by file	0.96	129	
 ABC-HEAD-THREE	239a538c00ef5f99	abc2	by file	0.96	133	
 ABC-HEAD-TWO	52cddc2a2dae89a2	abc2	by file	0.95	131	
-ABC-TEXT-06	98c627a49007b097	abc2	by file	0.91	117	abc-mac-abc
+ABC-TEXT-06	98c627a49007b097	abc2	by file	0.91	116	abc-mac-abc
 ABC-TEXT-1	664dd9899146deea	abc2	by file	0.95	132	
 ABC-TEXT-10	18e1993b61e128ab	abc2	by file	0.92	102	abc, abc-mac-abc
 ABC-TEXT-11	28834a0768899036	abc2	by file	0.94	110	abc-mac-abc
@@ -91,17 +91,17 @@ ABC-TEXT-12	ea03fefd8094e0b4	abc2	by file	0.95	96	abc, abc-mac-abc
 ABC-TEXT-13	61cf67d35ddbb5b6	abc2	by file	0.95	129	abc, abc-mac-abc
 ABC-TEXT-16	627e1ef34dc3091f	abc2	by file	0.94	125	abc, abc-mac-abc
 ABC-TEXT-17	df74616058844004	abc2	by file	0.93	126	abc, abc-mac-abc
-ABC-TEXT-3	b0eeac0e8840df20	abc2	by file	0.92	132	
+ABC-TEXT-3	b0eeac0e8840df20	abc2	by file	0.93	131	
 ABC-TEXT-4	6d669d9cc9560a8f	abc2	by file	0.96	126	
-ABC-TEXT-5	b3c5e44d5ce7f713	abc2	by file	0.95	131	
+ABC-TEXT-5	b3c5e44d5ce7f713	abc2	by file	0.96	130	
 ABC-TEXT-6	edcf1c251f8a6059	abc2	by file	0.97	121	
 ABC-TEXT-7	b9630eab34df61c1	abc2	by file	0.93	122	
-ABC-TEXT-9	f8ff848d364ebcdc	abc2	by file	0.91	116	
+ABC-TEXT-9	f8ff848d364ebcdc	abc2	by file	0.91	115	
 ABC-TEXT-EIGHT	c221de7e7fa3db1c	abc2	by file	0.95	94	
 ABC-TEXT-ELEVEN	8159160f705e3c5c	abc2	by file	0.95	106	
-ABC-TEXT-FIVE	b3961cd4d751e2bb	abc2	by file	0.95	131	
+ABC-TEXT-FIVE	b3961cd4d751e2bb	abc2	by file	0.96	130	
 ABC-TEXT-FOUR	2620fee277c94d82	abc2	by file	0.97	125	
-ABC-TEXT-NINE	8a3d88fddcad14f3	abc2	by file	0.94	116	
+ABC-TEXT-NINE	8a3d88fddcad14f3	abc2	by file	0.95	115	
 ABC-TEXT-ONE	e99348bcc5503ae4	abc2	by file	0.96	132	
 ABC-TEXT-SEVEN	d0c9bfcced175c88	abc2	by file	0.94	112	
 ABC-TEXT-SIX	c2470ad6b2962a6b	abc2	by file	0.97	121	
@@ -109,11 +109,11 @@ ABC-TEXT-TEN	c89efb3dc4d2114f	abc2	by file	0.96	117
 ABC-TEXT-THIRTEEN	66577b2b88c38eff	abc2	by file	0.98	128	
 ABC-TEXT-TWELVE	bf417cf984751fcb	abc2	by file	1.00	121	
 ABC-TEXT-TWO	7db344add2faa71a	abc2	by file	0.90	131	
-ABCFANCYFIVE	81862c0c52a11487	abc2	by file	0.93	118	
-ABCFANCYFOUR	f9c5171616409886	abc2	by file, by eye	0.63	73	
+ABCFANCYFIVE	81862c0c52a11487	abc2	by file	0.94	117	
+ABCFANCYFOUR	f9c5171616409886	abc2	by file, by eye	0.64	72	
 ABCFANCYONE	7d881b8584fb0e8c	abc2	by file, by eye	0.80	92	
 ABCFANCYSEVEN	451e12047de7e7e1	abc2	by file	0.90	84	
-ABCFANCYSIX	257f5c9fbaa25fd2	abc2	by file	0.87	112	
+ABCFANCYSIX	257f5c9fbaa25fd2	abc2	by file	0.87	111	
 ABCFANCYTHREE	5cd89be9bf0e95b7	abc2	by file	0.85	102	
 ABCFANCYTWO	fc9b5968056fdca6	abc2	by file, by eye	0.84	92	
 ABCHEADFIVE	959ef9687c9948c6	abc2	by file	0.91	81	
@@ -122,12 +122,12 @@ ABCHEADONE	b12740d391d0f59e	abc2	by file	0.97	172
 ABCHEADTHREE	cad974c7e0ba7389	abc2	by file	0.96	133	
 ABCHEADTWO	534c5b60572adf27	abc2	by file	0.95	131	
 ABCTEXTEIGHT	9430509742c852cb	abc2	by file	0.95	94	
-ABCTEXTFIVE	1d68be53f306080f	abc2	by file	0.95	131	
+ABCTEXTFIVE	1d68be53f306080f	abc2	by file	0.96	130	
 ABCTEXTFOUR	9972b1df523de836	abc2	by file	0.97	125	
 ABCTEXTONE	4b62d8a37cee7e74	abc2	by file	0.95	132	
 ABCTEXTSEVEN	1319ee17d0c23e5a	abc2	by file	0.94	112	
 ABCTEXTSIX	a5e7623e357a355f	abc2	by file	0.97	121	
-ABCTEXTTHREE	4eea307f7562ce4b	abc2	by file	0.93	131	
+ABCTEXTTHREE	4eea307f7562ce4b	abc2	by file	0.94	130	
 ABCTEXTTWO	b73f2b3d17956b81	abc2	by file	0.89	131	
 ABC-HEAD-01A	3f512144435fe3f2	abc-zwsp-head01	by file	0.94	144	
 ABC-HEAD-01A	823967fa5ffbd7e5	abc-zwsp-head01	by file, by eye	0.83	70	
@@ -137,83 +137,85 @@ ABC-TEXT-24	cb9b51118168e723	abc3	by file	0.95	80
 ABC-HEAD-08	22c4f63ffd9ecf73	abc-head08	by file, by eye, set aside by the build (labels unlike Khmer)		0	abc-mac-abc
 ABC-TEXT-22	be995ad7a8062ad0	abc-head08	by file, by eye	0.82	89	abc-mac-abc
 ABC-FANCY-01A	c889da042a1c85db	abc-zwsp	by file	0.96	105	abc-zwsp-1996
-ABC-FANCY-02A	364ff93465987ae7	abc-zwsp	by file, by eye	0.74	107	abc-zwsp-1996
-ABC-FANCY-03A	0ffedd7981aa39fd	abc-zwsp	by file	0.87	97	abc-zwsp-1996
+ABC-FANCY-02A	364ff93465987ae7	abc-zwsp	by file, by eye	0.75	106	abc-zwsp-1996
+ABC-FANCY-03A	0ffedd7981aa39fd	abc-zwsp	by file	0.88	96	abc-zwsp-1996
 ABC-FANCY-04A	22a4f3b27bfc4d49	abc-zwsp	by file, by eye	0.66	73	abc-zwsp-1996
-ABC-FANCY-05A	99fb7ca5c50eb5ec	abc-zwsp	by file	0.87	109	abc-zwsp-1996
+ABC-FANCY-05A	99fb7ca5c50eb5ec	abc-zwsp	by file	0.88	108	abc-zwsp-1996
 ABC-FANCY-06A	2ebc989d3e1a26d1	abc-zwsp	by file, by eye	0.80	89	
 ABC-FANCY-07A	6cd811198bd23284	abc-zwsp	by file	0.95	74	
-ABC-FANCY-08A	fdc6d1ff6a835c98	abc-zwsp	by file	0.97	117	
+ABC-FANCY-08A	fdc6d1ff6a835c98	abc-zwsp	by file	0.97	116	
 ABC-FANCY-09A	de44fe2e8c6d1965	abc-zwsp	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 ABC-HEAD-02A	c99ed167f19abad4	abc-zwsp	by file	0.97	118	abc-zwsp-1996
-ABC-HEAD-03A	7e64289ce5335e9a	abc-zwsp	by file	0.92	104	abc-zwsp-1996
+ABC-HEAD-03A	7e64289ce5335e9a	abc-zwsp	by file	0.93	103	abc-zwsp-1996
 ABC-HEAD-04A	a3e21868a7cbad6d	abc-zwsp	by file	0.92	119	abc-zwsp-1996
-ABC-HEAD-05A	47efd4323add3b6d	abc-zwsp	by file	0.86	74	abc-zwsp-1996
+ABC-HEAD-05A	47efd4323add3b6d	abc-zwsp	by file	0.88	73	abc-zwsp-1996
 ABC-HEAD-06A	aaebf9e7737fb930	abc-zwsp	by file	0.98	129	
 ABC-HEAD-07A	1214baf5c17cf556	abc-zwsp	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 ABC-TEXT-01A	ee5a060d29ec67b2	abc-zwsp	by file	0.97	133	abc-zwsp-1996
-ABC-TEXT-02A	a3f59eb96e76ccdf	abc-zwsp	by file	0.89	140	abc-zwsp-1996
-ABC-TEXT-03A	b0344b8d7ad90079	abc-zwsp	by file	0.95	133	abc-zwsp-1996
-ABC-TEXT-04A	6befde58b84271e4	abc-zwsp	by file	0.98	126	abc-zwsp-1996
-ABC-TEXT-05A	665f549c6074a673	abc-zwsp	by file	0.97	132	abc-zwsp-1996
-ABC-TEXT-06A	a8019f4bef87913d	abc-zwsp	by file	0.92	116	abc-zwsp-1996
+ABC-TEXT-02A	a3f59eb96e76ccdf	abc-zwsp	by file	0.89	139	abc-zwsp-1996
+ABC-TEXT-03A	b0344b8d7ad90079	abc-zwsp	by file	0.96	132	abc-zwsp-1996
+ABC-TEXT-04A	6befde58b84271e4	abc-zwsp	by file	0.99	125	abc-zwsp-1996
+ABC-TEXT-05A	665f549c6074a673	abc-zwsp	by file	0.98	131	abc-zwsp-1996
+ABC-TEXT-05A	b607f9237b5862d0	abc-zwsp	by file, a web font's recording of a held design, not voting	0.97	131	abc-zwsp-1996
+ABC-TEXT-05A	e1d7716e19c31cce	abc-zwsp	by file, a web font's recording of a held design, not voting	0.97	131	abc-zwsp-1996
+ABC-TEXT-06A	a8019f4bef87913d	abc-zwsp	by file	0.93	115	abc-zwsp-1996
 ABC-TEXT-07A	8b6f72af4bd032cf	abc-zwsp	by file	0.93	121	abc-zwsp-1996
-ABC-TEXT-08A	868c13f37eba1635	abc-zwsp	by file	0.89	100	abc-zwsp-1996
+ABC-TEXT-08A	868c13f37eba1635	abc-zwsp	by file	0.90	99	abc-zwsp-1996
 ABC-TEXT-09A	bb579a253919c88d	abc-zwsp	by file	0.96	98	abc-zwsp-1996
 ABC-TEXT-10A	0c1a5a0b3c3c4bbe	abc-zwsp	by file	0.97	118	abc-zwsp-1996
 ABC-TEXT-11A	289899750b624814	abc-zwsp	by file	0.94	109	abc-zwsp-1996
 ABC-TEXT-12A	f3e226965fc40232	abc-zwsp	by file	0.95	87	abc-zwsp-1996
 ABC-TEXT-13A	48616b5393293a42	abc-zwsp	by file	0.98	130	
 ABC-TEXT-14A	01c43fa8f0155a67	abc-zwsp	by file	0.90	104	
-ABC-TEXT-15A	cf617e0ef274b522	abc-zwsp	by file	0.91	126	
+ABC-TEXT-15A	cf617e0ef274b522	abc-zwsp	by file	0.92	125	
 ABC-HEAD-08A	d86944ddfeb9b8f5	abc-zwsp-head08	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 ABC-FANCY-01A	b1f012995cf93aca	abc-zwsp-1996	by file	0.95	104	abc-zwsp
 ABC-FANCY-01A	da3b9a774e544996	abc-zwsp-1996	by file	0.95	103	abc-zwsp
-ABC-FANCY-01a	36418707e33171a1	abc-zwsp-1996	by file	0.97	128	
+ABC-FANCY-01a	36418707e33171a1	abc-zwsp-1996	by file	0.98	127	
 ABC-FANCY-02A	eb4d12db44644579	abc-zwsp-1996	by file	0.86	93	abc-zwsp
-ABC-FANCY-02A	efc3077ecba703b0	abc-zwsp-1996	by file, by eye	0.74	106	abc-zwsp
+ABC-FANCY-02A	efc3077ecba703b0	abc-zwsp-1996	by file, by eye	0.74	105	abc-zwsp
 ABC-FANCY-02a	344d34523580070b	abc-zwsp-1996	by file, by eye	0.74	101	
-ABC-FANCY-03A	7eb747b7df8efae6	abc-zwsp-1996	by file	0.85	96	abc-zwsp
-ABC-FANCY-03A	89f8ada54d2574a4	abc-zwsp-1996	by file	0.86	97	abc-zwsp
-ABC-FANCY-03a	32834684cad5b090	abc-zwsp-1996	by file, by eye	0.84	91	
+ABC-FANCY-03A	7eb747b7df8efae6	abc-zwsp-1996	by file	0.86	95	abc-zwsp
+ABC-FANCY-03A	89f8ada54d2574a4	abc-zwsp-1996	by file	0.86	96	abc-zwsp
+ABC-FANCY-03a	32834684cad5b090	abc-zwsp-1996	by file, by eye	0.84	90	
 ABC-FANCY-04A	bf745c28c1158a78	abc-zwsp-1996	by file, by eye	0.66	73	abc-zwsp
 ABC-FANCY-04a	e86e162c9b68f179	abc-zwsp-1996	by file, by eye	0.66	73	
-ABC-FANCY-05A	37e7d33e721e75cc	abc-zwsp-1996	by file	0.88	108	abc-zwsp
-ABC-HEAD-02A	43b360ce44a998c8	abc-zwsp-1996	by file	0.87	83	abc-zwsp
+ABC-FANCY-05A	37e7d33e721e75cc	abc-zwsp-1996	by file	0.89	107	abc-zwsp
+ABC-HEAD-02A	43b360ce44a998c8	abc-zwsp-1996	by file	0.88	82	abc-zwsp
 ABC-HEAD-02A	45431b34e2176ddf	abc-zwsp-1996	by file	0.97	118	abc-zwsp
-ABC-HEAD-02a	7f1ae79d1449428b	abc-zwsp-1996	by file	0.86	80	
-ABC-HEAD-03A	58553942e578e011	abc-zwsp-1996	by file	0.92	104	abc-zwsp
-ABC-HEAD-03A	f53940e649864f95	abc-zwsp-1996	by file	0.92	105	abc-zwsp
-ABC-HEAD-03a	9f2527d4bbc606fe	abc-zwsp-1996	by file, by eye	0.85	53	
+ABC-HEAD-02a	7f1ae79d1449428b	abc-zwsp-1996	by file	0.87	79	
+ABC-HEAD-03A	58553942e578e011	abc-zwsp-1996	by file	0.93	103	abc-zwsp
+ABC-HEAD-03A	f53940e649864f95	abc-zwsp-1996	by file	0.93	104	abc-zwsp
+ABC-HEAD-03a	9f2527d4bbc606fe	abc-zwsp-1996	by file, by eye	0.87	52	
 ABC-HEAD-04A	35917835bf63e068	abc-zwsp-1996	by file	0.92	119	abc-zwsp
-ABC-HEAD-04a	0561f128291be55c	abc-zwsp-1996	by file	0.90	68	
-ABC-HEAD-05A	9cc3bc79bbba3f74	abc-zwsp-1996	by file	0.86	76	abc-zwsp
+ABC-HEAD-04a	0561f128291be55c	abc-zwsp-1996	by file	0.91	67	
+ABC-HEAD-05A	9cc3bc79bbba3f74	abc-zwsp-1996	by file	0.87	75	abc-zwsp
 ABC-TEXT-01A	88837b61824dfa36	abc-zwsp-1996	by file	0.97	133	abc-zwsp
-ABC-TEXT-01A	eb90464874928eaa	abc-zwsp-1996	by file	0.94	135	abc-zwsp
+ABC-TEXT-01A	eb90464874928eaa	abc-zwsp-1996	by file	0.95	134	abc-zwsp
 ABC-TEXT-01a	3763d997646ea872	abc-zwsp-1996	by file	0.96	132	
-ABC-TEXT-02A	22e24c792caf3e5d	abc-zwsp-1996	by file	0.91	147	abc-zwsp
-ABC-TEXT-02A	36979f05640ad309	abc-zwsp-1996	by file	0.90	147	abc-zwsp
-ABC-TEXT-02a	41bf24ab658dc611	abc-zwsp-1996	by file	0.90	147	
-ABC-TEXT-03A	376812753294bfc6	abc-zwsp-1996	by file	0.95	132	abc-zwsp
-ABC-TEXT-03A	bb5e02b7fedb3b62	abc-zwsp-1996	by file	0.95	131	abc-zwsp
-ABC-TEXT-03a	7d004d29c3b37c22	abc-zwsp-1996	by file	0.94	131	
-ABC-TEXT-04A	b42b51a89636f627	abc-zwsp-1996	by file	0.98	124	abc-zwsp
-ABC-TEXT-04A	f505ce0a4b0edd15	abc-zwsp-1996	by file	0.98	125	abc-zwsp
-ABC-TEXT-04a	a1e6f97350db08e4	abc-zwsp-1996	by file	0.98	124	
-ABC-TEXT-05A	0485d53f4d7f332f	abc-zwsp-1996	by file	0.97	131	abc-zwsp
-ABC-TEXT-05a	fcdf0bb987e55058	abc-zwsp-1996	by file	0.97	130	
-ABC-TEXT-06A	1cf072e0de6ba5d3	abc-zwsp-1996	by file	0.92	117	abc-zwsp
-ABC-TEXT-06a	408e7470fcc0ff2f	abc-zwsp-1996	by file	0.91	117	
+ABC-TEXT-02A	22e24c792caf3e5d	abc-zwsp-1996	by file	0.92	146	abc-zwsp
+ABC-TEXT-02A	36979f05640ad309	abc-zwsp-1996	by file	0.91	146	abc-zwsp
+ABC-TEXT-02a	41bf24ab658dc611	abc-zwsp-1996	by file	0.91	146	
+ABC-TEXT-03A	376812753294bfc6	abc-zwsp-1996	by file	0.95	131	abc-zwsp
+ABC-TEXT-03A	bb5e02b7fedb3b62	abc-zwsp-1996	by file	0.95	130	abc-zwsp
+ABC-TEXT-03a	7d004d29c3b37c22	abc-zwsp-1996	by file	0.95	130	
+ABC-TEXT-04A	b42b51a89636f627	abc-zwsp-1996	by file	0.99	123	abc-zwsp
+ABC-TEXT-04A	f505ce0a4b0edd15	abc-zwsp-1996	by file	0.98	124	abc-zwsp
+ABC-TEXT-04a	a1e6f97350db08e4	abc-zwsp-1996	by file	0.99	123	
+ABC-TEXT-05A	0485d53f4d7f332f	abc-zwsp-1996	by file	0.98	130	abc-zwsp
+ABC-TEXT-05a	fcdf0bb987e55058	abc-zwsp-1996	by file	0.98	129	
+ABC-TEXT-06A	1cf072e0de6ba5d3	abc-zwsp-1996	by file	0.93	116	abc-zwsp
+ABC-TEXT-06a	408e7470fcc0ff2f	abc-zwsp-1996	by file	0.92	116	
 ABC-TEXT-07A	4dd845b2dd888ae9	abc-zwsp-1996	by file	0.94	121	abc-zwsp
 ABC-TEXT-07a	380e7dd506d107c5	abc-zwsp-1996	by file	0.93	115	
-ABC-TEXT-08A	546ba9c8cdb1e2e6	abc-zwsp-1996	by file	0.91	99	abc-zwsp
-ABC-TEXT-08a	7af29b1b3dd176a0	abc-zwsp-1996	by file	0.91	98	
+ABC-TEXT-08A	546ba9c8cdb1e2e6	abc-zwsp-1996	by file	0.92	98	abc-zwsp
+ABC-TEXT-08a	7af29b1b3dd176a0	abc-zwsp-1996	by file	0.92	97	
 ABC-TEXT-09A	fede761805e05301	abc-zwsp-1996	by file	0.96	99	abc-zwsp
-ABC-TEXT-09a	3dcc2e6242b42937	abc-zwsp-1996	by file	0.92	116	
+ABC-TEXT-09a	3dcc2e6242b42937	abc-zwsp-1996	by file	0.93	115	
 ABC-TEXT-10A	ec2d1e0a0c7e15d5	abc-zwsp-1996	by file	0.97	119	abc-zwsp
 ABC-TEXT-10a	86a891d5210f79f7	abc-zwsp-1996	by file	0.94	115	
 ABC-TEXT-11A	06df57aaa0972a94	abc-zwsp-1996	by file	0.94	111	abc-zwsp
-ABC-TEXT-11a	a9542036e0def3c1	abc-zwsp-1996	by file	0.94	110	
+ABC-TEXT-11a	a9542036e0def3c1	abc-zwsp-1996	by file	0.94	109	
 ABC-TEXT-12A	3fb34befec6ae89a	abc-zwsp-1996	by file	0.95	87	abc-zwsp
 ABC-TEXT-12a	4e090e9cd634cf40	abc-zwsp-1996	by file	0.94	89	
 .Mondulkiri A	21b45a4925b24301	abc-zwsp-mondulkiri	by file	0.97	141	
@@ -240,63 +242,64 @@ Khmer Mondulkiri A medium Bold	e8482c53286e0b8b	abc-zwsp-mondulkiri	by file	0.93
 Khmer Mondulkiri A narrow	5cf595eac015933d	abc-zwsp-mondulkiri	by file	0.94	139	
 Khmer Mondulkiri A primer	dd4d34126d737076	abc-zwsp-mondulkiri	by file	0.97	140	
 Khmer Mondulkiri A space	077ac202f6bce5f4	abc-zwsp-mondulkiri	by file	0.97	141	
-Baktouk Regular	dcdc4089aa2c1b83	abc-mac	by file, by its Mac bytes, by eye	0.80	80	
-Barny Regular	365d3651fc13fed2	abc-mac	by file, by its Mac bytes, by eye	0.80	49	
-Bassac Regular	107f60cff9c678b6	abc-mac	group 16, by its Mac bytes	0.88	80	
-Channa Bassac Regular	ea7fcd8bd9113e68	abc-mac	by file, by its Mac bytes, a renamed copy of a held font, not voting	0.88	78	
-Channa Neakpoan Regular	5fae65e962db9334	abc-mac	by file, by its Mac bytes, a renamed copy of a held font, not voting	0.86	73	
-Channa Prak Regular	1cc77c7a5d83ec8b	abc-mac	by file, by its Mac bytes, a renamed copy of a held font, not voting	0.84	92	
-Channa Sinsisamouth	55569309deea0db0	abc-mac	by file, by its Mac bytes, a renamed copy of a held font, not voting	0.93	61	
-Neakpoan Regular	bb394cf903691eca	abc-mac	by name, by its Mac bytes	0.88	72	
-Pixel Regular	73d510937d357e5d	abc-mac	by name, by its Mac bytes	0.90	98	
-Prak Regular	aabbbf9996dde881	abc-mac	by file, by its Mac bytes, by eye	0.83	92	
-Prek Regular	936e34c5a77fb586	abc-mac	group 11, by its Mac bytes	0.90	98	
-Sinsisamouth	657efd6174dd88f4	abc-mac	by name, by its Mac bytes	0.93	61	
-Vimenakatt Plain	b8c81957ca787ae7	abc-mac	by name, by its Mac bytes	0.89	92	
-Watbovel Regular	9622df55bfd7b0a1	abc-mac	group 18, by its Mac bytes	0.88	107	
+Baktouk Regular	dcdc4089aa2c1b83	abc-mac	by file, by its Mac bytes, by eye	0.80	79	
+Barny Regular	365d3651fc13fed2	abc-mac	by file, by its Mac bytes, by eye	0.79	48	
+Bassac Regular	107f60cff9c678b6	abc-mac	group 16, by its Mac bytes	0.86	80	
+Channa Bassac Regular	ea7fcd8bd9113e68	abc-mac	by file, by its Mac bytes, a copy of a held font, not voting	0.87	78	
+Channa Neakpoan Regular	5fae65e962db9334	abc-mac	by file, by its Mac bytes, a copy of a held font, not voting	0.85	73	
+Channa Prak Regular	1cc77c7a5d83ec8b	abc-mac	by file, by its Mac bytes, a copy of a held font, not voting	0.86	91	
+Channa Sinsisamouth	55569309deea0db0	abc-mac	by file, by its Mac bytes, a copy of a held font, not voting	0.92	61	
+Neakpoan Regular	bb394cf903691eca	abc-mac	by name, by its Mac bytes	0.86	72	
+Pixel Regular	73d510937d357e5d	abc-mac	by name, by its Mac bytes	0.90	97	
+Prak Regular	aabbbf9996dde881	abc-mac	by file, by its Mac bytes, by eye	0.85	91	
+Prek Regular	936e34c5a77fb586	abc-mac	group 11, by its Mac bytes	0.89	98	
+Sinsisamouth	657efd6174dd88f4	abc-mac	by name, by its Mac bytes	0.92	61	
+Vimenakatt Plain	b8c81957ca787ae7	abc-mac	by name, by its Mac bytes	0.89	91	
+Watbovel Regular	9622df55bfd7b0a1	abc-mac	group 18, by its Mac bytes	0.88	106	
 ABC HEAD O1	541b44aba31054f5	abc-mac-abc	by file, by its Mac bytes, by eye	0.80	46	
-ABC-FANCY-01	76c3b6c76af6b939	abc-mac-abc	by file, by its Mac bytes	0.89	97	abc
-ABC-FANCY-02	466f2991b2323fec	abc-mac-abc	by file, by its Mac bytes, by eye	0.77	87	abc
-ABC-FANCY-03	840dd80e5ee709f3	abc-mac-abc	by file, by its Mac bytes, by eye	0.79	86	abc
-ABC-FANCY-04	dbc42f5d89ab0c17	abc-mac-abc	by file, by its Mac bytes, by eye	0.72	57	abc
-ABC-FANCY-05	29f5bc471b506d38	abc-mac-abc	by file, by its Mac bytes, by eye	0.83	93	abc
-ABC-FANCY-06	16aa95dae1b63772	abc-mac-abc	by file, by its Mac bytes	0.86	94	abc
-ABC-FANCY-07	11654b5478cdaf65	abc-mac-abc	by file, by its Mac bytes	0.90	73	abc
-ABC-FANCY-08	efc0f825978706a4	abc-mac-abc	by file, by its Mac bytes	0.89	99	abc
+ABC-FANCY-01	76c3b6c76af6b939	abc-mac-abc	by file, by its Mac bytes	0.90	96	abc
+ABC-FANCY-02	466f2991b2323fec	abc-mac-abc	by file, by its Mac bytes, by eye	0.78	86	abc
+ABC-FANCY-03	840dd80e5ee709f3	abc-mac-abc	by file, by its Mac bytes, by eye	0.80	85	abc
+ABC-FANCY-04	dbc42f5d89ab0c17	abc-mac-abc	by file, by its Mac bytes, by eye	0.75	56	abc
+ABC-FANCY-05	29f5bc471b506d38	abc-mac-abc	by file, by its Mac bytes, by eye	0.83	92	abc
+ABC-FANCY-06	16aa95dae1b63772	abc-mac-abc	by file, by its Mac bytes	0.85	94	abc
+ABC-FANCY-07	11654b5478cdaf65	abc-mac-abc	by file, by its Mac bytes	0.89	73	abc
+ABC-FANCY-08	efc0f825978706a4	abc-mac-abc	by file, by its Mac bytes	0.89	98	abc
 ABC-FANCY-09	41e3844bf092c3c1	abc-mac-abc	by file, by its Mac bytes, by eye, set aside by the build (labels unlike Khmer)		0	abc
-ABC-FANCY-10	044a794cb93e3ae3	abc-mac-abc	by file, by its Mac bytes, by eye	0.73	82	abc2
+ABC-FANCY-10	044a794cb93e3ae3	abc-mac-abc	by file, by its Mac bytes, by eye	0.74	81	abc2
 ABC-HEAD-02	46e045418a5715cc	abc-mac-abc	by file, by its Mac bytes, by eye, set aside by the build (labels unlike Khmer)		0	abc
 ABC-HEAD-03	325d555f4c220895	abc-mac-abc	by file, by its Mac bytes	0.86	43	abc
-ABC-HEAD-04	7cbda7fd3628d90b	abc-mac-abc	by file, by its Mac bytes, by eye	0.80	60	abc
-ABC-HEAD-05	7349ff1d02489a8a	abc-mac-abc	by file, by its Mac bytes, by eye	0.77	48	abc
-ABC-HEAD-06	f74a6c7df0d9a30a	abc-mac-abc	by file, by its Mac bytes, by eye	0.74	46	abc
+ABC-HEAD-04	7cbda7fd3628d90b	abc-mac-abc	by file, by its Mac bytes, by eye	0.81	59	abc
+ABC-HEAD-05	7349ff1d02489a8a	abc-mac-abc	by file, by its Mac bytes, by eye	0.79	47	abc
+ABC-HEAD-06	f74a6c7df0d9a30a	abc-mac-abc	by file, by its Mac bytes, by eye	0.76	45	abc
 ABC-HEAD-07	fdb39107bae9b2f4	abc-mac-abc	by file, by its Mac bytes, by eye, set aside by the build (labels unlike Khmer)		0	abc2
 ABC-HEAD-08	b3bc5126e0f0d68e	abc-mac-abc	by file, by its Mac bytes	0.91	55	abc-head08
 ABC-HEAD-O1	0520911b843bf020	abc-mac-abc	by file, by its Mac bytes	0.88	43	
-ABC-TEXT-01	83db45b3fa4cbadb	abc-mac-abc	by file, by its Mac bytes	0.92	108	abc
-ABC-TEXT-02	e0dfc93ed2d7e45a	abc-mac-abc	by file, by its Mac bytes	0.87	119	abc
-ABC-TEXT-03	3969c5d65eff11cf	abc-mac-abc	by file, by its Mac bytes	0.90	117	abc
-ABC-TEXT-04	ecb1abe546cbc032	abc-mac-abc	by file, by its Mac bytes	0.97	107	abc
-ABC-TEXT-05	d06b467fb1ca60d2	abc-mac-abc	by file, by its Mac bytes	0.95	111	abc
-ABC-TEXT-06	f882d761481c4444	abc-mac-abc	by file, by its Mac bytes	0.93	99	abc2
-ABC-TEXT-07	1f8e74d2a40916ce	abc-mac-abc	by file, by its Mac bytes	0.95	93	abc
+ABC-TEXT-01	83db45b3fa4cbadb	abc-mac-abc	by file, by its Mac bytes	0.91	108	abc
+ABC-TEXT-02	e0dfc93ed2d7e45a	abc-mac-abc	by file, by its Mac bytes	0.88	118	abc
+ABC-TEXT-03	3969c5d65eff11cf	abc-mac-abc	by file, by its Mac bytes	0.90	116	abc
+ABC-TEXT-04	ecb1abe546cbc032	abc-mac-abc	by file, by its Mac bytes	0.98	106	abc
+ABC-TEXT-05	d06b467fb1ca60d2	abc-mac-abc	by file, by its Mac bytes	0.95	110	abc
+ABC-TEXT-06	f882d761481c4444	abc-mac-abc	by file, by its Mac bytes	0.92	99	abc2
+ABC-TEXT-07	1f8e74d2a40916ce	abc-mac-abc	by file, by its Mac bytes	0.94	93	abc
 ABC-TEXT-08	83bd8a8ece4e2b19	abc-mac-abc	by file, by its Mac bytes	0.90	82	abc
-ABC-TEXT-09	d308afa8beb7e747	abc-mac-abc	by file, by its Mac bytes	0.91	75	abc
-ABC-TEXT-10	087952073b44e159	abc-mac-abc	by file, by its Mac bytes	0.89	104	abc, abc2
-ABC-TEXT-11	81609eb9dea66bc6	abc-mac-abc	by file, by its Mac bytes	0.87	89	abc2
+ABC-TEXT-09	d308afa8beb7e747	abc-mac-abc	by file, by its Mac bytes	0.92	74	abc
+ABC-TEXT-10	087952073b44e159	abc-mac-abc	by file, by its Mac bytes	0.88	104	abc, abc2
+ABC-TEXT-11	81609eb9dea66bc6	abc-mac-abc	by file, by its Mac bytes	0.88	89	abc2
 ABC-TEXT-12	50793b92b36ee272	abc-mac-abc	by file, by its Mac bytes	0.95	99	abc, abc2
-ABC-TEXT-13	dd42ef2b757fd194	abc-mac-abc	by file, by its Mac bytes	0.90	93	abc, abc2
-ABC-TEXT-14	b613357493bbcc6a	abc-mac-abc	by file, by its Mac bytes, by eye	0.83	65	abc
-ABC-TEXT-15	91037e8143b4f462	abc-mac-abc	by file, by its Mac bytes	0.93	103	abc
-ABC-TEXT-16	0e638801e3c2e52d	abc-mac-abc	by file, by its Mac bytes	0.92	84	abc, abc2
-ABC-TEXT-17	ba20cb089ce40837	abc-mac-abc	by file, by its Mac bytes	0.91	69	abc, abc2
-ABC-TEXT-18	44db9e16f9453775	abc-mac-abc	by file, by its Mac bytes	0.97	105	abc
-ABC-TEXT-19	56ba055b89989065	abc-mac-abc	by file, by its Mac bytes	0.92	107	abc
+ABC-TEXT-13	dd42ef2b757fd194	abc-mac-abc	by file, by its Mac bytes	0.92	92	abc, abc2
+ABC-TEXT-14	b613357493bbcc6a	abc-mac-abc	by file, by its Mac bytes, by eye	0.85	65	abc
+ABC-TEXT-15	91037e8143b4f462	abc-mac-abc	by file, by its Mac bytes	0.93	102	abc
+ABC-TEXT-16	0e638801e3c2e52d	abc-mac-abc	by file, by its Mac bytes	0.94	83	abc, abc2
+ABC-TEXT-17	ba20cb089ce40837	abc-mac-abc	by file, by its Mac bytes	0.91	68	abc, abc2
+ABC-TEXT-18	44db9e16f9453775	abc-mac-abc	by file, by its Mac bytes	0.97	104	abc
+ABC-TEXT-19	56ba055b89989065	abc-mac-abc	by file, by its Mac bytes	0.91	107	abc
 ABC-TEXT-20	55340474afb5ec87	abc-mac-abc	by file, by its Mac bytes	0.87	53	abc
-ABC-TEXT-21	ad0859c5e704ee65	abc-mac-abc	by file, by its Mac bytes	0.89	92	abc
-ABC-TEXT-22	533a35f63dad6f14	abc-mac-abc	by file, by its Mac bytes, by eye	0.83	71	abc-head08
+ABC-TEXT-21	ad0859c5e704ee65	abc-mac-abc	by file, by its Mac bytes	0.88	92	abc
+ABC-TEXT-22	533a35f63dad6f14	abc-mac-abc	by file, by its Mac bytes, by eye	0.82	71	abc-head08
 .Mondulkiri L	2b39d436c980d4cc	limon	group 2	0.95	133	
 AKSARMOUL	7735915a54c22423	limon	group 5	0.86	95	
+CAKText2	2a8d58ffabd483d9	limon	by file, by eye	0.91	129	
 CHHAY ROUND 1	7ab72b5f69a64919	limon	group 2	0.94	130	
 CHHAY ROUND 2	8f765645ffd5ff81	limon	group 2	0.94	126	
 CHHAY ROUND 3	5248f4bcfe9ed0ee	limon	group 2	0.88	110	
@@ -376,9 +379,11 @@ Limon S0	4a9b26b4f932e961	limon	by file	0.96	116
 Limon S0	fdbf199a837d63f8	limon	group 5	0.96	116	
 Limon S1	094cf3bdaa740904	limon	by file	0.97	128	
 Limon S1	6f55a24740bdfb08	limon	group 5	0.97	128	
+Limon S1	9a0570105f058b18	limon	by file, a copy of a held font, not voting	0.96	128	
 Limon S1	f8db4e37459b3b81	limon	group 5	0.97	128	
 Limon S1 L	8c0e50e394736680	limon	group 5	0.97	128	
 Limon S2	5b022523c9234d53	limon	by file, by eye	0.90	129	
+Limon S2	64b6469e6c67f859	limon	by file, a copy of a held font, not voting	0.89	129	
 Limon S2	b796b794074d4b00	limon	by file, by eye	0.91	129	
 Limon S2	bf0bf4e2f1fa9319	limon	by file, by eye	0.90	129	
 Limon S3	326c3a260eaa0945	limon	by file	0.88	107	
@@ -462,7 +467,7 @@ kh2004b	83e5fae043a8645b	limon	group 2	0.94	131
 kheang	80e7fd01e9763576	limon	by file	0.93	68	
 kheang 01	3d72c9907c3395af	limon	by file	0.87	55	
 khmerzs	2345c847a15e96a4	limon	group 5	0.96	128	
-APSARA	327b271fd7d82bb4	apsara	by name	0.93	80	
+APSARA	327b271fd7d82bb4	apsara	by name	0.94	79	
 APSARA-ROUND	853b9e5b98867042	apsara	by name	0.91	94	
 APSARA_1	17c3440aa1986bdf	apsara	by name	0.92	48	
 APSARA_1	62bdc760d31103b1	apsara	by name	0.91	46	
@@ -531,7 +536,7 @@ Angkor1 9th-10th Centuries	c50d19d92cb26392	angkorian	by file, by eye, set aside
 Angkor2 10th-11th Centuries	d403d47f7a93c7c2	angkorian	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Angkor3 12th-14th Centuries	de1828e0486fddd5	angkorian	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Angkor4 10th-14th Centuries	c75b358d85c64431	angkorian	by file, by eye, set aside by the build (labels unlike Khmer)		0	
-Angkor5 15th-19th Centuries	acad66b2527774b2	angkorian	by file, by eye	0.87	45	
+Angkor5 15th-19th Centuries	acad66b2527774b2	angkorian	by file, by eye	0.84	45	
 @Anlongvill Khek	7b6b839723756cbf	khek	group 6	0.94	142	
 @Battambang Khek	f649f65518f1640a	khek	group 31, by eye	0.80	132	
 @Mool Khek	056a4fee97dea21f	khek	group 6	0.95	141	
@@ -666,6 +671,7 @@ Tuolkork	b456363ebb1c7b28	new	group 3	0.94	129
 Tuolkork New	0fdf27070f6b0b84	new	by file	0.97	129	
 Uddong	8164c94ccec64b7c	new	group 3	0.94	126	
 Uddong New	4915eeb47cdf6274	new	by file	0.95	127	
+VNI Cambodia	b143f598b192e66f	new	by file	0.90	111	
 Vealsbev	34916ffb2e89c465	new	by file	0.88	118	
 Vealsbev New	4176eb488943042c	new	by file	0.86	114	
 kb006	5ff61411d025d9ab	new	group 3	0.94	107	
@@ -674,93 +680,93 @@ Baidok3D	e5d3ccad5e6874df	baidok	by file	0.95	142
 Baidok3D_new	a1b6228d910ee748	baidok	by name	0.95	141	
 Baidok3D_no_space	2c1ea675c9b06805	baidok	by name	0.95	141	
 Baiduk3A	f589a3d1a1dc1431	baidok	by file	0.95	142	
-Baktoukwin	a3e435d2f454ad26	new-baktouk	by file, a renamed copy of a held font, not voting	0.84	85	
+Baktoukwin	a3e435d2f454ad26	new-baktouk	by file, a copy of a held font, not voting	0.84	85	
 Baktoukwin	c4ee973cd6cfeb61	new-baktouk	by file, by eye	0.83	86	
-Channa Peterawin	f7d46d3c1e6ec1cd	new-baktouk	by file, a renamed copy of a held font, not voting	0.84	61	
+Channa Peterawin	f7d46d3c1e6ec1cd	new-baktouk	by file, a copy of a held font, not voting	0.84	61	
 Peterawin	8e95d07bbecc200a	new-baktouk	by file, by eye	0.84	61	
 Kuhear	02c31058b2086c31	kuhear	group 26	0.89	140	
-Vihear Regular	a028913bf2ad8201	vihear	by file	0.94	135	
+Vihear Regular	a028913bf2ad8201	vihear	by file	0.93	135	
 Pnomthom	db505d029096641d	vihear-pnomthom	by file, by eye	0.76	115	
 Sampeuv	61af61b8eace6f24	vihear-pnomthom	by file, by eye	0.82	130	
-AWChrung	acd6257ffb498b2a	ftc	group 4	0.95	140	
+AWChrung	acd6257ffb498b2a	ftc	group 4	0.94	140	
 AWMoule	c25ee350c3168c48	ftc	group 4	0.96	137	
 Bakheing Regular	2797ce423b4e4933	ftc	by file	0.96	139	
 BakheingA	06419b473cdb30d1	ftc	group 4	0.96	139	
-Batambang	b334febb38b973ed	ftc	by file	0.98	139	
+Batambang	b334febb38b973ed	ftc	by file	0.97	139	
 Batambang Medium	cc0a9b03f5bd17b8	ftc	group 4	0.96	137	
-BatambangA	4cf9ffa87bff3c7a	ftc	group 4	0.97	139	
-Bbakheing Regular	8d403121b285f551	ftc	by file	0.90	134	
-BbakheingA	079da3755f38252b	ftc	group 4	0.88	135	
-Bbatambang	0d0ac23a027321a1	ftc	group 4	0.98	139	
-BbatambangA	a85168ee83dfcbed	ftc	group 4	0.97	140	
+BatambangA	4cf9ffa87bff3c7a	ftc	group 4	0.96	139	
+Bbakheing Regular	8d403121b285f551	ftc	by file	0.91	134	
+BbakheingA	079da3755f38252b	ftc	group 4	0.89	135	
+Bbatambang	0d0ac23a027321a1	ftc	group 4	0.97	139	
+BbatambangA	a85168ee83dfcbed	ftc	group 4	0.96	140	
 Bhakheing Regular	026bddf8d402bbad	ftc	by file	0.91	132	
 BhakheingA	56e6fb2937969ed0	ftc	group 4	0.92	131	
-Bhatambang	1b4cd4959729fe10	ftc	by file	0.97	139	
-Bhatambang	31c3cc82c258b9e5	ftc	group 4	0.94	122	
-Bhatambang	348ce83428fb689b	ftc	group 4	0.94	120	
-BhatambangA	863a4ddd7907754f	ftc	group 4	0.94	124	
+Bhatambang	1b4cd4959729fe10	ftc	by file	0.96	139	
+Bhatambang	31c3cc82c258b9e5	ftc	group 4	0.93	122	
+Bhatambang	348ce83428fb689b	ftc	group 4	0.93	120	
+BhatambangA	863a4ddd7907754f	ftc	group 4	0.93	124	
 Blakheing Regular	771682a5790ec429	ftc	by file	0.91	136	
 BlakheingA	577f4a79c4de38fe	ftc	group 4	0.88	135	
 Blatambang	1cfdb4ebb6110cc4	ftc	group 4	0.93	134	
-BlatambangA	0da95c7ff88a96da	ftc	group 4	0.92	135	
+BlatambangA	0da95c7ff88a96da	ftc	group 4	0.91	135	
 Bmakheing Regular	862e505cc18478ba	ftc	by file	0.93	135	
 BmakheingA	4f25e7aaa0c9bf0b	ftc	group 4	0.93	135	
 Bmatambang	a9393b696832aaa9	ftc	group 4	0.96	139	
-BmatambangA	e1887e231f0e89a9	ftc	group 4	0.96	140	
+BmatambangA	e1887e231f0e89a9	ftc	group 4	0.95	140	
 Cbhrungs Regular	18fe77a50e6798f0	ftc	by file	0.87	115	
-ChrungA	4184bca3e3ec955e	ftc	group 4	0.99	138	
-ChrungB	0295b1b946b8e064	ftc	group 4	0.98	139	
-ChrungHA	29a1d7d69b2ff4e8	ftc	group 4	0.94	123	
-ChrungLA	0fee7aa6a3eaed02	ftc	group 4	0.93	134	
+ChrungA	4184bca3e3ec955e	ftc	group 4	0.98	138	
+ChrungB	0295b1b946b8e064	ftc	group 4	0.97	139	
+ChrungHA	29a1d7d69b2ff4e8	ftc	group 4	0.93	123	
+ChrungLA	0fee7aa6a3eaed02	ftc	group 4	0.92	134	
 ChrungLA	d8ba04a399affd11	ftc	group 4	0.92	133	
 ChrungMA	03332a6b4ba8eca6	ftc	group 4	0.96	139	
 Chrungs Regular	17b4ab1143fddc07	ftc	by file, by eye	0.82	109	
 Cmhrungs Regular	689371101181284b	ftc	by file	0.90	114	
 Cwhrungs Regular	4bf55a86309c3ea9	ftc	by file, by eye	0.65	74	
-FTC111	5881b977e1626d1a	ftc	group 4	0.98	130	
-FTC111	fb66886285914c06	ftc	group 4	0.97	133	
+FTC111	5881b977e1626d1a	ftc	group 4	0.97	130	
+FTC111	fb66886285914c06	ftc	group 4	0.96	133	
 FTC222 	b85a1989244fc120	ftc	group 4	0.96	138	
 FTC222 	c83559a042d10828	ftc	group 4	0.96	137	
 FTC444	af74de0a2da69b1c	ftc	group 4	0.86	96	
 ICS01	218fa7c5fd4c5e8e	ftc	group 4	0.96	134	
 Kbachmool Regular	e115a93dd715ac82	ftc	by file	0.97	138	
-Khbachmool Regular	758b42f250d26ae7	ftc	group 4	0.97	127	
+Khbachmool Regular	758b42f250d26ae7	ftc	group 4	0.96	127	
 Klbachmool Regular	9494f27a85d8b17f	ftc	by file, by eye	0.95	138	
 Lbumphat Regular	c241f6d637d81370	ftc	by file, by eye	0.84	93	
-Lhumphat Regular	ccfe049ce2883a3c	ftc	by file	0.92	124	
-Llumphat Regular	a194b26f74820737	ftc	by file	0.97	133	
+Lhumphat Regular	ccfe049ce2883a3c	ftc	by file	0.91	124	
+Llumphat Regular	a194b26f74820737	ftc	by file	0.96	133	
 Lmumphat Regular	5e1a82a3203f4944	ftc	by file	0.95	129	
-Lumphat Regular	36d02ed486ff8aae	ftc	by file	0.97	130	
-Mhundul Regular	4be471a7f5c1931a	ftc	by file, by eye	0.68	68	
-MoolsBA	49876e4e605f2554	ftc	group 4	0.99	136	
-MoolsHA	14e1c123b5f6a05e	ftc	group 4	0.95	118	
-MoolsIA	2889be1f0115734b	ftc	group 4	0.98	135	
+Lumphat Regular	36d02ed486ff8aae	ftc	by file	0.96	130	
+Mhundul Regular	4be471a7f5c1931a	ftc	by file, by eye	0.66	68	
+MoolsBA	49876e4e605f2554	ftc	group 4	0.98	136	
+MoolsHA	14e1c123b5f6a05e	ftc	group 4	0.96	118	
+MoolsIA	2889be1f0115734b	ftc	group 4	0.97	135	
 MoolsLA	f8c9616408c09933	ftc	group 4	0.98	131	
-MoolsMA	1ae822941e274a9b	ftc	group 4	0.98	135	
-Sbiemreap	20e8e047f96a9c59	ftc	group 4	0.98	135	
-Sbiemreap Regular	ae5a445ccf5410fc	ftc	by file	0.99	137	
-SbiemreapA	d6c0f5dd02038c0c	ftc	group 4	0.98	137	
-Shiemreap	91e3dd91ee2ee4db	ftc	group 4	0.96	118	
-Shiemreap Regular	419d970cdaa06076	ftc	by file	0.94	118	
-ShiemreapA	6a09c1d6f1a6e222	ftc	group 4	0.94	119	
-ShiemreapA	eff1eea36df5a0de	ftc	by file	0.94	119	
+MoolsMA	1ae822941e274a9b	ftc	group 4	0.97	135	
+Sbiemreap	20e8e047f96a9c59	ftc	group 4	0.97	135	
+Sbiemreap Regular	ae5a445ccf5410fc	ftc	by file	0.98	137	
+SbiemreapA	d6c0f5dd02038c0c	ftc	group 4	0.97	137	
+Shiemreap	91e3dd91ee2ee4db	ftc	group 4	0.95	118	
+Shiemreap Regular	419d970cdaa06076	ftc	by file	0.95	118	
+ShiemreapA	6a09c1d6f1a6e222	ftc	group 4	0.95	119	
+ShiemreapA	eff1eea36df5a0de	ftc	by file	0.95	119	
 Siemreap Medium	40b1bca13913d417	ftc	group 4	0.96	134	
-Siemreap Regular	da73d0b54c99cc3a	ftc	by file	0.98	136	
-SiemreapA	82f27e5258336108	ftc	group 4	0.97	136	
-SiemreapA	acc44647fc97e177	ftc	by file	0.97	136	
+Siemreap Regular	da73d0b54c99cc3a	ftc	by file	0.97	136	
+SiemreapA	82f27e5258336108	ftc	group 4	0.96	136	
+SiemreapA	acc44647fc97e177	ftc	by file	0.96	136	
 Sliemreap	cc281c1b52032cdf	ftc	group 4	0.98	133	
 Sliemreap Regular	59fd4a53354429ba	ftc	by file	0.98	132	
-SliemreapA	583a358b120c6e89	ftc	by file	0.98	132	
-SliemreapA	f1bf2aea0a737a8e	ftc	group 4	0.97	132	
-Smiemreap	2c308f56699183f4	ftc	group 4	0.98	135	
-Smiemreap	cbfcf77a680665a1	ftc	group 4	0.98	135	
-Smiemreap Regular	75215e409a20b15b	ftc	by file	0.98	136	
-SmiemreapA	6ec5859b0aff31ba	ftc	by file	0.97	136	
-SmiemreapA	d870e5ad09cc3e15	ftc	group 4	0.97	136	
+SliemreapA	583a358b120c6e89	ftc	by file	0.97	132	
+SliemreapA	f1bf2aea0a737a8e	ftc	group 4	0.98	132	
+Smiemreap	2c308f56699183f4	ftc	group 4	0.97	135	
+Smiemreap	cbfcf77a680665a1	ftc	group 4	0.97	135	
+Smiemreap Regular	75215e409a20b15b	ftc	by file	0.97	136	
+SmiemreapA	6ec5859b0aff31ba	ftc	by file	0.96	136	
+SmiemreapA	d870e5ad09cc3e15	ftc	group 4	0.96	136	
 SovanMA	c778c245c439d4be	ftc	group 4	0.96	139	
-Taprum Regular	2332ce8565840ecf	ftc	group 4	0.99	139	
-Thaprum Regular	d7b703685dafbc1f	ftc	group 4	0.93	122	
-Tlaprum Regular	aa3ee66b88e2b531	ftc	group 4	0.92	133	
+Taprum Regular	2332ce8565840ecf	ftc	group 4	0.98	139	
+Thaprum Regular	d7b703685dafbc1f	ftc	group 4	0.92	122	
+Tlaprum Regular	aa3ee66b88e2b531	ftc	group 4	0.91	133	
 FTC333	62404a613bf95820	ftc333	by name	0.97	145	
 FTC333	cb6f793247e5ae40	ftc333	by name	0.97	145	
 Battambang	33112d29d96964b8	kaohkong	by file	0.87	121	
@@ -777,6 +783,7 @@ KSW Siem Reap	bb280ac3b754f468	kaohkong	group 8	0.93	124
 KSW Stung Treng	10beb25cb150dc4b	kaohkong	by file, by eye	0.82	98	
 KSW Svay Rieng	6d11d6b24eacec1f	kaohkong	group 8	0.94	138	
 KSW TaKeo	7cf2a424124a7833	kaohkong	group 8	0.92	138	
+Kaoh Kong	012b45e7edffde96	kaohkong	by file	0.85	100	
 Kaoh Kong	422d26823cdaf11b	kaohkong	group 8	0.85	102	
 Kaoh Kong	c4c9431f69002bf7	kaohkong	group 8	0.85	102	
 Kom Pong Toum	eb4bd52907e01f38	kaohkong	group 8	0.88	130	
@@ -850,34 +857,34 @@ Kh-TSKiriRom	f4a56a76f79de2e9	cfc	group 7	0.93	134
 Kh-TSKiriRom 	894536af3504ef9c	cfc	group 7	0.93	134	
 Kh-TSMeKong	96a06376987b04f1	cfc	group 7	0.91	117	
 Kh-TSMeKong	ac2504138a6fc022	cfc	group 7	0.91	117	
-Angkor Thom	9187ca286ec0c579	thom-toch	group 10	0.92	124	
-Angkor Thom Italic	576e9b8d3f2eef80	thom-toch	group 10	0.88	92	
-Angkor Toch	761d224b877702b9	thom-toch	group 10	0.94	133	
+Angkor Thom	9187ca286ec0c579	thom-toch	group 10	0.91	124	
+Angkor Thom Italic	576e9b8d3f2eef80	thom-toch	group 10	0.89	92	
+Angkor Toch	761d224b877702b9	thom-toch	group 10	0.93	133	
 Angkor Toch Italic	b22efc09ebae49ae	thom-toch	by file, by eye	0.84	116	
-Apsara Thom	1d1d8f374c5546ba	thom-toch	by file	0.88	118	
-Apsara Thom	3b4b0da3085362b3	thom-toch	by file	0.88	114	
-Apsara Thom	50294cd18c6d37c0	thom-toch	by file	0.87	108	
-Apsara Thom	e68dae2ed283c670	thom-toch	group 10	0.89	120	
-Apsara Toch	26d9802f1d4af6c2	thom-toch	group 10	0.90	72	
-Apsara Toch	4b38c6cb979ae223	thom-toch	group 10	0.89	66	
-Bayon Thom	bca393680480ddb3	thom-toch	group 10	0.89	108	
+Apsara Thom	1d1d8f374c5546ba	thom-toch	by file	0.87	118	
+Apsara Thom	3b4b0da3085362b3	thom-toch	by file	0.89	114	
+Apsara Thom	50294cd18c6d37c0	thom-toch	by file	0.88	108	
+Apsara Thom	e68dae2ed283c670	thom-toch	group 10	0.88	120	
+Apsara Toch	26d9802f1d4af6c2	thom-toch	group 10	0.92	72	
+Apsara Toch	4b38c6cb979ae223	thom-toch	group 10	0.91	66	
+Bayon Thom	bca393680480ddb3	thom-toch	group 10	0.88	108	
 Bayon Thom Italic	7442bc5c5c5f0f64	thom-toch	by file, by eye	0.80	88	
-Bayon Toch	78979f26b4439986	thom-toch	group 10	0.89	107	
+Bayon Toch	78979f26b4439986	thom-toch	group 10	0.88	107	
 Bayon Toch Italic	6f53e07a0b08117b	thom-toch	by file, by eye	0.82	77	
-Hangmeas Thom	cb6bbd072941b65a	thom-toch	group 10	0.87	116	
-Hangmeas Thom Italic	d0bbdabe8279715e	thom-toch	by file, by eye	0.81	90	
-Hangmeas Toch	e91275b1c0daaeec	thom-toch	group 10	0.92	110	
+Hangmeas Thom	cb6bbd072941b65a	thom-toch	group 10	0.88	116	
+Hangmeas Thom Italic	d0bbdabe8279715e	thom-toch	by file, by eye	0.82	90	
+Hangmeas Toch	e91275b1c0daaeec	thom-toch	group 10	0.91	110	
 Hangmeas Toch Italic	fbe0baa32786b7d8	thom-toch	by file, by eye	0.80	83	
 Prum Thom	e0c72f10f78a38f7	thom-toch	group 10	0.88	117	
 Prum Thom Italic	dc5c5cab31a100d0	thom-toch	group 10	0.94	89	
-Prum Toch	308502f9abeaa301	thom-toch	group 10	0.93	122	
+Prum Toch	308502f9abeaa301	thom-toch	group 10	0.92	122	
 Prum Toch	95a9bb225646df46	thom-toch	by file	0.92	119	
 Prum Toch Italic	5d5331543ba92654	thom-toch	group 10	0.91	88	
-Seila Thom	fc65c1a6112932b7	thom-toch	group 10	0.89	92	
+Seila Thom	fc65c1a6112932b7	thom-toch	group 10	0.88	92	
 AngkorKhmer	5b9c6ecd9a9a0741	thom-toch-thoukmeas	by file, by eye	0.92	142	
-Tboukmeas	c032e10df0939c46	thom-toch-thoukmeas	by file, by eye	0.91	145	
+Tboukmeas	c032e10df0939c46	thom-toch-thoukmeas	by file, by eye	0.90	145	
 Thoukmeas	2d3efaa2763d4801	thom-toch-thoukmeas	by file	0.94	145	
-JAYAVARMANHead 1	48d2704121cf90d8	jayavarman	by name	1.00	126	
+JAYAVARMANHead 1	48d2704121cf90d8	jayavarman	by name	0.99	126	
 UPP MEAS 	fcb4de57ce6c7c06	upp	by file, by eye	0.65	75	
 UPPDESMEK MediumA	bbcf1817c13d7ae6	upp	group 13	0.95	100	
 UPPDESMEK MediumA	f1e44e17c73aec22	upp	group 13	0.95	102	
@@ -923,7 +930,7 @@ Kampot gras chhor	4ced9d809bed8192	kampot	group 23	0.89	122
 Kampot gras italique	1cdf149fe010e69a	kampot	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Kampot gras italique	4684e76e56802a0d	kampot	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Kompong B	8b15dc38c8d5ec15	kampot	by file, by eye, set aside by the build (labels unlike Khmer)		0	
-Moolkhom	92c31ca5eea1dfe3	kampot	group 23	0.90	88	
+Moolkhom	92c31ca5eea1dfe3	kampot	group 23	0.91	88	
 ABaphnom	a4ddf6fb66c81caa	aphnom	group 24	0.96	69	
 AKhmerMorn	3f66f6c147a73a64	aphnom	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 AMondulkiri	67df892632331ef7	aphnom	group 24	0.94	50	
@@ -963,5 +970,5 @@ VriKHmer CN Normal	d9f5627fb64968cf	vri	by name	0.90	112
 UT Khmer Aksardai	1413810bd1724c6e	unitype	by file	0.93	131	
 UT Khmer Angkor	73ef29467fa62d53	unitype	by file	0.88	95	
 CKS Moul	eb87551b560db2ca	cks	group 39	0.95	77	
-GoCambodia.com	418480a4af042d96	gocambodia	group 35	0.98	129	
+GoCambodia.com	418480a4af042d96	gocambodia	group 35	0.98	128	
 Anlongvill	13946ef749f92a36	anlongvill	by name	0.99	123	

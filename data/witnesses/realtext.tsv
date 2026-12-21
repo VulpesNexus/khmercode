@@ -126,3 +126,16 @@ p34	00DE	ញ្ញ	73	803 letters in known words in the 73 words that type it, 5
 limon-batch89	0042 0061 00D8	ញ្ញ	1750	in 1735 words, 98.8 % of whose letters the dictionaries know (ប្រាជ្ញា, ញ្ញ in compounds); read letter by letter, the rule of ញ over a subscript gives the same
 limon-batch89	0020 00B3	 ៖	1110	after a label and before what it names: លេខកូដ (270), ខ្លឹមសារ (258), ទោសបន្ថែម (121); the dictionaries do not judge punctuation; written with the no-break space before it, as the KhmerOS table has it
 limon-batch89	002E 006C 002E	៘	68	at the end of a list, after its last item, as ៘ (etc.) is written
+ncdd-thom	004A	ពា	250	read as ពា, 65 words read better (ចំពោះ, ព្រោះ, ពាណិជ្ជកម្ម, ពាក្យ, ពោល), none worse, the others the same (before a subscript, read ញ by the rule either way); Thom and Toch text of a compilation of 2008 (NCDD library, A62), recheck10-run/try-tt-J.txt
+ncdd-ftc	004A	ពា	1892	read as ពា, 53 words read better (ពាក់ព័ន្ធ, ពាក្យ, ការពារ, ប៉ះពាល់), 10 the same and right, 3 worse (J typed for ញ at the end of ឃើញ and ចេញ); FTC text of an environment handbook of 2000 (NCDD library), recheck10-run/try-ftc-J.txt
+ncdd-apsara	002D	-	210	a hyphen after the numbers and letters of lists (មាត្រា១. -, ក -) and in ឃុំ-សង្កាត់; the dictionaries do not judge punctuation (recheck10-run/ctx-apsara-hyphen.txt)
+ncdd-abc	002D	-	82	a hyphen after list numbers (១ - ២ -) and in ឃុំ-សង្កាត់ (recheck10-run/ctx-abc-hyphen.txt)
+web-abc-zwsp	002D	-	423	a dash before the items of lists and between numbers (recheck10-run/ctx-zwsp-hyphen.txt)
+elib-baidok	0025	្វ	406	read as New's ឭ instead, 359 words read worse, none better (recheck10-run/try-baidok-1.txt)
+elib-baidok	003F	៖	24	the colon before speech and lists (ថា ៖ “…”, គឺ ៖ ១.); New's ំ reads 9 words worse (recheck10-run/ctx-baidok-q.txt)
+elib-baidok	00C7	.	21	the full stop of numbered items (១. ២.) and of initials (recheck10-run/ctx-baidok-C.txt)
+fk-texts	0075 0070 0056	ញ	729	read letter by letter, 667 words read worse, one better (recheck10-run/try-fk-upV.txt); 112 of the 729 in the FK texts of the NCDD library and the eLibrary of Cambodia
+web-khmer1	0042 0061 006A	ញ	461	ព, ា, and the tail of ញ on j, in ឃើញ, ពេញ, វិញ, ទិញ, ចេញ; read so, 423 words read better, 3 worse (recheck10-run/try-k1-Baj.txt); SEAsite's pages of 2003 to 2012
+elib-aksarchreang	0029	បា	899	read as បា, 99.9 % of the letters of those words in known words, against 94.0 % read as Limon's ប (recheck10-run/try-aksar.txt)
+elib-aksarchreang	00A4	ឬ	176	the word ឬ (recheck10-run/try-aksar.txt)
+elib-aksarchreang	00C3	ឮ	12	ស្ដាប់ឮ, បានឮ, កម្រឮ, each right by its context (recheck10-run/try-aksar-A.txt)

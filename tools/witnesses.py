@@ -51,8 +51,10 @@ CHARTS = "hunt/charts"
 # Codes settled by real text: the text of the Center for Khmer Studies book of 2008 (desktop batch 5), and the texts of
 # desktop batch 6 (the five readers of the Center for Khmer Studies and the Moul they set, Ekreach New, the Macintosh Khek
 # books read by their Mac bytes, three Limon-family texts, and the text of P34 in Banteaymeanchey-Normal), and the Limon
-# texts of desktop batches 8 and 9.
-REALTEXT = ["hunt/desktop/batch5/data/realtext-codes.tsv", "hunt/desktop/batch6/data/realtext-codes8.tsv", "hunt/desktop/batch9/data/realtext-codes9.tsv"]
+# texts of desktop batches 8 and 9, and, since the evening of 2026-12-21, the texts of the NCDD library, the eLibrary of
+# Cambodia, and the web pages (hunt/recheck10-run).
+REALTEXT = ["hunt/desktop/batch5/data/realtext-codes.tsv", "hunt/desktop/batch6/data/realtext-codes8.tsv", "hunt/desktop/batch9/data/realtext-codes9.tsv",
+            "hunt/recheck10-run/realtext-codes10.tsv"]
 # Fonts read through a twin (hunt/tools/twin9.py and twinwit9.py of the work folder).
 TWIN = ["hunt/recheck9-run/twin-codes9.tsv"]
 # The fonts read from pictures: the code charts (charmap.php, 2011) and per-character images (char.php, 2015 to 2018)

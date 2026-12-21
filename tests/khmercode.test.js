@@ -123,7 +123,7 @@ test("habits of typing: shifters typed as the vowel below, ញ over a subscript,
   // the shifter follows the subscript when the subscript takes one
   assert.equal(K.reorder("ន\u17D2សីុ"), "ន\u17D2ស៊ី");
   // an invisible space inside a cluster does not cut it
-  assert.equal(K.toUnicode("រដ\u17D2ឋ\u200Bាភិបាល", "limon"), "រដ\u17D2ឋាភិបាល");
+  assert.equal(K.reorder("រដ\u17D2ឋ\u200Bាភិបាល"), "រដ\u17D2ឋាភិបាល");
 });
 test("the words a dictionary knows weigh as much as the spelling model: its rating multiplies the score as it is", () => {
   // A specimen line of 2008 typed in UT fonts: VriKHmer's table has nothing on _ (៍), which leaves the words broken,
@@ -245,4 +245,142 @@ test("a variant is the table of the layout it extends but for the codes ruled fo
 test("Khmer1: FK1's drawings on keys of their own", () => {
   assert.equal(K.toUnicode("kak pSar", "khmer1"), "កាក ផ្សារ");
   assert.equal(K.toUnicode(K.toLegacy("ខ្មែរ", "khmer1"), "khmer1"), "ខ្មែរ");
+});
+test("legacy text with signs on the digit keys or on accented letters is taken for it (2026-12-21)", () => {
+  // FK types signs on the digit keys inside words (រាជរដ្ឋាភិបាល, ការងារបច្ចេកទេស): a 436,790-character report was missed.
+  assert.equal(K.looksLegacy("gp2gj¿p4YBph kdrpoabym8iJlm7wkpdkJ yY9 tpg9pgosf-ts7kfdrmH"), true);
+  // The CFC Kh- fonts draw Khmer on accented capitals, among small letters: a web page of cfcambodge.org.
+  assert.equal(K.looksLegacy("Ú¢ÝÚ§­zzÔ­Áh¬Ço nTÇÞ 1953 a§ÞÛs¢a£Úz¯h©WÑoÇ"), true);
+  // A table of figures does not thin out the signs between its words (a Limon S6 table of 2008).
+  assert.equal(K.looksLegacy("¬PaKryénpss elIkElgEtmankarbBa¢ak;epSgeTot¦ sUcnakr 2005 2006 2007 2008 2009 2010 cMNucedA 2005 2006 2010 ¬cMNucedA¦"), true);
+});
+test("English, French, Vietnamese, formulas, hashes, base64, and abbreviations are not taken for legacy text, nor offered by detect", () => {
+  const en = "The Constitution of the Kingdom of Cambodia was adopted by the Constitutional Assembly in Phnom Penh on 21 September 1993. Every Khmer citizen shall be equal before the law, enjoying the same rights, freedom and fulfilling the same obligations regardless of race, colour, sex, language, religious belief, political tendency, birth origin, social status, wealth or other status.";
+  const fr = "La Constitution du Royaume du Cambodge, adoptée le 21 septembre 1993, a été révisée à plusieurs reprises. « Qu’est-ce que la démocratie ? » demanda-t-il. L’État garantit l’égalité des citoyens ; l’article 31 reconnaît les droits de l’homme. Œuvre, cœur, Noël, Haïti, maïs.";
+  const vi = "Tiếng Việt là ngôn ngữ chính thức của Việt Nam. Hà Nội là thủ đô, còn Thành phố Hồ Chí Minh là thành phố lớn nhất. Đường Lê Lợi, Quận 1. Ưu tiên: Ữ, Ỷ, Ợ, Ừ, Ặ.";
+  const chem = "H2O, CO2, C6H12O6, H2SO4, CH3COOH, Fe2O3, KMnO4, C2H5OH, Al2O3; RTX3080Ti, i7-12700K, iPhone15Pro, IPv6, COVID19, W3C, B2B, P2P, USB3C.";
+  const hashes = "d41d8cd98f00b204e9800998ecf8427e e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 da39a3ee5e6b4b0d3255bfef95601890afd80709";
+  const b64 = "qDHQhKsZAFNwTX2ZC+nKolHISy2gdZWQf0/b+4R5Vz0QM40JXeGJEljSAS0JeShTGCvZXZTSPXm1\ngqKJDwLAizqt/1EkkkmPP1ncyNFZlGAmdG2rs2cOdutn1wXupbLFnhT560RrTl0fAi72zMwYaL4L";
+  const abbr = "M&E M&E R&D AT&T P&L: monitoring and evaluation; research and development.";
+  for (const t of [en, fr, vi, chem, hashes, b64, abbr]) assert.equal(K.looksLegacy(t), false, t.slice(0, 40));
+  // English converted with the layouts of CiC, UPP, or Courbevoie gives Khmer words that a dictionary half knows; detect
+  // gives none of them a score that a page would offer, even with a judge that rates every reading 0.97.
+  for (const t of [en, fr]) for (const judge of [undefined, () => 0.97]) {
+    const d = K.detect(t, judge);
+    assert.ok(d[0].score < 0.12, `${d[0].id} ${d[0].score}`);
+    for (const id of ["cic", "upp", "courbevoie"]) assert.ok(d.find(x => x.id === id).score < 0.12, id);
+  }
+});
+test("a subscript ក typed after ័ and a final consonant is dropped, but not where Khmer writes it (2026-12-21)", () => {
+  assert.equal(K.toUnicode("RbB&n;§ kgT&B; sSab&n;", "abc-zwsp").replaceAll("\u200B", " "), "ប្រព័ន្ធ កងទ័ព ស្ថាប័ន");
+  for (const w of ["បល្ល័ង្ក", "ស័ង្កសី", "ល័ក្ក", "ច័ក្កច័ន"]) assert.equal(K.toUnicode(K.toLegacy(w, "limon"), "limon"), w);
+});
+test("toUnicode says how many words end in ៈ, which the key of ៈ was typed for, colons too", () => {
+  const report = {};
+  // សាធារណៈ, and ប្រភព with the colon glued to it, both typed with ³ in Limon; after a space, ³ is the colon, written
+  // with the no-break space before it, as the KhmerOS table has it
+  assert.equal(K.toUnicode("saFarN³ RbPB³ dUcxageRkam ³", "limon", report), "សាធារណៈ ប្រភពៈ ដូចខាងក្រោម\u00A0៖");
+  assert.equal(report.wordFinalVisarga, 2);
+  assert.equal(K.toUnicode("saFarN", "limon", report), "សាធារណ");
+  assert.equal(report.wordFinalVisarga, 0);
+});
+test("codes the real texts of the NCDD library, the eLibrary of Cambodia, and web pages settle (2026-12-21)", () => {
+  // J draws ញ without its tail, the ពា that ញ over a subscript is typed with: ចំពោះ and ព្រោះ in Thom and Toch, ការពារ in FTC
+  assert.equal(K.toUnicode("cMeJHerOgenH", "thom-toch"), "ចំពោះរឿងនេះ");
+  assert.equal(K.toUnicode("naykd%ankarJr", "ftc"), "នាយកដ្ឋានការពារ");
+  for (const id of ["ftc333", "kuhear", "vihear", "kampot", "cks", "abc-mac", "thom-toch-thoukmeas"]) assert.equal(K.layouts.get(id).table.J, "ពា", id);
+  // - is a hyphen in the APSARA and ABC texts (ក- ខ-, ឃុំ-សង្កាត់), not an underscore
+  for (const id of ["apsara", "abc", "abc2", "abc-zwsp", "abc-zwsp-1996", "abc-mac"]) assert.equal(K.toUnicode("-", id), "-", id);
+  // SEAsite types ញ as ព, ា, and the tail on j: ឃើញ, វិញ
+  assert.equal(K.toUnicode("eXIBaj viBaj", "khmer1"), "ឃើញ វិញ");
+  // AKSARCHREANG, a variant of Limon: បា on ), ឬ on ¤, ឮ on Ã
+  assert.equal(K.toUnicode(")n ¤ sþab;Ã", "limon-aksarchreang"), "បាន ឬ ស្ដាប់ឮ");
+  assert.equal(K.toUnicode(")n", "limon"), "បន");
+  // GoCambodia's , is a comma on the line; its ់ is on '
+  assert.equal(K.toUnicode("a,", "gocambodia"), K.toUnicode("a", "gocambodia") + ",");
+});
+test("a font's name gives its layout, and a name that stands for several gives none (data/names.js)", () => {
+  require("../data/names.js");
+  assert.equal(K.layoutOfFont("Limon S1"), "limon");
+  // as a PDF names a subset, with a style, or written otherwise
+  for (const n of ["ABCDEF+LimonS1", "LimonS1,Italic", "limon_s1", "Limon S1-Bold"]) assert.equal(K.layoutOfFont(n), "limon", n);
+  assert.equal(K.layoutOfFont("FK1 Medium"), "fk");
+  assert.equal(K.layoutOfFont("FK1-MediumA"), "fk");
+  assert.equal(K.layoutOfFont("Kaoh Kong"), "kaohkong");
+  assert.equal(K.layoutOfFont("Baiduk3A"), "baidok");
+  assert.equal(K.layoutOfFont("AKSARCHREANG"), "limon-aksarchreang");
+  assert.equal(K.layoutOfFont("SEAsiteKhmer1"), "khmer1");
+  assert.equal(K.layoutOfFont("itCITY Basic"), "sekmeas-2006");
+  assert.equal(K.layoutOfFont("Times New Roman"), null);
+  // ambiguous: the name was given to Unicode fonts too, or to fonts of several layouts
+  for (const n of ["Kh-KohRongSL", "Khmer Kep", "Bidokk1", "ABC-TEXT-01"]) {
+    assert.equal(K.layoutOfFont(n), null, n);
+    assert.ok(K.fontInfo(n).ambiguous, n);
+  }
+  assert.ok(K.fontInfo("Kh-KohRongSL").layouts.includes("cfc"));
+});
+test("hashes, addresses, identifiers, entities, units, misread UTF-8, Catalan, and Vietnamese are not offered as legacy text (2026-12-21)", () => {
+  const N = {
+    "x_gitshort": "Fixed in a3f9c2e, reverted by 7b1d4e0; see commits 9c8b7a6 and e2f1d0c on branch fix/khmer-io.",
+    "x_hexlist": "SHA-1 prefixes: a1b2c3d e4f5a6b 0c1d2e3 4f5a6b7 8c9d0e1 2f3a4b5",
+    "x_mac": "MAC 00:1a:2b:3c:4d:5e, IPv6 fe80::1ff:fe23:4567:890a, serial K2a9-B7c3-D1e5",
+    "x_tsvIds": "KH-PP-001\tKH-SR-002\tKH-BB-003\nA1b2C3\tD4e5F6\tG7h8I9\nX9y8Z7\tW6v5U4",
+    "x_htmlEnt": "&lt;p&gt;Hello&amp;nbsp;world&lt;/p&gt; &quot;quoted&quot; &#8220;curly&#8221; &copy; 2005 &reg; &trade; &eacute;t&eacute;",
+    "x_cp1252Mojibake": "Ã©tÃ© Ã  Paris, cafÃ© crÃ¨me, Ã¢ge, rÃ©sumÃ©, naÃ¯ve, Ã‰cole, Ã€ bientÃ´t, â€œquotedâ€, â€™s, â€“ dash",
+    "b64short": "SGVsbG8gV29ybGQh dGVzdA== YWJjZGVmZ2hpams= U29tZVRleHQ5OQ== aGVsbG8rd29ybGQvMTIz",
+    "b39": "aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1vW3xY5zA7",
+    "hex": "0x1F4A 0xDEADBEEF ff00ff #a3c2e1 #FFF 7f454c46 0a1b2c3d4e5f 3f2a1b0c",
+    "x_sciUnits": "Dose: 5 µg/kg, 10 µl, 3 µm; temperature 37 °C ± 0.5 °C; 2×10³ cells/µl; ½ tablet, ¼ dose; pH 7.4; 25 m², 3 m³; R² = 0.98; α=0.05",
+    "x_catalan": "La col·laboració entre els il·lustres intel·lectuals va ser paral·lela a la il·lusió col·lectiva. Pel·lícula, cel·la, mil·lèsim, al·lèrgia, novel·la.",
+    "x_viLong": "Ủy ban nhân dân tỉnh Đắk Lắk đã ban hành quyết định số 1234/QĐ-UBND về việc phê duyệt kế hoạch phát triển kinh tế – xã hội giai đoạn 2021–2025. Những người dân ở đây rất thân thiện, họ thường xuyên giúp đỡ nhau trong cuộc sống hằng ngày.",
+    "x_cyrLatinMojibake": "Ïðèâåò, êàê äåëà? Ýòî òåñò êîäèðîâêè Windows-1251, ïðî÷èòàííîé êàê Windows-1252. Ìîñêâà, Ðîññèÿ.",
+    "id": "Bahasa Indonesia adalah bahasa resmi Republik Indonesia. Pada tahun 1945, Indonesia memproklamasikan kemerdekaannya. Jl. Jend. Sudirman Kav. 52-53, Jakarta 12190. Telp. (021) 515-1234.",
+    "x_tcvn3": "Céng hoµ x· héi chñ nghÜa ViÖt Nam §éc lËp - Tù do - H¹nh phóc. QuyÕt ®Þnh cña Uû ban nh©n d©n tØnh vÒ viÖc phª duyÖt kÕ ho¹ch ph¸t triÓn kinh tÕ x· héi n¨m 2005. Ngêi d©n ë ®©y rÊt th©n thiÖn.",
+    "passwords": "P@ssw0rd! Tr0ub4dor&3 correct-horse-battery-staple aB3$xY9#qZ1! H3ll0W0rld* s3cr3t_K3y% Qw3rty!@#",
+    "x_latexMath": "$\\alpha^2+\\beta_i=\\sum_{k=1}^{n} x_k$, \\frac{a}{b}, \\sqrt{x^2+y^2}, f(x)=x^3-2x+1, a_{ij}b^{jk}, \\mathbb{R}^n",
+    "frmixed": "àÀéÉèÈêÊëËîÎïÏôÔöÖùÙûÛüÜçÇœŒæÆ ÿŸ déjàVu ÉtéÀ PèreNoël éÉ àÀ",
+    "code": "function f(a,b){return a[b]||{x:1,y:[2,3]};} if(x>=0&&y<=10){z+=x*y%3;} for(int i=0;i<n;i++){a[i]^=b[i]|c[i];} #include <stdio.h> $var = @array; my %h=(a=>1); x->y; ~mask; `ls -la`",
+    "camel": "getElementById parseInt toUpperCase JavaScript McDonald MacArthur iPhone eBay PowerPoint YouTube LinkedIn GitHub OpenAI DeepMind FedEx PayPal"
+  };
+  // Not taken for legacy text at all.
+  for (const k of ["x_gitshort", "x_hexlist", "x_mac", "x_tsvIds", "x_htmlEnt", "x_cp1252Mojibake", "b64short", "b39", "hex", "x_sciUnits", "x_catalan", "x_viLong", "x_cyrLatinMojibake", "id"]) assert.equal(K.looksLegacy(N[k]), false, k);
+  // Still taken for it by looksLegacy (Vietnamese in the TCVN3 encoding draws accented letters among Latin ones as the
+  // legacy fonts do; passwords, LaTeX, code, and identifiers in camel case mix signs and capitals), but no layout reads
+  // them well enough for a page to offer a conversion, which takes 0.12.
+  for (const k of ["x_tcvn3", "passwords", "x_latexMath", "frmixed", "code", "camel"]) assert.ok(K.detect(N[k])[0].score < 0.12, `${k} ${K.detect(N[k])[0].id} ${K.detect(N[k])[0].score}`);
+});
+test("text already in Khmer Unicode is never converted, whatever the layout or the font name", () => {
+  require("../data/names.js");
+  const uni = "ព្រះរាជាណាចក្រកម្ពុជា ឆ្នាំ 2005 Kingdom of Cambodia", report = {};
+  for (const id of ["limon", "kaohkong", "abc", "fk"]) assert.equal(K.toUnicode(uni, id, report), uni, id);
+  assert.equal(report.unicode, true);
+  assert.ok(K.detect(uni).every(d => d.score === 0));
+  // Battambang, Siemreap, Bayon, Taprom, Angkor, and Preah Vihear are legacy names and Google's Unicode families too.
+  for (const n of ["Battambang-Regular", "ABCDEF+Battambang-Regular", "Siemreap", "Bayon-Regular", "Taprom", "Angkor", "Preahvihear", "Preah Vihear"]) {
+    assert.equal(K.layoutOfFont(n), null, n);
+    assert.match(K.fontInfo(n).ambiguous, /Unicode/, n);
+  }
+  // A legacy page that quotes a line in Khmer Unicode is still legacy text (a CFC page of 2001 does so).
+  const page = "RBHraCaNacRkkm<uCa Cati sasna RBHmhakSRt RksYgGb;rM yuvCn nigkILa";
+  assert.equal(K.isKhmerUnicode(page + " អ្នកមានរក្សាទ្រព្យ"), false);
+  assert.equal(K.isKhmerUnicode("អ្នកមានរក្សាទ្រព្យ " + page), false);
+  // A legacy text in a Limon font is converted as before.
+  assert.equal(K.toUnicode("GkSrbBa©Úl", K.layoutOfFont("Limon S1")), "អក្សរបញ្ចូល");
+});
+test("names that differ by a style word are one name, and short or generic names give no layout", () => {
+  require("../data/names.js");
+  // Siemreap Regular (FTC's Siemreap) and Siemreap, SiemReap,Bold (Kaoh Kong's) are one key: candidates, no layout
+  const one = ["Siemreap Regular", "Siemreap", "Siemreap-Bold", "SiemReap,Bold"].map(n => K.fontInfo(n));
+  for (const i of one) { assert.equal(i.name, "siemreap"); assert.deepEqual([...i.layouts].sort(), ["ftc", "kaohkong"]); }
+  for (const n of ["Takeo", "Takeo Regular", "APSARA", "APSARA,Bold", "Truth", "A16", "Kbach", "Baray", "Khmer", "Limon"]) assert.equal(K.layoutOfFont(n), null, n);
+  assert.equal(K.layoutOfFont("Truth-1"), "truth");
+  assert.equal(K.layoutOfFont("Sekmeas L1"), K.layoutOfFont("SekmeasL1-Normal"));
+});
+test("an underscore no key types is written with the hyphen where the layout reads - as itself", () => {
+  for (const L of K.layouts.values()) {
+    if (L.table["-"] !== undefined) continue;
+    assert.match(K.toUnicode(K.toLegacy("_", L.id), L.id), /^[_-]$/, L.id);
+  }
+  assert.equal(K.toLegacy("_", "abc-zwsp"), "-");
+  assert.equal(K.toLegacy("_", "apsara"), "-");
 });

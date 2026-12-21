@@ -83,3 +83,12 @@ realtext	p34	banteaymeanchey	realtext	the text of a PDF of 2014 (P34 of desktop 
 eye	21	mornmon	catalog	MORN_MON A01, B04, and C01, each code looked at large beside the catalog's reading of them; the reading was in view, so the two are not independent: the reading counts with the catalog, as one family, where the catalog reads the code, and as a reading by eye only where it does not or reads it otherwise
 twin	khmer1	khmer1	twin	the two builds of Khmer1, drawn as FK1 Medium draws other codes: each code read as the sign fk has on the code drawn the same
 realtext	limon-batch89	limon	realtext	the Limon texts of desktop batches 8 and 9 (twelve PDFs, about 1.07 million letters), counted (recheck9-run/measure9.json)
+realtext	ncdd-thom	thom-toch	realtext	the Thom and Toch text of a compilation of 2008 (NCDD library, A62), 36,000 letters
+realtext	ncdd-ftc	ftc	realtext	the FTC text of an environment handbook of 2000 (NCDD library), 848,000 letters
+realtext	ncdd-apsara	apsara	realtext	the APSARA texts of 2003 and 2008 (NCDD library), 129,000 letters
+realtext	ncdd-abc	abc2	realtext	the ABC texts of 2007 (NCDD library) and RACHA's pages, 55,000 letters
+realtext	web-abc-zwsp	abc-zwsp	realtext	the zero-space ABC texts of web pages of 2001 to 2012, 222,000 characters
+realtext	elib-baidok	baidok	realtext	three Khmer translations of Buddhist books in Baiduk3A (eLibrary of Cambodia), 142,000 letters
+realtext	fk-texts	fk	realtext	the FK texts of the lists, those of the NCDD library and the eLibrary of Cambodia among them, 2.78 million letters
+realtext	web-khmer1	khmer1	realtext	SEAsite's pages in SEAsiteKhmer1 and KhmerJava, 2003 to 2012, 94,000 letters
+realtext	elib-aksarchreang	limon-aksarchreang	realtext	four Khmer translations of Buddhist books in AKSARCHREANG (eLibrary of Cambodia), 147,000 letters

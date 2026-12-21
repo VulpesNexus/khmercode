@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Converts text typed with a legacy Khmer font to Unicode. Reads the files named, or standard input; writes to standard output.
 const fs = require("node:fs"), path = require("node:path");
-const K = require("../js/khmercode.js"); require("../data/layouts.js"); require("../data/model.js"); require("../data/spelling.js");
+const K = require("../js/khmercode.js"); require("../data/layouts.js"); require("../data/model.js"); require("../data/spelling.js"); require("../data/names.js");
 const args = process.argv.slice(2), opt = { files: [] };
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--layout" || args[i] === "-l") opt.layout = args[++i];
+  else if (args[i] === "--font") opt.font = args[++i];
   else if (args[i] === "--list") opt.list = true;
   else if (args[i] === "--detect") opt.detect = true;
   else if (args[i] === "--to-legacy") opt.back = true;
@@ -13,6 +14,7 @@ for (let i = 0; i < args.length; i++) {
 }
 if (opt.help) {
   console.log(["Usage: khmercode [options] [file...]", "", "  --layout <id>   the layout of the text; without it, the likeliest one is used and named on standard error",
+    "  --font <name>   the font the text was typed in, as a document names it: its layout is used when the name stands for one",
     "  --detect        only list the layouts the text may be in, the likeliest first", "  --to-legacy     the other way: Unicode Khmer to the characters of the layout (needs --layout)",
     "  --list          list the layouts", "", "Text is read as UTF-8, from the files or from standard input."].join("\n"));
   process.exit(0);
@@ -37,6 +39,16 @@ if (opt.list) {
 function count(n) { return n === 1 ? "1 font" : n + " fonts"; }
 const text = opt.files.length ? opt.files.map(f => fs.readFileSync(f, "utf8")).join("") : fs.readFileSync(0, "utf8");
 if (opt.layout && !K.layouts.has(opt.layout)) { console.error(`No layout named "${opt.layout}". See --list.`); process.exit(2); }
+if (opt.font && !opt.layout) {
+  const info = K.fontInfo(opt.font), lay = K.layoutOfFont(opt.font);
+  if (lay) { opt.layout = lay; console.error(`Layout of ${opt.font}: ${K.layouts.get(lay).name} (${lay})`); }
+  else console.error(info && info.ambiguous ? `${opt.font} is ambiguous (${info.layouts.join(", ") || "no layout known"}): ${info.ambiguous}. Detecting instead.` : `No layout is known for ${opt.font}. Detecting instead.`);
+}
+// Text already in Khmer Unicode is written out as it is: a layout or a font's name chooses a table, never forces a conversion.
+if (!opt.back && K.isKhmerUnicode(text)) {
+  console.error("The text is already Khmer Unicode; it is written out unchanged.");
+  process.stdout.write(text); process.exit(0);
+}
 if (opt.back) {
   if (!opt.layout) { console.error("--to-legacy needs --layout."); process.exit(2); }
   process.stdout.write(K.toLegacy(text, opt.layout)); process.exit(0);
@@ -45,4 +57,7 @@ const found = K.detect(text.slice(0, 4000));
 if (opt.detect) { for (const d of found.slice(0, 6)) console.log(`${d.score.toFixed(2)}  ${d.id.padEnd(10)} ${d.name}`); process.exit(0); }
 const id = opt.layout || found[0].id;
 if (!opt.layout) console.error(`Layout: ${found[0].name} (${id}), ${found[0].score.toFixed(2)}; next: ${found[1].name}, ${found[1].score.toFixed(2)}`);
-process.stdout.write(K.toUnicode(text, id));
+const report = {};
+process.stdout.write(K.toUnicode(text, id, report));
+// The fonts draw ៈ and the colon ៖ alike, and the key of ៈ was typed for both: a word ending in ៈ may end in a colon.
+if (report.wordFinalVisarga) console.error(`${report.wordFinalVisarga} ${report.wordFinalVisarga === 1 ? "word ends" : "words end"} in ៈ, read so; the colon ៖ is typed with the same key, so some may be colons.`);

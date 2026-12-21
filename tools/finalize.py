@@ -8,8 +8,10 @@ Inputs:
   build set aside before labeling;
 - data/grouping.tsv: the layouts and their families (layouts a text cannot tell apart), and which automatic group,
   font, or file follows which, with the reason; "mac" reads a font converted from the Macintosh by its Mac bytes,
-  "novote" places a font whose drawings the labels misread without letting it vote, "copy" a renamed copy of a held
-  font, drawn point for point as it, which is placed with it and does not vote twice ("mac,novote" and "mac,copy" read
+  "novote" places a font whose drawings the labels misread without letting it vote, "copy" a copy of a held font,
+  renamed or not, drawn point for point as it, which is placed with it and does not vote twice, "web" the outlines of a
+  held design that a web font format recorded anew (a TrueDoc PFR), placed with it without voting, since the recording
+  repeats the drawings it was made from and fills the codes the font leaves empty with a box ("mac,novote" and "mac,copy" read
   such a font by its Mac bytes, for its test of fit and its catalog table); a "hash" row may place a font the
   build set aside, which is then listed without voting; a "notkhmer" row leaves out a font that draws no Khmer at all;
   a "catalog" row names a font of the catalog not held here whose table speaks for a layout ("macfiled" where the
@@ -147,7 +149,7 @@ def main():
     # by its Mac bytes, that is placed by eye or as a copy.
     parts = lambda h: set(reading.get(h, "").replace(" ", "").split(","))
     ismac = lambda h: "mac" in parts(h)
-    silent = lambda h: bool(parts(h) & {"novote", "copy"})
+    silent = lambda h: bool(parts(h) & {"novote", "copy", "web"})
     for l, how in place.values():
         if l and l != "-" and l not in lay: sys.exit(f"grouping.tsv names an unknown layout: {l}")
     members = collections.defaultdict(list)
@@ -457,7 +459,7 @@ def main():
     with open(os.path.join(D, "fonts.tsv"), "w", encoding="utf8", newline="\n") as f:
         f.write("font\tsha256 (16)\tlayout\tplaced\tagreement\tcodes compared\tsame name in\n")
         for h in sorted(placed, key=lambda h: (order.index(placed[h]), labels[h]["name"], h)):
-            l = placed[h]; how = place[h][1] + (", by its Mac bytes" if ismac(h) else "") + (", by eye" if "novote" in parts(h) else ", a renamed copy of a held font, not voting" if "copy" in parts(h) else ""); a, t, conf = fit[h][1:]
+            l = placed[h]; how = place[h][1] + (", by its Mac bytes" if ismac(h) else "") + (", by eye" if "novote" in parts(h) else ", a copy of a held font, not voting" if "copy" in parts(h) else ", a web font's recording of a held design, not voting" if "web" in parts(h) else ""); a, t, conf = fit[h][1:]
             if "aside" in labels[h]: how += f", set aside by the build ({labels[h]['aside']})"
             f.write(f"{labels[h]['name']}\t{h}\t{l}\t{how}\t{f'{a:.2f}' if t else ''}\t{t}\t{', '.join(sorted(byname[labels[h]['name']] - {l}))}\n")
     # Fonts known from pictures, tested against the table of their layout as the held fonts are: their readings of
