@@ -253,7 +253,7 @@
       box.replaceChildren(el("p", { textContent: "Paste legacy text above or open a document to convert it, or try text typed in one of these:" }),
         el("div", { className: "example-row" },
           ...EXAMPLES.map(([id, name, khmer]) => {
-            const b = el("button", { type: "button", className: "btn btn-sm", textContent: name });
+            const b = el("button", { type: "button", className: "btn btn-sm btn-ghost", textContent: name });
             b.addEventListener("click", () => { closeDocument(false); input.value = K.toLegacy(khmer, id); replaced = true; update(); input.focus(); });
             return b;
           })));

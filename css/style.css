@@ -644,7 +644,6 @@ p, li { text-wrap: pretty; }
 .font-table td { vertical-align: middle; }
 .font-table td:first-child { overflow-wrap: anywhere; }
 @media (max-width: 720px) {
-  .input-hint { font-size: 18px; }
   .font-table td:nth-child(3) { grid-column: 1 / -1; margin-top: 6px; }
   .font-table .layout-select { width: 100%; max-width: none; }
 }
@@ -660,7 +659,11 @@ p, li { text-wrap: pretty; }
    as tall as the text box and its rule together, so that the two cards stay of one height. */
 .drop-card .card-header { min-height: 0; padding-bottom: 0; margin-bottom: 12px; border-bottom: 0; align-items: flex-start; }
 .drop-card .card-tools .icon-btn { margin-top: -3px; margin-bottom: -3px; }
-.drop-zone { min-height: calc(var(--frame) + 14.4px); background: var(--bg-surface); }
+.drop-zone { min-height: calc(var(--frame) + 14.4px); }
+/* The document card takes the panel's background, as the Khmer Unicode card does; its dashed zone shows that background. */
+.drop-card { background: var(--bg-panel); }
+/* The sample buttons are Khmeroman's: small, ghost, at 16 px with a line height of 1.6. */
+.example-row .btn { font-size: 16px; line-height: 1.6; color: var(--ink); }
 .drop-zone:hover, .drop-zone.is-over { background: var(--hover-tint); }
 .drop-formats .short { display: none; }
 @media (max-width: 360px) { .drop-formats .long { display: none; } .drop-formats .short { display: inline; } }
@@ -674,3 +677,28 @@ a:hover { color: var(--accent-km); }
   .input-hint { font-size: 16px; line-height: 1.6; }
 }
 @media (max-width: 360px) { .input-hint { font-size: 15px; line-height: 1.5; } }
+
+/* Extreme zoom: a window zoomed far in, a layout under 320 px wide. Nothing is cut off out of reach: the page may scroll
+   sideways, every box may shrink, long words break, and the wordmark's outline and its layers shrink together.
+   From 320 px up nothing changes (2026-12-22, as on Khmeroman). */
+@media (max-width: 319px) {
+  html, body { overflow-x: auto; }
+  body * { overflow-wrap: anywhere; min-width: 0; }
+  .how-grid, .how-list.related, .timeline { grid-template-columns: minmax(0, 1fr); }
+  .how-list .whole, .how-block code, .solid, .layout-table .num { white-space: normal; }
+  .site-header, .brand, .header-controls, .card-header, .layout-bar, .example-row { flex-wrap: wrap; }
+  .wordmark, .kc, .kc-art { max-width: 100%; }
+  /* The outline and every layer of the glitch share this one rule: a height that leaves the outline (8117 by 1560
+     units) the width of the page, less its margins and a scrollbar. */
+  .kc-art svg { height: min(34px, calc((100vw - 2 * var(--inset) - 24px) * 0.1922)); width: auto; }
+  .legacy-select, .layout-select, .font-table .layout-select { min-width: 0; max-width: 100%; width: 100%; }
+  .btn { max-width: 100%; white-space: normal; }
+  .drop-zone { padding: 12px 8px; }
+  /* The rows of the tables, already grids on a phone, stack their cells: a name never stands one letter to a line. */
+  .layout-table tr { grid-template-columns: minmax(0, 1fr); }
+  .layout-table .num { text-align: left; }
+  /* Copy and Save go under the Khmer, at their full size. */
+  .result-row { grid-template-columns: minmax(0, 1fr); }
+  .result-tools { flex-wrap: wrap; justify-self: end; }
+  .icon-btn, .result-row .btn-copy { flex-shrink: 0; min-width: 44px; }
+}

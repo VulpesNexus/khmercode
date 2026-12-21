@@ -214,11 +214,18 @@ test("the header measures as Khmeroman's, and the two frames are of one size, fr
     const c = document.querySelector(".input-card").getBoundingClientRect(), t = document.querySelector(".input-card .khmer-input").getBoundingClientRect();
     // The empty text card's height, and its grip's distance from the card's right and bottom edges.
     return { header: r(".site-header"), h1: r(".wordmark"), art: r(".wordmark svg"), tagline: r(".tagline"), toggle: r(".theme-toggle"), rule: r(".ledger-rule"),
-      card: [Math.round(c.height * 100) / 100, Math.round((c.right - t.right) * 100) / 100, Math.round((c.bottom - t.bottom) * 100) / 100] }; })())`;
+      card: [Math.round(c.height * 100) / 100, Math.round((c.right - t.right) * 100) / 100, Math.round((c.bottom - t.bottom) * 100) / 100],
+      // The hint of the empty box, the same on both pages since 2026-12-22: its faces, size, line height, color, and place.
+      hint: (() => { const h = document.getElementById("inputHint"), k = h.querySelector('[lang="km"]'), q = h.getBoundingClientRect(), g = getComputedStyle(h), gk = getComputedStyle(k);
+        return [g.fontFamily, g.fontSize, g.lineHeight, g.color, gk.fontFamily, gk.fontSize, Math.round((q.left - c.left) * 100) / 100, Math.round((q.top - c.top) * 100) / 100].join(" | "); })(),
+      // The sample buttons of the empty result.
+      samples: (() => { const g = getComputedStyle(document.querySelector(".examples .btn, .example-row .btn"));
+        return [g.borderTopColor, g.borderTopWidth, g.backgroundColor, g.borderRadius, g.padding, g.fontWeight, g.fontSize, g.lineHeight, g.boxShadow].join(" | "); })() }; })())`;
   // Khmeroman's measures; read again from its page where a copy sits beside this one.
   const KHMEROMAN = {
-    1280: '{"header":[0,73],"h1":[18,51],"art":[18,52],"tagline":[35,57],"toggle":[18.5,56.5],"rule":[73,75],"card":[226,12,12]}',
-    390: '{"header":[0,92],"h1":[14,47],"art":[14,48],"tagline":[56,78],"toggle":[27,65],"rule":[92,94],"card":[202.25,7,8]}'
+    320: "{\"header\":[0,92],\"h1\":[14,47],\"art\":[14,48],\"tagline\":[56,78],\"toggle\":[27,65],\"rule\":[92,94],\"card\":[202.25,7,8],\"hint\":\"Arimo, \\\"Noto Serif Khmer\\\", -apple-system, BlinkMacSystemFont, sans-serif | 15px | 22.5px | rgb(106, 106, 106) | \\\"Noto Serif Khmer\\\", serif | 15px | 16 | 70\",\"samples\":\"rgb(213, 213, 213) | 1px | rgb(255, 255, 255) | 7px | 5px 11px | 400 | 16px | 25.6px | none\"}",
+    390: "{\"header\":[0,92],\"h1\":[14,47],\"art\":[14,48],\"tagline\":[56,78],\"toggle\":[27,65],\"rule\":[92,94],\"card\":[202.25,7,8],\"hint\":\"Arimo, \\\"Noto Serif Khmer\\\", -apple-system, BlinkMacSystemFont, sans-serif | 16px | 25.6px | rgb(106, 106, 106) | \\\"Noto Serif Khmer\\\", serif | 16px | 16 | 70\",\"samples\":\"rgb(213, 213, 213) | 1px | rgb(255, 255, 255) | 7px | 5px 11px | 400 | 16px | 25.6px | none\"}",
+    1280: "{\"header\":[0,73],\"h1\":[18,51],\"art\":[18,52],\"tagline\":[35,57],\"toggle\":[18.5,56.5],\"rule\":[73,75],\"card\":[226,12,12],\"hint\":\"Arimo, \\\"Noto Serif Khmer\\\", -apple-system, BlinkMacSystemFont, sans-serif | 19px | 31.35px | rgb(106, 106, 106) | \\\"Noto Serif Khmer\\\", serif | 19px | 21 | 74\",\"samples\":\"rgb(213, 213, 213) | 1px | rgb(255, 255, 255) | 7px | 5px 11px | 400 | 16px | 25.6px | none\"}"
   };
   const sister = path.join(__dirname, "..", "..", "Khmeroman", "index.html");
   for (const width of [1280, 860, 390, 320]) {
@@ -226,14 +233,17 @@ test("the header measures as Khmeroman's, and the two frames are of one size, fr
     try {
       await wait(500);
       const mine = await b.run(measure);
-      let theirs = KHMEROMAN[width >= 860 ? 1280 : 390];
+      let theirs = KHMEROMAN[width >= 860 ? 1280 : width > 360 ? 390 : 320];
       if (fs.existsSync(sister)) {
         const k = await open({ width, height: 900, mobile, file: sister });
         try { await wait(500); theirs = await k.run(measure); } finally { await k.close(); }
       }
       // Equal within half a pixel: a layout may round a measure a hair otherwise.
       const [m, t] = [JSON.parse(mine), JSON.parse(theirs)];
-      for (const k of Object.keys(t)) t[k].forEach((v, i) => assert.ok(Math.abs(m[k][i] - v) < 0.5, `${width} px ${k}: ${m[k][i]} against ${v}`));
+      for (const k of Object.keys(t)) {
+        if (typeof t[k] === "string") assert.equal(m[k], t[k], `${width} px ${k}`);
+        else t[k].forEach((v, i) => assert.ok(Math.abs(m[k][i] - v) < 0.5, `${width} px ${k}: ${m[k][i]} against ${v}`));
+      }
       assert.equal(await b.run(`document.querySelector(".wordmark [title]")`), null);
       // The text frame and the document frame, empty, are of one size.
       assert.ok(Math.abs(await b.run(`document.getElementById("textCard").getBoundingClientRect().height - document.getElementById("dropCard").getBoundingClientRect().height`)) < 0.5, width + " px");
@@ -427,4 +437,33 @@ test("nothing is copied or saved while a conversion is in hand; files are named 
     const heights = await b.run(`[...document.querySelectorAll("#aboutDetails .how-block:not(.how-lead)")].slice(0, 6).map(x => x.lastElementChild.getBoundingClientRect().bottom - x.getBoundingClientRect().top)`);
     for (let k = 0; k < 6; k += 2) assert.ok(Math.abs(heights[k] - heights[k + 1]) < 60, JSON.stringify(heights));
   } finally { await b.close(); }
+});
+
+test("at extreme zoom (300, 200, 140, and 100 px wide) nothing sticks out of reach", { skip, timeout: 300000 }, async () => {
+  // Every element but screen-reader text ends inside the viewport, or, inside a table that cannot shrink further, where
+  // the page scrolls sideways to it. Both folded sections are open and a document's fonts are shown.
+  const docBytes = [...await fixtures.docx()];
+  for (const width of [300, 200, 140, 100]) {
+    // A desktop window zoomed in: no mobile viewport, which would widen the layout to fit the page.
+    const b = await open({ width, height: 800 });
+    try {
+      await wait(500);
+      await b.run(drop([["letter.docx", docBytes]]));
+      await wait(800);
+      await b.run(`document.getElementById("aboutDetails").open = true; document.getElementById("layoutsDetails").open = true`);
+      await wait(300);
+      const out = JSON.parse(await b.run(`JSON.stringify((() => {
+        const reach = document.scrollingElement.scrollWidth, edge = document.documentElement.clientWidth, sticking = [];
+        for (const e of document.body.querySelectorAll("*")) {
+          if (e.closest(".sr-only")) continue;
+          const r = e.getBoundingClientRect();
+          if (!r.width || !r.height || r.right <= edge + 0.5) continue;
+          const reachable = !!e.closest("table") && getComputedStyle(document.documentElement).overflowX !== "hidden" && reach >= r.right + scrollX - 0.5;
+          if (!reachable) sticking.push((e.id ? "#" + e.id : e.tagName.toLowerCase() + "." + [...e.classList].join(".")) + " " + Math.round(r.right));
+        }
+        return { sticking: sticking.slice(0, 12), overflow: getComputedStyle(document.body).overflowX };
+      })())`));
+      assert.deepEqual(out.sticking, [], `${width} px`);
+    } finally { await b.close(); }
+  }
 });
