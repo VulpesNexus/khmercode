@@ -303,6 +303,7 @@ test("keyboard: the focus moves in the order of the page and is drawn", { skip, 
 test("About, the layouts, and the footer", { skip, timeout: 120000 }, async () => {
   const b = await open({ width: 390, height: 844, mobile: true });
   try {
+    assert.equal(await b.run(`(a => a.textContent + " " + a.href)(document.querySelector(".folded-note a"))`), "let us know https://github.com/VulpesNexus/khmercode/issues/new");
     await b.run(`document.getElementById("aboutDetails").open = true`);
     assert.deepEqual(await b.run(`[...document.querySelectorAll("#aboutDetails .how-block h3")].map(h => h.textContent)`),
       ["Khmer Fonts and Unicode", "Legacy Fonts", "Accuracy", "How Detection Works", "Limits", "Wanted Fonts", "Offline & Private", "Sources & Credits", "Sister Project"]);
