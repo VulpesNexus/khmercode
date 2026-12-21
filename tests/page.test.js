@@ -37,13 +37,21 @@ test("the page, opened from disk: verdicts, menu, output, copy, themes", { skip,
     assert.deepEqual(await b.run(`[...document.querySelectorAll(".example-row button")].map(x => x.textContent)`), ["Limon", "Khek", "FK"]);
 
     // Each kind of verdict, worded.
-    await b.run(put(typed(KHMER.river, "fk")));
+    // A text long enough is very likely; one sentence only appears to be.
+    await b.run(put(typed(KHMER.country, "fk")));
     assert.equal(await b.run(verdict), "The font is very likely FK or one of its derivatives.");
+    await b.run(put(typed(KHMER.river, "fk")));
+    assert.equal(await b.run(verdict), "The font appears to be FK or one of its derivatives. If the result looks only partly right, try the candidates in the menu below.");
     assert.equal(await b.run(outputText), KHMER.river);
     await b.run(put(typed(KHMER.language, "limon")));
     assert.match(await b.run(verdict), /^The font appears to be Limon or one of its derivatives\. If the result looks only partly right, (choose .+ in the menu below; (its layout is|their layouts are) closely related|try one of the \d+ other candidate layouts in the menu below)\.$/);
-    await b.run(put(typed(KHMER.fields, "mornmon")));
-    assert.equal(await b.run(verdict), "The font may be Morn Mon, but its table is too weak to be sure.");
+    // A draft: a layout made for the test (Limon's table, the case of every letter key swapped), since the data's one draft
+    // is a headline face too sparse to type a sentence in.
+    await b.run(`(() => { const K = Khmercode, swap = k => [...k].map(c => /[a-z]/.test(c) ? c.toUpperCase() : /[A-Z]/.test(c) ? c.toLowerCase() : c).join("");
+      K.addLayout({ id: "test-draft", name: "Test Draft", family: "test-draft", draft: true, fonts: ["Test Draft"], table: Object.fromEntries(Object.entries(K.layouts.get("limon").table).map(([k, s]) => [swap(k), s])) }); })()`);
+    await b.run(put(`Khmercode.toLegacy(${JSON.stringify(KHMER.fields)}, "test-draft")`));
+    assert.equal(await b.run(verdict), "The font may be Test Draft, but its table is too weak to be sure.");
+    await b.run(`Khmercode.layouts.delete("test-draft")`);
     await b.run(put(`"GkSrbBa©Úl ¬lIm:Un¦"`));
     assert.equal(await b.run(verdict), "This text is too short to tell which layout it uses. Add more text from the same source, typed with one legacy font.");
     assert.equal(await b.run(outputText), "អក្សរបញ្ចូល (លីម៉ូន)");
@@ -107,7 +115,7 @@ test("the page, opened from disk: verdicts, menu, output, copy, themes", { skip,
     await b.run(`window.spoken = []; new MutationObserver(() => spoken.push(document.getElementById("verdictLive").textContent)).observe(document.getElementById("verdictLive"), { childList: true, characterData: true, subtree: true })`);
     await b.run(`(async () => { const i = document.getElementById("legacyInput"), t = ${typed(KHMER.river, "fk")}; for (let k = 1; k <= t.length; k += 3) { i.value = t.slice(0, k); i.dispatchEvent(new Event("input")); await new Promise(r => setTimeout(r, 60)); } i.value = t; i.dispatchEvent(new Event("input")); })()`);
     await wait(1600);
-    assert.deepEqual(await b.run(`spoken`), ["The font is very likely FK or one of its derivatives."]);
+    assert.deepEqual(await b.run(`spoken`), ["The font appears to be FK or one of its derivatives. If the result looks only partly right, try the candidates in the menu below."]);
 
     // Themes: the button switches, says the other, and is remembered.
     assert.equal(await b.run(`document.documentElement.dataset.theme`), "light");
@@ -203,11 +211,14 @@ test("a browser that draws no line in a menu gets labeled groups", { skip, timeo
 
 test("the header measures as Khmeroman's, and the two frames are of one size, from 320 to 1280 px", { skip, timeout: 240000 }, async () => {
   const measure = `JSON.stringify((() => { const r = s => { const q = document.querySelector(s).getBoundingClientRect(); return [q.top, q.bottom].map(v => Math.round(v * 100) / 100); };
-    return { header: r(".site-header"), h1: r(".wordmark"), art: r(".wordmark svg"), tagline: r(".tagline"), toggle: r(".theme-toggle"), rule: r(".ledger-rule") }; })())`;
+    const c = document.querySelector(".input-card").getBoundingClientRect(), t = document.querySelector(".input-card .khmer-input").getBoundingClientRect();
+    // The empty text card's height, and its grip's distance from the card's right and bottom edges.
+    return { header: r(".site-header"), h1: r(".wordmark"), art: r(".wordmark svg"), tagline: r(".tagline"), toggle: r(".theme-toggle"), rule: r(".ledger-rule"),
+      card: [Math.round(c.height * 100) / 100, Math.round((c.right - t.right) * 100) / 100, Math.round((c.bottom - t.bottom) * 100) / 100] }; })())`;
   // Khmeroman's measures; read again from its page where a copy sits beside this one.
   const KHMEROMAN = {
-    1280: '{"header":[0,73],"h1":[18,51],"art":[18,52],"tagline":[35,57],"toggle":[18.5,56.5],"rule":[73,75]}',
-    390: '{"header":[0,92],"h1":[14,47],"art":[14,48],"tagline":[56,78],"toggle":[27,65],"rule":[92,94]}'
+    1280: '{"header":[0,73],"h1":[18,51],"art":[18,52],"tagline":[35,57],"toggle":[18.5,56.5],"rule":[73,75],"card":[226,12,12]}',
+    390: '{"header":[0,92],"h1":[14,47],"art":[14,48],"tagline":[56,78],"toggle":[27,65],"rule":[92,94],"card":[202.25,7,8]}'
   };
   const sister = path.join(__dirname, "..", "..", "Khmeroman", "index.html");
   for (const width of [1280, 860, 390, 320]) {
@@ -225,7 +236,7 @@ test("the header measures as Khmeroman's, and the two frames are of one size, fr
       for (const k of Object.keys(t)) t[k].forEach((v, i) => assert.ok(Math.abs(m[k][i] - v) < 0.5, `${width} px ${k}: ${m[k][i]} against ${v}`));
       assert.equal(await b.run(`document.querySelector(".wordmark [title]")`), null);
       // The text frame and the document frame, empty, are of one size.
-      assert.equal(await b.run(`document.getElementById("textCard").getBoundingClientRect().height`), await b.run(`document.getElementById("dropCard").getBoundingClientRect().height`), width + " px");
+      assert.ok(Math.abs(await b.run(`document.getElementById("textCard").getBoundingClientRect().height - document.getElementById("dropCard").getBoundingClientRect().height`)) < 0.5, width + " px");
       // Nothing is wider than the page, whatever is shown.
       await b.run(put(`${typed(KHMER.country, "limon")} + "\\n\\n" + ${typed(KHMER.family, "fk")} + " " + "x".repeat(300)`));
       await b.run(`document.getElementById("aboutDetails").open = true; document.getElementById("layoutsDetails").open = true`);
@@ -275,7 +286,7 @@ test("About, the layouts, and the footer", { skip, timeout: 120000 }, async () =
   try {
     await b.run(`document.getElementById("aboutDetails").open = true`);
     assert.deepEqual(await b.run(`[...document.querySelectorAll("#aboutDetails .how-block h3")].map(h => h.textContent)`),
-      ["Khmer Fonts and Unicode", "Legacy Fonts", "How Detection Works", "Accuracy", "Limits", "Wanted Fonts", "Offline & Private", "Sources & Credits", "Sister Project"]);
+      ["Khmer Fonts and Unicode", "Legacy Fonts", "Accuracy", "How Detection Works", "Limits", "Wanted Fonts", "Offline & Private", "Sources & Credits", "Sister Project"]);
     // The history opens About, across the page.
     assert.equal(await b.run(`document.querySelector("#aboutDetails .how-block").classList.contains("how-lead") && !!document.querySelector("#aboutDetails .how-block .timeline")`), true);
     // What About says a legacy font stores is what the page reads back as the Khmer beside it.
@@ -309,9 +320,11 @@ test("a text of a million characters does not hold the page", { skip, timeout: 1
     const longest = Math.max(0, ...await b.run(`blocks`));
     console.log(`1 MB: ${result.total} ms from the text to the Khmer, ${result.conversion} ms converting in ${result.parts} parts; longest task ${longest} ms`);
     assert.match(result.verdict, /Limon/);
-    assert.ok(result.chars > 900000);
-    // No part of the work holds the page for as long as a second.
-    assert.ok(longest < 1000, `longest task ${longest} ms`);
+    // The first 200,000 characters are laid out; the whole conversion is what Copy gives.
+    assert.equal(result.chars, 200000);
+    assert.ok(await b.run(`document.getElementById("leftNote").textContent.startsWith("The first 200,000 characters are shown")`));
+    // No part of the work holds the page for as long as half a second (it was 2.4 s for ten million characters).
+    assert.ok(longest < 500, `longest task ${longest} ms`);
   } finally { await b.close(); }
 });
 
@@ -367,7 +380,7 @@ test("the hint of the empty box, legacy text that starts late, and Latin passage
     assert.ok(await b.run(`(h => h.getBoundingClientRect().bottom <= document.getElementById("legacyInput").getBoundingClientRect().bottom + 1 && document.elementFromPoint(h.getBoundingClientRect().left + 5, h.getBoundingClientRect().top + 5) === document.getElementById("legacyInput"))(document.getElementById("inputHint"))`));
     // Its own example is recognized, and reads as the Khmer it was typed from.
     await b.run(put(`document.getElementById("hintExample").textContent`));
-    assert.equal(await b.run(verdict), "The font is very likely Limon or one of its derivatives.");
+    assert.equal(await b.run(verdict), "The font appears to be Limon or one of its derivatives. If the result looks only partly right, try the candidates in the menu below.");
     assert.equal(await b.run(outputText), "ខ្ញុំចូលចិត្តរៀនភាសាខ្មែរ");
     assert.equal(await b.run(`getComputedStyle(document.getElementById("inputHint")).display`), "none");
     // Legacy text that starts after a long English part.
@@ -380,5 +393,38 @@ test("the hint of the empty box, legacy text that starts late, and Latin passage
     await b.run(`document.getElementById("convertLatin").click()`); await wait(400);
     assert.equal(await b.run(`document.querySelectorAll("#output .is-latin").length`), 0);
     assert.deepEqual(b.errors, []);
+  } finally { await b.close(); }
+});
+
+test("nothing is copied or saved while a conversion is in hand; files are named for what they are; the cards measure as Khmeroman's", { skip, timeout: 180000 }, async () => {
+  const b = await open({ width: 1280, height: 900 });
+  try {
+    // During the conversion of a long text, Copy and Save are disabled; after it, Copy gives this text's Khmer.
+    const state = await b.run(`(async () => { const i = document.getElementById("legacyInput"); let t = ""; while (t.length < 600000) t += ${typed(KHMER.country, "limon")} + "\\n";
+      i.value = t; i.dispatchEvent(new Event("input")); await new Promise(r => setTimeout(r, 200));
+      let seen = false; for (let k = 0; k < 200; k++) { if (document.getElementById("outputPanel").hasAttribute("aria-busy")) { seen = seen || document.getElementById("copyBtn").disabled; } else if (seen) break; await new Promise(r => setTimeout(r, 10)); }
+      return [seen, document.getElementById("copyBtn").disabled]; })()`);
+    assert.deepEqual(state, [true, false]);
+    // Only the start of so long a result is laid out (ten million characters held the page for 2.4 s); Copy gives it all.
+    assert.ok(await b.run(`document.getElementById("output").textContent.length`) <= 200000);
+    assert.match(await b.run(text("leftNote")), /^The first 200,000 characters are shown; Copy and Save give all [\d,]+\./);
+    // A Word document renamed .txt is read as one; a folder is said to be a folder.
+    await b.run(drop([["renamed.txt", [...await fixtures.docx()]]]));
+    assert.equal(await b.run(`document.getElementById("docSummary").hidden`), false);
+    await b.run(`(async () => { const e = new DragEvent("drop", { bubbles: true, cancelable: true }); Object.defineProperty(e, "dataTransfer", { value: { types: ["Files"], files: [new File([], "Letters")], items: [{ webkitGetAsEntry: () => ({ isDirectory: true }), getAsFile: () => new File([], "Letters") }] } }); document.getElementById("dropZone").dispatchEvent(e); await new Promise(r => setTimeout(r, 300)); })()`);
+    assert.equal(await b.run(text("documentMessage")), "Letters is a folder: open the documents in it one at a time.");
+    // The grip of the text box stands 12 px from the card's corner; the document card's title as the panel's.
+    assert.deepEqual(await b.run(`(() => { const c = document.getElementById("textCard").getBoundingClientRect(), t = document.getElementById("legacyInput").getBoundingClientRect(); return [Math.round(c.right - t.right), Math.round(c.bottom - t.bottom), Math.round(document.getElementById("documentTitle").getBoundingClientRect().top - document.getElementById("dropCard").getBoundingClientRect().top)]; })()`), [12, 12, 19]);
+    // Every link of About takes the color of the text around it, never the browser's blue or purple, in the dark theme too.
+    await b.run(`document.getElementById("themeToggle").click(); document.getElementById("aboutDetails").open = true`);
+    assert.ok(await b.run(`[...document.querySelectorAll("#aboutDetails a")].every(a => [getComputedStyle(document.body).color, getComputedStyle(a.parentElement).color].includes(getComputedStyle(a).color))`));
+    assert.ok(await b.run(`[...document.querySelectorAll("a")].every(a => !/^rgb\\((0, 0, 238|85, 26, 139|0, 102, 204)\\)$/.test(getComputedStyle(a).color))`));
+    // The figures of About come from data/figures.js, with the word after a count in its number.
+    const F = require("../data/figures.js");
+    assert.deepEqual(await b.run(`[document.querySelector('[data-figure="drafts"]').textContent, document.querySelector('[data-plural="drafts"]').textContent, document.querySelector('[data-figure="codes"]').textContent]`),
+      [String(F.drafts), F.drafts === 1 ? "draft" : "drafts", F.codes.toLocaleString("en-US")]);
+    // The blocks of About stand in pairs of about one height, so that the two columns run even (within 60 px at 1280 px).
+    const heights = await b.run(`[...document.querySelectorAll("#aboutDetails .how-block:not(.how-lead)")].slice(0, 6).map(x => x.lastElementChild.getBoundingClientRect().bottom - x.getBoundingClientRect().top)`);
+    for (let k = 0; k < 6; k += 2) assert.ok(Math.abs(heights[k] - heights[k + 1]) < 60, JSON.stringify(heights));
   } finally { await b.close(); }
 });

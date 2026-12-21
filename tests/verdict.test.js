@@ -12,7 +12,7 @@ const COUNTRY = "ប្រទេសកម្ពុជាមានខេត្ត
 const FAMILY = "នៅពេលព្រឹក ម្ដាយរបស់ខ្ញុំទៅផ្សារដើម្បីទិញបន្លែ ត្រី និងសាច់។ ឪពុករបស់ខ្ញុំធ្វើការនៅក្រសួងសុខាភិបាល។ បងស្រីរបស់ខ្ញុំជាគ្រូបង្រៀននៅសាលាបឋមសិក្សា ហើយប្អូនប្រុសរបស់ខ្ញុំកំពុងរៀននៅសាកលវិទ្យាល័យ។ ពេលល្ងាច យើងទាំងអស់គ្នាញ៉ាំបាយជាមួយគ្នា ហើយនិយាយគ្នាលេងអំពីការងារនិងការសិក្សា។ ថ្ងៃអាទិត្យ យើងតែងតែទៅលេងជីដូនជីតានៅភូមិ។";
 
 test("the verdict says one layout when no look-alike reads the text otherwise", () => {
-  for (const [layout, khmer] of [["fk", RIVER], ["khek", MARKET]]) {
+  for (const [layout, khmer] of [["fk", COUNTRY], ["khek", FAMILY]]) {
     const v = K.verdict(K.toLegacy(khmer, layout));
     assert.equal(v.kind, "likely", layout);
     assert.equal(family(v.layout), family(layout));
@@ -21,7 +21,11 @@ test("the verdict says one layout when no look-alike reads the text otherwise", 
   }
 });
 
-test("the verdict names look-alikes that read the text nearly alike, two at most", () => {
+test("one sentence is never called very likely: it appears to be (a sweep of every layout, 2026-12-21)", () => {
+  for (const [layout, khmer] of [["fk", RIVER], ["khek", MARKET], ["limon", LANGUAGE]]) assert.equal(K.verdict(K.toLegacy(khmer, layout)).kind, "close", layout);
+});
+
+test("the verdict names look-alikes that read the text nearly alike", () => {
   const v = K.verdict(K.toLegacy(LANGUAGE, "limon"));
   assert.equal(v.kind, "close");
   assert.equal(v.layout, "limon");
@@ -30,10 +34,16 @@ test("the verdict names look-alikes that read the text nearly alike, two at most
 });
 
 test("a draft's reading is said to be a draft's", () => {
-  const v = K.verdict(K.toLegacy(FIELDS, "mornmon"));
-  assert.equal(v.kind, "draft");
-  assert.equal(v.layout, "mornmon");
-  assert.ok(K.layouts.get("mornmon").draft);
+  // A layout of the test's own, marked as a draft: Limon's table with the case of every letter key swapped, which no
+  // other layout reads. The data's own drafts (JAYAVARMANHead alone since 2026-12-21) are headline faces with too few
+  // keys to type a sentence in.
+  const swap = k => [...k].map(c => /[a-z]/.test(c) ? c.toUpperCase() : /[A-Z]/.test(c) ? c.toLowerCase() : c).join("");
+  const table = Object.fromEntries(Object.entries(K.layouts.get("limon").table).map(([k, s]) => [swap(k), s]));
+  K.addLayout({ id: "test-draft", name: "Test Draft", family: "test-draft", draft: true, fonts: ["Test Draft"], table });
+  try {
+    const v = K.verdict(K.toLegacy(FIELDS, "test-draft"));
+    assert.deepEqual([v.kind, v.layout], ["draft", "test-draft"]);
+  } finally { K.layouts.delete("test-draft"); }
 });
 
 test("a short text, or one that unrelated layouts read about as well, asks for more", () => {

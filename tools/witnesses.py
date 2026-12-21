@@ -55,7 +55,8 @@ CHARTS = "hunt/charts"
 # Cambodia, and the web pages (hunt/recheck10-run).
 REALTEXT = ["hunt/desktop/batch5/data/realtext-codes.tsv", "hunt/desktop/batch6/data/realtext-codes8.tsv", "hunt/desktop/batch9/data/realtext-codes9.tsv",
             "hunt/recheck10-run/realtext-codes10.tsv", "hunt/kaohkong12/realtext-codes12.tsv",
-            "hunt/apply14/realtext-codes14.tsv"]
+            "hunt/apply14/realtext-codes14.tsv",
+            "hunt/confirm15/realtext-codes15.tsv"]
 # Fonts read through a twin (hunt/tools/twin9.py and twinwit9.py of the work folder).
 TWIN = ["hunt/recheck9-run/twin-codes9.tsv"]
 # The fonts read from pictures: the code charts (charmap.php, 2011) and per-character images (char.php, 2015 to 2018)
@@ -201,6 +202,8 @@ def main():
         u = "".join(chr(int(x[2:], 16)) for x in r["unicode"].split())
         k = "".join(char(int(b, 16)) for b in r["font byte hex"].split())
         if u != k: rows.append(("unitype", "UT", code(k), u))
+    # the drawings of the held fonts read again for the codes resting on the catalog alone (hunt/confirm15, 2026-12-21)
+    rows += [(r["source"], r["table"], r["code"], r["sign"]) for r in tsv(os.path.join(W, "hunt/confirm15/pictures15.tsv"))]
     write(os.path.join(out, "makers.tsv"), ["source", "table", "code", "sign"], rows)
     rows = [(code(char(int(r["source byte hex"], 16))), code(char(int(r["target byte hex"], 16)))) for r in tsv(os.path.join(W, OMMONY))
             if r["target byte hex"] and int(r["source byte hex"], 16) > 0x20]
@@ -220,6 +223,9 @@ def main():
             elif s.startswith("LATIN:"): s = s[6:] if len(s) == 7 else ""
             elif not all("\u1780" <= c <= "\u17FF" for c in s): s = ""
             rows.append((n, code(char(int(r["byte"], 16))), s, r["confidence"], r.get("note", "")))
+    # the confirmation sheet of the codes resting on the catalog alone (hunt/confirm15, 2026-12-21), one sheet a layout
+    rows += [(r["sheet"], r["code"], r["sign"], r["confidence"], r["note"]) for r in tsv(os.path.join(W, "hunt/confirm15/eye15.tsv"))]
+    sheets += [(r["sheet"], r["fonts"]) for r in tsv(os.path.join(W, "hunt/confirm15/eye15-sheets.tsv"))]
     write(os.path.join(out, "eye.tsv"), ["sheet", "code", "sign", "confidence", "note"], rows)
     write(os.path.join(out, "eye-sheets.tsv"), ["sheet", "fonts"], sheets)
     # ---- readings of the fonts known from pictures ----

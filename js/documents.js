@@ -1,14 +1,21 @@
 /*
  * Documents typed with legacy Khmer fonts, read and written back in their own format: Word (.docx), OpenDocument (.odt),
  * RTF, and plain text. A document names the font of every run of its text, so each font is converted by its own
- * layout: the layout its name stands for (Khmercode.layoutOfFont), else the one its text reads best in (detection,
- * restricted to the layouts the name may stand for where it is ambiguous). Fonts that are not legacy Khmer fonts are
- * left alone, as is text already in Unicode.
+ * layout: the layout its name stands for (Khmercode.layoutOfFont), else the one its text reads best in. A name that
+ * stands for several layouts restricts the choice to them, and never forces a conversion: text that is not legacy text
+ * (English set in a font named Battambang, say) is left as it is, as is text already in Unicode.
  *
- * Writing replaces the text of the converted runs and the name of their font, and nothing else: styles, tables,
- * footnotes, headers and footers, images, fields, tracked changes, and every part of a package that holds no converted
- * text are kept as they were, byte for byte. Text that a document splits into several runs inside a word is joined
- * before it is converted, and put back into the first of those runs.
+ * Text never moves between runs, containers, or stories. Runs are joined only to compute the conversion (a word split
+ * across runs is converted as one word), and each run gets back its own share of the result, so that formatting, links,
+ * and tracked changes keep the text they had. Where a Khmer cluster crosses a run boundary (a vowel written before its
+ * consonant, typed in another run), the whole cluster goes to the run nearest the boundary that can take it, and the
+ * summary counts such clusters. These are never crossed: tracked insertions, deletions, and moves; hyperlinks and
+ * fields; footnotes, endnotes, comments, text boxes, table cells, headers, and footers; bookmarks; and any change of
+ * font. Text inside a tracked deletion is converted in place and stays deleted.
+ *
+ * Writing changes the text of the converted runs, and sets the replacement font on those runs only: a font is renamed
+ * nowhere else, so text left unconverted keeps its font. Styles, the theme, and every part of a package that holds no
+ * converted text are kept as they were, byte for byte.
  *
  * The converted text is set in REPLACEMENT, a font name and not an embedded font: a computer without that font shows
  * the text in another Khmer font, or as boxes where it has none.
@@ -41,63 +48,90 @@
     if (at < xml.length) yield { text: true, start: at, end: xml.length };
   }
   const attrsOf = s => { const o = {}; for (const m of (s || "").matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) o[m[1]] = xmlText(m[2] ?? m[3]); return o; };
-  // A start tag with an attribute set, or added.
   function setAttr(tag, name, value) {
     const re = new RegExp(`(\\s${name.replace(/[.:]/g, "\\$&")}\\s*=\\s*)("[^"]*"|'[^']*')`);
     return re.test(tag) ? tag.replace(re, `$1"${escapeAttr(value)}"`) : tag.replace(/\s*(\/?)>$/, ` ${name}="${escapeAttr(value)}"$1>`);
   }
   const dropAttr = (tag, name) => tag.replace(new RegExp(`\\s${name.replace(/[.:]/g, "\\$&")}\\s*=\\s*("[^"]*"|'[^']*')`), "");
-  // Splices replacements [start, end, text] into a source.
+  // Splices replacements [start, end, text] into a source; at one place, in the order given.
   function splice(src, edits) {
-    edits.sort((a, b) => a[0] - b[0]);
+    edits = edits.map((e, i) => [...e, i]).sort((a, b) => a[0] - b[0] || a[3] - b[3]);
     let out = "", at = 0;
-    for (const [s, e, t] of edits) { out += src.slice(at, s) + t; at = e; }
+    for (const [s, e, t] of edits) { out += src.slice(at, s) + t; at = Math.max(at, e); }
     return out + src.slice(at);
   }
 
   // ---- Conversion of the pieces of text, whatever the format ----
-  // A piece: { text, font, para, soft (joined to the piece before it, with no break between), write (out => edits) }.
-  // Pieces of one paragraph, one layout, and no break between are converted together; they are cut where a piece ends
-  // or starts with a space the layout keeps as a space, and each part goes into its first piece.
-  function convertPieces(K, pieces, layoutOf) {
-    let i = 0;
-    while (i < pieces.length) {
-      const layout = layoutOf(pieces[i].font);
+  // A piece: { text, font, para, soft (no boundary between it and the piece before) }. Pieces of one paragraph, one
+  // font, and no boundary are converted together, and each gets its own share: the text is cut at the pieces' own
+  // boundaries where converting the two sides apart gives what converting them together does; elsewhere (a cluster
+  // across the boundary) at the nearest place inside the word where it does. Returns the number of clusters so moved.
+  function convertPieces(K, pieces, layoutOf, from = 0, until = pieces.length, state = { moved: 0 }) {
+    let moved = 0, i = from;
+    for (; i < until;) {
+      const layout = pieces[i].fixed ? null : layoutOf(pieces[i].font);
       if (!layout) { pieces[i].out = null; i++; continue; }
-      const table = K.layouts.get(layout).table, keeps = c => /\s/.test(c) && (table[c] === undefined || /^\s$/.test(table[c]));
       let j = i + 1;
-      while (j < pieces.length && pieces[j].soft && pieces[j].para === pieces[i].para && layoutOf(pieces[j].font) === layout) j++;
-      let start = i;
-      for (let k = i + 1; k <= j; k++) {
-        const clean = k === j || keeps(pieces[k - 1].text.slice(-1)) || keeps(pieces[k].text[0] || "");
-        if (!clean) continue;
-        const joined = pieces.slice(start, k).map(p => p.text).join(""), out = K.toUnicode(legacyText(joined), layout);
-        // Into the first piece that can take text (spaces written as an element cannot).
-        const first = pieces.slice(start, k).findIndex(p => !p.fixed);
-        for (let n = start; n < k; n++) pieces[n].out = first >= 0 && n === start + first ? out : pieces[n].fixed ? pieces[n].text : "";
-        start = k;
+      while (j < pieces.length && pieces[j].soft && !pieces[j].fixed && pieces[j].para === pieces[i].para && pieces[j].font === pieces[i].font) j++;
+      const seg = pieces.slice(i, j), texts = seg.map(p => legacyText(p.text)), joined = texts.join("");
+      const conv = s => s ? K.toUnicode(s, layout) : "";
+      const wordAround = q => { let s = q, e = q; while (s > 0 && !/\s/.test(joined[s - 1])) s--; while (e < joined.length && !/\s/.test(joined[e])) e++; return [s, e]; };
+      const clean = q => { const [s, e] = wordAround(q); return s === q || e === q || conv(joined.slice(s, q)) + conv(joined.slice(q, e)) === conv(joined.slice(s, e)); };
+      const cuts = [0];
+      let at = 0;
+      for (let k = 0; k < seg.length - 1; k++) {
+        at += texts[k].length;
+        let q = at;
+        if (!clean(q)) {
+          const [s, e] = wordAround(q);
+          q = s;                                              // the whole word, failing a closer place
+          for (let d = 1; d < 12; d++) { if (q !== s) break; if (at - d > s && clean(at - d)) q = at - d; else if (at + d < e && clean(at + d)) q = at + d; }
+          moved++;
+        }
+        cuts.push(Math.max(cuts[cuts.length - 1], q));
       }
+      cuts.push(joined.length);
+      seg.forEach((p, k) => { p.out = conv(joined.slice(cuts[k], cuts[k + 1])); });
       i = j;
     }
+    state.moved += moved; state.next = i;
+    return state.moved;
+  }
+  // The same, a few hundred pieces at a time, the page free in between, for a large document.
+  async function convertPiecesAsync(K, pieces, layoutOf) {
+    const state = { moved: 0, next: 0 };
+    while (state.next < pieces.length) {
+      convertPieces(K, pieces, layoutOf, state.next, Math.min(pieces.length, state.next + 400), state);
+      await new Promise(r => setTimeout(r));
+    }
+    return state.moved;
   }
 
   // ---- Fonts: which layout each one is in ----
-  // The decision for a font: { layout, kind, rivals, candidates }. kind: "named" (by the font's name), "candidates" (the
-  // name stands for several layouts, the text chose among them), a kind of Khmercode.verdict for the text, or "none".
+  // { layout, kind, rivals, candidates }. kind: "named" (by the font's name), "candidates" (the name stands for several
+  // layouts and the text chose among them), or the kind of Khmercode.verdict for the text. A name never forces a
+  // conversion: what the verdict calls no legacy text stays as it is, whatever the name.
+  const CONVERTS = new Set(["likely", "close", "draft", "short", "mixed"]);
+  // The share of known words above which a short text in a font named for one layout is converted (headers: 1.00; English: 0.50 or less).
+  const NAMED_SHORT = 0.8;
   function decide(K, name, text) {
     const sample = text.length > 200000 ? text.slice(0, 200000) : text, legacy = legacyText(sample);
     if (!legacy.trim()) return { layout: null, kind: "empty", rivals: [], candidates: [] };
-    if (K.isKhmerUnicode(legacy)) return { layout: null, kind: "unicode", rivals: [], candidates: [] };
-    const info = name ? K.fontInfo(name) : null, named = name ? K.layoutOfFont(name) : null;
-    if (named) return { layout: named, kind: "named", rivals: [], candidates: [named] };
+    const v = K.verdict(legacy), info = name ? K.fontInfo(name) : null, named = name ? K.layoutOfFont(name) : null;
+    if (!CONVERTS.has(v.kind)) {
+      // A font whose name gives one layout, and whose text is too short for the verdict (a header, a caption), is converted
+      // when nearly all of what its layout reads is known Khmer: English typed in it reads as broken words (Word 2013, 2026-12-21).
+      if (named && v.kind !== "unicode" && K.knownShare(K.toUnicode(legacy, named), 2) >= NAMED_SHORT)
+        return { layout: named, kind: "named", rivals: [], candidates: [named] };
+      return { layout: null, kind: v.kind, reason: v.reason, rivals: v.rivals, candidates: v.candidates };
+    }
+    if (named) return { layout: named, kind: "named", rivals: [], candidates: [named, ...v.candidates.filter(id => id !== named)] };
     if (info && info.layouts && info.layouts.length) {
       const only = new Set(info.layouts.filter(id => K.layouts.has(id)));
-      const found = K.detect(legacy.slice(0, 1500), K.knownShare).filter(d => only.has(d.id) && d.score > 0);
+      const found = K.detect(legacy.slice(v.from || 0, (v.from || 0) + 1500), K.knownShare).filter(d => only.has(d.id) && d.score > 0);
       if (found.length) return { layout: found[0].id, kind: "candidates", rivals: found.slice(1, 3).map(d => d.id), candidates: found.map(d => d.id), ambiguous: info.ambiguous };
     }
-    const v = K.verdict(legacy);
-    const converts = ["likely", "close", "draft", "short", "mixed"].includes(v.kind);
-    return { layout: converts ? v.layout : null, kind: v.kind, reason: v.reason, rivals: v.rivals, candidates: v.candidates };
+    return { layout: v.layout, kind: v.kind, reason: v.reason, rivals: v.rivals, candidates: v.candidates };
   }
 
   // ---- Word (.docx) ----
@@ -122,7 +156,7 @@
     let group = null;
     for (const t of scan(xml || "")) {
       if (t.text) continue;
-      if ((t.name === "a:majorFont" || t.name === "a:minorFont")) group = t.close ? null : t.name === "a:majorFont" ? "major" : "minor";
+      if (t.name === "a:majorFont" || t.name === "a:minorFont") group = t.close ? null : t.name === "a:majorFont" ? "major" : "minor";
       else if (group && !t.close && /^a:(latin|ea|cs)$/.test(t.name)) fonts[group + t.name.slice(2)] = attrsOf(t.attrs).typeface || "";
     }
     return fonts;
@@ -145,126 +179,97 @@
     if (a && h && a !== h) return known(h) && !known(a) ? h : known(a) && !known(h) ? a : /[^\x00-\x7F]/.test(text) ? h : a;
     return a || h || slot.eastAsia || slot.cs || "";
   }
-  const HARD_W = new Set(["w:tab", "w:br", "w:cr", "w:sym", "w:fldChar", "w:instrText", "w:footnoteReference", "w:endnoteReference", "w:drawing", "w:object", "w:pict", "w:ptab", "w:commentReference", "mc:AlternateContent"]);
+  // Elements that end a run of joined text: breaks and marks inside runs, and every container never crossed.
+  const HARD_W = new Set(["w:tab", "w:br", "w:cr", "w:sym", "w:noBreakHyphen", "w:softHyphen", "w:fldChar", "w:instrText", "w:footnoteReference", "w:endnoteReference",
+    "w:drawing", "w:object", "w:pict", "w:ptab", "w:commentReference", "mc:AlternateContent", "w:ins", "w:del", "w:moveFrom", "w:moveTo", "w:hyperlink",
+    "w:fldSimple", "w:bookmarkStart", "w:bookmarkEnd", "w:commentRangeStart", "w:commentRangeEnd", "w:txbxContent", "w:tc", "w:sdt", "w:smartTag", "w:customXml"]);
   function docxPieces(xml, part, ctx) {
-    const pieces = [], paraStyles = [];
-    let para = 0, run = null, runs = [], inRPr = 0, inT = null, hard = true, inPPr = false;
+    const pieces = [], paras = [];
+    let para = 0, run = null, runs = [], inRPr = 0, inT = null, hard = true, inPPr = false, rPr = null;
     for (const t of scan(xml)) {
       if (t.text) {
         if (inT && run) {
-          const text = xmlText(xml.slice(t.start, t.end));
-          pieces.push({ part, text, run, para: paraStyles.length ? paraStyles.at(-1).id : -1, soft: !hard, start: t.start, end: t.end, tag: inT });
+          pieces.push({ part, text: xmlText(xml.slice(t.start, t.end)), run, para: paras.length ? paras.at(-1).id : -1, soft: !hard, start: t.start, end: t.end, tag: inT });
+          run.pieces.push(pieces.at(-1));
           hard = false;
         }
         continue;
       }
       const n = t.name;
       if (n === "w:p") {
-        if (!t.close && !t.empty) paraStyles.push({ id: ++para, style: null });
-        else if (t.close) paraStyles.pop();
+        if (!t.close && !t.empty) paras.push({ id: ++para, style: null });
+        else if (t.close) paras.pop();
         hard = true;
       } else if (n === "w:pPr") inPPr = !t.close && !t.empty;
-      else if (n === "w:pStyle" && inPPr && paraStyles.length) paraStyles.at(-1).style = attrsOf(t.attrs)["w:val"];
+      else if (n === "w:pStyle" && inPPr && paras.length) paras.at(-1).style = attrsOf(t.attrs)["w:val"];
       else if (n === "w:r") {
-        if (!t.close && !t.empty) { run = { fonts: null, style: null, flags: {}, pStyle: paraStyles.length ? paraStyles.at(-1).style : null }; runs.push(run); }
+        if (!t.close && !t.empty) { run = { fonts: null, style: null, flags: {}, pStyle: paras.length ? paras.at(-1).style : null, openEnd: t.end, rPr: null, rFonts: null, children: [], pieces: [] }; runs.push(run); }
         else if (t.close) { runs.pop(); run = runs.at(-1) || null; }
-      } else if (n === "w:rPr" && run) inRPr += t.close ? -1 : t.empty ? 0 : 1;
-      else if (run && inRPr === 1 && !t.close) {
-        if (n === "w:rFonts") run.fonts = fontsOf(t.attrs);
+      } else if (n === "w:rPr" && run) {
+        if (!t.close && !t.empty) { inRPr++; if (inRPr === 1) run.rPr = { start: t.start, openEnd: t.end, end: null }; }
+        else if (t.close) { if (inRPr === 1 && run.rPr) run.rPr.end = t.start; inRPr--; }
+      } else if (run && inRPr === 1 && !t.close) {
+        run.children.push(t);
+        if (n === "w:rFonts") { run.fonts = fontsOf(t.attrs); run.rFonts = t; }
         else if (n === "w:rStyle") run.style = attrsOf(t.attrs)["w:val"];
         else if (n === "w:cs" || n === "w:rtl") { const v = attrsOf(t.attrs)["w:val"]; run.flags[n.slice(2)] = v !== "0" && v !== "false"; }
       } else if ((n === "w:t" || n === "w:delText") && run) {
-        if (!t.close && !t.empty) inT = { start: t.start, end: t.end, attrs: t.attrs };
-        else inT = null;
-      } else if (HARD_W.has(n) && !t.close) hard = true;
+        if (!t.close && !t.empty) inT = { start: t.start, end: t.end, attrs: t.attrs }; else inT = null;
+      }
+      if (HARD_W.has(n)) hard = true;
     }
     for (const p of pieces) p.font = docxFont(ctx, p.run.pStyle, p.run.style, p.run.fonts, p.run.flags, p.text);
     return pieces;
   }
-  // The runs' and styles' fonts renamed: every font slot naming a converted font now names the replacement, the
-  // complex-script slot (Word sets Khmer with it) too, and bold, italic, and size are given to complex script as well.
-  function docxRename(xml, converted, everywhere) {
-    const edits = [];
-    let rPr = null, depth = 0;
-    const toks = [...scan(xml)];
-    for (let k = 0; k < toks.length; k++) {
-      const t = toks[k];
-      if (t.text) continue;
-      if (t.name === "w:rPr") {
-        if (!t.close && !t.empty) { depth++; if (depth === 1) rPr = { renamed: false, children: [] }; }
-        else if (t.close) {
-          if (depth === 1 && rPr && (rPr.renamed || everywhere)) {
-            const has = n => rPr.children.some(c => c.name === n);
-            for (const c of rPr.children) {
-              if (c.name === "w:b" && !has("w:bCs")) edits.push([c.end, c.end, "<w:bCs" + (attrsOf(c.attrs)["w:val"] ? ` w:val="${escapeAttr(attrsOf(c.attrs)["w:val"])}"` : "") + "/>"]);
-              if (c.name === "w:i" && !has("w:iCs")) edits.push([c.end, c.end, "<w:iCs" + (attrsOf(c.attrs)["w:val"] ? ` w:val="${escapeAttr(attrsOf(c.attrs)["w:val"])}"` : "") + "/>"]);
-              if (c.name === "w:sz" && !has("w:szCs")) edits.push([c.end, c.end, `<w:szCs w:val="${escapeAttr(attrsOf(c.attrs)["w:val"] || "")}"/>`]);
-            }
-          }
-          depth--; if (!depth) rPr = null;
-        }
-        continue;
-      }
-      if (rPr && depth === 1 && !t.close) rPr.children.push(t);
-      if (t.name === "w:rFonts" && !t.close) {
-        const a = attrsOf(t.attrs);
-        if (!SLOTS.some(s => converted.has(a["w:" + s]))) continue;
-        let tag = xml.slice(t.start, t.end);
-        for (const s of SLOTS) if (converted.has(a["w:" + s])) { tag = setAttr(tag, "w:" + s, REPLACEMENT); tag = dropAttr(tag, "w:" + THEMES[s]); }
-        tag = setAttr(dropAttr(tag, "w:cstheme"), "w:cs", REPLACEMENT);
-        edits.push([t.start, t.end, tag]);
-        if (rPr && depth === 1) rPr.renamed = true;
+  // The replacement font set on a run whose text was converted: in its rFonts (the slots that held the legacy font, and
+  // the complex-script slot, which Word sets Khmer with), and bold, italic, and size given to complex script too.
+  function docxRunEdits(xml, run, font) {
+    const edits = [], rf = run.rFonts;
+    if (rf) {
+      const a = attrsOf(rf.attrs);
+      let tag = xml.slice(rf.start, rf.end);
+      for (const s of SLOTS) if (a["w:" + s] === font || !a["w:" + s] && (s === "ascii" || s === "hAnsi")) { tag = setAttr(tag, "w:" + s, REPLACEMENT); tag = dropAttr(tag, "w:" + THEMES[s]); }
+      tag = setAttr(dropAttr(tag, "w:cstheme"), "w:cs", REPLACEMENT);
+      edits.push([rf.start, rf.end, tag]);
+    }
+    const tag = `<w:rFonts w:ascii="${escapeAttr(REPLACEMENT)}" w:hAnsi="${escapeAttr(REPLACEMENT)}" w:cs="${escapeAttr(REPLACEMENT)}"/>`;
+    if (!run.rPr) edits.push([run.openEnd, run.openEnd, `<w:rPr>${tag}</w:rPr>`]);
+    else {
+      if (!rf) { const st = run.children.find(c => c.name === "w:rStyle"); edits.push(st ? [st.end, st.end, tag] : [run.rPr.openEnd, run.rPr.openEnd, tag]); }
+      const has = name => run.children.some(c => c.name === name), val = c => attrsOf(c.attrs)["w:val"];
+      for (const c of run.children) {
+        if (c.name === "w:b" && !has("w:bCs")) edits.push([c.end, c.end, "<w:bCs" + (val(c) ? ` w:val="${escapeAttr(val(c))}"` : "") + "/>"]);
+        if (c.name === "w:i" && !has("w:iCs")) edits.push([c.end, c.end, "<w:iCs" + (val(c) ? ` w:val="${escapeAttr(val(c))}"` : "") + "/>"]);
+        if (c.name === "w:sz" && !has("w:szCs")) edits.push([c.end, c.end, `<w:szCs w:val="${escapeAttr(val(c) || "")}"/>`]);
       }
     }
-    return edits.length ? splice(xml, edits) : xml;
-  }
-  function themeRename(xml, converted) {
-    const edits = [];
-    let group = null;
-    for (const t of scan(xml)) {
-      if (t.text) continue;
-      if (t.name === "a:majorFont" || t.name === "a:minorFont") { group = t.close ? null : { latin: null, cs: null }; continue; }
-      if (!group || t.close || !/^a:(latin|cs)$/.test(t.name)) continue;
-      group[t.name.slice(2)] = t;
-      if (group.latin && group.cs && converted.has(attrsOf(group.latin.attrs).typeface)) {
-        edits.push([group.latin.start, group.latin.end, setAttr(xml.slice(group.latin.start, group.latin.end), "typeface", REPLACEMENT)]);
-        edits.push([group.cs.start, group.cs.end, setAttr(xml.slice(group.cs.start, group.cs.end), "typeface", REPLACEMENT)]);
-        group.latin = group.cs = { attrs: "" };
-      }
-    }
-    return edits.length ? splice(xml, edits) : xml;
+    return edits;
   }
   async function readDocx(zip, K) {
     const text = async name => { const e = zip.get(name); return e ? new TextDecoder().decode(await e.data()) : null; };
     if (!zip.get("word/document.xml")) throw new DocError("corrupt", "no word/document.xml");
     const parts = new Map();
     for (const e of zip.entries) if (W_PARTS.test(e.name)) parts.set(e.name, await text(e.name));
-    const st = docxStyles(await text("word/styles.xml")), themeXml = await text("word/theme/theme1.xml");
-    const ctx = { ...st, theme: docxTheme(themeXml), known: f => !!K.fontInfo(f) };
+    const st = docxStyles(await text("word/styles.xml"));
+    const ctx = { ...st, theme: docxTheme(await text("word/theme/theme1.xml")), known: f => !!K.fontInfo(f) };
     const pieces = [];
-    // Body first, then headers and footers, then notes and comments, as a reader meets them.
     const order = n => n === "word/document.xml" ? 0 : /header|footer/.test(n) ? 1 : 2;
-    for (const [name, xml] of [...parts].sort((a, b) => order(a[0]) - order(b[0]))) pieces.push(...docxPieces(xml, name, ctx).map(p => ({ ...p, para: name + ":" + p.para })));
+    for (const [name, xml] of [...parts].sort((a, b) => order(a[0]) - order(b[0]))) pieces.push(...docxPieces(xml, name, ctx).map(p => Object.assign(p, { para: name + ":" + p.para })));
     return {
       pieces,
-      async save(converted) {
-        const replaced = new Map(), byPart = new Map();
-        for (const p of pieces) if (p.out != null) (byPart.get(p.part) || byPart.set(p.part, []).get(p.part)).push(p);
+      async save() {
+        const replaced = new Map();
         for (const [name, xml] of parts) {
-          const edits = [];
-          for (const p of byPart.get(name) || []) {
+          const edits = [], runs = new Set();
+          for (const p of pieces) {
+            if (p.part !== name || p.out == null) continue;
             edits.push([p.start, p.end, escapeXml(p.out)]);
-            // Spaces at either end are kept only where the element says so.
             if (/^\s|\s$/.test(p.out) && !/xml:space/.test(p.tag.attrs)) edits.push([p.tag.start, p.tag.end, setAttr(xml.slice(p.tag.start, p.tag.end), "xml:space", "preserve")]);
+            if (p.out.trim()) runs.add(p.run);
           }
-          // Bold, italic, and size are given to complex script in every run of a part that holds converted text, since a
-          // run may take its font from a style and its bold from itself; in a run with no Khmer, that changes nothing.
-          const out = docxRename(edits.length ? splice(xml, edits) : xml, converted, edits.length > 0);
-          if (out !== xml) replaced.set(name, new TextEncoder().encode(out));
+          for (const r of runs) edits.push(...docxRunEdits(xml, r, r.pieces[0].font));
+          if (edits.length) replaced.set(name, new TextEncoder().encode(splice(xml, edits)));
         }
-        const styles = await text("word/styles.xml");
-        if (styles) { const out = docxRename(styles, converted, false); if (out !== styles) replaced.set("word/styles.xml", new TextEncoder().encode(out)); }
-        if (themeXml) { const out = themeRename(themeXml, converted); if (out !== themeXml) replaced.set("word/theme/theme1.xml", new TextEncoder().encode(out)); }
         return Zip.write(zip, replaced);
       }
     };
@@ -290,68 +295,50 @@
         const a = attrsOf(t.attrs);
         if (a["style:font-name"]) cur.face = a["style:font-name"];
         if (a["fo:font-family"]) cur.family = a["fo:font-family"].replace(/^['"]|['"]$/g, "");
+        for (const k of ["fo:font-size", "fo:font-weight", "fo:font-style"]) if (a[k]) cur[k] = a[k];
       }
     }
   }
-  const HARD_O = new Set(["text:tab", "text:line-break", "text:note", "draw:frame", "text:note-citation", "office:annotation"]);
+  const TEXT_O = /^(text:p|text:h|text:span|text:a)$/;
+  const HARD_O = new Set(["text:tab", "text:line-break", "text:note", "draw:frame", "text:note-citation", "office:annotation", "office:annotation-end", "text:a", "text:change-start",
+    "text:change-end", "text:change", "text:bookmark", "text:bookmark-start", "text:bookmark-end", "text:soft-page-break", "text:s"]);
   function odtPieces(xml, part, ctx) {
     const pieces = [], stack = [];
     let para = 0, hard = true, skip = 0;
-    const font = () => {
+    const look = key => {
       for (let k = stack.length - 1; k >= 0; k--) {
         for (let s = ctx.styles.get(stack[k].style), seen = 0; s && seen < 20; s = ctx.styles.get(s.parent), seen++) {
-          if (s.family) return s.family; if (s.face) return ctx.faces.get(s.face) || s.face;
+          if (key === "font") { if (s.family) return s.family; if (s.face) return ctx.faces.get(s.face) || s.face; }
+          else if (s[key]) return s[key];
         }
         if (stack[k].para) break;
       }
       const d = ctx.styles.get("default:paragraph");
-      return d ? d.family || ctx.faces.get(d.face) || d.face || "" : "";
+      return !d ? "" : key === "font" ? d.family || ctx.faces.get(d.face) || d.face || "" : d[key] || "";
     };
     for (const t of scan(xml)) {
       if (t.text) {
-        if (!skip && stack.length && /^(text:p|text:h|text:span|text:a)$/.test(stack.at(-1).name)) {
+        if (!skip && stack.length && TEXT_O.test(stack.at(-1).name)) {
           const text = xmlText(xml.slice(t.start, t.end));
-          if (text) { pieces.push({ part, text, font: font(), para: part + ":" + stack.filter(s => s.para).at(-1)?.id, soft: !hard, start: t.start, end: t.end }); hard = false; }
+          if (text) {
+            pieces.push({ part, text, font: look("font"), size: look("fo:font-size"), weight: look("fo:font-weight"), slant: look("fo:font-style"), para: part + ":" + stack.filter(s => s.para).at(-1)?.id, soft: !hard, start: t.start, end: t.end });
+            hard = false;
+          }
         }
         continue;
       }
       const n = t.name;
-      if (n === "text:note-citation" || n === "office:annotation") { if (!t.empty) skip += t.close ? -1 : 1; hard = true; continue; }
-      if (/^(text:p|text:h|text:span|text:a)$/.test(n)) {
+      if (n === "text:note-citation") { if (!t.empty) skip += t.close ? -1 : 1; hard = true; continue; }
+      if (TEXT_O.test(n)) {
         if (!t.close && !t.empty) stack.push({ name: n, style: attrsOf(t.attrs)["text:style-name"], para: n === "text:p" || n === "text:h", id: ++para });
         else if (t.close) stack.pop();
-        if (n === "text:p" || n === "text:h") hard = true;
-      } else if (n === "text:s" && !t.close) {
-        // Spaces written as an element: a break between words, not text to replace.
-        const c = +(attrsOf(t.attrs)["text:c"] || 1);
-        if (stack.length) pieces.push({ part, text: " ".repeat(c), font: font(), para: part + ":" + stack.filter(s => s.para).at(-1)?.id, soft: !hard, fixed: true });
-      } else if (HARD_O.has(n) && !t.close) hard = true;
+        if (n !== "text:span") hard = true;
+      } else if (HARD_O.has(n)) hard = true;
     }
     return pieces;
   }
-  // The faces of the converted fonts name the replacement, and every style that uses one uses it for complex script too,
-  // with its size, weight, and slant.
-  function odtRename(xml, converted, ctx) {
-    const edits = [], faces = new Set([...ctx.faces].filter(([, f]) => converted.has(f)).map(([n]) => n));
-    for (const t of scan(xml)) {
-      if (t.text || t.close) continue;
-      let tag = xml.slice(t.start, t.end);
-      const a = attrsOf(t.attrs);
-      if (t.name === "style:font-face" && faces.has(a["style:name"])) tag = setAttr(tag, "svg:font-family", `'${REPLACEMENT}'`);
-      else if (t.name === "style:text-properties") {
-        const family = (a["fo:font-family"] || "").replace(/^['"]|['"]$/g, "");
-        if (faces.has(a["style:font-name"])) tag = setAttr(tag, "style:font-name-complex", a["style:font-name"]);
-        else if (converted.has(family)) { tag = setAttr(tag, "fo:font-family", `'${REPLACEMENT}'`); tag = setAttr(tag, "style:font-family-complex", `'${REPLACEMENT}'`); }
-        else continue;
-        for (const [w, c] of [["fo:font-size", "style:font-size-complex"], ["fo:font-weight", "style:font-weight-complex"], ["fo:font-style", "style:font-style-complex"]])
-          if (a[w] && !a[c]) tag = setAttr(tag, c, a[w]);
-      } else continue;
-      if (tag !== xml.slice(t.start, t.end)) edits.push([t.start, t.end, tag]);
-    }
-    return edits.length ? splice(xml, edits) : xml;
-  }
-  // Text for ODF: runs of spaces after the first are written as <text:s/>, which ODF does not collapse.
-  const odtEscape = s => escapeXml(s).replace(/ {2,}/g, m => " " + `<text:s text:c="${m.length - 1}"/>`);
+  // The converted text of a text node is wrapped in a span of an automatic style that sets the replacement font, for
+  // Western and complex script alike, with the size, weight, and slant the text had: nothing else changes.
   async function readOdt(zip) {
     const text = async name => { const e = zip.get(name); return e ? new TextDecoder().decode(await e.data()) : null; };
     const content = await text("content.xml");
@@ -363,104 +350,165 @@
     const pieces = [...odtPieces(content, "content.xml", ctx), ...(stylesXml ? odtPieces(stylesXml, "styles.xml", ctx) : [])];
     return {
       pieces,
-      async save(converted) {
+      async save() {
         const replaced = new Map();
         for (const [name, xml] of parts) {
-          const edits = pieces.filter(p => p.part === name && p.out != null && !p.fixed).map(p => [p.start, p.end, odtEscape(p.out)]);
-          const out = odtRename(edits.length ? splice(xml, edits) : xml, converted, ctx);
-          if (out !== xml) replaced.set(name, new TextEncoder().encode(out));
+          const edits = [], styles = new Map(), prefix = name === "content.xml" ? "KcU" : "KcUs";
+          for (const p of pieces) {
+            if (p.part !== name || p.out == null) continue;
+            if (!p.out.trim()) { edits.push([p.start, p.end, odtEscape(p.out)]); continue; }
+            const key = [p.size, p.weight, p.slant].join("|");
+            if (!styles.has(key)) styles.set(key, prefix + (styles.size + 1));
+            edits.push([p.start, p.end, `<text:span text:style-name="${styles.get(key)}">${odtEscape(p.out)}</text:span>`]);
+          }
+          if (!edits.length) continue;
+          const props = key => { const [size, weight, slant] = key.split("|"); let s = ""; for (const [k, v] of [["font-size", size], ["font-weight", weight], ["font-style", slant]]) if (v) s += ` fo:${k}="${v}" style:${k}-complex="${v}" style:${k}-asian="${v}"`; return s; };
+          const defs = [...styles].map(([key, n]) => `<style:style style:name="${n}" style:family="text"><style:text-properties style:font-name="${escapeAttr(REPLACEMENT)}" style:font-name-asian="${escapeAttr(REPLACEMENT)}" style:font-name-complex="${escapeAttr(REPLACEMENT)}"${props(key)}/></style:style>`).join("");
+          const face = `<style:font-face style:name="${escapeAttr(REPLACEMENT)}" svg:font-family="&apos;${escapeAttr(REPLACEMENT)}&apos;"/>`;
+          const has = re => re.exec(xml);
+          let m;
+          if ((m = has(/<office:automatic-styles\s*\/>/))) edits.push([m.index, m.index + m[0].length, `<office:automatic-styles>${defs}</office:automatic-styles>`]);
+          else if ((m = has(/<\/office:automatic-styles>/))) edits.push([m.index, m.index, defs]);
+          else if ((m = has(/<office:(body|master-styles)[\s>]/))) edits.push([m.index, m.index, `<office:automatic-styles>${defs}</office:automatic-styles>`]);
+          if (![...ctx.faces.keys()].includes(REPLACEMENT)) {
+            if ((m = has(/<office:font-face-decls\s*\/>/))) edits.push([m.index, m.index + m[0].length, `<office:font-face-decls>${face}</office:font-face-decls>`]);
+            else if ((m = has(/<\/office:font-face-decls>/))) edits.push([m.index, m.index, face]);
+            else if ((m = has(/<office:(automatic-styles|styles|body|master-styles)[\s>/]/))) edits.push([m.index, m.index, `<office:font-face-decls>${face}</office:font-face-decls>`]);
+          }
+          replaced.set(name, new TextEncoder().encode(splice(xml, edits)));
         }
         return Zip.write(zip, replaced);
       }
     };
   }
+  // Text for ODF: runs of spaces after the first are written as <text:s/>, which ODF does not collapse.
+  const odtEscape = s => escapeXml(s).replace(/ {2,}/g, m => " " + `<text:s text:c="${m.length - 1}"/>`);
 
   // ---- RTF ----
-  // Groups whose text is not part of the document's text.
-  const SKIP_RTF = new Set(["fonttbl", "colortbl", "stylesheet", "info", "pict", "object", "themedata", "colorschememapping", "latentstyles", "datastore", "xmlnstbl", "listtable", "listoverridetable", "rsidtbl", "generator", "fldinst", "filetbl", "revtbl", "pgdsctbl", "mmathPr", "listtext", "pntext", "pntxta", "pntxtb", "bkmkstart", "bkmkend", "template", "operator", "title", "author"]);
-  const HARD_RTF = new Set(["par", "sect", "page", "line", "cell", "row", "tab", "column", "lbr", "nestcell", "nestrow"]);
+  // A tokenizer, character by character: groups, control words with their parameter and the space that ends them,
+  // control symbols, \'hh, \uN with \ucN fallback characters, and \binN, whose N bytes are data and never text.
+  // Destinations whose text is the document's own each form a story of their own (body, footnote, header, comment, text
+  // box, the Unicode copy \ud of a \upr pair), and text never moves from one to another.
+  const SKIP_RTF = new Set(["fonttbl", "colortbl", "stylesheet", "info", "pict", "object", "objdata", "themedata", "colorschememapping", "latentstyles", "datastore", "xmlnstbl",
+    "listtable", "listoverridetable", "rsidtbl", "generator", "fldinst", "filetbl", "revtbl", "pgdsctbl", "mmathPr", "listtext", "pntext", "pntxta", "pntxtb", "bkmkstart",
+    "bkmkend", "template", "operator", "title", "author", "atnid", "atnauthor", "atntime", "atnref", "atndate", "atnicn", "sp", "sn", "sv", "shprslt", "nonshppict", "falt", "panose"]);
+  const STORY_RTF = new Set(["footnote", "header", "headerl", "headerr", "headerf", "footer", "footerl", "footerr", "footerf", "annotation", "shptxt", "ud", "upr", "txe", "xe", "tc"]);
+  const READ_STARRED = new Set(["annotation", "ud", "shptxt"]);
+  const HARD_RTF = new Set(["par", "sect", "page", "line", "cell", "row", "tab", "column", "lbr", "nestcell", "nestrow", "chftn", "chatn", "field", "fldrslt", "-", "_", "~", "bkmkstart", "bkmkend"]);
+  const SYMBOL_RTF = { lquote: "\u2018", rquote: "\u2019", ldblquote: "\u201C", rdblquote: "\u201D", bullet: "\u2022", endash: "\u2013", emdash: "\u2014",
+    enspace: "\u2002", emspace: "\u2003", qmspace: "\u2005", zwj: "\u200D", zwnj: "\u200C", ltrmark: "\u200E", rtlmark: "\u200F" };
   function readRtf(bytes) {
-    // One character a byte, so that the file is written back byte for byte where nothing changes.
     let src = "";
     for (let i = 0; i < bytes.length; i += 8192) src += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
     if (!/^\s*\{\\rtf/.test(src)) throw new DocError("corrupt", "not RTF");
-    const fonts = new Map(), pieces = [], renames = [];
-    let state = { font: null, uc: 1, skip: false, table: false }, stack = [], deff = null, para = 0, hard = true, pending = null, skipChars = 0;
-    // The font table: {\fN ... Name;}
+    const fonts = new Map(), pieces = [];
+    let state = { font: null, uc: 1, skip: false, table: null, story: 0, deleted: false }, stack = [], deff = null, para = 0, stories = 0;
+    let hard = true, pending = null, skipChars = 0, fontEntry = null, firstInGroup = false, tableEnd = -1, depth = 0, tableDepth = -1;
+    const uprs = [];
     const flush = () => { if (pending) { pieces.push(pending); pending = null; } };
+    const where = () => state.story + ":" + para;
     const add = (ch, start, end) => {
       if (state.skip || state.table) return;
-      // The characters a reader of \u skips belong to the piece, so that they go with it when it is replaced.
       if (skipChars > 0) { skipChars--; if (pending && pending.end === start) pending.end = end; return; }
-      if (pending && pending.font === state.font && pending.end === start) { pending.text += ch; pending.end = end; return; }
+      if (pending && pending.font === state.font && pending.end === start && pending.deleted === state.deleted && pending.para === where()) { pending.text += ch; pending.end = end; return; }
+      if (pending && (pending.deleted !== state.deleted || pending.para !== where())) hard = true;
       flush();
-      pending = { text: ch, font: state.font, para, soft: !hard, start, end };
+      pending = { text: ch, font: state.font, para: where(), soft: !hard, start, end, deleted: state.deleted, upr: state.upr, ud: state.ud };
       hard = false;
     };
-    let fontEntry = null;
-    const RE = /\\([a-zA-Z]+)(-?\d+)? ?|\\'([0-9a-fA-F]{2})|\\([^a-zA-Z])|([{}])|([\r\n]+)|([^\\{}\r\n]+)/g;
-    let m, firstInGroup = false;
-    while ((m = RE.exec(src))) {
-      const start = m.index, end = RE.lastIndex;
-      if (m[5] === "{") { stack.push(state); state = { ...state }; firstInGroup = true; continue; }
-      if (m[5] === "}") {
-        // A font entry is ended by its ";", not by a group inside it (\panose, \falt).
-        state = stack.pop() || state; firstInGroup = false; continue;
+    const n = src.length;
+    let i = 0;
+    while (i < n) {
+      const c = src[i], start = i;
+      if (c === "{") { stack.push(state); state = { ...state, open: i, owns: false }; firstInGroup = true; depth++; i++; continue; }
+      if (c === "}") {
+        if (depth === tableDepth) { tableEnd = i; tableDepth = -1; }
+        const was = state;
+        if (was.owns && was.upr) was.upr.end = i + 1;
+        state = stack.pop() || state; depth--;
+        if (was.story !== state.story) { flush(); hard = true; }
+        firstInGroup = false; i++; continue;
       }
-      if (m[6]) continue;
-      if (m[4] !== undefined) {
-        if (m[4] === "*") { state.skip = true; firstInGroup = false; continue; }
-        if (m[4] === "~") add("\u00A0", start, end); else if (m[4] === "\\" || m[4] === "{" || m[4] === "}") add(m[4], start, end);
-        else if (m[4] === "_") add("-", start, end);
-        firstInGroup = false; continue;
-      }
-      if (m[1]) {
-        const w = m[1], v = m[2] === undefined ? null : +m[2];
-        if (firstInGroup && SKIP_RTF.has(w) && w !== "fonttbl") state.skip = true;
-        if (w === "fonttbl") { state.table = "table"; state.skip = false; }
-        else if (state.table && w === "f") { state.table = "entry"; fontEntry = { id: v, name: "", nameStart: -1, nameEnd: -1 }; }
-        else if (state.table === "entry" && w === "fcharset" && fontEntry) { fontEntry.charset = v; fontEntry.charsetAt = [start, end]; }
-        else if (w === "f" && !state.table) state.font = v;
-        else if (w === "deff") deff = v;
-        else if (w === "plain") state.font = deff;
-        else if (w === "uc") state.uc = v;
-        else if (w === "u") {
-          const code = v < 0 ? v + 65536 : v;
-          add(String.fromCharCode(code), start, end);
-          skipChars = state.skip || state.table ? 0 : state.uc;
-          firstInGroup = false; continue;
-        } else if (HARD_RTF.has(w)) { flush(); hard = true; if (w === "par" || w === "sect" || w === "row" || w === "cell") para++; }
-        firstInGroup = false; continue;
-      }
-      if (m[3]) { add(CP1252[parseInt(m[3], 16)], start, end); firstInGroup = false; continue; }
-      if (m[7]) {
+      if (c === "\r" || c === "\n") { i++; continue; }
+      if (c !== "\\") {
+        let j = i;
+        while (j < n && src[j] !== "\\" && src[j] !== "{" && src[j] !== "}" && src[j] !== "\r" && src[j] !== "\n") j++;
+        const run = src.slice(i, j);
         firstInGroup = false;
         if (state.table === "entry" && fontEntry && !state.skip) {
-          const semi = m[7].indexOf(";");
-          if (fontEntry.nameStart < 0) fontEntry.nameStart = start;
-          if (semi >= 0) { fontEntry.name += m[7].slice(0, semi); fontEntry.nameEnd = start + semi; fonts.set(fontEntry.id, { ...fontEntry, name: fontEntry.name.trim() }); state.table = "table"; }
-          else fontEntry.name += m[7];
-          continue;
-        }
-        for (let k = 0; k < m[7].length; k++) { const c = m[7].charCodeAt(k); add(c < 256 ? CP1252[c] : m[7][k], start + k, start + k + 1); }
+          const semi = run.indexOf(";");
+          if (fontEntry.nameStart < 0) fontEntry.nameStart = i;
+          if (semi >= 0) { fontEntry.name += run.slice(0, semi); fontEntry.nameEnd = i + semi; fonts.set(fontEntry.id, { ...fontEntry, name: fontEntry.name.trim() }); state.table = "table"; }
+          else fontEntry.name += run;
+        } else for (let k = 0; k < run.length; k++) add(CP1252[run.charCodeAt(k) & 0xFF], i + k, i + k + 1);
+        i = j; continue;
       }
+      // A backslash: a control word, \'hh, or a control symbol.
+      const d = src[i + 1];
+      if (d === "'") { const h = parseInt(src.substr(i + 2, 2), 16); i += 4; firstInGroup = false; if (!isNaN(h)) add(CP1252[h], start, i); continue; }
+      if (!/[a-zA-Z]/.test(d || "")) {
+        i += 2; const sym = d;
+        if (sym === "*") { state.skip = true; state.starred = true; continue; }
+        firstInGroup = false;
+        if (sym === "~") add("\u00A0", start, i); else if (sym === "\\" || sym === "{" || sym === "}") add(sym, start, i);
+        else if (HARD_RTF.has(sym)) { flush(); hard = true; }
+        continue;
+      }
+      let j = i + 1;
+      while (j < n && j - i <= 32 && /[a-zA-Z]/.test(src[j])) j++;
+      const w = src.slice(i + 1, j);
+      let v = null;
+      const num = /^-?\d{1,10}/.exec(src.slice(j, j + 11));
+      if (num) { v = +num[0]; j += num[0].length; }
+      if (src[j] === " ") j++;
+      i = j;
+      if (w === "bin") { i += Math.max(0, v || 0); firstInGroup = false; continue; }      // raw bytes: data, not text
+      const first = firstInGroup;
+      firstInGroup = false;
+      if (first && STORY_RTF.has(w) && (!state.starred || READ_STARRED.has(w))) {
+        flush(); hard = true; state.skip = false; state.starred = false; state.story = ++stories;
+        // \upr holds one text twice, in ANSI and, in \ud, in Unicode: the two are written back as one (below).
+        if (w === "upr") { state.upr = { start: state.open, end: -1 }; state.owns = true; uprs.push(state.upr); }
+        if (w === "ud") state.ud = true;
+      } else if (first && SKIP_RTF.has(w)) state.skip = true;
+      if (w === "fonttbl") { state.table = "table"; state.skip = false; tableDepth = depth; continue; }
+      if (state.table && w === "f") { state.table = "entry"; fontEntry = { id: v, name: "", nameStart: -1, nameEnd: -1, at: start }; continue; }
+      if (state.table === "entry" && w === "fcharset" && fontEntry) { fontEntry.charset = v; continue; }
+      if (state.table) continue;
+      if (w === "f") state.font = v;
+      else if (w === "deff") deff = v;
+      else if (w === "plain") { state.font = deff; state.deleted = false; }
+      else if (w === "uc") state.uc = v;
+      else if (w === "deleted") { state.deleted = v !== 0; }
+      else if (w === "u") { const code = v < 0 ? v + 65536 : v; add(String.fromCharCode(code), start, i); if (!state.skip && !state.table) skipChars = state.uc; }
+      else if (SYMBOL_RTF[w]) add(SYMBOL_RTF[w], start, i);
+      else if (HARD_RTF.has(w)) { flush(); hard = true; if (w === "par" || w === "sect" || w === "row" || w === "cell" || w === "nestcell") para++; }
     }
     flush();
-    if (state.font === null && deff === null) { /* no font at all: one font, unnamed */ }
     for (const p of pieces) { p.fontId = p.font ?? deff; p.font = fonts.get(p.fontId)?.name || ""; }
     return {
       pieces,
-      async save(converted) {
-        const edits = [];
-        for (const p of pieces) if (p.out != null) {
-          const text = [...p.out].map(c => c === "\\" || c === "{" || c === "}" ? "\\" + c : c.charCodeAt(0) < 0x80 ? c : `\\u${c.charCodeAt(0) > 32767 ? c.charCodeAt(0) - 65536 : c.charCodeAt(0)}?`).join("");
-          // In a group of its own, so that the count of fallback characters it sets ends with it.
-          edits.push([p.start, p.end, text ? `{\\uc1 ${text}}` : ""]);
+      // The converted text of each piece in a group of its own that sets a new font entry for the replacement font, so
+      // that the entries of the legacy fonts, and the text left in them, stay as they were.
+      async save() {
+        const edits = [], used = pieces.some(p => p.out != null && p.out.trim());
+        const id = Math.max(-1, ...fonts.keys()) + 1;
+        const escape = t => [...t].map(c => c === "\\" || c === "{" || c === "}" ? "\\" + c : c.charCodeAt(0) < 0x80 ? c : `\\u${c.charCodeAt(0) > 32767 ? c.charCodeAt(0) - 65536 : c.charCodeAt(0)}?`).join("");
+        // The complex-script font is set as Word writes it (\rtlch\fcs1 \afN \ltrch\fcs0): a bare \afN inside a tracked
+        // change makes Word 2013 drop the change and keep its text as ordinary text (Word 2013, 2026-12-21).
+        const wrap = t => t ? `{\\rtlch\\fcs1 \\af${id} \\ltrch\\fcs0 \\f${id}\\uc1 ${escape(t)}}` : "";
+        // A \upr group whose text was all converted becomes that text alone: Word 2013 shows both copies of a \upr in the
+        // body, and the Unicode one as question marks (Word 2013, 2026-12-21).
+        const whole = new Set();
+        for (const u of uprs) {
+          const inside = pieces.filter(p => p.upr === u), chosen = inside.some(p => p.ud) ? inside.filter(p => p.ud) : inside;
+          if (u.end < 0 || !chosen.length || !chosen.every(p => p.out != null)) continue;
+          edits.push([u.start, u.end, wrap(chosen.map(p => p.out).join(""))]);
+          for (const p of inside) whole.add(p);
         }
-        for (const f of fonts.values()) if (converted.has(f.name) && f.nameStart >= 0) {
-          edits.push([f.nameStart, f.nameEnd, REPLACEMENT]);
-          if (f.charsetAt) edits.push([f.charsetAt[0], f.charsetAt[1], "\\fcharset0 "]);
-        }
+        for (const p of pieces) if (p.out != null && !whole.has(p))
+          edits.push([p.start, p.end, wrap(p.out)]);
+        if (used && tableEnd >= 0) edits.push([tableEnd, tableEnd, `{\\f${id}\\fnil\\fcharset0 ${REPLACEMENT};}`]);
         return new Uint8Array([...splice(src, edits)].map(c => c.charCodeAt(0) & 0xFF));
       }
     };
@@ -475,15 +523,28 @@
   // ---- Opening a document ----
   const starts = (b, ...xs) => xs.every((x, i) => b[i] === x);
   const ext = name => ((name.match(/\.([^.]+)$/) || [])[1] || "").toLowerCase();
-  // What a file is, by its first bytes and its name: docx, odt, rtf, or the name of a format that is not read.
+  function holds(bytes, text) {
+    const pat = new Uint8Array([...text].flatMap(c => [c.charCodeAt(0), 0]));
+    outer: for (let i = 0; i + pat.length <= bytes.length; i++) {
+      if (bytes[i] !== pat[0]) continue;
+      for (let k = 1; k < pat.length; k++) if (bytes[i + k] !== pat[k]) continue outer;
+      return true;
+    }
+    return false;
+  }
+  // What a file is, by its first bytes and, for a package, by the parts it holds; its name only where the bytes say
+  // nothing: docx, odt, rtf, text, or the kind of a file that is not read (doc, password, pdf, zip).
   function kindOf(bytes, name) {
     const e = ext(name);
-    if (starts(bytes, 0x50, 0x4B, 0x03, 0x04) || starts(bytes, 0x50, 0x4B, 0x05, 0x06)) return e === "odt" ? "odt" : e === "docx" || e === "docm" || e === "dotx" ? "docx" : "zip";
-    if (starts(bytes, 0xD0, 0xCF, 0x11, 0xE0)) {
-      // An encrypted Word or OpenDocument file is a compound file holding an EncryptedPackage stream.
-      const probe = new TextDecoder("utf-16le").decode(bytes.subarray(0, Math.min(bytes.length, 1 << 20)));
-      return probe.includes("EncryptedPackage") ? "password" : "doc";
+    if (starts(bytes, 0x50, 0x4B, 0x03, 0x04) || starts(bytes, 0x50, 0x4B, 0x05, 0x06)) {
+      try {
+        const zip = Zip.read(bytes);
+        if (zip.get("word/document.xml")) return "docx";
+        if (zip.get("content.xml") && zip.get("mimetype")) return "odt";
+      } catch { return e === "odt" ? "odt" : e === "docx" || e === "docm" || e === "dotx" ? "docx" : "zip"; }
+      return "zip";
     }
+    if (starts(bytes, 0xD0, 0xCF, 0x11, 0xE0)) return holds(bytes, "EncryptedPackage") || holds(bytes, "EncryptionInfo") ? "password" : "doc";
     if (starts(bytes, 0x7B, 0x5C, 0x72, 0x74, 0x66)) return "rtf";
     if (starts(bytes, 0x25, 0x50, 0x44, 0x46)) return "pdf";
     return e === "doc" ? "doc" : e === "pdf" ? "pdf" : "text";
@@ -508,7 +569,6 @@
       doc = readText(read.text); doc.encoding = read.encoding;
     } else throw new DocError(kind === "password" ? "password" : "unsupported", kind, { format: kind });
     doc.format = kind;
-    // The fonts, with the text each carries.
     const fonts = new Map();
     for (const p of doc.pieces) {
       if (p.fixed) continue;
@@ -516,17 +576,24 @@
       f.chars += p.text.length;
       if (f.chars < 400000) f.parts.push(p.text);
     }
-    for (const f of fonts.values()) { f.text = f.parts.join(" "); delete f.parts; f.decision = decide(K, f.name, f.text); f.layout = f.decision.layout; }
+    for (const f of fonts.values()) { f.text = f.parts.join("\n"); delete f.parts; f.decision = decide(K, f.name, f.text); f.layout = f.decision.layout; await new Promise(r => setTimeout(r)); }
     doc.fonts = [...fonts.values()].sort((a, b) => b.chars - a.chars);
-    // Converts with the layout now chosen for each font ("" leaves a font as it is), and gives the text for a preview.
+    // Converts with the layout now chosen for each font (null leaves a font as it is); gives the text for a preview.
     doc.convert = () => {
       const lay = new Map(doc.fonts.map(f => [f.name, f.layout || null]));
-      convertPieces(K, doc.pieces, f => lay.get(f) || null);
+      doc.moved = convertPieces(K, doc.pieces, f => lay.get(f) || null);
       let out = "", para = null;
       for (const p of doc.pieces) { if (para !== null && p.para !== para) out += "\n"; para = p.para; out += p.out ?? p.text; }
       return out;
     };
-    doc.write = async () => { doc.convert(); return doc.save(new Set(doc.fonts.filter(f => f.layout && f.name).map(f => f.name))); };
+    doc.convertAsync = async () => {
+      const lay = new Map(doc.fonts.map(f => [f.name, f.layout || null]));
+      doc.moved = await convertPiecesAsync(K, doc.pieces, f => lay.get(f) || null);
+      let out = "", para = null;
+      for (const p of doc.pieces) { if (para !== null && p.para !== para) out += "\n"; para = p.para; out += p.out ?? p.text; }
+      return out;
+    };
+    doc.write = async () => { await doc.convertAsync(); return doc.save(); };
     doc.outputName = name.replace(/(\.[^.]+)?$/, m => "-unicode" + (kind === "text" ? ".txt" : m || "." + kind));
     return doc;
   }

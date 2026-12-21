@@ -4,13 +4,17 @@ The website is *index.html* and what it loads. A version number moves when the p
 
 ## 0.2 — 2026-12-21
 
-- Documents in Word (*.docx*), OpenDocument (*.odt*), and RTF are read and written back in their format: each font gets its own layout, from its name or its text, with a menu to change it, and *Save* writes the converted document under a name ending in *-unicode*, with its styles, tables, notes, headers, and pictures as they were. A plain text document is saved under such a name too.
-- A text whose legacy part starts late, after pages of other text, is recognized: the page looks through the whole text, and asks before reading all of a very long one.
+- Documents in Word (*.docx*), OpenDocument (*.odt*), and RTF are read and written back in their format: each font gets its own layout, from its name or its text, with a menu to change it, and *Save* writes the converted document under a name ending in *-unicode*. Each run keeps its own text and takes the new font itself; styles, the legacy fonts' entries, tables, notes, headers, and pictures stay as they were, tracked changes stay tracked, and no text crosses a link, a field, a note, a comment, a text box, a cell, or a header. Every document written back was opened in Word 2013 and compared with the original. A plain text document is saved under such a name too.
+- ZIP64 packages, and data descriptors of every size, are read; parts left alone are copied byte for byte. An encrypted Word document, a Word document under another extension, and a folder each get their own error.
+- While a text or a document is converted, *Copy* and *Save* are disabled and the panel says the page is busy; only the first 200,000 characters of a longer result are laid out, so that ten million characters no longer hold the page.
+- A text whose legacy part starts late, after pages of other text, is recognized from about 200 characters on: the page looks through the whole text, judges the legacy passage alone, and asks before reading all of a very long one.
+- "Very likely" is said of a text of 150 characters or more; one sentence "appears to be" the layout, with the candidates in the menu.
 - Latin passages that read clearly as ordinary writing are left in Latin letters in pasted text, underlined and counted, and can be converted too.
-- The converter's own counts are shown under the Khmer where they are not nothing: characters lost in copying, control characters, signs with no letter before them, clusters kept as typed, keys typed twice.
+- The converter's own counts are shown under the Khmer where they are not nothing: characters lost in copying, control characters, signs with no letter before them, clusters kept as typed, keys typed twice. Any character the layout gives no Khmer for, an apostrophe among them, is underlined and counted; Khmer Unicode among the legacy text stays as it is.
 - The look-alike sentence points to the menu; the "several fonts" sentence invites opening the document itself.
 - The empty text box gives its hint in Khmer and English, with an example that is recognized when typed.
-- *About*: *How Detection Works* says what the page does; *Offline & Private* comes last before the sources, as on Khmeroman's page; sites named in prose are links; the projects section is *Sister Project*; *Layouts* heads its third column *Evidence*.
+- The document card's title stands as the panel's, with no rule under it; frames inside cards take Khmeroman's smaller corner; the text box's grip stands 12 px from the card's corner, as on Khmeroman's page; the dashed frame and the hint are darker, for contrast; links take the text's color in both themes.
+- *About*: its blocks are paired so that the two columns run even; *How Detection Works* says what the page does and what it can miss; *Offline & Private* comes last before the sources, as on Khmeroman's page; sites named in prose are links; the projects section is *Sister Project*; *Layouts* heads its third column *Evidence*.
 
 ## 0.1 — 2026-12-21
 

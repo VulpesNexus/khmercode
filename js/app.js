@@ -99,7 +99,7 @@
     switch (v.kind) {
       case "likely": return [...start, "The font is very likely ", b(v.layout), " or one of its derivatives."];
       case "close": return [...start, "The font appears to be ", b(v.layout), " or one of its derivatives. If the result looks only partly right, ",
-        ...(n === 1 ? ["choose ", b(v.rivals[0]), " in the menu below; its layout is closely related."]
+        ...(n === 0 ? ["try the candidates in the menu below."] : n === 1 ? ["choose ", b(v.rivals[0]), " in the menu below; its layout is closely related."]
           : n === 2 ? ["choose ", b(v.rivals[0]), " or ", b(v.rivals[1]), " in the menu below; their layouts are closely related."]
           : [`try one of the ${n} other candidate layouts in the menu below.`])];
       case "draft": return [...start, "The font may be ", b(v.layout), ", but its table is too weak to be sure."];
@@ -113,7 +113,7 @@
       case "not-khmer": return ["This does not look like Khmer typed with a legacy font. Such text shows as Latin letters mixed with signs, such as ",
         italic("GkSrbBa©Úl", true), "."];
       case "sampled": return ["The sampled text does not appear to contain legacy text. Extend the analysis to the whole document? It may take some time on a large document. ",
-        Object.assign(el("button", { type: "button", className: "btn btn-sm", id: "extendBtn", textContent: "Extend the analysis" }), { onclick: () => { whole = true; update(); } })];
+        Object.assign(el("button", { type: "button", className: "btn btn-sm", id: "extendBtn", textContent: "Extend the analysis" }), { onclick: () => extend() })];
       default: return [];
     }
   }
@@ -137,14 +137,19 @@
     }
     return out;
   }
-  // What the layout has no sign for stays as it was: a letter, or a sign outside ASCII, that no key of its table gives.
+  // What the layout has no sign for stays as it was, and is counted: any character but a space, Khmer, or a sign the
+  // table gives (an apostrophe a layout has no key for, too).
   const made = new Map();
   function producedBy(id) {
     if (!made.has(id)) made.set(id, new Set(Object.values(K.layouts.get(id).table).join("")));
     return made.get(id);
   }
-  const leftOver = (c, signs) => /[A-Za-z]|[^\x00-\x7F]/.test(c) && !/[\s\u1780-\u17FF\u19E0-\u19FF\u200B-\u200D\u2060\uFEFF]/.test(c) && !signs.has(c);
+  const leftOver = (c, signs) => !/[\s\u1780-\u17FF\u19E0-\u19FF\u200B-\u200D\u2060\uFEFF]/.test(c) && !signs.has(c);
+  // Khmer Unicode among legacy text (a quotation pasted into it) is left as it is: a run of Khmer letters, with the
+  // spaces between them.
+  const UNICODE_RUN = /([\u1780-\u17FF\u19E0-\u19FF](?:[\u1780-\u17FF\u19E0-\u19FF\u200B-\u200D]|\s+(?=[\u1780-\u17FF\u19E0-\u19FF]))*)/;
   let job = 0, converted = "", keepLatin = true;
+  const SHOWN = 200000;
   // The text cut where it is left in Latin letters: [text, true] for a passage left so.
   function latinCuts(text, id) {
     if (!keepLatin) return [[text, false]];
@@ -154,42 +159,60 @@
     if (at < text.length || !out.length) out.push([text.slice(at), false]);
     return out;
   }
+  // While a conversion or a document is in hand, nothing can be copied or saved: what would be is not ready.
+  function busy(on, what) {
+    $("copyBtn").disabled = $("saveBtn").disabled = on;
+    if (on) $("outputPanel").setAttribute("aria-busy", "true"); else $("outputPanel").removeAttribute("aria-busy");
+    if (on && what) { $("leftNote").hidden = false; $("leftNote").textContent = what; }
+  }
   async function convert(text, id) {
     const mine = ++job, signs = producedBy(id), frag = document.createDocumentFragment();
-    const t0 = performance.now(), long = text.length > 200000;
-    let out = "", left = 0, marks = 0, latin = 0, ps = [];
+    const t0 = performance.now();
+    let out = "", left = 0, marks = 0, latin = 0, shown = 0;
+    // Only the beginning of a very long result is shown: laying out ten million characters held the page for 2.4 s
+    // (2026-12-21). Copy and Save give the whole text.
+    const show = (node, length) => {
+      if (shown >= SHOWN) return;
+      if (typeof node === "string" && shown + node.length > SHOWN) node = node.slice(0, SHOWN - shown);
+      frag.append(node); shown += typeof node === "string" ? node.length : length;
+    };
     const report = { lostBytes: 0, controls: 0, loneSigns: 0, invalidClusters: 0, doubledKeys: 0, twins: new Set() };
-    $("outputPanel").setAttribute("aria-busy", "true");
-    if (long) { $("leftNote").hidden = false; $("leftNote").textContent = "Converting…"; }
-    for (const [cut, kept] of latinCuts(text, id)) if (kept) ps.push([cut, true]); else ps.push(...parts(cut).map(p => [p, false]));
+    busy(true, text.length > 200000 ? "Converting…" : "");
+    const ps = parts(text);
     for (let k = 0; k < ps.length; k++) {
-      if (k && !ps[k][1]) { await new Promise(r => setTimeout(r)); if (mine !== job) return; }
-      if (ps[k][1]) { latin++; out += ps[k][0]; frag.append(el("span", { className: "is-latin", textContent: ps[k][0] })); continue; }
-      const pieces = ps[k][0].split(ADDRESS);
-      for (let i = 0; i < pieces.length; i++) {
-        const rep = {}, piece = i % 2 ? pieces[i] : K.toUnicode(pieces[i], id, rep);
-        for (const k of ["lostBytes", "controls", "loneSigns", "invalidClusters", "doubledKeys"]) report[k] += rep[k] || 0;
-        if (rep.macTwin) report.twins.add(rep.macTwin);
-        out += piece;
-        if (i % 2) { frag.append(piece); continue; }
-        let from = 0;
-        for (let c = 0; c < piece.length; c++) {
-          if (!leftOver(piece[c], signs)) continue;
-          left++;
-          if (marks >= MARKS) continue;
-          if (c > from) frag.append(piece.slice(from, c));
-          frag.append(el("span", { className: "is-left", textContent: piece[c] }));
-          marks++; from = c + 1;
+      if (k) { await new Promise(r => setTimeout(r)); if (mine !== job) return; }
+      for (const [cut, kept] of latinCuts(ps[k], id)) {
+        if (kept) { latin++; out += cut; show(el("span", { className: "is-latin", textContent: cut }), cut.length); continue; }
+        const pieces = cut.split(ADDRESS);
+        for (let i = 0; i < pieces.length; i++) {
+          if (i % 2) { out += pieces[i]; show(pieces[i]); continue; }
+          const runs = pieces[i].split(UNICODE_RUN);
+          for (let u = 0; u < runs.length; u++) {
+            if (u % 2) { out += runs[u]; show(runs[u]); continue; }
+            const rep = {}, piece = K.toUnicode(runs[u], id, rep);
+            for (const k of ["lostBytes", "controls", "loneSigns", "invalidClusters", "doubledKeys"]) report[k] += rep[k] || 0;
+            if (rep.macTwin) report.twins.add(rep.macTwin);
+            out += piece;
+            let from = 0;
+            for (let c = 0; c < piece.length; c++) {
+              if (!leftOver(piece[c], signs)) continue;
+              left++;
+              if (marks >= MARKS) continue;
+              if (c > from) show(piece.slice(from, c));
+              show(el("span", { className: "is-left", textContent: piece[c] }), 1);
+              marks++; from = c + 1;
+            }
+            if (from < piece.length) show(piece.slice(from));
+          }
         }
-        if (from < piece.length) frag.append(piece.slice(from));
       }
     }
     if (mine !== job) return;
     converted = out;
     output.replaceChildren(frag);
     output.scrollTop = 0;
-    showNotes(left, latin, report);
-    $("outputPanel").removeAttribute("aria-busy");
+    showNotes(left, latin, report, out.length > shown ? out.length : 0);
+    busy(false);
     window.khmercodeLastConversion = { characters: text.length, ms: Math.round(performance.now() - t0), parts: ps.length, left, latin };
   }
 
@@ -203,8 +226,9 @@
     invalidClusters: n => `${count(n, "cluster holds", "clusters hold")} two vowels on one letter, or three subscripts, and ${n === 1 ? "is" : "are"} kept as typed.`,
     doubledKeys: n => `${count(n, "key was", "keys were")} typed twice in a row and read once.`
   };
-  function showNotes(left, latin, report) {
+  function showNotes(left, latin, report, cut = 0) {
     const lines = [];
+    if (cut) lines.push(el("span", { textContent: `The first ${SHOWN.toLocaleString("en-US")} characters are shown; Copy and Save give all ${cut.toLocaleString("en-US")}.` }));
     if (report) {
       for (const [k, say] of Object.entries(REPORT)) if (report[k]) lines.push(el("span", { textContent: say(report[k]) }));
       for (const id of report.twins) lines.push(el("span", {}, "The text holds characters only a Macintosh gives: it was read with ", italic(NAME(id)), "."));
@@ -250,6 +274,23 @@
     // A long text waits a little longer for the typing to stop.
     timer = setTimeout(update, input.value.length > 50000 ? 400 : 150);
   });
+  // "Extend the analysis": the whole text is looked through, a slice at a time, the page free in between; then the
+  // passage found is judged as the verdict judges one.
+  async function extend() {
+    const text = input.value, mine = ++job, W = 400, S = 200;
+    busy(true, "Reading the whole text…");
+    let at = -1;
+    for (let p = 0; p < text.length && at < 0; p += S) {
+      if (K.looksLegacy(text.slice(p, p + W))) at = p;
+      if (p % (S * 2000) === 0) { await new Promise(r => setTimeout(r)); if (mine !== job) return; }
+    }
+    busy(false);
+    whole = true;
+    // Nothing found: the verdict of the beginning, which says what the text is instead.
+    verdict = at < 0 ? K.verdict(text.slice(0, 4000)) : K.verdict(text.slice(at));
+    if (at >= 0) verdict.from = at + (verdict.from || 0);
+    render();
+  }
   function update() {
     clearTimeout(timer);
     const text = input.value;
@@ -257,7 +298,9 @@
     // A new text is judged anew: by its sample, its Latin passages kept, its layout not chosen.
     if (replaced || !text.trim()) { chosen = ""; whole = false; keepLatin = true; }
     replaced = false;
-    verdict = K.verdict(text, undefined, { whole });
+    // Latin passages near the start are set aside before the layout is judged (docs/FINDINGS.md, Latin among legacy
+    // text); a text of more than 200,000 characters is judged as it is.
+    verdict = keepLatin && text.length <= 200000 ? Latin.verdict(K, text) : K.verdict(text);
     render();
   }
   function render() {
@@ -370,9 +413,10 @@
     const controls = (text.match(/[\x00-\x08\x0B\x0E-\x1F\x7F]/g) || []).length;
     return controls > Math.max(2, text.length * 0.005) ? null : { text, encoding };
   }
-  const FORMAT = { docx: "a Word document", odt: "an OpenDocument text", rtf: "an RTF document" };
+  const FORMAT = { docx: "A Word document", odt: "An OpenDocument text", rtf: "An RTF document" };
   function formats() {
-    return ["Word (", italic(".docx", true), "), OpenDocument (", italic(".odt", true), "), RTF, or plain text (", italic(".txt", true), ")."];
+    return [el("span", { className: "long" }, "Word (", italic(".docx", true), "), OpenDocument (", italic(".odt", true), "), RTF, or plain text (", italic(".txt", true), ")."),
+      el("span", { className: "short" }, italic(".docx"), ", ", italic(".odt"), ", RTF, or ", italic(".txt"), ".")];
   }
   function showDocument() {
     if (doc) $("dropLead").replaceChildren(italic(doc.name));
@@ -418,12 +462,15 @@
   // A Word, OpenDocument, or RTF document: its fonts, each with the layout chosen for it, then the Khmer of the whole.
   async function openDocument(bytes, name) {
     let d;
+    busy(true); message("Reading the document…");
     try { d = await Docs.open(K, bytes, name, decode); }
     catch (e) {
       const kind = e && e.kind;
+      busy(false);
       return message(kind === "password" ? `${name} is protected by a password. Remove the password in the program that made it, save it, and open the copy here.`
         : `${name} could not be read: the file is damaged, or is not what its name says.`);
     }
+    busy(false); message("");
     if (!d.fonts.some(f => f.layout)) {
       const seen = d.fonts.map(f => f.name).filter(Boolean);
       return message(`No legacy text was found in ${name}.` + (seen.length ? ` ${seen.length === 1 ? "Font" : "Fonts"} seen: ${seen.length === 1 ? seen[0] : seen.slice(0, -1).join(", ") + (seen.length > 2 ? "," : "") + " and " + seen.at(-1)}.` : ""));
@@ -433,7 +480,6 @@
     showDocument();
     summaryFor = null;
     render();
-    $("status").textContent = `${name} opened: ${count(d.fonts.filter(f => f.layout).length, "font is", "fonts are")} converted.`;
   }
   // How sure the layout of a font is, in a few words.
   function sureness(f) {
@@ -447,7 +493,7 @@
     }[d.kind] || "Left as it is.";
   }
   let summaryFor = null;
-  function renderDocument() {
+  async function renderDocument() {
     const d = doc.structured, used = d.fonts.filter(f => f.layout).length;
     $("verdict").hidden = $("layoutBar").hidden = true;
     $("docSummary").hidden = false;
@@ -464,12 +510,19 @@
     }
     $("docLine").replaceChildren(`${count(d.fonts.length, "font", "fonts")}, ${count(used, "converted", "converted")}. Converted text is set in `, italic("Khmer OS Battambang", true),
       ": a computer without that font shows the text in another Khmer font, or as boxes where it has none.");
-    const text = d.convert();
+    // The Khmer of the whole document, a few hundred runs at a time; nothing can be copied or saved before it is ready,
+    // and what is saved is this document's.
+    const mine = ++job;
+    busy(true, d.pieces.length > 2000 ? "Converting the document…" : "");
+    const text = await d.convertAsync();
+    if (mine !== job || !doc || doc.structured !== d) return;
+    busy(false);
     converted = text;
     $("outputRow").hidden = false; $("outputEmpty").hidden = true;
     output.textContent = text.length > 200000 ? text.slice(0, 200000) + "…" : text;
     output.scrollTop = 0;
-    $("leftNote").hidden = true;
+    $("leftNote").hidden = !d.moved;
+    $("leftNote").textContent = d.moved ? `${count(d.moved, "cluster was", "clusters were")} typed across two runs of the document, and ${d.moved === 1 ? "was" : "were"} put whole into one of them.` : "";
     clearTimeout(speakTimer);
     const say = plain([...$("docLine").childNodes]);
     speakTimer = setTimeout(() => { if (say !== spoken) $("verdictLive").textContent = spoken = say; }, 900);
@@ -480,15 +533,27 @@
   // A file dropped anywhere on the page is opened as a document, never by the browser in place of the page.
   const hasFiles = e => [...(e.dataTransfer?.types || [])].includes("Files");
   addEventListener("dragover", e => { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } });
-  addEventListener("drop", e => { if (hasFiles(e)) { e.preventDefault(); zone.classList.remove("is-over"); open(e.dataTransfer.files); } });
+  addEventListener("drop", e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); zone.classList.remove("is-over");
+    // A folder comes as a file that cannot be read: the item says what it is.
+    const items = [...(e.dataTransfer.items || [])], folder = items.find(i => i.webkitGetAsEntry && i.webkitGetAsEntry()?.isDirectory);
+    if (folder) { naming = folder.getAsFile()?.name || ""; return message(`${naming || "This"} is a folder: open the documents in it one at a time.`); }
+    open(e.dataTransfer.files);
+  });
   // The frame lights up as soon as a file is brought over the page, to show where it goes.
   addEventListener("dragenter", e => { if (hasFiles(e)) zone.classList.add("is-over"); });
   addEventListener("dragleave", e => { if (!e.relatedTarget) zone.classList.remove("is-over"); });
 
   // ---- Layouts ----
-  // What a layout rests on, from what its list of fonts says. A draft rests on one kind of evidence; which one is
-  // kept here, and tests/site.test.js checks it against data/layouts.json.
-  const DRAFTS = { angkorian: "the catalog’s tables", jayavarman: "the drawings of its font", mornmon: "the catalog’s tables" };
+  // What a layout rests on, from what its list of fonts says. A draft rests on one kind of evidence, the one most of its
+  // codes rest on, which data/figures.js gives (tools/figures.js reads it from data/layouts.json).
+  const FIGURES = window.KhmercodeFigures || { restsOn: {} };
+  const EVIDENCE = { catalog: "the catalog’s tables", machine: "the drawings of its font", eye: "readings by eye", realtext: "real text", khmeros: "the KhmerOS converter’s tables", pan: "the PAN converter’s tables" };
+  const DRAFTS = Object.fromEntries(Object.entries(FIGURES.restsOn).map(([id, kind]) => [id, EVIDENCE[kind] || "one kind of evidence"]));
+  // The figures of About, from the same file: the numbers typed in the page are only what shows without scripts.
+  for (const span of document.querySelectorAll("[data-figure]")) if (typeof FIGURES[span.dataset.figure] === "number") span.textContent = FIGURES[span.dataset.figure].toLocaleString("en-US");
+  for (const word of document.querySelectorAll("[data-plural]")) word.textContent = FIGURES[word.dataset.plural] === 1 ? word.dataset.one : word.dataset.many;
   function restsOn(L) {
     const fonts = L.fonts, all = mark => fonts.length && fonts.every(f => f.endsWith(`(${mark})`)), some = mark => fonts.some(f => f.endsWith(`(${mark})`));
     if (L.draft) return `A draft: ${DRAFTS[L.id] || "one kind of evidence"}`;

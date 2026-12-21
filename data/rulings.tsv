@@ -471,3 +471,254 @@ abc-zwsp-cks	2020	តិ	realtext	catalog ឳ	by real text: the Center for Khmer
 abc-zwsp-cks	2022	វិ	realtext	catalog ‖	by real text: the Center for Khmer Studies books type it inside words for វិ (ជីវិត, វិញ, វិវត្តន៍), 56 uses in 6 subsets (hunt/pdfrescue/SUBSETS.md and data/evidence-lines.tsv); on the lists, 9 texts read better, none worse, +218 letters in known words
 limon	00D2	្ត	eye, realtext		by eye (this ruling): Truth and Truth 11, which follow Limon, draw on Ò the subscript they draw on þ (hunt/apply14/sheet-limon.png); Lemon S2D draws a plus sign there and the other held Limon fonts nothing; the Truth 11 text of desktop batch 6 (P08) types it 837 times inside words (អន្តរជាតិ, ទុកចិត្ត): +4,263 letters in known words, no text worse (hunt/oddities13)
 limon	00CA	័	eye, realtext		by eye (this ruling): ThoeunA1 draws on Ê the ័ it draws on ½ (hunt/apply14/sheet-limon.png); Khmer N1 draws a signature there, UT Normal D (limon-b) a 2, the other held Limon fonts nothing; the Buddhist glossary of desktop batch 5, in the Thoeun fonts, types it 1,401 times (មានជ័យ, វិទ្យាល័យ, វិន័យ): +4,845 letters in known words, no text worse (hunt/oddities13)
+abc	002A	none		catalog ★	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+abc	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-head08	002A	none		catalog ★	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+abc-head08	0042 0061 00D4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-head08	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-head08	0054 002C	none		catalog ឡ	a sequence of keys whose parts the converter reads as ឡ already: converted without it, its keys give ឡ (hunt/confirm15)
+abc-mac	0042 0061 00EF	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-mac	004A 00EF	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-mac	007C	none		catalog ▯	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+abc-mac	00C8	none		catalog ☑	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+abc-mac	00DC	none		catalog ⌘	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+abc-mac	00E2	none		catalog ★	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+abc-mac-abc	0042 0061 00EF	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-mac-abc	004A 00EF	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-mac-abc	007C	none		catalog ▯	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+abc-mac-abc	00DC	none		catalog ⌘	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+abc-zwsp	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-zwsp-1996	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-zwsp-cks	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-zwsp-head01	0042 0061 00D4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-zwsp-head01	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-zwsp-head08	0042 0061 00D4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-zwsp-head08	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc-zwsp-head08	0054 002C	none		catalog ឡ	a sequence of keys whose parts the converter reads as ឡ already: converted without it, its keys give ឡ (hunt/confirm15)
+abc-zwsp-mondulkiri	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc2	0042 0061 00D4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc2	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+abc3	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+aksor	0057 00A8 0074	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+angkor	002F 0061 003C	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+angkor	002F 0061 00D4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+angkor	002F 0061 2122	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+angkor	2013 0061 003C	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+angkor	2013 0061 00D4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+angkor	2013 0061 2122	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+anlongvill	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+aphnom	005F 0061 00E7	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+aphnom	005F 00E3 00E7	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+aphnom	007E	none		catalog ♦	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+aphnom	00A4	none		catalog ➤	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+apsara	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+baidok	0042 0061 00A6	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+baidok	004A 00A6	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+cfc	00A7 00C7 004A	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+cfc	00EE	none		catalog □	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+cic	006C 0041 00EE	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+cjt	0051 0068 00B4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+fk	0075 0070 00A2	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+ftc	0042 0061 0030	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+ftc	004A 0030	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+ftc333	0042 0061 0030	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+ftc333	004A 0030	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+gocambodia	0042 0061 004A	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+gocambodia	00BE	none		catalog ❈	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kampot	004A 00CD	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+kampot	0070 0061 00CD	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+kaohkong	0057 00A1 006A	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+kaohkong	007F	none		catalog 🕒	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong	008F	none		catalog ✰	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong	0090	none		catalog ☪	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong	0152	none		catalog ☎	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong	0160	none		catalog 💣	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong	017D	none		catalog 🕛	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong	02DC	none		catalog 👌	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong	2019	none		catalog 👍	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong	201D	none		catalog ✍	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong	20AC	none		catalog ☑	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong	2122	none		catalog ✌	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong-quotes	007F	none		catalog 🕒	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kaohkong-quotes	20AC	none		catalog ☑	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+khek	0042 0061 00EF	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+khek	004A 00EF	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+khmer1	0042 0061 004A	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+kscii	005A 007A 00CB	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+kuhear	0042 0061 0030	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+kuhear	004A 0030	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+kuhear	00F9	none		catalog ✪	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kuhear	00FA	none		catalog ★	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kuhear	00FB	none		catalog ✓	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kuhear	00FC	none		catalog ❖	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kuhear	00FD	none		catalog □	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kuhear	00FE	none		catalog ☑	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+kuhear	00FF	none		catalog ■	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+letter	0057 00E4 00C8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+letter	2020	none		catalog ⌘	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+mornmon	00F8 0061 00C5	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+new	0042 0061 00A6	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+new	0042 0061 00C3	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+new	004A 00A6	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+new	004A 00C3	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+new	00D9	none		catalog ▶	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+new-baktouk	0042 0061 00A6	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+new-baktouk	0042 0061 00C3	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+new-baktouk	004A 00A6	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+new-baktouk	004A 00C3	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+new-baktouk	00D9	none		catalog ▶	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+preah-vihear	002F 0061 003C	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+preah-vihear	002F 0061 00C3	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+preah-vihear	002F 0061 2122	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+preah-vihear	2013 0061 003C	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+preah-vihear	2013 0061 00C3	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+preah-vihear	2013 0061 2122	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+preah-vihear	20AC 0061 003C	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+preah-vihear	20AC 0061 00C3	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+preah-vihear	20AC 0061 2122	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+sekmeas08	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+thom-toch	0042 0061 00D4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+thom-toch	004A 00D4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+thom-toch-thoukmeas	0042 0061 00D4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+thom-toch-thoukmeas	004A 00D4	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+truth	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+ts	0076 006F 00DE	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+unitype	0051 00D1	none		catalog ឡ	a sequence of keys whose parts the converter reads as ឡ already: converted without it, its keys give ឡ (hunt/confirm15)
+unitype	0056 0072 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+unitype	0056 0072 00D9	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+vihear	0042 0061 0030	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+vihear	004A 0030	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+vihear	00F9	none		catalog ✪	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear	00FA	none		catalog ★	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear	00FB	none		catalog ✓	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear	00FC	none		catalog ❖	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear	00FD	none		catalog □	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear	00FE	none		catalog ☑	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear	00FF	none		catalog ■	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear-pnomthom	0042 0061 0030	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+vihear-pnomthom	004A 0030	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+vihear-pnomthom	00F9	none		catalog ✪	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear-pnomthom	00FA	none		catalog ★	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear-pnomthom	00FB	none		catalog ✓	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear-pnomthom	00FC	none		catalog ❖	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear-pnomthom	00FD	none		catalog □	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear-pnomthom	00FE	none		catalog ☑	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vihear-pnomthom	00FF	none		catalog ■	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
+vri	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
+limon-b	00B1	open		catalog 7	by eye (sheet15, row 1): the fonts differ: 1 of the 5 that draw the key draw the catalog's 7, 3 something else (Mrt Round A, UT Big Bold, UT Round A)
+sekmeas08	0025	open		catalog ≤	by eye (sheet15, row 2): the fonts differ: 2 of the 16 that draw the key draw the catalog's ≤, 6 something else (Sekmeas L1, Sekmeas P1, Sekmeas02, Sekmeas04, Sekmeas05i, Sekmeas06)
+sekmeas08	005E	open		catalog ≥	by eye (sheet15, row 3): the fonts differ: 2 of the 16 that draw the key draw the catalog's ≥, 6 something else (Sekmeas L1, Sekmeas P1, Sekmeas02, Sekmeas04, Sekmeas05i, Sekmeas06)
+sekmeas08	007E	˷	eye		by eye (sheet15, row 4): 13 of the 16 fonts that draw the key draw ˷; 1 draw something else (Sekmeas01); 2 not judged
+vri	201A	§	eye	catalog &	by eye (sheet15, row 5): the held fonts draw §
+abc-mac	005C	open		catalog រំ	by eye (sheet15, row 6): the fonts differ: 2 of the 8 that draw the key draw the catalog's រំ, 2 something else (Channa Neakpoan Regular, Neakpoan Regular)
+limon	02C6	ឳ	eye		by eye (sheet15, row 9): 3 of the 5 fonts that draw the key draw ឳ; 1 draw something else (ThoeunA1); 1 not judged
+limon-b	00F2	open		catalog ្ម	by eye (sheet15, row 10): the fonts differ: 2 of the 4 that draw the key draw the catalog's ្ម, 2 something else (Mrt Round A, UT Round A)
+angkorian	00BB	ឧ	eye	catalog ឱ	by eye (sheet15, row 13): the held fonts draw ឧ
+limon	201D	»	eye		by eye (sheet15, row 15): 2 of the 3 fonts that draw the key draw »; 1 draw something else (ThoeunA1)
+cfc	005E	៱	eye	catalog ·	by eye (sheet15, row 17): the held fonts draw ៱
+cfc	0153	open		catalog ​	by eye (sheet15, row 19): the fonts differ at this key
+cfc	203A	open		catalog ​	by eye (sheet15, row 20): the fonts differ at this key
+sekmeas08	20AC	open		catalog >	by eye (sheet15, row 21): the fonts differ: 2 of the 16 that draw the key draw the catalog's >, 10 something else (Sekmeas L1, Sekmeas P1, Sekmeas01, Sekmeas02, Sekmeas03, Sekmeas04, Sekmeas05i, Sekmeas06, Sekmeas08)
+cic	00BC	•	eye		by eye (sheet15, row 23): 3 of the 8 fonts that draw the key draw •; 1 draw something else (606d3cf16a412bdb); 4 not judged
+mornmon	003B	open		catalog :	by eye (sheet15, row 28): the fonts differ: 2 of the 6 that draw the key draw the catalog's :, 4 something else (1d009ed1b8cc531f, 920492773225ff6b, bf2aadaacb79b708, e2a4ebc410fa7208)
+limon-b	00D9 004A	open		catalog ញ	by eye (sheet15, row 31): not ញ, and the sign it is was not named; the reader: Don't know.
+limon-b-sample	00D9 004A	open		catalog ញ	by eye (sheet15, row 31): not ញ, and the sign it is was not named; the reader: Don't know.
+angkorian	0031	៲	eye	catalog ១	by eye (sheet15, row 39): the held fonts draw ៲; the reader: Likely this one, but it's such a barebone glyph that I don't know if another one could be similar.
+angkorian	0075	open		catalog ុ	by eye (sheet15, row 42): the fonts differ at this key
+abc	007E	˷	eye		by eye (sheet15, row 48): 4 of the 7 fonts that draw the key draw ˷; 1 draw something else (ABC-FANCY-14); 2 not judged
+abc-mac	00D4	open		catalog “	by eye (sheet15, row 50): the fonts differ at this key
+abc-mac-abc	00D4	open		catalog “	by eye (sheet15, row 50): the fonts differ at this key
+abc-mac	00D5	open		catalog ”	by eye (sheet15, row 51): the fonts differ at this key
+abc-mac-abc	00D5	open		catalog ”	by eye (sheet15, row 51): the fonts differ at this key
+ftc333	00AB	~	eye	catalog _	by eye (sheet15, row 56): the held fonts draw ~
+limon-b	0028	9	eye	catalog បៅ	by eye (sheet15, row 58): the held fonts draw 9
+limon-b	002A	8	eye	catalog ប៉ៅ	by eye (sheet15, row 59): the held fonts draw 8
+vihear	00E2	open		catalog ហ្នឹ	by eye (sheet15, row 66): the fonts differ: 0 of the 1 that draw the key draw the catalog's ហ្នឹ, 1 something else (Vihear Regular)
+cks	002C 0030	none		catalog ូ	by eye (sheet15, row 595): the keys draw two unrelated glyphs, not ូ: no code of its own, the keys are read one by one
+cks	002C 0031	none		catalog ិ	by eye (sheet15, row 596): the keys draw two unrelated glyphs, not ិ: no code of its own, the keys are read one by one
+cks	002C 0032	none		catalog ី	by eye (sheet15, row 597): the keys draw two unrelated glyphs, not ី: no code of its own, the keys are read one by one
+cks	002C 0033	none		catalog ឹ	by eye (sheet15, row 598): the keys draw two unrelated glyphs, not ឹ: no code of its own, the keys are read one by one
+cks	002C 0034	none		catalog ឺ	by eye (sheet15, row 599): the keys draw two unrelated glyphs, not ឺ: no code of its own, the keys are read one by one
+cks	002C 0035	none		catalog ុ	by eye (sheet15, row 600): the keys draw two unrelated glyphs, not ុ: no code of its own, the keys are read one by one
+cks	002C 0036	none		catalog ូ	by eye (sheet15, row 601): the keys draw two unrelated glyphs, not ូ: no code of its own, the keys are read one by one
+cks	002C 0037	none		catalog ួ	by eye (sheet15, row 602): the keys draw two unrelated glyphs, not ួ: no code of its own, the keys are read one by one
+cks	002C 0038	none		catalog ំ	by eye (sheet15, row 603): the keys draw two unrelated glyphs, not ំ: no code of its own, the keys are read one by one
+cks	002C 0039	none		catalog ុ	by eye (sheet15, row 604): the keys draw two unrelated glyphs, not ុ: no code of its own, the keys are read one by one
+cks	002C 003B	none		catalog ួ	by eye (sheet15, row 605): the keys draw two unrelated glyphs, not ួ: no code of its own, the keys are read one by one
+cks	002C 003D	none		catalog ំ	by eye (sheet15, row 606): the keys draw two unrelated glyphs, not ំ: no code of its own, the keys are read one by one
+cks	002E 0023	none		catalog ៌	by eye (sheet15, row 607): the keys draw two unrelated glyphs, not ៌: no code of its own, the keys are read one by one
+cks	002E 0028	none		catalog ៉	by eye (sheet15, row 608): the keys draw two unrelated glyphs, not ៉: no code of its own, the keys are read one by one
+cks	002E 0031	none		catalog ័	by eye (sheet15, row 609): the keys draw two unrelated glyphs, not ័: no code of its own, the keys are read one by one
+cks	002E 0032	none		catalog ់	by eye (sheet15, row 610): the keys draw two unrelated glyphs, not ់: no code of its own, the keys are read one by one
+cks	002E 0033	none		catalog ៌	by eye (sheet15, row 611): the keys draw two unrelated glyphs, not ៌: no code of its own, the keys are read one by one
+cks	002E 0034	none		catalog ៊	by eye (sheet15, row 612): the keys draw two unrelated glyphs, not ៊: no code of its own, the keys are read one by one
+cks	002E 0035	none		catalog ៏	by eye (sheet15, row 613): the keys draw two unrelated glyphs, not ៏: no code of its own, the keys are read one by one
+cks	002E 0036	none		catalog ៍	by eye (sheet15, row 614): the keys draw two unrelated glyphs, not ៍: no code of its own, the keys are read one by one
+cks	002E 0037	none		catalog ិ៍	by eye (sheet15, row 615): the keys draw two unrelated glyphs, not ិ៍: no code of its own, the keys are read one by one
+cks	002E 0038	none		catalog ៎	by eye (sheet15, row 616): the keys draw two unrelated glyphs, not ៎: no code of its own, the keys are read one by one
+cks	002E 0039	none		catalog ៉	by eye (sheet15, row 617): the keys draw two unrelated glyphs, not ៉: no code of its own, the keys are read one by one
+cks	0043 002B	none		catalog ្ជ	by eye (sheet15, row 620): the keys draw two unrelated glyphs, not ្ជ: no code of its own, the keys are read one by one
+cks	0043 003D	none		catalog ្ជ	by eye (sheet15, row 621): the keys draw two unrelated glyphs, not ្ជ: no code of its own, the keys are read one by one
+cks	0044 002B	none		catalog ្ឌ	by eye (sheet15, row 622): the keys draw two unrelated glyphs, not ្ឌ: no code of its own, the keys are read one by one
+cks	0044 003D	none		catalog ្ឌ	by eye (sheet15, row 623): the keys draw two unrelated glyphs, not ្ឌ: no code of its own, the keys are read one by one
+cks	0047 002B	none		catalog ្អ	by eye (sheet15, row 624): the keys draw two unrelated glyphs, not ្អ: no code of its own, the keys are read one by one
+cks	0047 003D	none		catalog ្អ	by eye (sheet15, row 625): the keys draw two unrelated glyphs, not ្អ: no code of its own, the keys are read one by one
+cks	004A 002B	none		catalog ្ញ	by eye (sheet15, row 626): the keys draw two unrelated glyphs, not ្ញ: no code of its own, the keys are read one by one
+cks	004A 003D	none		catalog ្ញ	by eye (sheet15, row 627): the keys draw two unrelated glyphs, not ្ញ: no code of its own, the keys are read one by one
+cks	004B 0021	none		catalog គិ	by eye (sheet15, row 630): the keys draw two unrelated glyphs, not គិ: no code of its own, the keys are read one by one
+cks	004B 002B	none		catalog ្គ	by eye (sheet15, row 631): the keys draw two unrelated glyphs, not ្គ: no code of its own, the keys are read one by one
+cks	004B 003D	none		catalog ្គ	by eye (sheet15, row 632): the keys draw two unrelated glyphs, not ្គ: no code of its own, the keys are read one by one
+cks	0050 002B	none		catalog ្ភ	by eye (sheet15, row 635): the keys draw two unrelated glyphs, not ្ភ: no code of its own, the keys are read one by one
+cks	0050 003D	none		catalog ្ភ	by eye (sheet15, row 637): the keys draw two unrelated glyphs, not ្ភ: no code of its own, the keys are read one by one
+cks	0054 002B	none		catalog ្ទ	by eye (sheet15, row 638): the keys draw two unrelated glyphs, not ្ទ: no code of its own, the keys are read one by one
+cks	0054 003D	none		catalog ្ទ	by eye (sheet15, row 639): the keys draw two unrelated glyphs, not ្ទ: no code of its own, the keys are read one by one
+cks	005A 002B	none		catalog ្ធ	by eye (sheet15, row 640): the keys draw two unrelated glyphs, not ្ធ: no code of its own, the keys are read one by one
+cks	005A 003D	none		catalog ្ធ	by eye (sheet15, row 641): the keys draw two unrelated glyphs, not ្ធ: no code of its own, the keys are read one by one
+cks	0063 002B	none		catalog ្ច	by eye (sheet15, row 642): the keys draw two unrelated glyphs, not ្ច: no code of its own, the keys are read one by one
+cks	0063 003D	none		catalog ្ច	by eye (sheet15, row 643): the keys draw two unrelated glyphs, not ្ច: no code of its own, the keys are read one by one
+cks	0064 002B	none		catalog ្ត	by eye (sheet15, row 644): the keys draw two unrelated glyphs, not ្ត: no code of its own, the keys are read one by one
+cks	0064 003D	none		catalog ្ត	by eye (sheet15, row 645): the keys draw two unrelated glyphs, not ្ត: no code of its own, the keys are read one by one
+cks	0066 002B	none		catalog ្ឋ	by eye (sheet15, row 646): the keys draw two unrelated glyphs, not ្ឋ: no code of its own, the keys are read one by one
+cks	0066 003D	none		catalog ្ឋ	by eye (sheet15, row 647): the keys draw two unrelated glyphs, not ្ឋ: no code of its own, the keys are read one by one
+cks	0067 002B	none		catalog ្ង	by eye (sheet15, row 648): the keys draw two unrelated glyphs, not ្ង: no code of its own, the keys are read one by one
+cks	0067 003D	none		catalog ្ង	by eye (sheet15, row 649): the keys draw two unrelated glyphs, not ្ង: no code of its own, the keys are read one by one
+cks	0068 002B	none		catalog ្ហ	by eye (sheet15, row 650): the keys draw two unrelated glyphs, not ្ហ: no code of its own, the keys are read one by one
+cks	0068 003D	none		catalog ្ហ	by eye (sheet15, row 651): the keys draw two unrelated glyphs, not ្ហ: no code of its own, the keys are read one by one
+cks	006A 002B	none		catalog ្ញ	by eye (sheet15, row 652): the keys draw two unrelated glyphs, not ្ញ: no code of its own, the keys are read one by one
+cks	006A 003D	none		catalog ្ញ	by eye (sheet15, row 653): the keys draw two unrelated glyphs, not ្ញ: no code of its own, the keys are read one by one
+cks	006B 0021	none		catalog កិ	by eye (sheet15, row 654): the keys draw two unrelated glyphs, not កិ: no code of its own, the keys are read one by one
+cks	006B 002B	none		catalog ្ក	by eye (sheet15, row 655): the keys draw two unrelated glyphs, not ្ក: no code of its own, the keys are read one by one
+cks	006B 003D	none		catalog ្ក	by eye (sheet15, row 656): the keys draw two unrelated glyphs, not ្ក: no code of its own, the keys are read one by one
+cks	006C 002B	none		catalog ្ល	by eye (sheet15, row 657): the keys draw two unrelated glyphs, not ្ល: no code of its own, the keys are read one by one
+cks	006C 003D	none		catalog ្ល	by eye (sheet15, row 658): the keys draw two unrelated glyphs, not ្ល: no code of its own, the keys are read one by one
+cks	006E 002B	none		catalog ្ន	by eye (sheet15, row 659): the keys draw two unrelated glyphs, not ្ន: no code of its own, the keys are read one by one
+cks	006E 003D	none		catalog ្ន	by eye (sheet15, row 660): the keys draw two unrelated glyphs, not ្ន: no code of its own, the keys are read one by one
+cks	0070 002B	none		catalog ្ផ	by eye (sheet15, row 661): the keys draw two unrelated glyphs, not ្ផ: no code of its own, the keys are read one by one
+cks	0070 003D	none		catalog ្ផ	by eye (sheet15, row 662): the keys draw two unrelated glyphs, not ្ផ: no code of its own, the keys are read one by one
+cks	0071 002B	none		catalog ្ឆ	by eye (sheet15, row 663): the keys draw two unrelated glyphs, not ្ឆ: no code of its own, the keys are read one by one
+cks	0071 003D	none		catalog ្ឆ	by eye (sheet15, row 664): the keys draw two unrelated glyphs, not ្ឆ: no code of its own, the keys are read one by one
+cks	0073 003D	none		catalog ឝ	by eye (sheet15, row 665): the keys draw two unrelated glyphs, not ឝ: no code of its own, the keys are read one by one
+cks	0074 0021	none		catalog តិ	by eye (sheet15, row 666): the keys draw two unrelated glyphs, not តិ: no code of its own, the keys are read one by one
+cks	0074 002B	none		catalog ្ត	by eye (sheet15, row 667): the keys draw two unrelated glyphs, not ្ត: no code of its own, the keys are read one by one
+cks	0074 003D	none		catalog ្ត	by eye (sheet15, row 668): the keys draw two unrelated glyphs, not ្ត: no code of its own, the keys are read one by one
+cks	0076 002B	none		catalog ្វ	by eye (sheet15, row 669): the keys draw two unrelated glyphs, not ្វ: no code of its own, the keys are read one by one
+cks	0076 0031	none		catalog វិ	by eye (sheet15, row 670): the keys draw two unrelated glyphs, not វិ: no code of its own, the keys are read one by one
+cks	0076 0032	none		catalog វី	by eye (sheet15, row 671): the keys draw two unrelated glyphs, not វី: no code of its own, the keys are read one by one
+cks	0076 003D	none		catalog ្វ	by eye (sheet15, row 672): the keys draw two unrelated glyphs, not ្វ: no code of its own, the keys are read one by one
+cks	0078 002B	none		catalog ្ខ	by eye (sheet15, row 673): the keys draw two unrelated glyphs, not ្ខ: no code of its own, the keys are read one by one
+cks	0078 003D	none		catalog ្ខ	by eye (sheet15, row 674): the keys draw two unrelated glyphs, not ្ខ: no code of its own, the keys are read one by one
+cks	007A 002B	none		catalog ្ថ	by eye (sheet15, row 675): the keys draw two unrelated glyphs, not ្ថ: no code of its own, the keys are read one by one
+cks	007A 003D	none		catalog ្ថ	by eye (sheet15, row 676): the keys draw two unrelated glyphs, not ្ថ: no code of its own, the keys are read one by one
+mornmon	0064	ដ	eye		by eye (sheet15, row 710): 4 of the 6 fonts that draw the key draw ដ; 2 draw something else (1d009ed1b8cc531f, 920492773225ff6b)
+angkorian	0045	open		catalog ែ	by eye (sheet15, row 806): not ែ, and the sign it is was not named
+angkorian	0049	ំ	eye	catalog ី	by eye (sheet15, row 808): the held fonts draw ំ (the sign chosen without a box ticked)
+angkorian	0063	open		catalog ច	by eye (sheet15, row 820): not ច, and the sign it is was not named; the reader: This font is really hard.
+angkorian	0069	ំ	eye	catalog ិ	by eye (sheet15, row 822): the held fonts draw ំ (the sign chosen without a box ticked)
+angkorian	0076	open		catalog វ	by eye (sheet15, row 825): not វ, and the sign it is was not named
+angkorian	00A9	្វ	eye	catalog ្ច	by eye (sheet15, row 832): the held fonts draw ្វ (the sign chosen without a box ticked)
+angkorian	00BF	open		catalog ំ	by eye (sheet15, row 835): the fonts differ at this key
+angkorian	00E5	open		catalog ឹ	by eye (sheet15, row 848): the fonts differ at this key
+angkorian	00E9	open		catalog ៃ	by eye (sheet15, row 851): the fonts differ at this key
+angkorian	00ED	ំ	eye	catalog ិ	by eye (sheet15, row 852): the held fonts draw ំ (the sign chosen without a box ticked)
+angkorian	02DC	open		catalog ូ	by eye (sheet15, row 860): the fonts differ at this key
+angkorian	201E	open		catalog ត	by eye (sheet15, row 861): the fonts differ at this key

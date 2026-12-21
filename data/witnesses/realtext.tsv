@@ -152,3 +152,6 @@ pdf-subsets-cks	00C3	ឞ	6	the drawing is ឞ in 2 subsets
 pdf-subsets-khek	00A0	្ត	157	the drawing is ្ត in 9 of 9 subsets (read through @Mool Khek and the other held Khek fonts), and in 56 of 56 subsets of the Mac editions, whose PDFs give byte A0 as † (6,005 uses); the text: ្ត 0.933 against ្ឌ 0.786 (សេចក្ដី, ប្រវត្តិ, រាស្ត្រ)
 khek-mac-books	00A0	្ត	6309	byte A0 read as Windows-1252, a no-break space: the books read 703,840 of 735,677 letters into known words without it and 731,833 of 749,443 with ្ត (hunt/apply14/tablecheck14.js)
 web-kaohkong	0020 00AC	ូ	552	typed as a space and ¬ (ថ្លៃថ្នូរ, បញ្ជូន, ចង់ប្ដូរ): the words that type it read 99.0 % in known words; the lists' measure cut text at every space and never saw it until 2026-12-21, when Radio Free Asia's and FUNCINPEC's pages read 98.765 % instead of 98.193 % (hunt/oddities13)
+confirm15-khmer1	0037	ុ	504	the words that type it read best with it, against every other sign (hunt/confirm15/text15.js)
+confirm15-new	0062 005C	ឫ	4	the words that type it read best with it, against every other sign (hunt/confirm15/text15.js)
+confirm15-truth	0062 004A	ឫ	21	the words that type it read best with it, against every other sign (hunt/confirm15/text15.js)

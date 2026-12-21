@@ -242,20 +242,20 @@ Khmer Mondulkiri A medium Bold	e8482c53286e0b8b	abc-zwsp-mondulkiri	by file	0.93
 Khmer Mondulkiri A narrow	5cf595eac015933d	abc-zwsp-mondulkiri	by file	0.94	139	
 Khmer Mondulkiri A primer	dd4d34126d737076	abc-zwsp-mondulkiri	by file	0.97	140	
 Khmer Mondulkiri A space	077ac202f6bce5f4	abc-zwsp-mondulkiri	by file	0.97	141	
-Baktouk Regular	dcdc4089aa2c1b83	abc-mac	by file, by its Mac bytes, by eye	0.80	79	
-Barny Regular	365d3651fc13fed2	abc-mac	by file, by its Mac bytes, by eye	0.79	48	
+Baktouk Regular	dcdc4089aa2c1b83	abc-mac	by file, by its Mac bytes, by eye	0.85	74	
+Barny Regular	365d3651fc13fed2	abc-mac	by file, by its Mac bytes, by eye	0.81	47	
 Bassac Regular	107f60cff9c678b6	abc-mac	group 16, by its Mac bytes	0.86	80	
 Channa Bassac Regular	ea7fcd8bd9113e68	abc-mac	by file, by its Mac bytes, a copy of a held font, not voting	0.87	78	
 Channa Neakpoan Regular	5fae65e962db9334	abc-mac	by file, by its Mac bytes, a copy of a held font, not voting	0.85	73	
-Channa Prak Regular	1cc77c7a5d83ec8b	abc-mac	by file, by its Mac bytes, a copy of a held font, not voting	0.86	91	
+Channa Prak Regular	1cc77c7a5d83ec8b	abc-mac	by file, by its Mac bytes, a copy of a held font, not voting	0.88	89	
 Channa Sinsisamouth	55569309deea0db0	abc-mac	by file, by its Mac bytes, a copy of a held font, not voting	0.92	61	
 Neakpoan Regular	bb394cf903691eca	abc-mac	by name, by its Mac bytes	0.86	72	
-Pixel Regular	73d510937d357e5d	abc-mac	by name, by its Mac bytes	0.90	97	
-Prak Regular	aabbbf9996dde881	abc-mac	by file, by its Mac bytes, by eye	0.85	91	
-Prek Regular	936e34c5a77fb586	abc-mac	group 11, by its Mac bytes	0.89	98	
+Pixel Regular	73d510937d357e5d	abc-mac	by name, by its Mac bytes	0.91	96	
+Prak Regular	aabbbf9996dde881	abc-mac	by file, by its Mac bytes, by eye	0.87	89	
+Prek Regular	936e34c5a77fb586	abc-mac	group 11, by its Mac bytes	0.90	97	
 Sinsisamouth	657efd6174dd88f4	abc-mac	by name, by its Mac bytes	0.92	61	
-Vimenakatt Plain	b8c81957ca787ae7	abc-mac	by name, by its Mac bytes	0.89	91	
-Watbovel Regular	9622df55bfd7b0a1	abc-mac	group 18, by its Mac bytes	0.88	106	
+Vimenakatt Plain	b8c81957ca787ae7	abc-mac	by name, by its Mac bytes	0.90	90	
+Watbovel Regular	9622df55bfd7b0a1	abc-mac	group 18, by its Mac bytes	0.90	103	
 ABC HEAD O1	541b44aba31054f5	abc-mac-abc	by file, by its Mac bytes, by eye	0.80	46	
 ABC-FANCY-01	76c3b6c76af6b939	abc-mac-abc	by file, by its Mac bytes	0.90	96	abc
 ABC-FANCY-02	466f2991b2323fec	abc-mac-abc	by file, by its Mac bytes, by eye	0.78	86	abc
@@ -500,32 +500,32 @@ S_B3	8ffa16dd102b7bf1	sekmeas-2006	by file	0.86	57
 S_C1	2abae542b669f0e4	sekmeas-2006	by file	0.95	122	
 LimonFantHigh Medium	779e9869ab89f63f	limon-b	by file	0.92	123	
 LimonFantStand Medium	33b03ad0d4de629f	limon-b	by file	0.87	108	
-LimonRoundHigh Medium	a2251acdd64a4017	limon-b	by file	0.89	130	
-LimonRoundLow Medium	1bc19098d3b9351c	limon-b	by file	0.87	127	
-LimonRoundStand	53f3650426cea715	limon-b	by file	0.89	132	
-LimonSampleBig Medium	5920bdba11ddb50b	limon-b	by file	0.89	134	
-LimonSampleHigh Medium	0ec809518713327d	limon-b	by file	0.87	124	
-LimonSampleLowNew	d8715e818e22815a	limon-b	by file	0.91	128	
+LimonRoundHigh Medium	a2251acdd64a4017	limon-b	by file	0.91	128	
+LimonRoundLow Medium	1bc19098d3b9351c	limon-b	by file	0.89	125	
+LimonRoundStand	53f3650426cea715	limon-b	by file	0.90	130	
+LimonSampleBig Medium	5920bdba11ddb50b	limon-b	by file	0.90	132	
+LimonSampleHigh Medium	0ec809518713327d	limon-b	by file	0.89	122	
+LimonSampleLowNew	d8715e818e22815a	limon-b	by file	0.92	126	
 Mrt Big Bold	d0562c3a3554d708	limon-b	by file, by eye	0.79	97	
 Mrt Big Fant	d9a9b1f38e7fb937	limon-b	by file	0.95	128	
 Mrt Big Stand	f61b5d02877020b6	limon-b	by file	0.90	113	
 Mrt Big Thai	4c1005d94ccb1290	limon-b	by file, by eye	0.76	85	
 Mrt Normal A	f7012cb20ebfc77a	limon-b	by file	0.97	123	
-Mrt Normal B	cddf557e19898948	limon-b	by file	0.97	133	
+Mrt Normal B	cddf557e19898948	limon-b	by file	0.96	133	
 Mrt Normal C	c78b08f6895f845b	limon-b	by file	0.92	131	
-Mrt Round A	f42aa09409e27d60	limon-b	by file	0.95	130	
-Mrt Round B	9bdf5ee9786d983d	limon-b	by file	0.96	128	
+Mrt Round A	f42aa09409e27d60	limon-b	by file	0.96	128	
+Mrt Round B	9bdf5ee9786d983d	limon-b	by file	0.95	128	
 Mrt Round C	0be09293a2411645	limon-b	by file	0.85	55	
-UT Big Bold	c4830c644249b189	limon-b	by file, by eye	0.81	97	
+UT Big Bold	c4830c644249b189	limon-b	by file, by eye	0.82	96	
 UT Big Fant	8dbfb8c65da47c07	limon-b	by file	0.97	128	
 UT Big Stand	ee3b9dd9bbb4c274	limon-b	by file	0.89	117	
 UT Big Thai	69b5d3bc1d62b337	limon-b	by file, by eye	0.77	86	
-UT Normal A	577da6fd1deef886	limon-b	by file	0.92	95	
+UT Normal A	577da6fd1deef886	limon-b	by file	0.91	94	
 UT Normal B	e0598f657e4a1e29	limon-b	by file	0.97	124	
 UT Normal C	d964e3e17517fb06	limon-b	by file	0.97	134	
-UT Normal D	d17c4571a79a9236	limon-b	by file	0.93	136	
+UT Normal D	d17c4571a79a9236	limon-b	by file	0.93	135	
 UT Normal E	b572181a82533e3f	limon-b	by file	0.92	132	
-UT Round A	3da2dae380f663ea	limon-b	by file	0.93	131	
+UT Round A	3da2dae380f663ea	limon-b	by file	0.95	129	
 UT Round B	e08b7ddd15916334	limon-b	by file	0.96	128	
 UT Round C	7f59dcb21207463a	limon-b	by file	0.87	53	
 LimonSampleStand Medium	0d3791038a1844c5	limon-b-sample	by file, by eye	0.90	124	
@@ -536,7 +536,7 @@ Angkor1 9th-10th Centuries	c50d19d92cb26392	angkorian	by file, by eye, set aside
 Angkor2 10th-11th Centuries	d403d47f7a93c7c2	angkorian	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Angkor3 12th-14th Centuries	de1828e0486fddd5	angkorian	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Angkor4 10th-14th Centuries	c75b358d85c64431	angkorian	by file, by eye, set aside by the build (labels unlike Khmer)		0	
-Angkor5 15th-19th Centuries	acad66b2527774b2	angkorian	by file, by eye	0.84	45	
+Angkor5 15th-19th Centuries	acad66b2527774b2	angkorian	by file, by eye	0.86	44	
 @Anlongvill Khek	7b6b839723756cbf	khek	group 6	0.94	143	
 @Battambang Khek	f649f65518f1640a	khek	group 31, by eye	0.80	133	
 @Mool Khek	056a4fee97dea21f	khek	group 6	0.95	142	
@@ -674,7 +674,7 @@ Uddong New	4915eeb47cdf6274	new	by file	0.95	127
 VNI Cambodia	b143f598b192e66f	new	by file	0.90	111	
 Vealsbev	34916ffb2e89c465	new	by file	0.88	118	
 Vealsbev New	4176eb488943042c	new	by file	0.86	114	
-kb006	5ff61411d025d9ab	new	group 3	0.94	107	
+kb006	5ff61411d025d9ab	new	group 3	0.95	106	
 Baidok3C	01ef0711f4465ac8	baidok	by file	0.94	142	
 Baidok3D	e5d3ccad5e6874df	baidok	by file	0.94	142	
 Baidok3D_new	a1b6228d910ee748	baidok	by name	0.94	141	
@@ -815,12 +815,12 @@ Kh-Kham Samnar	1701ba6f75529ac6	cfc	group 7	0.95	147
 Kh-Kham Samnar	e2621d41d085dbb4	cfc	group 7	0.95	147	
 Kh-Koh Nou Roman	e345e9ee91571ac7	cfc	by file	0.97	142	
 Kh-Koh Rong	13de4ff2a7dfda6f	cfc	by file, by eye, set aside by the build (labels unlike Khmer)		0	
-Kh-Koh Russey	8f214d0ba2eff486	cfc	group 7	0.96	142	
-Kh-Koh Russey Roman	a935bda0260b6493	cfc	group 7	0.96	142	
+Kh-Koh Russey	8f214d0ba2eff486	cfc	group 7	0.95	143	
+Kh-Koh Russey Roman	a935bda0260b6493	cfc	group 7	0.95	143	
 Kh-Koh Tral  Regular Roman	10572cfc295a8d4f	cfc	group 7	0.88	120	
-Kh-Koh Tres Roman	1fa3263be86b7b38	cfc	by file, by eye	0.82	110	
-Kh-KohAchSes Regular	027c0784d6b256d1	cfc	by file, by eye	0.93	149	
-Kh-KohAchSes Regular	dd6408c79a327292	cfc	by file, by eye	0.93	149	
+Kh-Koh Tres Roman	1fa3263be86b7b38	cfc	by file, by eye	0.81	111	
+Kh-KohAchSes Regular	027c0784d6b256d1	cfc	by file, by eye	0.95	147	
+Kh-KohAchSes Regular	dd6408c79a327292	cfc	by file, by eye	0.95	147	
 Kh-KohKrachakSes Regular	160764d701b413e2	cfc	group 7	0.93	85	
 Kh-KohKrachakSes Regular	2e798b1f6a733079	cfc	group 7	0.93	84	
 Kh-KohKut	3b5b55ac7d9955d0	cfc	group 7	0.91	147	
@@ -830,13 +830,13 @@ Kh-KohRong	5b82e2d2b1e3df11	cfc	by file, by eye, set aside by the build (labels 
 Kh-KohRong	ddb0cb097d36091a	cfc	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Kh-KohRongSL	c9674bd836afa6ac	cfc	group 7	0.98	142	
 Kh-KohRongSL	cc0413ec75cdbe73	cfc	group 7	0.97	142	
-Kh-KohTang	104ecd47ea646f3e	cfc	group 7	0.86	104	
-Kh-KohTang	cfee8f2ea89a6940	cfc	group 7	0.86	104	
-Kh-KohTang	f8307bcf299483c4	cfc	group 7	0.86	104	
+Kh-KohTang	104ecd47ea646f3e	cfc	group 7	0.86	103	
+Kh-KohTang	cfee8f2ea89a6940	cfc	group 7	0.86	103	
+Kh-KohTang	f8307bcf299483c4	cfc	group 7	0.86	103	
 Kh-KohTang Roman	1b7aa3b612bbc6ca	cfc	by file	0.88	100	
-Kh-KohTang Roman	ea5eecfcbcf994de	cfc	group 7	0.86	104	
+Kh-KohTang Roman	ea5eecfcbcf994de	cfc	group 7	0.86	103	
 Kh-KohTral	b288b5983e5d88ef	cfc	group 7	0.88	120	
-Kh-KohTres	4e704a723df951df	cfc	by file, by eye	0.83	110	
+Kh-KohTres	4e704a723df951df	cfc	by file, by eye	0.82	111	
 Kh-Kramoun Sar	b7736ecf47c425a0	cfc	group 7	0.96	143	
 Kh-KramounSar	7f64a013bb1f6cd2	cfc	group 7	0.96	143	
 Kh-Meat Chrouk Roman	d9c0ea543e9fbf8a	cfc	group 7	0.91	140	
@@ -853,8 +853,8 @@ Kh-Stra Slek Ritk	e5ebedd1787eb30a	cfc	by file, by eye	0.73	64
 Kh-StraSlekRitk	79d92e2ffc222155	cfc	by file, by eye	0.74	61	
 Kh-TSKanTout	2bba8fd5db1f3dfa	cfc	group 7	0.95	147	
 Kh-TSKanTout	f0419da2497e9662	cfc	group 7	0.95	147	
-Kh-TSKiriRom	f4a56a76f79de2e9	cfc	group 7	0.93	134	
-Kh-TSKiriRom 	894536af3504ef9c	cfc	group 7	0.93	134	
+Kh-TSKiriRom	f4a56a76f79de2e9	cfc	group 7	0.92	135	
+Kh-TSKiriRom 	894536af3504ef9c	cfc	group 7	0.92	135	
 Kh-TSMeKong	96a06376987b04f1	cfc	group 7	0.91	117	
 Kh-TSMeKong	ac2504138a6fc022	cfc	group 7	0.91	117	
 Angkor Thom	9187ca286ec0c579	thom-toch	group 10	0.91	124	

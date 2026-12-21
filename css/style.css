@@ -537,7 +537,7 @@ p, li { text-wrap: pretty; }
 .legacy-input { display: block; font-family: var(--font-sans); font-size: 19px; line-height: 1.65; min-height: var(--frame); overflow-wrap: anywhere; }
 .legacy-input::placeholder { font-family: var(--font-sans); }
 /* The document frame: an inner dashed frame, dimmer than the text in it, that takes a drop or a click. */
-.drop-zone { appearance: none; width: 100%; min-height: var(--frame); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px 16px; background: none; border: 1.5px dashed var(--border-check); border-radius: var(--radius-btn); color: var(--ink); font-family: var(--font-sans); text-align: center; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.drop-zone { appearance: none; width: 100%; min-height: var(--frame); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px 16px; background: none; border: 1.5px dashed var(--ink-quiet); border-radius: var(--radius-btn); color: var(--ink); font-family: var(--font-sans); text-align: center; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
 .drop-zone:hover, .drop-zone.is-over { border-color: var(--rule); background: var(--hover-tint); }
 .drop-icon { color: var(--ink-muted); margin-bottom: 2px; }
 .drop-lead { font-size: 16px; overflow-wrap: anywhere; }
@@ -596,7 +596,7 @@ p, li { text-wrap: pretty; }
   .result-row .btn-copy { justify-self: end; margin-top: 0; width: 44px; min-height: 44px; }
   .icon-btn { width: 44px; height: 44px; margin: -5px -8px -5px 0; }
   .brand { row-gap: 9px; }
-  :root { --inset: 16px; --frame: 150px; }
+  :root { --inset: 16px; }
   .app-shell { padding-bottom: 24px; }
   .site-footer { padding: 0 16px 32px; }
   .legacy-input { font-size: 18px; }
@@ -631,7 +631,7 @@ p, li { text-wrap: pretty; }
 /* The hint of the empty text box stands in the box itself, in its type, until a first character is typed or pasted. */
 .input-wrap { display: grid; }
 .input-wrap > * { grid-area: 1 / 1; }
-.input-hint { pointer-events: none; font-family: var(--font-sans); font-size: 19px; line-height: 1.65; color: var(--ink-quiet); overflow-wrap: anywhere; }
+.input-hint { pointer-events: none; font-family: var(--font-sans); font-size: 19px; line-height: 1.65; color: var(--ink-muted); overflow-wrap: anywhere; }
 .input-hint [lang="km"] { font-family: var(--font-khmer); }
 .legacy-input:not(:placeholder-shown) + .input-hint { display: none; }
 /* A passage left in Latin letters is underlined like a character left as it was. */
@@ -648,3 +648,29 @@ p, li { text-wrap: pretty; }
   .font-table td:nth-child(3) { grid-column: 1 / -1; margin-top: 6px; }
   .font-table .layout-select { width: 100%; max-width: none; }
 }
+
+/* ---- Review of 2026-12-21: inner frames, the document card, the grip, links ---- */
+/* A frame inside a card takes a smaller corner than the card, as in Khmeroman. */
+:root { --radius-inner: 7px; }
+.results-box, .drop-zone, .font-table { border-radius: var(--radius-inner); }
+/* The text box reaches into the card's padding, so that its grip stands 12 px from the card's corner (Khmeroman's rule). */
+.input-card .legacy-input { display: block; width: calc(100% + 9px); margin: 0 -9px -7px 0; padding: 0 9px 7px 0; min-height: calc(var(--frame) + 7px); }
+.input-hint { padding-right: 9px; }
+/* The document card is no text field: its title stands as the panel's does, with no rule under it, and its dashed zone is
+   as tall as the text box and its rule together, so that the two cards stay of one height. */
+.drop-card .card-header { min-height: 0; padding-bottom: 0; margin-bottom: 12px; border-bottom: 0; align-items: flex-start; }
+.drop-card .card-tools .icon-btn { margin-top: -3px; margin-bottom: -3px; }
+.drop-zone { min-height: calc(var(--frame) + 14.4px); background: var(--bg-surface); }
+.drop-zone:hover, .drop-zone.is-over { background: var(--hover-tint); }
+.drop-formats .short { display: none; }
+@media (max-width: 360px) { .drop-formats .long { display: none; } .drop-formats .short { display: inline; } }
+/* Links take the text's color and the accent under the pointer, visited or not, everywhere on the page. */
+a, a:visited { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--accent-km); }
+.source-note a, .source-note a:visited { color: inherit; }
+.source-note a:hover { color: var(--accent-km); }
+@media (max-width: 720px) {
+  :root { --frame: 117.25px; }
+  .input-hint { font-size: 16px; line-height: 1.6; }
+}
+@media (max-width: 360px) { .input-hint { font-size: 15px; line-height: 1.5; } }

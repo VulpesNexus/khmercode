@@ -483,7 +483,9 @@
     wordMax = 0;
     for (const w of words) wordMax = Math.max(wordMax, w.length);
   }
-  function knownShare(khmer) {
+  // "least" (1 by default) is the length, in code units, of the shortest word counted: converted Latin text falls into
+  // short words of the list (one consonant and its vowel) by chance, and longer words tell Khmer from it.
+  function knownShare(khmer, least = 1) {
     if (!words) return 0;
     let known = 0, all = 0;
     for (const run of String(khmer).slice(0, 600).match(/[\u1780-\u17D3\u17DD]+/g) || []) {
@@ -491,7 +493,7 @@
       for (let i = 0; i < run.length;) {
         let n = Math.min(wordMax, run.length - i);
         for (; n > 1; n--) if (words.has(run.substr(i, n))) break;
-        if (n > 1 || words.has(run[i])) known += n;
+        if ((n > 1 || words.has(run[i])) && n >= least) known += n;
         i += Math.max(1, n);
       }
     }
@@ -527,7 +529,7 @@
    * when its rating is 0.9 or more and no other family comes within 5 %; two parts then name two families when each
    * reads 5 % worse with the other's: one text of the 700 and none of 640 of the library's list are called mixed.
    */
-  const V = { short: 20, unknown: 60, rating: 0.3, rival: 0.1, near: 0.015, alike: 0.95, candidate: 0.75, offered: 8, part: 200, parts: 4, span: 200000, sure: 0.05, scan: 5000000, samples: 400 };
+  const V = { short: 20, unknown: 60, rating: 0.3, rival: 0.1, near: 0.015, alike: 0.95, candidate: 0.75, offered: 8, part: 200, parts: 4, span: 200000, sure: 0.05, scan: 5000000, samples: 400, sureLength: 150, window: 400, step: 200 };
   // How alike two readings are: 1 less the share of characters one has and the other lacks, counted as bags.
   function alike(a, b) {
     const n = new Map();
@@ -577,29 +579,28 @@
   // Latin letters with a sign beside them, or a capital after a small letter: what a few characters of legacy text show.
   const SOME = new RegExp(BESIDE.source), hint = s => SOME.test(s) || /[a-z][A-Z]|[A-Za-z][0-9][a-z]/.test(s);
   // Where the legacy text of a text starts, which need not be its beginning (a document whose legacy part starts on its
-  // fortieth page): windows of 2,000 characters every 1,000, the last one at the end, are checked, and the first that
-  // looks legacy is narrowed to the first passage of 500 that does, from the start of its line. A text longer than
-  // V.scan is sampled at V.samples places instead, unless "whole" is asked; { at: -1, sampled } says that none was found.
+  // fortieth page): windows of V.window characters every V.step, the last one at the end, are checked, and the first that
+  // looks legacy is narrowed to the first line, from the start of the window, that shows signs of legacy text itself. A
+  // text longer than V.scan is sampled at V.samples places instead, unless "whole" is asked; { at: -1, sampled } says that
+  // none was found. A legacy passage shorter than about V.window characters between stretches of other text can be missed.
   function legacyStart(text, whole) {
     if (looksLegacy(text.slice(0, 4000))) return { at: 0, sampled: false };
     const n = text.length, sampled = !whole && n > V.scan, at = [];
-    if (n > 4000) {
-      if (sampled) for (let k = 0; k < V.samples; k++) at.push(Math.floor(k * (n - 2000) / (V.samples - 1)));
-      else { for (let p = 2000; p < n - 2000; p += 1000) at.push(p); at.push(n - 2000); }
-    }
+    if (sampled) for (let k = 0; k < V.samples; k++) at.push(Math.floor(k * (n - V.window) / (V.samples - 1)));
+    else { for (let p = 0; p < n - V.window; p += V.step) at.push(p); at.push(Math.max(0, n - V.window)); }
     for (const p of at) {
-      if (!looksLegacy(text.slice(p, p + 2000))) continue;
-      for (let q = p; q < p + 2000; q += 250) if (looksLegacy(text.slice(q, q + 500))) {
-        // From the first line, at or after the start of the line it found, that shows signs of legacy text itself.
-        let line = Math.max(p - 500, text.lastIndexOf("\n", q) + 1);
-        for (;;) {
-          const next = text.indexOf("\n", line), own = text.slice(line, next < 0 ? line + 500 : Math.min(next, line + 500));
-          if (looksLegacy(own) || hint(own) || next < 0 || next >= q + 500) break;
-          line = next + 1;
-        }
-        return { at: line, sampled };
+      if (!looksLegacy(text.slice(p, p + V.window))) continue;
+      let line = text.lastIndexOf("\n", p) + 1;
+      for (;;) {
+        const next = text.indexOf("\n", line), own = text.slice(line, next < 0 ? line + 500 : Math.min(next, line + 500));
+        if (looksLegacy(own) || hint(own) || next < 0 || next >= p + V.window) break;
+        line = next + 1;
       }
-      return { at: p, sampled };
+      // And where it ends: the first window after it that does not look legacy, so that what detection reads is the
+      // legacy passage and not the text after it.
+      let end = p + V.window;
+      while (end < n && looksLegacy(text.slice(end - V.step, end - V.step + V.window))) end += V.step;
+      return { at: line, end, sampled };
     }
     return { at: -1, sampled };
   }
@@ -608,7 +609,7 @@
     if (judge === undefined) judge = words ? knownShare : null;
     const found0 = legacyStart(text, options && options.whole), from = Math.max(0, found0.at);
     if (from) text = text.slice(from);
-    const head = text.slice(0, 1500), length = head.replace(/\s/g, "").length;
+    const head = text.slice(0, Math.min(1500, found0.end ? found0.end - from : 1500)), length = head.replace(/\s/g, "").length;
     const result = (kind, more) => Object.assign({ kind, layout: null, rivals: [], layouts: [], candidates: [], length, from }, more);
     if (!length) return result("empty");
     if (found0.at < 0 && isKhmerUnicode(text)) return result("unicode");
@@ -632,7 +633,10 @@
     const fam = familyOf(top.id);
     const rivals = found.slice(1).filter(d => d.text !== top.text && d.score > 0 &&
       d.score >= top.score * (1 - (familyOf(d.id) === fam ? V.near : V.rival)));
-    if (!rivals.length) return result("likely", { layout: top.id, candidates });
+    // "Very likely" needs no look-alike within the margin and enough text: one sentence of a layout reads alike in too
+    // many others (a sweep of 374 one-sentence texts in every layout on 2026-12-21: 7 called very likely in another
+    // family, 14 in a sibling that reads them otherwise). Shorter, it "appears to be".
+    if (!rivals.length) return length >= V.sureLength ? result("likely", { layout: top.id, candidates }) : result("close", { layout: top.id, candidates });
     if (rivals.every(d => alike(d.text, top.text) >= V.alike)) {
       // Every look-alike, the likeliest first: a page names one or two, and counts more.
       const named = rivals.slice(0, V.offered - 1).map(d => d.id);

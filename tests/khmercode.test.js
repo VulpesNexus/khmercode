@@ -150,11 +150,14 @@ test("layouts of their own: the Center for Khmer Studies fonts, Sekmeas of 2006,
   // Sekmeas A, B, and C of 2006: ៗ ៛ on @ #, ប៉ៅ បៅ បា on & ( ), ៖ on ², where Limon has digits and ៗ
   assert.equal(K.toUnicode("@#&()²", "sekmeas-2006"), "ៗ៛ប៉ៅបៅបា៖");
   assert.equal(K.toUnicode("@#&()²", "limon"), "2379បៗ");
-  // Kuhear keeps ្ង សា ហ ឪ on / S â ‚; Vihear, Pnomthom, and Sampeuv draw FTC's ្ថ, ហ្នឹ, and ឱ there
-  for (const [k, kuhear, vihear] of [["/", "្ង", "្ថ"], ["â", "ហ", "ហ្នឹ"], ["‚", "ឪ", "ឱ"]]) {
+  // Kuhear keeps ្ង សា ហ ឪ on / S â ‚; Vihear, Pnomthom, and Sampeuv draw FTC's ្ថ and ឱ there, and Pnomthom and Sampeuv
+  // ហ្នឹ on â, where Vihear Regular draws another sign under ហ្ន (the confirmation sheet of 2026-12-21, row 66): open in Vihear
+  for (const [k, kuhear, vihear] of [["/", "្ង", "្ថ"], ["â", "ហ", undefined], ["‚", "ឪ", "ឱ"]]) {
     assert.equal(K.layouts.get("kuhear").table[k], kuhear, k);
     assert.equal(K.layouts.get("vihear").table[k], vihear, k);
   }
+  assert.equal(K.layouts.get("vihear-pnomthom").table["â"], "ហ្នឹ");
+  assert.ok(JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "data", "layouts.json"), "utf8")).find(l => l.id === "vihear").open["â"]);
   assert.equal(K.layouts.get("kuhear").table.S, "សា");
 });
 test("the tables carry a grade for every code, and the rulings say how each dispute was settled", () => {

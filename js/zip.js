@@ -28,28 +28,60 @@
   const canDeflate = typeof CompressionStream !== "undefined";
 
   // The entries of a package, in their order: { name, method, flags, crc, csize, usize, local, central, end, data() }.
+  const u64 = (b, i) => u32(b, i) + u32(b, i + 4) * 0x100000000;
+  // The ZIP64 extra field of a header: the sizes and offset that the header leaves at 0xFFFFFFFF, in this order.
+  function zip64(extra, want) {
+    for (let i = 0; i + 4 <= extra.length;) {
+      const id = u16(extra, i), size = u16(extra, i + 2);
+      if (id === 1) {
+        const out = {}; let at = i + 4;
+        for (const k of want) { if (at + 8 <= i + 4 + size) { out[k] = u64(extra, at); out[k + "At"] = at; at += 8; } }
+        return out;
+      }
+      i += 4 + size;
+    }
+    return {};
+  }
   function read(bytes) {
     let eocd = -1;
     for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) if (u32(bytes, i) === 0x06054b50) { eocd = i; break; }
     if (eocd < 0) throw new ZipError("corrupt", "no end of central directory");
-    const count = u16(bytes, eocd + 10), size = u32(bytes, eocd + 12), start = u32(bytes, eocd + 16);
-    if (count === 0xFFFF || start === 0xFFFFFFFF) throw new ZipError("corrupt", "ZIP64 is not read");
-    if (start + size > eocd) throw new ZipError("corrupt", "central directory out of bounds");
+    let count = u16(bytes, eocd + 10), size = u32(bytes, eocd + 12), start = u32(bytes, eocd + 16), z64 = null;
+    // ZIP64: a locator just before the end record points to an end record of 64 bits.
+    if (eocd >= 20 && u32(bytes, eocd - 20) === 0x07064b50) {
+      const at = u64(bytes, eocd - 12);
+      if (at + 56 <= bytes.length && u32(bytes, at) === 0x06064b50) { z64 = { at, end: eocd - 20 }; count = u64(bytes, at + 32); size = u64(bytes, at + 40); start = u64(bytes, at + 48); }
+    }
+    if (count === 0xFFFF || start === 0xFFFFFFFF) throw new ZipError("corrupt", "ZIP64 fields with no ZIP64 record");
+    if (start + size > bytes.length) throw new ZipError("corrupt", "central directory out of bounds");
     const entries = [];
     let p = start;
     for (let k = 0; k < count; k++) {
       if (u32(bytes, p) !== 0x02014b50) throw new ZipError("corrupt", "bad central header");
-      const flags = u16(bytes, p + 8), method = u16(bytes, p + 10), crc = u32(bytes, p + 16), csize = u32(bytes, p + 20), usize = u32(bytes, p + 24);
-      const n = u16(bytes, p + 28), e = u16(bytes, p + 30), c = u16(bytes, p + 32), local = u32(bytes, p + 42);
+      const flags = u16(bytes, p + 8), method = u16(bytes, p + 10), crc = u32(bytes, p + 16);
+      let csize = u32(bytes, p + 20), usize = u32(bytes, p + 24), local = u32(bytes, p + 42);
+      const n = u16(bytes, p + 28), e = u16(bytes, p + 30), c = u16(bytes, p + 32);
       const name = new TextDecoder(flags & 0x800 ? "utf-8" : "latin1").decode(bytes.subarray(p + 46, p + 46 + n));
       const central = bytes.subarray(p, p + 46 + n + e + c);
+      // Fields left at 0xFFFFFFFF are in the ZIP64 extra, in the order: size, compressed size, offset.
+      const want = [usize === 0xFFFFFFFF && "usize", csize === 0xFFFFFFFF && "csize", local === 0xFFFFFFFF && "local"].filter(Boolean);
+      const big = want.length ? zip64(central.subarray(46 + n, 46 + n + e), want) : {};
+      if (big.usize !== undefined) usize = big.usize;
+      if (big.csize !== undefined) csize = big.csize;
+      if (big.local !== undefined) local = big.local;
       p += 46 + n + e + c;
       if (u32(bytes, local) !== 0x04034b50) throw new ZipError("corrupt", "bad local header");
+      const localExtra = bytes.subarray(local + 30 + u16(bytes, local + 26), local + 30 + u16(bytes, local + 26) + u16(bytes, local + 28));
       const dataStart = local + 30 + u16(bytes, local + 26) + u16(bytes, local + 28);
       let end = dataStart + csize;
       if (end > bytes.length) throw new ZipError("corrupt", "entry out of bounds");
-      if (flags & 8) end += u32(bytes, end) === 0x08074b50 ? 16 : 12;
-      const entry = { name, method, flags, crc, csize, usize, local, central, end, encrypted: !!(flags & 1) };
+      // A data descriptor: an optional signature, the CRC, and both sizes, of 32 bits or, for a ZIP64 entry, of 64.
+      if (flags & 8) {
+        const signed = u32(bytes, end) === 0x08074b50 ? 4 : 0, wide = Object.keys(zip64(localExtra, ["usize", "csize"])).length > 0 || big.csize !== undefined || big.usize !== undefined;
+        end += signed + 4 + (wide ? 16 : 8);
+      }
+      if (end > (z64 ? z64.at : eocd) && end > start) throw new ZipError("corrupt", "entry runs into the directory");
+      const entry = { name, method, flags, crc, csize, usize, local, central, end, encrypted: !!(flags & 1), localOffsetAt: big.localAt !== undefined ? 46 + n + big.localAt : 42, wideOffset: big.localAt !== undefined };
       entry.raw = () => bytes.subarray(dataStart, dataStart + csize);
       entry.whole = () => bytes.subarray(local, end);
       entry.data = async () => {
@@ -65,7 +97,7 @@
       };
       entries.push(entry);
     }
-    return { entries, comment: bytes.subarray(eocd + 22, eocd + 22 + u16(bytes, eocd + 20)), get: name => entries.find(x => x.name === name) };
+    return { entries, z64: !!z64, comment: bytes.subarray(eocd + 22, eocd + 22 + u16(bytes, eocd + 20)), get: name => entries.find(x => x.name === name) };
   }
 
   // The package again, with the entries named in "replaced" (name -> bytes) written anew and every other one copied.
@@ -93,7 +125,8 @@
         put16(central, 8, flags); put16(central, 10, method); put32(central, 16, crc32(data)); put32(central, 20, packed.length); put32(central, 24, data.length);
         put16(central, 30, 0); central.set(name, 46); central.set(comment, 46 + name.length);
       }
-      put32(central, 42, offset);
+      if (data === undefined && e.wideOffset) { put32(central, e.localOffsetAt, offset); put32(central, e.localOffsetAt + 4, Math.floor(offset / 0x100000000)); }
+      else put32(central, 42, offset);
       parts.push(local); centrals.push(central);
       offset += local.length;
     }

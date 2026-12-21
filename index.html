@@ -25,6 +25,7 @@
 <script defer src="data/spelling.js"></script>
 <script defer src="data/words.js"></script>
 <script defer src="data/names.js"></script>
+<script defer src="data/figures.js"></script>
 <script defer src="js/zip.js"></script>
 <script defer src="js/documents.js"></script>
 <script defer src="js/latin.js"></script>
@@ -77,7 +78,7 @@
       <button type="button" class="drop-zone" id="dropZone" aria-describedby="dropFormats documentMessage">
         <svg class="drop-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="11"/><polyline points="9 14 12 11 15 14"/></svg>
         <span class="drop-lead" id="dropLead"><span class="drop-point">Drop a document here, or click to choose one.</span><span class="drop-tap">Tap to choose a document.</span></span>
-        <span class="drop-formats" id="dropFormats">Word (<i class="lean">.docx</i>), OpenDocument (<i class="lean">.odt</i>), RTF, or plain text (<i class="lean">.txt</i>).</span>
+        <span class="drop-formats" id="dropFormats"><span class="long">Word (<i class="lean">.docx</i>), OpenDocument (<i class="lean">.odt</i>), RTF, or plain text (<i class="lean">.txt</i>).</span><span class="short"><i>.docx</i>, <i>.odt</i>, RTF, or <i>.txt</i>.</span></span>
       </button>
       <input type="file" id="fileInput" accept=".docx,.odt,.rtf,.txt,text/plain,text/rtf,application/rtf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text" hidden>
       <p class="drop-message" id="documentMessage" role="status"></p>
@@ -157,6 +158,12 @@
             <p>Converting it takes the layout: which sign each key draws. Then the signs are put in the order Unicode keeps them.</p>
           </div>
           <div class="how-block">
+            <h3>Accuracy</h3>
+            <p><i>Khmercode</i> holds <span data-figure="layouts">58</span> layouts, <span data-figure="variants">10</span> of them variants and <span data-figure="drafts">1</span> <span data-plural="drafts" data-one="draft" data-many="drafts">draft</span>, read from <span data-figure="fonts">973</span> fonts and <span data-figure="charted">10</span> more known from pictures only.</p>
+            <p>Their tables give a sign for <span data-figure="codes">10,022</span> codes: <span data-figure="agreed">8,451</span> agreed by two kinds of evidence or more, <span data-figure="single">1,135</span> resting on one, <span data-figure="catalog">727</span> of them on the <a href="https://www.khmerfonts.info/" target="_blank" rel="noopener">khmerfonts.info</a> catalog alone, and <span data-figure="ruled">436</span> ruled where the evidence disagreed. Another <span data-figure="open">362</span> codes are left open, with no sign.</p>
+            <p>On <span data-figure="letters">58.19 million</span> letters of real text, <span data-figure="share">98.5 %</span> fall in words <a href="../khmeroman/"><i class="lean">Khmeroman</i></a>’s dictionaries know. From the first 1,500 characters of a text, this page names the right family first for <span data-figure="detected">647 of 676</span> real texts; what it calls very likely was right for <span data-figure="likely">269 of 277</span>.</p>
+          </div>
+          <div class="how-block">
             <h3>How Detection Works</h3>
             <p>The page looks through the whole text for the first passage that looks like legacy text, wherever it starts, and converts that passage with every layout. It rates each reading by how usual its signs are in Khmer words and by the share of its letters that fall in words of a word list. The best reading names the layout, and its sentence says how sure that is:</p>
             <ul class="how-list">
@@ -165,28 +172,23 @@
               <li><i class="lean">May be</i>: the best reading is a draft’s, whose table is too weak to be sure.</li>
               <li>A text too short, or read as well by unrelated layouts, needs more text from the same source.</li>
             </ul>
-            <p>A text of more than five million characters is read at 400 places spread over it; when none of them looks like legacy text, the page asks before it reads the whole. A document names the font of each run of its text: a font whose name stands for a layout takes that layout, and another is judged by its text.</p>
-          </div>
-          <div class="how-block">
-            <h3>Accuracy</h3>
-            <p><i>Khmercode</i> holds <span data-figure="layouts">58</span> layouts, <span data-figure="variants">10</span> of them variants and <span data-figure="drafts">3</span> drafts, read from <span data-figure="fonts">973</span> fonts and <span data-figure="charted">10</span> more known from pictures only.</p>
-            <p>Of their <span data-figure="codes">10,259</span> codes, <span data-figure="agreed">7,845</span> are agreed by two kinds of evidence or more, <span data-figure="single">1,998</span> rest on one, <span data-figure="catalog">1,590</span> of them on the <a href="https://www.khmerfonts.info/" target="_blank" rel="noopener">khmerfonts.info</a> catalog alone, and <span data-figure="ruled">416</span> were ruled where the evidence disagreed; <span data-figure="open">334</span> are left open.</p>
-            <p>On <span data-figure="letters">58.19 million</span> letters of real text, <span data-figure="share">98.5 %</span> fall in words <a href="../khmeroman/"><i class="lean">Khmeroman</i></a>’s dictionaries know. From the first 1,500 characters of a text, this page names the right family first for <span data-figure="detected">648 of 676</span> real texts; what it calls very likely was right for <span data-figure="likely">324 of 335</span>.</p>
+            <p>It looks in windows of 400 characters, so a legacy passage shorter than about 200 characters set among other text can be missed, and so can one that a window shares with as much English. A text of more than five million characters is read at 400 places spread over it; when none of them looks like legacy text, the page asks before it reads the whole. A passage of less than 150 characters, about one sentence, is never called very likely: it reads alike in too many layouts. A document names the font of each run of its text: a font whose name stands for a layout takes that layout, another is judged by its text, and text that is not legacy text is left as it is, whatever its font is called.</p>
           </div>
           <div class="how-block">
             <h3>Limits</h3>
             <ul class="how-list">
               <li>Pasted text carries no font names, so it is taken for one layout: a text typed with several fonts has to be pasted one part at a time. A document keeps its fonts, and is converted font by font.</li>
               <li>Layouts that differ on a few codes only cannot be told apart from a short text.</li>
-              <li>In pasted text, Latin set among legacy text is converted with the rest, unless it reads clearly as ordinary Latin writing; in a document, text in a font that is not a legacy font is left as it is.</li>
+              <li>In pasted text, Latin set among legacy text is converted with the rest unless it reads clearly as Latin writing (with words such as <i>the</i> or <i>des</i>) or as names; Khmer written in Latin letters is converted. In a document, text in a font that is not a legacy font is left as it is, and text typed in the legacy font itself is converted, as the font drew it.</li>
               <li>Typos in the source, words cut by a space or a line break, and characters lost in copying or extraction can make a conversion wrong in places, as can a Macintosh copy read as a Windows one. Curly quotation marks, dashes, and capitals almost never do: the fonts draw Khmer signs on them, and typists typed them on purpose.</li>
-              <li>Documents are read in Word (<i class="lean">.docx</i>), OpenDocument (<i class="lean">.odt</i>), RTF, and plain text; not yet in the older Word format (<i class="lean">.doc</i>) or as PDFs. Text in pictures, symbols inserted as symbols, and the text boxes of RTF documents are left as they are. Converted text is set in <i>Khmer OS Battambang</i>, a font name, not a font carried in the file.</li>
+              <li>Documents are read in Word (<i class="lean">.docx</i>), OpenDocument (<i class="lean">.odt</i>), RTF, and plain text; not yet in the older Word format (<i class="lean">.doc</i>) or as PDFs. Text in pictures, symbols inserted as symbols, and the codes of fields are left as they are: a field that its program updates shows its legacy text again. Converted text is set in <i>Khmer OS Battambang</i>, a font name, not a font carried in the file.</li>
             </ul>
           </div>
           <div class="how-block">
             <h3>Wanted Fonts</h3>
             <p>Some fonts are known only by name, by a picture, or by the text a document sets in them. Their files would give their layouts, or settle codes still open.</p>
             <p>The list, with every name known and what would help, is in <a href="docs/WANTED.md" target="_blank" rel="noopener"><i class="lean">WANTED.md</i></a>.</p>
+            <p>Documents typed in those fonts help too: their text can settle codes that the drawings leave open.</p>
           </div>
           <div class="how-block">
             <h3>Offline &amp; Private</h3>
