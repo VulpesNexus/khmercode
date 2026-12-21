@@ -360,7 +360,9 @@ test("the hint of the empty box, legacy text that starts late, and Latin passage
     // The hint: shown while the box is empty, hidden from assistive technology, never in the way of a click.
     const hint = `(h => [getComputedStyle(h).display !== "none", h.getAttribute("aria-hidden"), getComputedStyle(h).pointerEvents])(document.getElementById("inputHint"))`;
     assert.deepEqual(await b.run(hint), [true, "true", "none"]);
-    assert.equal(await b.run(`document.getElementById("inputHint").textContent`), "បញ្ចូលអត្ថបទដែលវាយដោយពុម្ពអក្សរចាស់នៅទីនេះ។ / Enter text typed with a legacy font here, such as xJuMcUlcitþeronPasaExµr.");
+    assert.equal(await b.run(`document.getElementById("inputHint").textContent`), "បញ្ចូលអត្ថបទដែលវាយដោយពុម្ពអក្សរចាស់នៅទីនេះ។Enter text typed with a legacy font here, such as xJuMcUlcitþeronPasaExµr.");
+    // The Khmer and the English stand on two lines, with no slash between them.
+    assert.equal(await b.run(`document.querySelectorAll("#inputHint br").length`), 1);
     // It stays inside the frame at 320 px, and the box is under it to take a click.
     assert.ok(await b.run(`(h => h.getBoundingClientRect().bottom <= document.getElementById("legacyInput").getBoundingClientRect().bottom + 1 && document.elementFromPoint(h.getBoundingClientRect().left + 5, h.getBoundingClientRect().top + 5) === document.getElementById("legacyInput"))(document.getElementById("inputHint"))`));
     // Its own example is recognized, and reads as the Khmer it was typed from.
