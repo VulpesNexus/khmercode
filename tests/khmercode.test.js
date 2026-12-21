@@ -306,7 +306,9 @@ test("a font's name gives its layout, and a name that stands for several gives n
   for (const n of ["ABCDEF+LimonS1", "LimonS1,Italic", "limon_s1", "Limon S1-Bold"]) assert.equal(K.layoutOfFont(n), "limon", n);
   assert.equal(K.layoutOfFont("FK1 Medium"), "fk");
   assert.equal(K.layoutOfFont("FK1-MediumA"), "fk");
-  assert.equal(K.layoutOfFont("Kaoh Kong"), "kaohkong");
+  // Kaoh Kong draws " and ' as Latin quotation marks, a variant of the Khmer Smart Writer layout since 2026-12-21
+  assert.equal(K.layoutOfFont("Kaoh Kong"), "kaohkong-quotes");
+  assert.equal(K.layoutOfFont("Prey Veng"), "kaohkong");
   assert.equal(K.layoutOfFont("Baiduk3A"), "baidok");
   assert.equal(K.layoutOfFont("AKSARCHREANG"), "limon-aksarchreang");
   assert.equal(K.layoutOfFont("SEAsiteKhmer1"), "khmer1");
@@ -371,7 +373,7 @@ test("names that differ by a style word are one name, and short or generic names
   require("../data/names.js");
   // Siemreap Regular (FTC's Siemreap) and Siemreap, SiemReap,Bold (Kaoh Kong's) are one key: candidates, no layout
   const one = ["Siemreap Regular", "Siemreap", "Siemreap-Bold", "SiemReap,Bold"].map(n => K.fontInfo(n));
-  for (const i of one) { assert.equal(i.name, "siemreap"); assert.deepEqual([...i.layouts].sort(), ["ftc", "kaohkong"]); }
+  for (const i of one) { assert.equal(i.name, "siemreap"); assert.deepEqual([...i.layouts].sort(), ["ftc", "kaohkong-quotes"]); }
   for (const n of ["Takeo", "Takeo Regular", "APSARA", "APSARA,Bold", "Truth", "A16", "Kbach", "Baray", "Khmer", "Limon"]) assert.equal(K.layoutOfFont(n), null, n);
   assert.equal(K.layoutOfFont("Truth-1"), "truth");
   assert.equal(K.layoutOfFont("Sekmeas L1"), K.layoutOfFont("SekmeasL1-Normal"));
@@ -383,4 +385,13 @@ test("an underscore no key types is written with the hyphen where the layout rea
   }
   assert.equal(K.toLegacy("_", "abc-zwsp"), "-");
   assert.equal(K.toLegacy("_", "apsara"), "-");
+});
+test("Kaoh Kong: the faces that draw \" and ' as quotation marks, and ឪ on Í (2026-12-21)", () => {
+  // Radio Free Asia's and FUNCINPEC's pages type " as a quotation mark and Í in ឪពុក
+  assert.equal(K.toUnicode('"A¡ÀVpÁôQt»"', "kaohkong-quotes"), '"ការផ្ដល់ថ្នាំ"');
+  assert.equal(K.toUnicode("ÍWªA", "kaohkong-quotes"), "ឪពុក");
+  assert.equal(K.toUnicode("ÍWªA", "kaohkong"), "ឪពុក");
+  // the other faces draw a zero-width ៉ on ", as on õ
+  assert.equal(K.layouts.get("kaohkong").table['"'], "\u17C9");
+  assert.equal(K.layouts.get("kaohkong-quotes").table['"'], undefined);
 });

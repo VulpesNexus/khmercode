@@ -113,7 +113,6 @@ kampot	00E8	open		catalog ្ឧ; machine ័	by eye: the fonts differ: Kampot a
 kaohkong	00AD	ូ	catalog		by real text: the KSW texts read better with ូ there (93.3 % of their letters in known words) than with ួ (92.2 %), though ខ្លួន is once typed with it
 kaohkong	00BB	ាំ	catalog, khmeros	machine ៅ	majority: 2 families against one (machine)
 kaohkong	00BD	ុះ	khmeros	catalog ូះ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: ះ above and the short stroke of ុ below
-kaohkong	00CD	ឳ	catalog, khmeros	machine ឪ	by eye (this ruling): the top rises as a tail (hunt/rulings/ksw-cc-cd-ce.png)
 kaohkong	00DA	©	catalog, khmeros	machine ៙	the drawing is a Latin sign that looks like ៙: the tables, which name it, are followed (rule of look-alikes)
 khek	004A	ពា	khmeros	catalog ញ; machine ញ; teuktrey ញ	by real text: the glyph is ញ without its tail, which draws ពា as well; Khek texts write ពាក់, ព្រោះ (e ¨ J H), ពោះ with it, and ញ is built from it by the converter's rule
 khek	005C	“	catalog, khmeros, machine	pan '	Latin signs only: the reading most families give (3 of 4)
@@ -454,3 +453,16 @@ gocambodia	002C	,	eye	machine ់	by eye (this ruling): a comma on the baseline,
 limon-aksarchreang	0029	បា	eye, realtext	limon ប	by eye (this ruling) and by real text: AKSARCHREANG draws ប and ា joined on ) (recheck10-run/s-aksar.png), where Limon draws ប alone; typed 899 times in its texts, which read 99.9 % of the letters of those words with បា and 94.0 % with ប
 limon-aksarchreang	00A4	ឬ	eye, realtext	limon ្ញុ	by eye (this ruling) and by real text: AKSARCHREANG draws ឬ on ¤ (recheck10-run/s-aksar.png), where Limon draws the subscript ញ with ុ; typed 176 times in its texts, as the word ឬ
 limon-aksarchreang	00C3	ឮ	eye, realtext	limon open	by eye (this ruling) and by real text: AKSARCHREANG draws ឮ on Ã (recheck10-run/s-aksar.png); typed 12 times, in ស្ដាប់ឮ, បានឮ, កម្រឮ and the like, each right by its context
+kaohkong-quotes	0022	"	eye, realtext	kaohkong ៉	by eye (this ruling): a spacing double quotation mark (advance 154 to 391 units) in all 14 fonts, where the family's ៉ is a zero-width mark on õ (hunt/kaohkong12/sheet-marks.png, advances.tsv); the pages typed in Kaoh Kong use it as a quotation mark, opening ការផ្ដល់ថ្នាំ and closing អ្វីទេ
+kaohkong-quotes	0027	'	eye	kaohkong ់	by eye (this ruling): a spacing apostrophe (advance 83 to 229 units) in all 14 fonts, where the family's ់ is a zero-width mark on ô (hunt/kaohkong12/sheet-marks.png, advances.tsv); no text types it
+kaohkong	0027	open	eye	catalog ់	the fonts differ: 15 draw a zero-width ់, a second key of the ់ on ô, and the Battambang faces and Preh Vihia a spacing apostrophe (hunt/kaohkong12/advances.tsv); no text types it
+kaohkong	00CD	ឪ	realtext, machine	catalog ឳ, khmeros ឳ	by real text: every one of the 14 words the pages typed in Kaoh Kong type with it is ឪពុក or សម្តេចឪ, and the layout has no other key for ឪ; 9 of the fonts' labels read ឪ (hunt/kaohkong12/ctx-0322.txt, fonts-codes.tsv); the reading by eye of 2026-12-20 took its rising top for ឳ's tail (hunt/rulings/ksw-cc-cd-ce.png)
+kaohkong	02C6	💻	eye		by eye (this ruling): a computer, a dingbat as the catalog's are on the other codes of 0x80 to 0x9F, in every font drawn (hunt/kaohkong12/sheet-quotes.png); the weak reading ៅ was a picture's nearest neighbor
+kaohkong	2018	🕯	eye		by eye (this ruling): a candle, a dingbat as the catalog's are on the other codes of 0x80 to 0x9F, in every font drawn (hunt/kaohkong12/sheet-quotes.png); the weak reading ្ម was a picture's nearest neighbor
+kaohkong	00B6	¶	eye		by eye (this ruling): the pilcrow, a Latin sign, in 9 of the 10 fonts drawn (Pursat draws a short bar; hunt/kaohkong12/sheet-quotes.png); the weak reading ។ was a picture's nearest neighbor
+kaohkong	0040	@	eye	machine ៙	by eye (this ruling): the at sign, a Latin sign, in every font drawn (hunt/kaohkong12/sheet-at.png), which the pictures take for ៙ (rule of look-alikes)
+kaohkong-quotes	00BD	ុះ	khmeros, eye	catalog ូះ	as in kaohkong, whose ruling holds for the same drawing in these fonts
+kaohkong-quotes	00CD	ឪ	realtext, machine	catalog ឳ	as in kaohkong, whose ruling holds for the same drawing in these fonts
+kaohkong-quotes	00DA	©	catalog	machine ៙	as in kaohkong, whose ruling holds for the same drawing in these fonts
+kaohkong-quotes	00B6	¶	eye		as in kaohkong, whose ruling holds for the same drawing in these fonts
+kaohkong-quotes	2013	open		catalog ⚐	the fonts differ: 13 draw a flag on – (96), Radio Free Asia's build of 2005 ័, set 16 units left of the ័ on ð; no text types it but a key chart

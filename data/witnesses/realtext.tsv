@@ -139,3 +139,6 @@ web-khmer1	0042 0061 006A	ញ	461	ព, ា, and the tail of ញ on j, in ឃើ�
 elib-aksarchreang	0029	បា	899	read as បា, 99.9 % of the letters of those words in known words, against 94.0 % read as Limon's ប (recheck10-run/try-aksar.txt)
 elib-aksarchreang	00A4	ឬ	176	the word ឬ (recheck10-run/try-aksar.txt)
 elib-aksarchreang	00C3	ឮ	12	ស្ដាប់ឮ, បានឮ, កម្រឮ, each right by its context (recheck10-run/try-aksar-A.txt)
+web-kaohkong	0057 0073	ឰ	21	the words typed with it read 98.8 % in known words (ប្រារឰ, in ប្រារឰពិធី); the pages typed in Kaoh Kong, kaohkong12/codes-kk2.json
+web-kaohkong	0057 00A1 006A	ញ្ញ	45	the words typed with it read 98.7 % in known words (អនុញ្ញាត, សន្ធិសញ្ញា); the pages typed in Kaoh Kong, kaohkong12/codes-kk2.json
+web-kaohkong	00FE 00C1 00FE	៘	10	every word typed with it reads as known (ជាដើម៘); the pages typed in Kaoh Kong, kaohkong12/codes-kk2.json

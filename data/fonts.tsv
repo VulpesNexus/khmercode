@@ -769,40 +769,40 @@ Thaprum Regular	d7b703685dafbc1f	ftc	group 4	0.92	122
 Tlaprum Regular	aa3ee66b88e2b531	ftc	group 4	0.91	133	
 FTC333	62404a613bf95820	ftc333	by name	0.97	145	
 FTC333	cb6f793247e5ae40	ftc333	by name	0.97	145	
-Battambang	33112d29d96964b8	kaohkong	by file	0.87	121	
-Battambang	6564690e7c46c79c	kaohkong	group 8	0.85	123	
-KSW Battambang	83e8923df5bc1d01	kaohkong	by file, by eye	0.83	115	
-KSW Kaoh Kong	54f1487c6c29dec9	kaohkong	by file, by eye	0.85	98	
-KSW Kom Pot	04b41e08673d451c	kaohkong	group 8	0.85	101	
-KSW Kompong Cham	63cf771d689f9355	kaohkong	group 8	0.92	136	
+Battambang	33112d29d96964b8	kaohkong	by file	0.88	120	
+Battambang	6564690e7c46c79c	kaohkong	group 8	0.87	122	
+KSW Battambang	83e8923df5bc1d01	kaohkong	by file, by eye	0.85	114	
+KSW Kompong Cham	63cf771d689f9355	kaohkong	group 8	0.93	135	
 KSW Preh Vihia	4811db7c438eea37	kaohkong	group 8	0.95	130	
 KSW Preh Vihia	bb9e32dd0a9df243	kaohkong	group 8	0.95	131	
-KSW Prey Veng	a9a7035321bc0d63	kaohkong	group 8	0.98	139	
-KSW Pursat	910d757992615267	kaohkong	group 8	0.93	122	
-KSW Siem Reap	bb280ac3b754f468	kaohkong	group 8	0.93	124	
-KSW Stung Treng	10beb25cb150dc4b	kaohkong	by file, by eye	0.82	98	
-KSW Svay Rieng	6d11d6b24eacec1f	kaohkong	group 8	0.94	138	
-KSW TaKeo	7cf2a424124a7833	kaohkong	group 8	0.92	138	
-Kaoh Kong	012b45e7edffde96	kaohkong	by file	0.85	100	
-Kaoh Kong	422d26823cdaf11b	kaohkong	group 8	0.85	102	
-Kaoh Kong	c4c9431f69002bf7	kaohkong	group 8	0.85	102	
-Kom Pong Toum	eb4bd52907e01f38	kaohkong	group 8	0.88	130	
-Kom Pot	6517629ab9312842	kaohkong	group 8	0.85	102	
-Kom Pot	d7c128e3cc131035	kaohkong	group 8	0.85	102	
-Kompong Cham	65c3a4865c9b7aba	kaohkong	group 8	0.92	137	
-Kompong Cham	7f66f57120e99321	kaohkong	group 8	0.92	137	
-Prey Veng	3864ee3e632428e7	kaohkong	group 8	0.98	139	
-Prey Veng	7e3fc1f618771eb7	kaohkong	group 8	0.98	139	
-Pursat	8a598f73ef61733a	kaohkong	group 8	0.93	122	
-Pursat	f790c95ad3c031c3	kaohkong	group 8	0.93	122	
-Siem Reap	b26e1620787c1e2c	kaohkong	group 8	0.93	126	
-Siem Reap	dd0d34aa6cba5b3a	kaohkong	group 8	0.94	126	
-Stung Treng	dc6bfa9254be3b09	kaohkong	by file, by eye	0.82	100	
-Stung Treng	dd27479abea4bd4d	kaohkong	by file, by eye	0.81	100	
-Svay Rieng	c970a58c113625b7	kaohkong	group 8	0.93	138	
-Svay Rieng	da68a485a969596a	kaohkong	group 8	0.93	138	
-TaKeo	b771de0a45b26f50	kaohkong	group 8	0.93	138	
-TaKeo	db6eaccfeb03526a	kaohkong	group 8	0.92	138	
+KSW Prey Veng	a9a7035321bc0d63	kaohkong	group 8	0.99	138	
+KSW Pursat	910d757992615267	kaohkong	group 8	0.93	121	
+KSW Stung Treng	10beb25cb150dc4b	kaohkong	by file, by eye	0.82	97	
+KSW Svay Rieng	6d11d6b24eacec1f	kaohkong	group 8	0.95	137	
+Kompong Cham	65c3a4865c9b7aba	kaohkong	group 8	0.93	136	
+Kompong Cham	7f66f57120e99321	kaohkong	group 8	0.93	136	
+Prey Veng	3864ee3e632428e7	kaohkong	group 8	0.99	138	
+Prey Veng	7e3fc1f618771eb7	kaohkong	group 8	0.99	138	
+Pursat	8a598f73ef61733a	kaohkong	group 8	0.94	121	
+Pursat	f790c95ad3c031c3	kaohkong	group 8	0.94	121	
+Stung Treng	dc6bfa9254be3b09	kaohkong	by file, by eye	0.83	99	
+Stung Treng	dd27479abea4bd4d	kaohkong	by file, by eye	0.82	99	
+Svay Rieng	c970a58c113625b7	kaohkong	group 8	0.94	137	
+Svay Rieng	da68a485a969596a	kaohkong	group 8	0.94	137	
+KSW Kaoh Kong	54f1487c6c29dec9	kaohkong-quotes	by file, by eye	0.88	96	
+KSW Kom Pot	04b41e08673d451c	kaohkong-quotes	by file	0.88	99	
+KSW Siem Reap	bb280ac3b754f468	kaohkong-quotes	by file	0.95	122	
+KSW TaKeo	7cf2a424124a7833	kaohkong-quotes	by file	0.94	136	
+Kaoh Kong	012b45e7edffde96	kaohkong-quotes	by file	0.88	98	
+Kaoh Kong	422d26823cdaf11b	kaohkong-quotes	by file	0.88	100	
+Kaoh Kong	c4c9431f69002bf7	kaohkong-quotes	by file	0.88	100	
+Kom Pong Toum	eb4bd52907e01f38	kaohkong-quotes	by file	0.90	128	
+Kom Pot	6517629ab9312842	kaohkong-quotes	by file	0.88	100	
+Kom Pot	d7c128e3cc131035	kaohkong-quotes	by file	0.88	100	
+Siem Reap	b26e1620787c1e2c	kaohkong-quotes	by file	0.95	124	
+Siem Reap	dd0d34aa6cba5b3a	kaohkong-quotes	by file	0.96	124	
+TaKeo	b771de0a45b26f50	kaohkong-quotes	by file	0.95	136	
+TaKeo	db6eaccfeb03526a	kaohkong-quotes	by file	0.94	136	
 FK1 Medium	7a8209fc71ac4297	fk	group 20	0.94	140	
 FK1 MediumA	b5a23653399926b7	fk	group 20	0.94	139	
 FK2 Medium	2fc5b0510133e5ff	fk	group 20	0.96	136	
