@@ -1,0 +1,91 @@
+const test = require("node:test"), assert = require("node:assert/strict");
+const K = require("../js/khmercode.js");
+for (const f of ["layouts", "model", "spelling", "words"]) require("../data/" + f + ".js");
+const family = id => K.layouts.get(id).family;
+// Khmer composed for these tests, typed into legacy layouts with the converter: no text of a harvested document.
+const RIVER = "ទន្លេមេគង្គហូរកាត់ប្រទេសកម្ពុជាពីខាងជើងទៅខាងត្បូង ហើយផ្ដល់ត្រីដល់អ្នកភូមិ។";
+const FIELDS = "ទន្លេមេគង្គហូរកាត់ប្រទេសកម្ពុជាពីខាងជើងទៅខាងត្បូង ហើយផ្ដល់ត្រីដល់អ្នកភូមិ។ កសិករភាគច្រើនដាំស្រូវនៅរដូវវស្សា ហើយលក់អង្ករនៅផ្សារក្នុងក្រុង។";
+const LANGUAGE = "ភាសាខ្មែរជាភាសាផ្លូវការនៃព្រះរាជាណាចក្រកម្ពុជា ហើយមនុស្សជាងដប់ប្រាំលាននាក់និយាយភាសានេះ។";
+const MARKET = "ពេលព្រឹកម្ដាយរបស់ខ្ញុំទៅផ្សារដើម្បីទិញបន្លែ ត្រី និងសាច់សម្រាប់អាហារថ្ងៃត្រង់។";
+const SCHOOL = "កុមារទៅសាលារៀនរៀងរាល់ថ្ងៃ ហើយរៀនអាននិងសរសេរអក្សរខ្មែរជាមួយគ្រូរបស់ពួកគេ។ ពួកគេចូលចិត្តអានសៀវភៅរឿងព្រេង។";
+const COUNTRY = "ប្រទេសកម្ពុជាមានខេត្តនិងរាជធានីចំនួនម្ភៃប្រាំ។ ភ្នំពេញជារាជធានីនៃប្រទេសកម្ពុជា ហើយមានប្រជាជនច្រើនជាងគេ។ ទន្លេមេគង្គហូរកាត់ប្រទេសពីខាងជើងទៅខាងត្បូង។ កសិករភាគច្រើនដាំស្រូវនៅរដូវវស្សា ហើយនេសាទត្រីនៅបឹងទន្លេសាប។ កុមារទៅសាលារៀនរៀងរាល់ថ្ងៃ ហើយរៀនអាននិងសរសេរភាសាខ្មែរ។ អង្គរវត្តគឺជាប្រាសាទដ៏ធំនៅខេត្តសៀមរាប។ ភ្ញៀវទេសចរមកពីគ្រប់ទិសទីដើម្បីទស្សនាប្រាសាទនេះ។";
+const FAMILY = "នៅពេលព្រឹក ម្ដាយរបស់ខ្ញុំទៅផ្សារដើម្បីទិញបន្លែ ត្រី និងសាច់។ ឪពុករបស់ខ្ញុំធ្វើការនៅក្រសួងសុខាភិបាល។ បងស្រីរបស់ខ្ញុំជាគ្រូបង្រៀននៅសាលាបឋមសិក្សា ហើយប្អូនប្រុសរបស់ខ្ញុំកំពុងរៀននៅសាកលវិទ្យាល័យ។ ពេលល្ងាច យើងទាំងអស់គ្នាញ៉ាំបាយជាមួយគ្នា ហើយនិយាយគ្នាលេងអំពីការងារនិងការសិក្សា។ ថ្ងៃអាទិត្យ យើងតែងតែទៅលេងជីដូនជីតានៅភូមិ។";
+
+test("the verdict says one layout when no look-alike reads the text otherwise", () => {
+  for (const [layout, khmer] of [["fk", RIVER], ["khek", MARKET]]) {
+    const v = K.verdict(K.toLegacy(khmer, layout));
+    assert.equal(v.kind, "likely", layout);
+    assert.equal(family(v.layout), family(layout));
+    assert.equal(v.candidates[0], v.layout);
+    assert.equal(K.toUnicode(K.toLegacy(khmer, layout), v.layout), khmer);
+  }
+});
+
+test("the verdict names look-alikes that read the text nearly alike, two at most", () => {
+  const v = K.verdict(K.toLegacy(LANGUAGE, "limon"));
+  assert.equal(v.kind, "close");
+  assert.equal(v.layout, "limon");
+  assert.ok(v.rivals.length >= 1 && v.rivals.length <= 2);
+  assert.ok(v.rivals.every(id => v.candidates.includes(id)));
+});
+
+test("a draft's reading is said to be a draft's", () => {
+  const v = K.verdict(K.toLegacy(FIELDS, "mornmon"));
+  assert.equal(v.kind, "draft");
+  assert.equal(v.layout, "mornmon");
+  assert.ok(K.layouts.get("mornmon").draft);
+});
+
+test("a short text, or one that unrelated layouts read about as well, asks for more", () => {
+  const short = K.verdict("GkSrbBa©Úl ¬lIm:Un¦");
+  assert.deepEqual([short.kind, short.reason, family(short.layout)], ["short", "short", "limon"]);
+  assert.deepEqual([K.verdict("km<uCa").kind, K.verdict("km<uCa").reason], ["short", "short"]);
+  const unsure = K.verdict(K.toLegacy(SCHOOL, "limon"));
+  assert.deepEqual([unsure.kind, unsure.reason], ["short", "ambiguous"]);
+  assert.ok(unsure.rivals.some(id => family(id) !== family(unsure.layout)));
+});
+
+test("parts typed with fonts of different layouts are told apart", () => {
+  for (const [a, b] of [["limon", "fk"], ["fk", "new"], ["limon", "abc"]]) {
+    const v = K.verdict(K.toLegacy(COUNTRY, a) + "\n\n" + K.toLegacy(FAMILY, b));
+    assert.equal(v.kind, "mixed", a + "+" + b);
+    assert.deepEqual(v.layouts.map(family), [family(a), family(b)]);
+  }
+  // Each part alone is not mixed, nor the two parts in one layout.
+  for (const a of ["limon", "fk"]) assert.notEqual(K.verdict(K.toLegacy(COUNTRY + "\n\n" + FAMILY, a)).kind, "mixed", a);
+});
+
+test("legacy text that no layout reads into words is called no known layout, and only with a judge", () => {
+  // Limon text with every letter moved seven places on: signs among letters, as legacy text has, but no layout's.
+  const moved = K.toLegacy(FIELDS, "limon").replace(/[a-zA-Z]/g, c => { const b = c < "a" ? 65 : 97; return String.fromCharCode((c.charCodeAt(0) - b + 7) % 26 + b); });
+  assert.ok(K.looksLegacy(moved));
+  assert.equal(K.verdict(moved).kind, "unknown");
+  assert.notEqual(K.verdict(moved, null).kind, "unknown");
+});
+
+test("Khmer Unicode, empty text, and text that is not legacy text say so", () => {
+  assert.equal(K.verdict(RIVER).kind, "unicode");
+  assert.equal(K.verdict("").kind, "empty");
+  assert.equal(K.verdict(" \n\t ").kind, "empty");
+  for (const t of ["Hello there, this is ordinary English text with nothing odd in it at all.", "hello", "aGVsbG8gd29ybGQgdGhpcyBpcyBiYXNlNjQ=",
+    "The parcel (ref. A1b2C3) costs $5 & ships on 3/12; call +1-555-0100.", "Ceci est un texte français, avec des accents : été, à côté, où ?"]) {
+    const v = K.verdict(t);
+    assert.equal(v.kind, "not-khmer", t);
+    assert.deepEqual(v.candidates, []);
+  }
+});
+
+test("the verdict reads a bounded part of a long text", () => {
+  let t = "";
+  while (t.length < 1e6) t += K.toLegacy(LANGUAGE + "\n", "limon");
+  const start = performance.now(), v = K.verdict(t);
+  assert.equal(family(v.layout), "limon");
+  assert.ok(performance.now() - start < 2000);
+});
+
+test("the word list rates Khmer prose high and a wrong reading low", () => {
+  assert.ok(K.knownShare(COUNTRY) > 0.9);
+  const wrong = K.toUnicode(K.toLegacy(COUNTRY, "fk"), "limon");
+  assert.ok(K.knownShare(wrong) < 0.5);
+  assert.equal(K.knownShare("Hello"), 0);
+});

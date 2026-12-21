@@ -6,6 +6,12 @@ Before Unicode, Khmer was typed with fonts that drew Khmer signs on the codes of
 
 *Khmercode* holds a table for 58 layouts, ten of them variants of another for fonts that draw a few signs of their own, read from 973 fonts by matching the drawing of each glyph to the same drawing in a Unicode Khmer font, or to a held font of the same design, from 10 more known only from pictures of their glyphs, and from fonts embedded in PDFs, and weighed code by code against the hand-made tables of other converters, readings by eye, and real text. Every code carries a grade. It finds the layout of a text by itself.
 
+## The website
+
+Open *index.html* in a browser: from a copy on disk, or from any static server, with no build step. Paste or type legacy text, or drop a plain text file on the page; the layout is found as you type, a sentence says how sure that is, and the Khmer appears in Unicode, to copy or, for a document, to save. A menu offers the layouts that fit first, then all the others. Nothing leaves the page: it loads only its own files and sends nothing anywhere.
+
+It does not read Word, OpenDocument, RTF, or PDF documents yet: save their text as plain text (UTF-8, UTF-16, or the Windows code page an old program saved it in) and open that. It takes a text for one layout; a text typed with several fonts is converted one part at a time. The design is recorded in [DESIGN.md](DESIGN.md), and the changes in [CHANGELOG.md](CHANGELOG.md).
+
 ## Use
 
 It needs Node.js 22 or later, and nothing else.
@@ -20,7 +26,7 @@ node bin/khmercode.js --list
 
 Without *--layout*, the likeliest layout is used and named on standard error, with the runner-up. *--font* takes the layout from the name of the font the text was typed in, as a document or a PDF names it (*data/names.tsv*), and detects where the name stands for several layouts or for none known. *--to-legacy* goes the other way. Text is read as UTF-8; save a legacy document as plain text first. Text already in Khmer Unicode is left as it is, whatever *--layout* or *--font* says: a font's name or a layout chooses a table, it never forces a conversion. The fonts draw ៈ and the colon ៖ alike and the key of ៈ was typed for both, so the converter reads that key as ៈ at the end of a word too, and says on standard error how many words it read so.
 
-In a page or a program, load *js/khmercode.js*, *data/layouts.js*, *data/model.js*, *data/spelling.js*, and, for font names, *data/names.js*, then call `Khmercode.detect(text)` or `Khmercode.toUnicode(text, "limon")`. `Khmercode.layoutOfFont("ABCDEF+LimonS1")` gives the layout of a font's name, or null where the name is unknown, stands for several, or is also the name of a Unicode font (`Khmercode.fontInfo` gives the candidate layouts and the reason); `Khmercode.toUnicode(text, layout, report)` fills *report.wordFinalVisarga* with the number of words read as ending in ៈ, some of which may be colons.
+In a page or a program, load *js/khmercode.js*, *data/layouts.js*, *data/model.js*, *data/spelling.js*, and, for font names, *data/names.js*, then call `Khmercode.detect(text)` or `Khmercode.toUnicode(text, "limon")`. With *data/words.js* loaded too, `Khmercode.verdict(text)` says what can be told of a text, as the website words it: a kind (`likely`, `close`, `draft`, `short`, `mixed`, `unknown`, `unicode`, `not-khmer`, `empty`), the layout, its look-alikes, and the layouts a menu should offer first. `Khmercode.layoutOfFont("ABCDEF+LimonS1")` gives the layout of a font's name, or null where the name is unknown, stands for several, or is also the name of a Unicode font (`Khmercode.fontInfo` gives the candidate layouts and the reason); `Khmercode.toUnicode(text, layout, report)` fills *report.wordFinalVisarga* with the number of words read as ending in ៈ, some of which may be colons.
 
 ## Limits
 
@@ -33,7 +39,9 @@ In a page or a program, load *js/khmercode.js*, *data/layouts.js*, *data/model.j
 
 ## What is here
 
-- *js/khmercode.js*: the converter, the reordering, and the detection
+- *index.html*, *css/*, *js/app.js*, *js/wordmark.js*, *webfonts/*, and the icons: the website
+- *js/khmercode.js*: the converter, the reordering, the detection, and the verdict
+- *data/words.js*: the words of SIL's Khmer line-breaking dictionary, which rate each reading (*tools/words.py*)
 - *data/layouts.js* and *data/layouts.json*: the tables, and for each code its grade
 - *data/pdf/watchtower.tsv*: the encoding of the Watch Tower Society's Khmer fonts, read from its PDFs (*docs/WATCHTOWER.md*); a table for a PDF reader, not a keyboard layout
 - *docs/WANTED.md*: the fonts identified but not found, with every known name, and what would help
@@ -47,12 +55,16 @@ In a page or a program, load *js/khmercode.js*, *data/layouts.js*, *data/model.j
 - *tools/*: the scripts that read the fonts and build the tables
 - [The method](docs/METHOD.md), and [what was found](docs/FINDINGS.md)
 
-No font file is kept here. The fonts are old freeware and commercial work with no stated terms; they are read, and only the tables derived from them are published.
+No legacy font is kept here (the fonts in *webfonts/* are the website's own). The legacy fonts are old freeware and commercial work with no stated terms; they are read, and only the tables derived from them are published.
 
 ## Test
 
 `node --test "tests/*.test.js"`
 
+The tests of the website (*tests/page.test.js*) drive a headless Edge or Chrome, with no window, and are skipped where neither is found.
+
 ## License
 
-The code and the tables are under the [MIT License](LICENSE). Codes that rest on the Khmer Converter of the KhmerOS project alone come from its tables (LGPL 2.1 or later), as do the converted tables in *data/witnesses/khmeros.tsv*; *data/witnesses/pan.tsv* and *teuktrey.tsv* are the tables of PAN Localization Cambodia and of the Teuk Trey converter, kept as evidence. The tables of khmerfonts.info (GPL 2 or later) were consulted as a witness and are not included; 1,583 of the 10,070 codes (1,366 of 8,374 without the variants, which repeat most codes of the layouts they extend; and 8 of the 184 that `khek-mac` repeats) rest on their reading alone, each graded *single: catalog* in *data/layouts.json*, and are still to be confirmed against the drawings. The pictures the catalog drew from its fonts are not included either; *data/witnesses/charts.tsv* holds this project's own readings of them. *data/model.js* is counted over the words of Google's Khmer lexicon ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+The code and the tables are under the [MIT License](LICENSE). Codes that rest on the Khmer Converter of the KhmerOS project alone come from its tables (LGPL 2.1 or later), as do the converted tables in *data/witnesses/khmeros.tsv*; *data/witnesses/pan.tsv* and *teuktrey.tsv* are the tables of PAN Localization Cambodia and of the Teuk Trey converter, kept as evidence. The tables of khmerfonts.info (GPL 2 or later) were consulted as a witness and are not included; 1,583 of the 10,070 codes (1,366 of 8,374 without the variants, which repeat most codes of the layouts they extend; and 8 of the 184 that `khek-mac` repeats) rest on their reading alone, each graded *single: catalog* in *data/layouts.json*, and are still to be confirmed against the drawings. The pictures the catalog drew from its fonts are not included either; *data/witnesses/charts.tsv* holds this project's own readings of them. *data/model.js* is counted over the words of Google's Khmer lexicon ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), and *data/words.js* holds the words of SIL's Khmer line-breaking dictionary (MIT, *docs/licenses/khmerlbdict-MIT.txt*). The website's fonts, Arimo, Cambo, Tinos, and Noto Serif Khmer, are under the SIL Open Font License (*webfonts/*).
+
+The wordmark and the icon are not covered by the MIT License. They are built from AngloAngkor, a commercial font, under its license, and remain the project's own marks: copies and forks of the page should replace them.

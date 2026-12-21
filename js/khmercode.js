@@ -405,7 +405,143 @@
   }
   const layoutOfFont = name => { const e = fontInfo(name); return e && e.layout && layouts.has(e.layout) ? e.layout : null; };
 
-  const api = { addLayout, setModel, setSpelling, setNames, layouts, units, reorder, draw, toUnicode, toLegacy, soundness, likelihood, looksLegacy, isKhmerUnicode, detect, fontInfo, layoutOfFont };
+  // Words of SIL's Khmer line-breaking dictionary (data/words.js). The share of the letters of a reading that fall in
+  // words it lists is a judge for detect() that a caller without dictionaries of its own can use: weighed on the 675
+  // legacy texts of the main list of the work folder on 2026-12-21 (their first 1,500 characters), it names the right
+  // family for 643 of them, against 610 with the spelling model alone. Words are found by the longest match from the left.
+  let words = null, wordMax = 0;
+  function setWords(list) {
+    words = new Set(typeof list === "string" ? list.split("\n") : list);
+    wordMax = 0;
+    for (const w of words) wordMax = Math.max(wordMax, w.length);
+  }
+  function knownShare(khmer) {
+    if (!words) return 0;
+    let known = 0, all = 0;
+    for (const run of String(khmer).slice(0, 600).match(/[\u1780-\u17D3\u17DD]+/g) || []) {
+      all += run.length;
+      for (let i = 0; i < run.length;) {
+        let n = Math.min(wordMax, run.length - i);
+        for (; n > 1; n--) if (words.has(run.substr(i, n))) break;
+        if (n > 1 || words.has(run[i])) known += n;
+        i += Math.max(1, n);
+      }
+    }
+    return all ? known / all : 0;
+  }
+
+  /*
+   * What can be said of a text, for a page to word: { kind, layout, rivals, layouts, candidates, reason }.
+   *
+   *   empty      nothing but spaces
+   *   unicode    already Khmer Unicode: nothing to convert
+   *   not-khmer  no legacy text: no Latin letters with signs among them, nor a reading the word list knows
+   *   short      too short (reason "short") or too ambiguous (reason "ambiguous"): layouts of other families read it
+   *              nearly as well and otherwise; more text from the same source, typed with one font, may settle it
+   *   likely     one layout, "layout", and no look-alike that reads the text otherwise
+   *   close      "layout", with look-alikes that read it nearly as well and nearly alike ("rivals", two at most)
+   *   draft      the best reading is a draft's: its table is too weak to be sure
+   *   mixed      parts of the text long enough to be read alone are in layouts of different families ("layouts"):
+   *              several fonts were used
+   *   unknown    legacy text that no layout reads into known words: a layout not held
+   *
+   * "candidates" are the layouts a menu offers first, the likeliest first. "judge" rates a reading from 0 to 1, as for
+   * detect(); without one, the word list is used once data/words.js is loaded, and "unknown" is never said without a
+   * judge. Only the beginning of the text is read (1,500 characters, and parts of up to 200,000 for "mixed"), so that a
+   * long text costs no more than a page.
+   *
+   * The thresholds were weighed on the texts of the main list of the work folder on 2026-12-21 (700 texts, 675 of which
+   * look like legacy text), with the word list as judge (docs/FINDINGS.md, the verdict). A rival is a layout of another
+   * family within 10 % of the best score, or of the same family within 1.5 % (as detect() ranks them), whose reading
+   * differs. Of the 331 texts called likely, 319 are of the layout's family; of the 265 called close, 264 are of the
+   * family of a layout named. Of the texts of 60 characters or more, the best reading of the text's own family has a
+   * rating under 0.3 once in 623, which is why a lower rating is called no known layout. A part is read for "mixed"
+   * when its rating is 0.9 or more and no other family comes within 5 %; two parts then name two families when each
+   * reads 5 % worse with the other's: one text of the 700 and none of 640 of the library's list are called mixed.
+   */
+  const V = { short: 20, unknown: 60, rating: 0.3, rival: 0.1, near: 0.015, alike: 0.95, candidate: 0.75, offered: 8, part: 200, parts: 4, span: 200000, sure: 0.05 };
+  // How alike two readings are: 1 less the share of characters one has and the other lacks, counted as bags.
+  function alike(a, b) {
+    const n = new Map();
+    for (const c of a) n.set(c, (n.get(c) || 0) + 1);
+    for (const c of b) n.set(c, (n.get(c) || 0) - 1);
+    let d = 0;
+    for (const v of n.values()) d += Math.abs(v);
+    return 1 - d / Math.max(1, a.length + b.length);
+  }
+  const familyOf = id => layouts.get(id).family;
+  // Parts of a text long enough to be read alone: its lines gathered until they hold V.part characters besides spaces,
+  // a few of them taken evenly from its beginning, its middle, and its end.
+  function parts(text) {
+    const out = [];
+    let cur = "", size = 0;
+    for (const line of text.slice(0, V.span).split(/\r?\n/)) {
+      cur += line + "\n"; size += line.replace(/\s/g, "").length;
+      if (size >= V.part) { out.push(cur); cur = ""; size = 0; }
+    }
+    // What is left at the end is a part of its own when it is long enough to be read alone, and joins the last otherwise.
+    if (size >= V.part / 2 || !out.length) out.push(cur); else out[out.length - 1] += cur;
+    if (out.length <= V.parts) return out;
+    return [...Array(V.parts).keys()].map(k => out[Math.round(k * (out.length - 1) / (V.parts - 1))]);
+  }
+  // A part read alone, with a family well ahead of the others.
+  function decisive(part, judge) {
+    if (!looksLegacy(part)) return null;
+    const d = detect(part.slice(0, 800), judge), top = d[0];
+    if (!top || top.score <= 0 || judge && top.judged < 0.9) return null;
+    const other = d.find(x => familyOf(x.id) !== familyOf(top.id));
+    if (other && other.score >= top.score * (1 - V.sure)) return null;
+    return { top, found: d };
+  }
+  function mixed(text, judge) {
+    const ps = parts(text);
+    if (ps.length < 2) return null;
+    const read = ps.map(p => decisive(p, judge)).filter(Boolean);
+    for (let i = 0; i < read.length; i++) for (let j = i + 1; j < read.length; j++) {
+      const a = read[i], b = read[j], fa = familyOf(a.top.id), fb = familyOf(b.top.id);
+      if (fa === fb) continue;
+      // Each part reads clearly worse with the other part's family.
+      const worse = (r, f) => { const x = r.found.find(y => familyOf(y.id) === f); return !x || x.score < r.top.score * (1 - V.sure); };
+      if (worse(a, fb) && worse(b, fa)) return [a.top.id, b.top.id];
+    }
+    return null;
+  }
+  // Latin letters with a sign beside them, or a capital after a small letter: what a few characters of legacy text show.
+  const SOME = new RegExp(BESIDE.source), hint = s => SOME.test(s) || /[a-z][A-Z]|[A-Za-z][0-9][a-z]/.test(s);
+  function verdict(text, judge) {
+    text = String(text == null ? "" : text);
+    if (judge === undefined) judge = words ? knownShare : null;
+    const head = text.slice(0, 1500), length = head.replace(/\s/g, "").length;
+    const result = (kind, more) => Object.assign({ kind, layout: null, rivals: [], layouts: [], candidates: [], length }, more);
+    if (!length) return result("empty");
+    if (isKhmerUnicode(text)) return result("unicode");
+    const legacy = looksLegacy(text);
+    if (!legacy && !(length < V.short && hint(head))) {
+      // A text the check misses (it misses 47 of the 2,589 texts of the lists) is legacy text all the same when a
+      // layout reads it into words the list knows.
+      const d = judge && length >= 40 ? detect(head, judge) : [];
+      if (!(d[0] && d[0].score > 0 && d[0].judged >= 0.85)) return result("not-khmer");
+    }
+    const found = detect(head, judge), top = found[0];
+    const candidates = found.filter(d => d.score > 0 && d.score >= top.score * V.candidate).slice(0, V.offered).map(d => d.id);
+    if (!candidates.length) candidates.push(top.id);
+    if (length < V.short) return result("short", { reason: "short", layout: top.id, candidates });
+    const parted = mixed(text, judge);
+    if (parted) return result("mixed", { layouts: parted, layout: parted[0], candidates: [...new Set([...parted, ...candidates])].slice(0, V.offered) });
+    if (judge && length >= V.unknown && top.judged !== null && top.judged < V.rating) return result("unknown", { candidates });
+    if (top.draft) return result("draft", { layout: top.id, candidates });
+    const fam = familyOf(top.id);
+    const rivals = found.slice(1).filter(d => d.text !== top.text && d.score > 0 &&
+      d.score >= top.score * (1 - (familyOf(d.id) === fam ? V.near : V.rival)));
+    if (!rivals.length) return result("likely", { layout: top.id, candidates });
+    if (rivals.every(d => alike(d.text, top.text) >= V.alike)) {
+      const named = rivals.slice(0, 2).map(d => d.id);
+      return result("close", { layout: top.id, rivals: named, candidates: [...new Set([top.id, ...named, ...candidates])].slice(0, V.offered) });
+    }
+    return result("short", { reason: "ambiguous", layout: top.id, rivals: rivals.slice(0, 2).map(d => d.id), candidates });
+  }
+
+  const api = { addLayout, setModel, setSpelling, setNames, setWords, layouts, units, reorder, draw, toUnicode, toLegacy, soundness, likelihood, knownShare, looksLegacy, isKhmerUnicode, detect, verdict, fontInfo, layoutOfFont };
   root.Khmercode = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

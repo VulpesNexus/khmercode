@@ -1,0 +1,308 @@
+const { test } = require("node:test"), assert = require("node:assert/strict");
+const fs = require("node:fs"), path = require("node:path");
+const { open, available } = require("./browser.js");
+const skip = !available && "no Edge or Chrome found";
+const text = id => `document.getElementById("${id}").textContent`;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+// Khmer composed for these tests and typed into legacy layouts by the page's own converter: no harvested text.
+const KHMER = {
+  river: "ទន្លេមេគង្គហូរកាត់ប្រទេសកម្ពុជាពីខាងជើងទៅខាងត្បូង ហើយផ្ដល់ត្រីដល់អ្នកភូមិ។",
+  fields: "ទន្លេមេគង្គហូរកាត់ប្រទេសកម្ពុជាពីខាងជើងទៅខាងត្បូង ហើយផ្ដល់ត្រីដល់អ្នកភូមិ។ កសិករភាគច្រើនដាំស្រូវនៅរដូវវស្សា ហើយលក់អង្ករនៅផ្សារក្នុងក្រុង។",
+  language: "ភាសាខ្មែរជាភាសាផ្លូវការនៃព្រះរាជាណាចក្រកម្ពុជា ហើយមនុស្សជាងដប់ប្រាំលាននាក់និយាយភាសានេះ។",
+  school: "កុមារទៅសាលារៀនរៀងរាល់ថ្ងៃ ហើយរៀនអាននិងសរសេរអក្សរខ្មែរជាមួយគ្រូរបស់ពួកគេ។ ពួកគេចូលចិត្តអានសៀវភៅរឿងព្រេង។",
+  country: "ប្រទេសកម្ពុជាមានខេត្តនិងរាជធានីចំនួនម្ភៃប្រាំ។ ភ្នំពេញជារាជធានីនៃប្រទេសកម្ពុជា ហើយមានប្រជាជនច្រើនជាងគេ។ ទន្លេមេគង្គហូរកាត់ប្រទេសពីខាងជើងទៅខាងត្បូង។ កសិករភាគច្រើនដាំស្រូវនៅរដូវវស្សា ហើយនេសាទត្រីនៅបឹងទន្លេសាប។ កុមារទៅសាលារៀនរៀងរាល់ថ្ងៃ ហើយរៀនអាននិងសរសេរភាសាខ្មែរ។ អង្គរវត្តគឺជាប្រាសាទដ៏ធំនៅខេត្តសៀមរាប។ ភ្ញៀវទេសចរមកពីគ្រប់ទិសទីដើម្បីទស្សនាប្រាសាទនេះ។",
+  family: "នៅពេលព្រឹក ម្ដាយរបស់ខ្ញុំទៅផ្សារដើម្បីទិញបន្លែ ត្រី និងសាច់។ ឪពុករបស់ខ្ញុំធ្វើការនៅក្រសួងសុខាភិបាល។ បងស្រីរបស់ខ្ញុំជាគ្រូបង្រៀននៅសាលាបឋមសិក្សា ហើយប្អូនប្រុសរបស់ខ្ញុំកំពុងរៀននៅសាកលវិទ្យាល័យ។ ពេលល្ងាច យើងទាំងអស់គ្នាញ៉ាំបាយជាមួយគ្នា ហើយនិយាយគ្នាលេងអំពីការងារនិងការសិក្សា។ ថ្ងៃអាទិត្យ យើងតែងតែទៅលេងជីដូនជីតានៅភូមិ។"
+};
+const typed = (khmer, layout) => `Khmercode.toLegacy(${JSON.stringify(khmer)}, ${JSON.stringify(layout)})`;
+// Puts a text in the frame as typing does, and waits for the page to follow.
+const put = expr => `(async () => { const i = document.getElementById("legacyInput"); i.value = ${expr}; i.dispatchEvent(new Event("input")); await new Promise(r => setTimeout(r, 400));
+  for (let k = 0; k < 100 && document.getElementById("outputPanel").hasAttribute("aria-busy"); k++) await new Promise(r => setTimeout(r, 50)); })()`;
+const verdict = `document.getElementById("verdict").hidden ? "" : document.getElementById("verdict").textContent`;
+const outputText = `document.getElementById("output").textContent`;
+// Drops files on the page, as a file manager does: [[name, bytes as an array or a string, type]].
+const drop = files => `(async () => { const dt = new DataTransfer();
+  for (const [name, data, type] of ${JSON.stringify(files)}) dt.items.add(new File([typeof data === "string" ? data : new Uint8Array(data)], name, { type: type || "" }));
+  document.getElementById("dropZone").dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true }));
+  await new Promise(r => setTimeout(r, 600)); })()`;
+
+test("the page, opened from disk: verdicts, menu, output, copy, themes", { skip, timeout: 180000 }, async () => {
+  const b = await open({ width: 1280, height: 900 });
+  try {
+    assert.deepEqual(b.errors, []);
+    assert.equal(await b.run(`document.querySelectorAll("details[open]").length`), 0);
+    // Empty: no verdict, no menu, and three examples.
+    assert.equal(await b.run(verdict), "");
+    assert.equal(await b.run(`document.getElementById("layoutBar").hidden`), true);
+    assert.deepEqual(await b.run(`[...document.querySelectorAll(".example-row button")].map(x => x.textContent)`), ["Limon", "Khek", "FK"]);
+
+    // Each kind of verdict, worded.
+    await b.run(put(typed(KHMER.river, "fk")));
+    assert.equal(await b.run(verdict), "The font is very likely FK or one of its derivatives.");
+    assert.equal(await b.run(outputText), KHMER.river);
+    await b.run(put(typed(KHMER.language, "limon")));
+    assert.match(await b.run(verdict), /^The font appears to be Limon or one of its derivatives\. If the result looks only partly right, try .+, whose layouts? (is|are) closely related\.$/);
+    await b.run(put(typed(KHMER.fields, "mornmon")));
+    assert.equal(await b.run(verdict), "The font may be Morn Mon, but its table is too weak to be sure.");
+    await b.run(put(`"GkSrbBa©Úl ¬lIm:Un¦"`));
+    assert.equal(await b.run(verdict), "This text is too short to tell which layout it uses. Add more text from the same source, typed with one legacy font.");
+    assert.equal(await b.run(outputText), "អក្សរបញ្ចូល (លីម៉ូន)");
+    await b.run(put(typed(KHMER.school, "limon")));
+    assert.equal(await b.run(verdict), "Several layouts fit this text about equally well. Add more text from the same source, typed with one legacy font.");
+    await b.run(put(`${typed(KHMER.country, "limon")} + "\\n\\n" + ${typed(KHMER.family, "fk")}`));
+    assert.match(await b.run(verdict), /^Parts of this text read as Limon and others as FK: it was likely typed with several fonts\./);
+    // The two layouts named are the first two of the menu.
+    assert.deepEqual(await b.run(`[...document.getElementById("layoutPick").options].slice(0, 2).map(o => o.value)`), ["limon", "fk"]);
+    await b.run(put(`${typed(KHMER.fields, "limon")}.replace(/[a-zA-Z]/g, c => { const b = c < "a" ? 65 : 97; return String.fromCharCode((c.charCodeAt(0) - b + 7) % 26 + b); })`));
+    assert.match(await b.run(verdict), /^This looks like Khmer typed with a legacy font, but no layout known here reads it\. If you know the font, please open an issue/);
+    assert.equal(await b.run(`document.querySelector("#verdict a").href`), "https://github.com/VulpesNexus/khmercode/issues");
+    // Nothing is chosen for a text no layout reads; a layout can still be chosen by hand.
+    assert.deepEqual(await b.run(`[document.getElementById("layoutPick").value, document.getElementById("outputRow").hidden]`), ["", true]);
+    await b.run(put(JSON.stringify(KHMER.river)));
+    assert.equal(await b.run(verdict), "This text is already in Khmer Unicode: there is nothing to convert.");
+    assert.equal(await b.run(text("outputEmpty")), "Nothing to convert.");
+    await b.run(put(`"Hello there, this is ordinary English text with nothing odd in it at all."`));
+    assert.equal(await b.run(verdict), "This does not look like Khmer typed with a legacy font. Such text shows as Latin letters mixed with signs, such as GkSrbBa©Úl.");
+
+    // The menu: the candidates first, a line, then every other layout by name; each layout once.
+    await b.run(put(typed(KHMER.language, "limon")));
+    const menu = await b.run(`[...document.getElementById("layoutPick").children].map(c => c.tagName === "HR" ? "—" : c.value)`);
+    const line = menu.indexOf("—"), all = await b.run(`Khmercode.layouts.size`);
+    assert.ok(line > 0 && menu[0] === "limon");
+    assert.equal(menu.length - 1, all);
+    assert.equal(new Set(menu).size, menu.length);
+    const rest = await b.run(`[...document.getElementById("layoutPick").children].slice(${line + 1}).map(o => o.textContent)`);
+    assert.deepEqual(rest, [...rest].sort((x, y) => x.localeCompare(y, "en")));
+    // A layout chosen by hand stays while the text goes on, and goes when the text is replaced whole.
+    await b.run(`(p => { p.value = "abc"; p.dispatchEvent(new Event("change")); })(document.getElementById("layoutPick"))`);
+    await wait(300);
+    await b.run(put(`document.getElementById("legacyInput").value + " ehIy"`));
+    assert.equal(await b.run(`document.getElementById("layoutPick").value`), "abc");
+    assert.equal(await b.run(outputText), await b.run(`Khmercode.toUnicode(document.getElementById("legacyInput").value, "abc")`));
+    await b.run(`document.getElementById("clearBtn").click()`); await wait(300);
+    await b.run(`document.querySelectorAll(".example-row button")[2].click()`); await wait(500);
+    assert.equal(await b.run(`document.getElementById("layoutPick").value`), "fk");
+
+    // What a layout has no sign for stays, underlined, and is counted with the grammar of its number.
+    await b.run(put(`${typed(KHMER.river, "fk")} + " ☺"`));
+    assert.equal(await b.run(text("leftNote")), "1 character was left as it was, underlined with dots: the layout has no Khmer sign for it.");
+    assert.deepEqual(await b.run(`[...document.querySelectorAll("#output .is-left")].map(s => s.textContent)`), ["☺"]);
+    await b.run(put(`${typed(KHMER.river, "fk")} + " ☺☻"`));
+    assert.equal(await b.run(text("leftNote")), "2 characters were left as they were, underlined with dots: the layout has no Khmer sign for them.");
+    // Addresses are left as they are, and not counted.
+    await b.run(put(`${typed(KHMER.river, "fk")} + " www.example.org"`));
+    assert.match(await b.run(outputText), /www\.example\.org$/);
+    assert.equal(await b.run(`document.getElementById("leftNote").hidden`), true);
+
+    // Copy: what is copied is the Khmer of the output. The clipboard of the machine is left alone.
+    await b.run(`window.copied = []; Object.defineProperty(navigator, "clipboard", { value: { writeText: async t => { copied.push(t); } }, configurable: true })`);
+    await b.run(put(typed(KHMER.river, "fk")));
+    await b.run(`document.getElementById("copyBtn").click()`); await wait(200);
+    assert.deepEqual(await b.run(`copied`), [KHMER.river]);
+    assert.equal(await b.run(text("status")), "Khmer text copied.");
+    assert.equal(await b.run(`document.getElementById("saveBtn").hidden`), true);   // Save is for documents
+
+    // The verdict is spoken once the typing stops, not at each key.
+    await b.run(`document.getElementById("clearBtn").click()`); await wait(1200);
+    await b.run(`window.spoken = []; new MutationObserver(() => spoken.push(document.getElementById("verdictLive").textContent)).observe(document.getElementById("verdictLive"), { childList: true, characterData: true, subtree: true })`);
+    await b.run(`(async () => { const i = document.getElementById("legacyInput"), t = ${typed(KHMER.river, "fk")}; for (let k = 1; k <= t.length; k += 3) { i.value = t.slice(0, k); i.dispatchEvent(new Event("input")); await new Promise(r => setTimeout(r, 60)); } i.value = t; i.dispatchEvent(new Event("input")); })()`);
+    await wait(1600);
+    assert.deepEqual(await b.run(`spoken`), ["The font is very likely FK or one of its derivatives."]);
+
+    // Themes: the button switches, says the other, and is remembered.
+    assert.equal(await b.run(`document.documentElement.dataset.theme`), "light");
+    await b.run(`document.getElementById("themeToggle").click()`);
+    assert.deepEqual(await b.run(`[document.documentElement.dataset.theme, ${text("themeLabel")}, localStorage.getItem("khmercode.theme"), getComputedStyle(document.body).backgroundColor]`), ["dark", "Light", '"dark"', "rgb(20, 19, 21)"]);
+    await b.run(`document.getElementById("themeToggle").click()`);
+    assert.equal(await b.run(`getComputedStyle(document.body).backgroundColor`), "rgb(248, 246, 247)");
+
+    // The network: nothing is requested but the page's own files.
+    assert.equal(await b.run(text("network")), "Offline");
+    assert.deepEqual(b.requests.filter(u => !/^(file|data|blob):/.test(u)), []);
+    assert.deepEqual(b.errors, []);
+  } finally { await b.close(); }
+});
+
+test("documents: a dropped text file, its encodings, and each error", { skip, timeout: 180000 }, async () => {
+  const b = await open({ width: 860, height: 900 });
+  try {
+    const cp1252 = [...Buffer.from(await b.run(typed(KHMER.language, "limon")), "latin1")];
+    // Windows-1252 bytes, as an old program saved legacy text.
+    assert.ok(cp1252.some(x => x >= 0x80));
+    await b.run(drop([["lesson.txt", cp1252, "text/plain"]]));
+    assert.equal(await b.run(`document.getElementById("legacyInput").value`), await b.run(typed(KHMER.language, "limon")));
+    assert.equal(await b.run(outputText), KHMER.language);
+    assert.equal(await b.run(text("dropLead")), "lesson.txt");
+    assert.match(await b.run(text("dropFormats")), /^\d+ characters, read as Windows-1252\. Drop or click to open another\.Tap to open another\.$/);
+    assert.deepEqual(await b.run(`[document.getElementById("saveBtn").hidden, document.getElementById("closeDocument").hidden]`), [false, false]);
+    // Save writes the Khmer under the document's name.
+    await b.run(`window.saved = []; HTMLAnchorElement.prototype.click = function () { saved.push(this.download); }`);
+    await b.run(`document.getElementById("saveBtn").click()`);
+    assert.deepEqual(await b.run(`saved`), ["lesson (Unicode).txt"]);
+    // UTF-8 and UTF-16, and the count of one character.
+    await b.run(drop([["one.txt", "x"]]));
+    assert.equal(await b.run(text("dropFormats")), "1 character, read as UTF-8. Drop or click to open another.Tap to open another.");
+    await b.run(drop([["wide.txt", [0xFF, 0xFE, ...[...Buffer.from("GkSrbBa©Úl ¬lIm:Un¦", "utf16le")]]]]));
+    assert.match(await b.run(text("dropFormats")), /read as UTF-16\./);
+    assert.equal(await b.run(outputText), "អក្សរបញ្ចូល (លីម៉ូន)");
+    // Closing the document empties the text.
+    await b.run(`document.getElementById("closeDocument").click()`); await wait(300);
+    assert.deepEqual(await b.run(`[document.getElementById("legacyInput").value, ${text("dropLead")}, document.getElementById("saveBtn").hidden]`), ["", "Drop a document here, or click to choose oneTap to choose a document", true]);
+
+    // Each error, in words of its own; the text in the frame is left as it was.
+    await b.run(put(`"kept"`));
+    const message = text("documentMessage");
+    await b.run(drop([["empty.txt", []]]));
+    assert.equal(await b.run(message), "empty.txt is empty.");
+    await b.run(drop([["blank.txt", " \r\n \n"]]));
+    assert.equal(await b.run(message), "blank.txt holds only spaces and line breaks.");
+    await b.run(drop([["report.pdf", "%PDF-1.4\n%âãÏÓ\n1 0 obj"]]));
+    assert.equal(await b.run(message), "report.pdf is a PDF, which this page does not read. Save its text as plain text (.txt), then open that file.");
+    await b.run(drop([["letter.docx", [0x50, 0x4B, 0x03, 0x04, 20, 0, 6, 0]]]));
+    assert.equal(await b.run(message), "letter.docx is a Word document, which this page does not read. Save its text as plain text (.txt), then open that file.");
+    await b.run(drop([["photo.txt", [0x89, 0x50, 0x4E, 0x47, 13, 10, 26, 10, 0, 0, 0, 13]]]));
+    assert.equal(await b.run(message), "photo.txt is an image, which this page does not read. Save its text as plain text (.txt), then open that file.");
+    await b.run(drop([["data.txt", [0x41, 0x00, 0x00, 0x13, 0x42, 0x07, 0x01, 0x00, 0x7F, 0x44, 0x00, 0x00, 0x00, 0x45, 0x02, 0x03, 0x00, 0x10]]]));
+    assert.equal(await b.run(message), "data.txt does not look like a text file. Open a plain text (.txt) file.");
+    await b.run(`(async () => { const dt = new DataTransfer(); dt.items.add(new File([new Uint8Array(12 * 1024 * 1024)], "huge.txt")); document.getElementById("dropZone").dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 400)); })()`);
+    assert.equal(await b.run(message), "huge.txt is too large (12 MB). The page reads documents of up to 10 MB.");
+    await b.run(`(async () => { const f = new File(["x"], "gone.txt"); f.arrayBuffer = () => Promise.reject(new DOMException("gone", "NotReadableError")); const dt = new DataTransfer(); dt.items.add(f);
+      const e = new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true }); Object.defineProperty(e, "dataTransfer", { value: { types: ["Files"], files: [f] } }); document.getElementById("dropZone").dispatchEvent(e); await new Promise(r => setTimeout(r, 400)); })()`);
+    assert.equal(await b.run(message), "gone.txt could not be read. It may have been moved or deleted, or another program may be holding it.");
+    await b.run(drop([["a.txt", "one"], ["b.txt", "two"]]));
+    assert.equal(await b.run(message), "Drop one document at a time.");
+    assert.equal(await b.run(`document.getElementById("legacyInput").value`), "kept");
+    // A good document clears the error.
+    await b.run(drop([["good.txt", "GkSrbBa©Úl ¬lIm:Un¦"]]));
+    assert.equal(await b.run(message), "");
+    assert.deepEqual(b.requests.filter(u => !/^(file|data|blob):/.test(u)), []);
+    assert.deepEqual(b.errors, []);
+  } finally { await b.close(); }
+});
+
+test("a browser that draws no line in a menu gets labeled groups", { skip, timeout: 120000 }, async () => {
+  // As a browser whose parser drops <hr> inside <select> does.
+  const before = `(() => { const d = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML"); Object.defineProperty(Element.prototype, "innerHTML", { set(v) { d.set.call(this, String(v).replace(/<hr>/g, "")); }, get() { return d.get.call(this); }, configurable: true }); })()`;
+  const b = await open({ width: 1280, height: 900, before });
+  try {
+    await b.run(put(typed(KHMER.language, "limon")));
+    const groups = await b.run(`[...document.getElementById("layoutPick").children].map(c => c.tagName === "OPTGROUP" ? c.label + ":" + c.children.length : c.value)`);
+    assert.equal(groups[0], "limon");
+    assert.match(groups[1], /^Other candidates:\d+$/);
+    assert.match(groups[2], /^Unlikely layouts:\d+$/);
+    assert.equal(groups.length, 3);
+    assert.equal(await b.run(`document.querySelectorAll("#layoutPick hr").length`), 0);
+    assert.equal(await b.run(`document.querySelectorAll("#layoutPick option").length`), await b.run(`Khmercode.layouts.size`));
+  } finally { await b.close(); }
+});
+
+test("the header measures as Khmeroman's, and the two frames are of one size, from 320 to 1280 px", { skip, timeout: 240000 }, async () => {
+  const measure = `JSON.stringify((() => { const r = s => { const q = document.querySelector(s).getBoundingClientRect(); return [q.top, q.bottom].map(v => Math.round(v * 100) / 100); };
+    return { header: r(".site-header"), h1: r(".wordmark"), art: r(".wordmark svg"), tagline: r(".tagline"), toggle: r(".theme-toggle"), rule: r(".ledger-rule") }; })())`;
+  // Khmeroman's measures; read again from its page where a copy sits beside this one.
+  const KHMEROMAN = {
+    1280: '{"header":[0,73],"h1":[18,51],"art":[18,52],"tagline":[35,57],"toggle":[18.5,56.5],"rule":[73,75]}',
+    390: '{"header":[0,92],"h1":[14,47],"art":[14,48],"tagline":[56,78],"toggle":[27,65],"rule":[92,94]}'
+  };
+  const sister = path.join(__dirname, "..", "..", "Khmeroman", "index.html");
+  for (const width of [1280, 860, 390, 320]) {
+    const mobile = width < 500, b = await open({ width, height: 900, mobile });
+    try {
+      await wait(500);
+      const mine = await b.run(measure);
+      let theirs = KHMEROMAN[width >= 860 ? 1280 : 390];
+      if (fs.existsSync(sister)) {
+        const k = await open({ width, height: 900, mobile, file: sister });
+        try { await wait(500); theirs = await k.run(measure); } finally { await k.close(); }
+      }
+      assert.equal(mine, theirs, width + " px");
+      assert.equal(await b.run(`document.querySelector(".wordmark [title]")`), null);
+      // The text frame and the document frame, empty, are of one size.
+      assert.equal(await b.run(`document.getElementById("textCard").getBoundingClientRect().height`), await b.run(`document.getElementById("dropCard").getBoundingClientRect().height`), width + " px");
+      // Nothing is wider than the page, whatever is shown.
+      await b.run(put(`${typed(KHMER.country, "limon")} + "\\n\\n" + ${typed(KHMER.family, "fk")} + " " + "x".repeat(300)`));
+      await b.run(`document.getElementById("aboutDetails").open = true; document.getElementById("layoutsDetails").open = true`);
+      assert.ok(await b.run(`document.documentElement.scrollWidth <= innerWidth`), width + " px");
+    } finally { await b.close(); }
+  }
+});
+
+test("the wordmark shows the keys, held by a click, and at once when motion is reduced", { skip, timeout: 120000 }, async () => {
+  const b = await open({ width: 1280, height: 900 });
+  try {
+    const shown = `document.querySelectorAll("#wordmark .kc-whole .kc-l.is-code").length`;
+    assert.equal(await b.run(`document.querySelectorAll("#wordmark .kc-size .kc-l").length`), 9);
+    assert.equal(await b.run(shown), 0);
+    await b.run(`document.getElementById("wordmark").click()`);
+    for (let i = 0; i < 40 && (await b.run(shown)) !== 9; i++) await wait(100);
+    assert.deepEqual(await b.run(`[document.getElementById("wordmark").getAttribute("aria-pressed"), ${shown}]`), ["true", 9]);
+    await b.run(`document.getElementById("wordmark").click()`);
+    for (let i = 0; i < 40 && (await b.run(shown)) !== 0; i++) await wait(100);
+    assert.equal(await b.run(shown), 0);
+    await b.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }, { name: "prefers-color-scheme", value: "light" }] });
+    await b.send("Page.reload"); await wait(1500);
+    await b.run(`document.getElementById("wordmark").click()`);
+    assert.deepEqual(await b.run(`[${shown}, document.querySelector("#wordmark .kc-art").className]`), [9, "kc-art"]);
+  } finally { await b.close(); }
+});
+
+test("keyboard: the focus moves in the order of the page and is drawn", { skip, timeout: 120000 }, async () => {
+  const b = await open({ width: 1280, height: 900 });
+  try {
+    await b.run(put(typed(KHMER.river, "fk")));
+    await b.run(`document.activeElement.blur(); document.body.focus()`);
+    const order = [];
+    for (let i = 0; i < 9; i++) {
+      await b.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+      await b.send("Input.dispatchKeyEvent", { type: "keyUp", key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
+      order.push(await b.run(`(e => e.id || e.tagName.toLowerCase())(document.activeElement)`));
+    }
+    assert.deepEqual(order, ["wordmark", "themeToggle", "clearBtn", "legacyInput", "dropZone", "layoutPick", "copyBtn", "summary", "summary"]);
+    // The ring is drawn where the Tab key put the focus.
+    assert.deepEqual(await b.run(`[document.activeElement.matches(":focus-visible"), getComputedStyle(document.activeElement).outlineStyle]`), [true, "solid"]);
+  } finally { await b.close(); }
+});
+
+test("About, the layouts, and the footer", { skip, timeout: 120000 }, async () => {
+  const b = await open({ width: 390, height: 844, mobile: true });
+  try {
+    await b.run(`document.getElementById("aboutDetails").open = true`);
+    assert.deepEqual(await b.run(`[...document.querySelectorAll("#aboutDetails .how-block h3")].map(h => h.textContent)`),
+      ["Khmer Fonts and Unicode", "Legacy Fonts", "How Detection Works", "Offline & Private", "Accuracy", "Limits", "Wanted Fonts", "Sources & Credits", "Relevant Projects"]);
+    // The history opens About, across the page.
+    assert.equal(await b.run(`document.querySelector("#aboutDetails .how-block").classList.contains("how-lead") && !!document.querySelector("#aboutDetails .how-block .timeline")`), true);
+    // What About says a legacy font stores is what the page reads back as the Khmer beside it.
+    assert.deepEqual(await b.run(`(c => [Khmercode.toUnicode(c[0], "limon"), Khmercode.toUnicode(c[1], "khek"), Khmercode.toUnicode(c[2], "fk")])([...document.querySelectorAll("#aboutDetails .how-block code")].map(x => x.textContent))`), ["កម្ពុជា", "កម្ពុជា", "កម្ពុជា"]);
+    // The sister site, relative for copies side by side, and at its public address.
+    assert.equal(await b.run(`document.getElementById("sisterLink").getAttribute("href")`), "../khmeroman/");
+    assert.ok(await b.run(`!![...document.querySelectorAll("#aboutDetails a")].find(a => a.href === "https://vulpesnexus.github.io/khmeroman/")`));
+    // The layouts: one row each, every draft and variant said to be one.
+    assert.equal(await b.run(`document.querySelectorAll("#layoutList tr").length`), await b.run(`Khmercode.layouts.size`));
+    assert.equal(await b.run(`[...document.querySelectorAll("#layoutList tr td:last-child")].filter(t => t.textContent.startsWith("A draft")).length`), await b.run(`[...Khmercode.layouts.values()].filter(l => l.draft).length`));
+    assert.equal(await b.run(`[...document.querySelectorAll("#layoutList tr td:last-child")].filter(t => t.textContent.includes("a variant of")).length`), await b.run(`[...Khmercode.layouts.values()].filter(l => l.parent).length`));
+    // The footer gives the version of the changelog's last entry.
+    const changelog = fs.readFileSync(path.join(__dirname, "..", "CHANGELOG.md"), "utf8");
+    assert.equal(await b.run(text("version")), changelog.match(/^## (\d+\.\d+(?:\.\d+)?)/m)[1]);
+    assert.ok(await b.run(`!!document.querySelector("noscript")`));
+  } finally { await b.close(); }
+});
+
+test("a text of a million characters does not hold the page", { skip, timeout: 180000 }, async () => {
+  const b = await open({ width: 1280, height: 900 });
+  try {
+    await b.run(`window.blocks = []; new PerformanceObserver(l => { for (const e of l.getEntries()) blocks.push(Math.round(e.duration)); }).observe({ type: "longtask" })`);
+    const result = JSON.parse(await b.run(`(async () => {
+      let t = ""; const line = ${typed(KHMER.language, "limon")} + "\\n"; while (t.length < 1e6) t += line; t = t.slice(0, 1e6);
+      const i = document.getElementById("legacyInput"), t0 = performance.now();
+      i.value = t; i.dispatchEvent(new Event("input"));
+      await new Promise(r => setTimeout(r, 50));
+      while (!window.khmercodeLastConversion || khmercodeLastConversion.characters !== 1e6) await new Promise(r => setTimeout(r, 20));
+      return JSON.stringify({ total: Math.round(performance.now() - t0), conversion: khmercodeLastConversion.ms, parts: khmercodeLastConversion.parts, verdict: document.getElementById("verdict").textContent, chars: document.getElementById("output").textContent.length });
+    })()`));
+    const longest = Math.max(0, ...await b.run(`blocks`));
+    console.log(`1 MB: ${result.total} ms from the text to the Khmer, ${result.conversion} ms converting in ${result.parts} parts; longest task ${longest} ms`);
+    assert.match(result.verdict, /Limon/);
+    assert.ok(result.chars > 900000);
+    // No part of the work holds the page for as long as a second.
+    assert.ok(longest < 1000, `longest task ${longest} ms`);
+  } finally { await b.close(); }
+});

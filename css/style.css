@@ -1,0 +1,626 @@
+/* Khmeroman's stylesheet (its tokens, type, and components, rule for rule), less the parts of its own it alone has, then
+   Khmercode's additions, built from those parts only. */
+@font-face { font-family: "Noto Serif Khmer"; src: url("../webfonts/noto-serif-khmer.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC; }
+@font-face { font-family: "Arimo"; src: url("../webfonts/arimo.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cambo"; src: url("../webfonts/cambo.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tinos"; src: url("../webfonts/tinos.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+:root {
+  --bg-paper: #f8f6f7;
+  --bg-surface: #ffffff;
+  --bg-panel: #faf8fa;
+  --ink: #050505;
+  --ink-strong: #000000;
+  --ink-muted: #6a6a6a;
+  --ink-quiet: #737373;
+  --rule: #666666;
+  --rule-strong: #555555;
+  --border-subtle: #d5d5d5;
+  --border-check: #dddddd;
+  --lemma-sep: rgba(102, 102, 102, 0.35);
+  --accent-km: #032ea1;
+  --mark-lit: #032ea1;
+  --accent-km-ink: #ffffff;
+  --shadow-btn: 0 2px 5px #dddddd;
+  --shadow-btn-hover: 0 3px 8px #cccccc;
+  --shadow-badge: 0 2px 4px #eeeeee;
+  --hover-tint: #f2eef1;
+  --selected-bg: #f3eff2;
+  --radius-card: 17px;
+  --radius-btn: 7px;
+  --radius-badge: 5px;
+  --radius-check: 4px;
+  --font-serif: 'Cambo', 'Noto Serif Khmer', 'Tinos', Georgia, serif;
+  --font-sans: 'Arimo', 'Noto Serif Khmer', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-khmer: 'Noto Serif Khmer', serif;
+}
+
+[data-theme="dark"] {
+  --bg-paper: #141315;
+  --bg-surface: #1d1c1f;
+  --bg-panel: #18171a;
+  --ink: #f2f0f2;
+  --ink-strong: #ffffff;
+  --ink-muted: #a6a3aa;
+  --ink-quiet: #8f8c95;
+  --rule: #58555d;
+  --rule-strong: #6a6770;
+  --border-subtle: #35333a;
+  --border-check: #45424b;
+  --lemma-sep: rgba(210, 206, 218, 0.28);
+  --accent-km: #e00025;
+  --mark-lit: #ff6b7d;
+  --accent-km-ink: #ffffff;
+  --shadow-btn: 0 2px 6px rgba(0, 0, 0, 0.45);
+  --shadow-btn-hover: 0 3px 10px rgba(0, 0, 0, 0.65);
+  --shadow-badge: 0 2px 4px rgba(0, 0, 0, 0.35);
+  --hover-tint: #252329;
+  --selected-bg: #29272d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Header */
+.site-header {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 18px 24px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 22px;
+  color: var(--ink-muted);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.offline-pill {
+  font-size: 13px;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-toggle {
+  appearance: none;
+  background: var(--bg-surface);
+  color: var(--ink);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-btn);
+  height: 38px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: box-shadow 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  box-shadow: var(--shadow-btn-hover);
+}
+
+.theme-toggle:active {
+  transform: translateY(1px);
+}
+
+/* Main Container */
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+/* 2px Signature Rules */
+.ledger-rule {
+  height: 2px;
+  background-color: var(--rule);
+  border: none;
+  width: 100%;
+  transform-origin: left center;
+  animation: drawRule 0.65s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes drawRule {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Workspace: Input + Results */
+.workspace {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: riseIn 0.45s ease-out 0.12s both;
+}
+
+.card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  border: 1px solid var(--border-subtle);
+}
+
+.results-panel {
+  background: var(--bg-panel);
+  border-radius: var(--radius-card);
+  padding: 18px 20px;
+  border: 1px solid var(--border-subtle);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card-label {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons */
+.btn {
+  appearance: none;
+  background: var(--bg-surface);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-btn);
+  min-height: 38px;
+  padding: 7px 14px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: var(--shadow-btn);
+  transition: box-shadow 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
+}
+
+.btn:hover {
+  box-shadow: var(--shadow-btn-hover);
+  background: var(--hover-tint);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--ink-strong);
+  color: var(--bg-surface);
+  border-color: var(--ink-strong);
+}
+
+.btn-primary:hover {
+  background: var(--ink-strong);
+  opacity: 0.88;
+}
+
+.btn-sm {
+  min-height: 32px;
+  padding: 5px 11px;
+  font-size: 14px;
+}
+
+.btn-ghost {
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+.btn-copy.copied {
+  background: var(--ink-strong);
+  color: var(--bg-surface);
+  border-color: var(--ink-strong);
+}
+
+/* Text frame */
+.khmer-input {
+  width: 100%;
+  min-height: 82px;
+  border: none;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-khmer);
+  font-size: 24px;
+  line-height: 1.75;
+  caret-color: var(--ink-strong);
+}
+
+.khmer-input::placeholder {
+  color: var(--ink-quiet);
+}
+
+/* Results List */
+.results-box {
+  background: var(--bg-surface);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.result-row {
+  padding: 15px 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 8px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background-color 0.15s ease;
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.result-row.is-hidden {
+  display: none;
+}
+
+.result-text {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.results-empty {
+  padding: 24px 18px;
+  color: var(--ink-muted);
+  font-size: 16px;
+  text-align: center;
+}
+
+/* Folded sections */
+.folded-stack {
+  margin-top: 36px;
+  border-top: 2px solid var(--rule);
+}
+
+details.folded-section {
+  border-bottom: 2px solid var(--rule);
+}
+
+details.folded-section summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+details.folded-section summary::-webkit-details-marker {
+  display: none;
+}
+
+details.folded-section summary:hover {
+  background: var(--hover-tint);
+}
+
+.summary-chevron {
+  width: 20px;
+  height: 20px;
+  color: var(--ink);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+details.folded-section[open] .summary-chevron {
+  transform: rotate(180deg);
+}
+
+.folded-body {
+  padding: 6px 4px 24px;
+}
+
+/* About */
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 32px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.how-block h3 {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.how-block p {
+  margin-bottom: 10px;
+}
+
+.how-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.how-list a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.how-list a:hover {
+  color: var(--accent-km);
+}
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Additions for the working tool, as Khmeroman has them ---- */
+:root { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+[hidden] { display: none !important; }
+::selection { background: var(--ink-strong); color: var(--bg-surface); }
+:focus-visible { outline: 2px solid var(--accent-km); outline-offset: 2px; }
+.card:focus-within { border-color: var(--rule); }
+.khmer-input:focus-visible { outline: none; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.result-text { white-space: pre-wrap; max-height: 20em; overflow: hidden auto; }
+.results-empty p + p { margin-top: 12px; }
+.icon-btn:disabled { opacity: 0.35; cursor: default; background: none; border-color: transparent; }
+.field-help { font-size: 14px; color: var(--ink-muted); }
+.how-block p a { color: var(--ink); text-underline-offset: 3px; }
+.how-block p a:hover { color: var(--accent-km); }
+/* The tagline stands on the same line as the letters of the wordmark. */
+.brand { align-items: baseline; gap: 4px 14px; }
+.wordmark { line-height: 0; }
+/* Blends in like the cross, and takes a frame when pointed at. */
+.btn-copy { border-color: transparent; background: none; box-shadow: none; color: var(--ink-muted); }
+.btn-copy:hover { border-color: var(--border-subtle); background: var(--hover-tint); box-shadow: none; color: var(--ink); }
+/* Cambo has one weight and a larger x-height than most serifs. */
+.section-title, .card-label { font-family: var(--font-serif); font-size: 22px; font-weight: 400; line-height: 1.3; }
+/* Everything below the panels starts where the frame inside the panel does: its padding and border. */
+:root { --inset: 21px; }
+details.folded-section summary, .folded-body { padding-inline: var(--inset); }
+.site-footer { max-width: 960px; margin: 0 auto; padding: 0 24px 40px; font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink-muted); }
+.site-footer p { padding-inline: var(--inset); text-align: center; }
+.site-footer a { color: inherit; text-underline-offset: 3px; }
+.site-footer a:hover { color: var(--accent-km); }
+.app-shell { padding-bottom: 28px; }
+.tagline { font-size: 16px; }
+.how-grid { font-size: 17px; }
+.result-text:empty::before { content: "—"; color: var(--ink-muted); }
+.source-note { display: block; font-size: 14px; line-height: 1.45; color: var(--ink-muted); }
+/* Where the browser can, no paragraph ends on a word by itself. */
+p, li { text-wrap: pretty; }
+.how-lead { grid-column: 1 / -1; }
+/* Text as a legacy font stores it: plain letters, in the face of the transcriptions. */
+.how-block code { font-family: var(--font-sans); font-size: 0.92em; font-style: italic; white-space: nowrap; margin-right: 0.08em; }
+/* Other projects, side by side where there is room. */
+.how-list.related { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 32px; }
+.input-card .card-header { margin-bottom: 10px; padding-bottom: 10px; min-height: 45px; border-bottom: 1px solid var(--border-subtle); }
+.icon-btn { appearance: none; background: none; border: 1px solid transparent; border-radius: var(--radius-btn); width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-muted); cursor: pointer; transition: color 0.15s ease, background-color 0.15s ease; }
+.icon-btn:hover { color: var(--ink); background: var(--hover-tint); border-color: var(--border-subtle); }
+.result-row { align-items: center; }
+.btn-copy { width: 38px; min-height: 38px; padding: 0; }
+.khmer-input { field-sizing: content; min-height: 3lh; max-height: 60vh; }
+.solid { white-space: nowrap; }
+.notice { max-width: 960px; margin: 16px auto; padding: 0 24px; }
+.card-tools { display: inline-flex; align-items: center; gap: 2px; }
+.icon-btn[hidden] { display: none; }
+.folded-note { font-size: 15px; color: var(--ink-muted); margin-bottom: 12px; }
+/* The menu of layouts, as Khmeroman's menu of the legacy notice. */
+.legacy-select { font: inherit; color: var(--ink); background: var(--bg-surface); border: 1px solid var(--rule); border-radius: var(--radius-btn); box-sizing: border-box; height: 34px; padding: 0 8px; max-width: 11.5rem; text-overflow: ellipsis; }
+
+/* ---- Khmercode: the same parts, put to its own use ---- */
+/* The wordmark is a button: hovering shows the reveal while the pointer stays, a click or a key holds it. Its two
+   ghosts take the flag's red and blue, lighter on the dark theme. */
+:root { --split-a: #e00025; --split-b: #032ea1; }
+[data-theme="dark"] { --split-a: #ff4d67; --split-b: #4f7bff; }
+.kc { appearance: none; border: 0; padding: 0; margin: 0; background: none; color: inherit; cursor: pointer; line-height: 0; border-radius: 6px; display: inline-block; vertical-align: baseline; }
+.kc:focus-visible { outline-offset: 6px; }
+.kc-art { position: relative; display: inline-block; vertical-align: baseline; margin-bottom: -1px; line-height: 0; }
+.kc-art svg { height: 34px; width: auto; display: block; margin: 0; overflow: visible; }
+/* One drawing, copied: the whole word, two colored ghosts under it, and three bands that take its place when torn. */
+.kc-layer { position: absolute; inset: 0; }
+.kc-size { visibility: hidden; }
+.kc-ghost { opacity: 0; }
+.kc-ghost.a { color: var(--split-a); }
+.kc-ghost.b { color: var(--split-b); }
+/* Hidden by display, not by visibility: a letter made visible inside a hidden layer would show through. */
+.kc-band { display: none; }
+.kc-art.is-torn .kc-whole { display: none; }
+.kc-art.is-torn .kc-band { display: block; }
+.kc-art.is-split .kc-ghost { opacity: 1; }
+.kc-streak { position: absolute; height: 1px; background: currentColor; opacity: 0; }
+/* Each letter, and the key a Limon font holds for the Khmer sign it takes most from. */
+.kc-c { font: 700 1330px Arimo, Arial, sans-serif; text-anchor: middle; display: none; }
+.kc-l.is-code .kc-g { display: none; }
+.kc-l.is-code .kc-c { display: inline; }
+
+/* The text frame and the document frame are of one size, the height of Khmeroman's text frame on a desktop; on a phone,
+   that of the document frame's words. */
+:root { --frame: 133px; }
+.legacy-input { display: block; font-family: var(--font-sans); font-size: 19px; line-height: 1.65; min-height: var(--frame); overflow-wrap: anywhere; }
+.legacy-input::placeholder { font-family: var(--font-sans); }
+/* The document frame: an inner dashed frame, dimmer than the text in it, that takes a drop or a click. */
+.drop-zone { appearance: none; width: 100%; min-height: var(--frame); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px 16px; background: none; border: 1.5px dashed var(--border-check); border-radius: var(--radius-btn); color: var(--ink); font-family: var(--font-sans); text-align: center; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+.drop-zone:hover, .drop-zone.is-over { border-color: var(--rule); background: var(--hover-tint); }
+.drop-icon { color: var(--ink-muted); margin-bottom: 2px; }
+.drop-lead { font-size: 16px; overflow-wrap: anywhere; }
+/* A phone has no pointer to drop with: its frame says what a tap does. */
+.drop-tap { display: none; }
+.drop-formats .drop-tap { display: none; }
+@media (hover: none) and (pointer: coarse) { .drop-zone .drop-point { display: none; } .drop-zone .drop-tap { display: inline; } }
+.drop-formats { font-size: 14px; color: var(--ink-muted); text-wrap: balance; }
+.drop-message { font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 10px; }
+.drop-message:empty { display: none; }
+/* The verdict reads as prose; the menu stands under it as the systems do in Khmeroman. */
+.verdict { font-family: var(--font-serif); font-size: 17px; line-height: 1.5; margin-bottom: 12px; overflow-wrap: anywhere; }
+.verdict a { color: var(--ink); text-underline-offset: 3px; }
+.verdict a:hover { color: var(--accent-km); }
+.layout-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 14px; }
+.layout-label { font-size: 15px; font-weight: 700; }
+.layout-select { width: auto; min-width: 11.5rem; max-width: min(100%, 20rem); font-size: 15px; }
+/* The Khmer, as Khmeroman sets Khmer in its text frame. */
+.khmer-output { font-family: var(--font-khmer); font-size: 24px; line-height: 1.75; overflow-wrap: anywhere; }
+.result-tools { display: flex; flex-direction: column; gap: 4px; align-self: start; }
+/* What the layout has no sign for stays, underlined with dots, as a guess is in Khmeroman. */
+.is-left { text-decoration: underline dotted var(--ink-muted); text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+.left-note { margin-top: 10px; }
+.results-empty p + .example-row { margin-top: 12px; }
+.example-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+/* The layouts, as Khmeroman lists corrections: rows with a rule under each. */
+.layout-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.4; }
+.layout-table th { text-align: left; font-size: 13px; font-weight: 700; color: var(--ink-muted); padding: 6px 8px; border-bottom: 1px solid var(--border-subtle); }
+.layout-table td { padding: 10px 8px; border-bottom: 1px solid var(--border-subtle); vertical-align: top; overflow-wrap: anywhere; }
+.layout-table tbody tr { transition: background-color 0.15s ease; }
+.layout-table tbody tr:hover { background: var(--hover-tint); }
+.layout-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.layout-table td:first-child { font-weight: 700; }
+.layout-table td:last-child { color: var(--ink-muted); }
+/* The history: the years as labels, the events as prose. */
+.timeline { list-style: none; display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; }
+.timeline li { display: contents; }
+.timeline .when { font-family: var(--font-sans); font-size: 15px; font-weight: 700; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.credit-name { font-weight: 400; }
+/* A name breaks between its words only, never at a hyphen ("line-breaking", "DC-Cam"). */
+.how-list .whole { white-space: nowrap; }
+
+/* Responsive */
+@media (max-width: 720px) {
+  .site-header { padding: 14px 16px; }
+  .app-shell { padding: 0 16px 48px; }
+  .offline-pill { display: none; }
+  .card, .results-panel { padding: 14px 15px; }
+  .khmer-input { font-size: 21px; }
+  .result-row { grid-template-columns: 1fr; padding: 14px 15px; }
+  .result-text { font-size: 18px; }
+  .how-grid { grid-template-columns: 1fr; }
+  .legacy-select { height: 44px; font-size: 16px; }
+  .btn-sm { min-height: 44px; }
+  .result-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .result-row .btn-copy { justify-self: end; margin-top: 0; width: 44px; min-height: 44px; }
+  .icon-btn { width: 44px; height: 44px; margin: -5px -8px -5px 0; }
+  .brand { row-gap: 9px; }
+  :root { --inset: 16px; --frame: 136px; }
+  .app-shell { padding-bottom: 24px; }
+  .site-footer { padding: 0 16px 32px; }
+  .legacy-input { font-size: 18px; }
+  .khmer-output { font-size: 21px; }
+  .layout-select { min-width: 0; max-width: none; flex: 1; }
+  .drop-zone { padding: 10px 12px; }
+  .timeline { gap: 4px 14px; }
+  /* On a phone the layouts are rows of two lines: the name and its fonts, then what it rests on. */
+  .layout-table thead { display: none; }
+  .layout-table tr { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+  .layout-table td { display: block; padding: 0; border: 0; }
+  .layout-table td:last-child { grid-column: 1 / -1; margin-top: 2px; font-size: 14px; }
+}
+
+/* At the narrowest, a year stands over its event. */
+@media (max-width: 400px) {
+  .timeline { grid-template-columns: 1fr; gap: 0; }
+  .timeline .what { margin-bottom: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
