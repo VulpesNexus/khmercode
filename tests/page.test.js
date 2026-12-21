@@ -193,6 +193,15 @@ test("documents: a dropped text file, its encodings, and each error", { skip, ti
   } finally { await b.close(); }
 });
 
+test("the Document card is colored as the Khmer Unicode one, outside and in, in both themes", { skip, timeout: 120000 }, async () => {
+  for (const dark of [false, true]) { const b = await open({ width: 1280, height: 900, dark });
+    try {
+      const c = await b.run(`(() => { const bg = e => getComputedStyle(e).backgroundColor, z = document.querySelector(".drop-zone"), r = document.querySelector(".results-box"); return [bg(z), bg(r), bg(z.closest(".card")), bg(r.closest(".results-panel"))]; })()`);
+      assert.equal(c[0], c[1]); assert.equal(c[2], c[3]); assert.notEqual(c[0], c[2]);
+    } finally { await b.close(); }
+  }
+});
+
 test("a browser that draws no line in a menu gets labeled groups", { skip, timeout: 120000 }, async () => {
   // As a browser whose parser drops <hr> inside <select> does.
   const before = `(() => { const d = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML"); Object.defineProperty(Element.prototype, "innerHTML", { set(v) { d.set.call(this, String(v).replace(/<hr>/g, "")); }, get() { return d.get.call(this); }, configurable: true }); })()`;

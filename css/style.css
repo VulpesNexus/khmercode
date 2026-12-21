@@ -659,7 +659,7 @@ p, li { text-wrap: pretty; }
    as tall as the text box and its rule together, so that the two cards stay of one height. */
 .drop-card .card-header { min-height: 0; padding-bottom: 0; margin-bottom: 12px; border-bottom: 0; align-items: flex-start; }
 .drop-card .card-tools .icon-btn { margin-top: -3px; margin-bottom: -3px; }
-.drop-zone { min-height: calc(var(--frame) + 14.4px); }
+.drop-zone { min-height: calc(var(--frame) + 14.4px); background: var(--bg-surface); }
 /* The document card takes the panel's background, as the Khmer Unicode card does; its dashed zone shows that background. */
 .drop-card { background: var(--bg-panel); }
 /* The sample buttons are Khmeroman's: small, ghost, at 16 px with a line height of 1.6. */
