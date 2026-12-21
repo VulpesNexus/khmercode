@@ -142,7 +142,7 @@ ABCTEXTSEVEN	ABC-TEXT-SEVEN	abc2	abc2	PAN,held	abc2: 2 fonts held, PAN's ABC tab
 ABCTEXTSIX	ABC-TEXT-SIX	abc2	abc2	PAN,held	abc2: 2 fonts held, PAN's ABC table	
 ABC-TEXT-TEN		abc2	abc2	held	abc2: 1 font held	
 ABC-TEXT-THIRTEEN		abc2	abc2	held	abc2: 1 font held	
-ABCTEXTTHREE		abc2	abc2	PAN,held,text	abc2: 1 font held, 1 text of 53,590 letters read at 97.7 %, PAN's ABC table	
+ABCTEXTTHREE		abc2	abc2	PAN,held,text	abc2: 1 font held, 1 text of 53,584 letters read at 97.7 %, PAN's ABC table	
 ABC-TEXT-TWELVE		abc2	abc2	PAN,held	abc2: 1 font held, PAN's ABC table	
 ABCTEXTTWO	ABC-TEXT-TWO	abc2	abc2	PAN,held	abc2: 2 fonts held, PAN's ABC table	
 AKhmerMorn		aphnom	aphnom	held	aphnom: 1 font held	
@@ -150,7 +150,7 @@ AKSARCHREANG		limon-aksarchreang	limon-aksarchreang	held	limon-aksarchreang: kno
 AKSARCHREANG-Bidokk1		limon-aksarchreang	limon-aksarchreang	text	limon-aksarchreang: 9 texts of 147,551 letters read at 98.3 %	
 Aksardai		new	new	held	new: 1 font held	
 Aksardai New		new	new	held	new: 1 font held	
-AKSARMOUL		limon	limon	held,text	limon: 1 font held, 1 text of 2,104 letters read at 60.6 %	
+AKSARMOUL		limon	limon	held,text	limon: 1 font held, 1 text of 2,101 letters read at 61.5 %	
 Aksor Khmer		aksor	aksor	held,text	aksor: 1 font held, 1 text of 567 letters read at 92.9 %	
 Aksor Khmer Moul		aksor	aksor	held	aksor: 1 font held	
 AMondulkiri		aphnom	aphnom	held	aphnom: 1 font held	
@@ -167,8 +167,8 @@ AngkorVat-Normal		banteaymeanchey	banteaymeanchey	held,text	banteaymeanchey: kno
 AnieRoman		aphnom	aphnom	held	aphnom: 1 font held	
 AnieMool		aphnom	aphnom	held	aphnom: 1 font held	
 Anlongvill		anlongvill	anlongvill	held,text	anlongvill: 1 font held, 1 text of 329 letters read at 94.5 %	
-AnlongvillKhek			khek khek-mac	text	khek: 2 texts of 485,768 letters read at 95.8 %; khek-mac: 2 texts of 484,632 letters read at 95.5 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
-APSARA	Apsara | ApsaraBold | ApsaraRegular		limon apsara	PAN,held,text	limon: known from pictures, 1 text of 75,496 letters read at 79.9 %, PAN's Apsara table; apsara: 1 font held, 2 texts of 128,931 letters read at 98.5 %	fonts of this name are in several forms of one family: limon, apsara
+AnlongvillKhek			khek khek-mac	text	khek: 2 texts of 495,017 letters read at 97.8 %; khek-mac: 2 texts of 493,881 letters read at 97.5 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
+APSARA	Apsara | ApsaraBold | ApsaraRegular		limon apsara	PAN,held,text	limon: known from pictures, 1 text of 75,496 letters read at 79.9 %, PAN's Apsara table; apsara: 1 font held, 2 texts of 128,930 letters read at 98.5 %	fonts of this name are in several forms of one family: limon, apsara
 APSARA_1		apsara	apsara	held	apsara: 2 fonts held	
 APSARA_2		apsara	apsara	held	apsara: 1 font held	
 APSARA_3		apsara	apsara	held	apsara: 1 font held	
@@ -189,7 +189,7 @@ Baidok3C		baidok	baidok	held	baidok: 1 font held
 Baidok3D		baidok	baidok	held	baidok: 1 font held	
 Baidok3D_new		baidok	baidok	held	baidok: 1 font held	
 Baidok3D_no_space		baidok	baidok	held	baidok: 1 font held	
-Baiduk3A		baidok	baidok	held,text	baidok: 1 font held, 7 texts of 142,356 letters read at 94.5 %	
+Baiduk3A		baidok	baidok	held,text	baidok: 1 font held, 7 texts of 142,315 letters read at 94.6 %	
 Bakheing Regular		ftc	ftc	held	ftc: 1 font held	
 BakheingA		ftc	ftc	held	ftc: 1 font held	
 Bakprea		new	new	held	new: 1 font held	
@@ -232,12 +232,12 @@ Bmatambang		ftc	ftc	held	ftc: 1 font held
 BmatambangA		ftc	ftc	held	ftc: 1 font held	
 CAKBig1		limon	limon	text	limon: 1 text of 599 letters read at 100.0 %	
 CAKBig2		limon	limon	text	limon: 2 texts of 5,355 letters read at 99.9 %	
-CAKStyl2		limon	limon	text	limon: 1 text of 5,393 letters read at 97.4 %	
-CAKText1		limon	limon	text	limon: 3 texts of 357,554 letters read at 99.2 %	
+CAKStyl2		limon	limon	text	limon: 1 text of 5,391 letters read at 97.5 %	
+CAKText1		limon	limon	text	limon: 3 texts of 357,548 letters read at 99.2 %	
 CAKText2		limon	limon	held,text	limon: 1 font held, 3 texts of 8,819 letters read at 99.4 %	
 CAKText8		limon	limon	text	limon: 2 texts of 3,590 letters read at 99.6 %	
 Cbhrungs Regular		ftc	ftc	held	ftc: 1 font held	
-Chamnangchoengmoul		abc-zwsp-cks	abc-zwsp-cks	held,text	abc-zwsp-cks: known from the subsets PDFs embed, 6 texts of 3,517 letters read at 98.1 %	
+Chamnangchoengmoul		abc-zwsp-cks	abc-zwsp-cks	held,text	abc-zwsp-cks: known from the subsets PDFs embed, 6 texts of 3,536 letters read at 98.8 %	
 Channa18		limon	limon	held	limon: 1 font held	
 Channa19		limon	limon	held	limon: 1 font held	
 Channa Bassac Regular		abc-mac	abc-mac	held	abc-mac: 1 font held	
@@ -249,24 +249,24 @@ Channa Peterawin		new-baktouk	new-baktouk	held	new-baktouk: 1 font held
 Channa Prak Regular		abc-mac	abc-mac	held	abc-mac: 1 font held	
 Channa Sinsisamouth		abc-mac	abc-mac	held	abc-mac: 1 font held	
 Chantrea New		new	new	held	new: 1 font held	
-CHHAY ROUND 1	CHHAYROUND1	limon	limon	held,text	limon: 1 font held, 11 texts of 25,176 letters read at 98.4 %	
-CHHAY ROUND 2	CHHAYROUND2	limon	limon	held,text	limon: 1 font held, 3 texts of 1,719 letters read at 96.8 %	
+CHHAY ROUND 1	CHHAYROUND1	limon	limon	held,text	limon: 1 font held, 11 texts of 25,174 letters read at 98.4 %	
+CHHAY ROUND 2	CHHAYROUND2	limon	limon	held,text	limon: 1 font held, 3 texts of 1,718 letters read at 97.0 %	
 CHHAY ROUND 3	CHHAYROUND3	limon	limon	held,text	limon: 1 font held, 1 text of 247 letters read at 93.9 %	
 CHHAY ROUND 4	CHHAYROUND4	limon	limon	held,text	limon: 1 font held, 1 text of 54 letters read at 100.0 %	
 CHHAY ROUND 5		limon	limon	held	limon: 1 font held	
 CHHAY STYLE 1	CHHAYSTYLE1	limon	limon	held,text	limon: 1 font held, 2 texts of 1,124 letters read at 100.0 %	
 CHHAY STYLE 2	CHHAYSTYLE2	limon	limon	held,text	limon: 1 font held, 3 texts of 11,269 letters read at 95.4 %	
-CHHAY STYLE 3	CHHAYSTYLE3	limon	limon	held,text	limon: 1 font held, 3 texts of 3,878 letters read at 96.2 %	
+CHHAY STYLE 3	CHHAYSTYLE3	limon	limon	held,text	limon: 1 font held, 3 texts of 3,873 letters read at 96.6 %	
 CHHAY STYLE 4		limon	limon	held	limon: 1 font held	
 CHHAY STYLE 5		limon	limon	held	limon: 1 font held	
 CHHAY STYLE 6		limon	limon	held	limon: 1 font held	
 CHHAY STYLE 7		limon	limon	held	limon: 1 font held	
 CHHAY STYLE 8		limon	limon	held	limon: 1 font held	
-CHHAY TEXT 1	CHHAYTEXT1	limon	limon	held,text	limon: 1 font held, 14 texts of 1,322,095 letters read at 98.8 %	
+CHHAY TEXT 1	CHHAYTEXT1	limon	limon	held,text	limon: 1 font held, 14 texts of 1,322,027 letters read at 98.8 %	
 CHHAY TEXT 2	CHHAYTEXT2	limon	limon	held,text	limon: 1 font held, 3 texts of 1,235 letters read at 97.8 %	
 CHHAY TEXT 3		limon	limon	held	limon: 1 font held	
-CHHAY TEXT 4	CHHAYTEXT4	limon	limon	held,text	limon: 1 font held, 4 texts of 3,869 letters read at 99.4 %	
-CHHAY TEXT 5	CHHAYTEXT5	limon	limon	held,text	limon: 1 font held, 2 texts of 78,336 letters read at 98.7 %	
+CHHAY TEXT 4	CHHAYTEXT4	limon	limon	held,text	limon: 1 font held, 4 texts of 3,867 letters read at 99.6 %	
+CHHAY TEXT 5	CHHAYTEXT5	limon	limon	held,text	limon: 1 font held, 2 texts of 78,333 letters read at 98.7 %	
 CHHAY TEXT 6		limon	limon	held	limon: 1 font held	
 CHHAY TEXT 7		limon	limon	held	limon: 1 font held	
 CHHAY TEXT 8	CHHAY_TEXT_8	limon	limon	held,text	limon: 1 font held, 1 text of 213 letters read at 63.4 %	
@@ -300,17 +300,17 @@ EcpatLF3		limon	limon	text	limon: 1 text of 1,665 letters read at 99.6 %
 EcpatLR1		limon	limon	text	limon: 1 text of 1,688 letters read at 99.2 %	
 EcpatLS1		limon	limon	text	limon: 1 text of 39,479 letters read at 98.7 %	
 EfontN4		limon	limon	text	limon: 1 text of 1,994 letters read at 99.6 %	
-EkasarYong		abc-zwsp-cks	abc-zwsp-cks	held,text	abc-zwsp-cks: known from the subsets PDFs embed, 6 texts of 133,975 letters read at 95.9 %	
+EkasarYong		abc-zwsp-cks	abc-zwsp-cks	held,text	abc-zwsp-cks: known from the subsets PDFs embed, 6 texts of 133,974 letters read at 95.9 %	
 Ekreach Regular		new	new	held	new: 2 fonts held	
-Ekreach New	EkreachNew	new	new	held,text	new: 2 fonts held, 6 texts of 197,859 letters read at 99.4 %	
+Ekreach New	EkreachNew	new	new	held,text	new: 2 fonts held, 6 texts of 197,858 letters read at 99.4 %	
 Ekreach V3	EkreachV3		new	held,text	new: 2 fonts held, 2 texts of 473 letters read at 94.7 %	also the name of a Unicode font (a held Unicode font): a text in a font of this name may be Unicode
-FK1			fk	PAN,text	fk: 3 texts of 86,901 letters read at 99.4 %, PAN's FK table	a short or generic name, which fonts of other makers may carry
-FK1 Medium	FK1Medium	fk	fk	held,text	fk: 1 font held, 14 texts of 1,022,558 letters read at 99.0 %	
-FK1 MediumA	FK1-MediumA	fk	fk	held,text	fk: 1 font held, 11 texts of 835,934 letters read at 97.2 %	
+FK1			fk	PAN,text	fk: 3 texts of 86,898 letters read at 99.4 %, PAN's FK table	a short or generic name, which fonts of other makers may carry
+FK1 Medium	FK1Medium	fk	fk	held,text	fk: 1 font held, 14 texts of 1,022,538 letters read at 99.0 %	
+FK1 MediumA	FK1-MediumA	fk	fk	held,text	fk: 1 font held, 11 texts of 835,928 letters read at 97.2 %	
 FK1s		fk	fk	PAN	fk: PAN's FK table	
-FK2			fk	PAN,text	fk: 3 texts of 1,252 letters read at 99.5 %, PAN's FK table	a short or generic name, which fonts of other makers may carry
-FK2 Medium	FK2Medium	fk	fk	held,text	fk: 1 font held, 11 texts of 50,481 letters read at 98.4 %	
-FK2 MediumA	FK2-MediumA	fk	fk	held,text	fk: 1 font held, 11 texts of 49,248 letters read at 95.0 %	
+FK2			fk	PAN,text	fk: 3 texts of 1,251 letters read at 99.8 %, PAN's FK table	a short or generic name, which fonts of other makers may carry
+FK2 Medium	FK2Medium	fk	fk	held,text	fk: 1 font held, 11 texts of 50,472 letters read at 98.5 %	
+FK2 MediumA	FK2-MediumA	fk	fk	held,text	fk: 1 font held, 11 texts of 49,244 letters read at 95.0 %	
 FK2s		fk	fk	PAN	fk: PAN's FK table	
 FTC111		ftc	ftc	held,text	ftc: 2 fonts held, 1 text of 812,657 letters read at 99.6 %	
 FTC222	FTC222Regular	ftc	ftc	held,text	ftc: 2 fonts held, 5 texts of 31,433 letters read at 99.0 %	
@@ -327,10 +327,10 @@ Kampot		kampot	kampot	held	kampot: 1 font held
 Kampot gras chhor		kampot	kampot	held	kampot: 1 font held	
 Kampot gras italique		kampot	kampot	held	kampot: 2 fonts held	
 Kampot gras Medium		kampot	kampot	held	kampot: 1 font held	
-Kaoh Kong	Kaoh_Kong	kaohkong-quotes	kaohkong-quotes	held,text	kaohkong-quotes: 3 fonts held, 6 texts of 477,177 letters read at 98.2 %	
+Kaoh Kong	Kaoh_Kong	kaohkong-quotes	kaohkong-quotes	held,text	kaohkong-quotes: 3 fonts held, 6 texts of 477,718 letters read at 98.8 %	
 KAOH_KONG_CAPS		kaohkong-quotes	kaohkong-quotes	text	kaohkong-quotes: 2 texts of 540 letters read at 96.9 %	
 Kasskeo		new	new	held	new: 1 font held	
-Kasskeo New		new	new	held	new: 1 font held	
+Kasskeo New	Kasskeo_New	new	new	held,text	new: 1 font held, 1 text of 511 letters read at 99.4 %	
 Kassotin		new	new	held	new: 2 fonts held	
 Kassotin New		new	new	held	new: 1 font held	
 Kasthom		new	new	held	new: 1 font held	
@@ -350,18 +350,18 @@ Kh-Anlongvill Khek			cfc	held	cfc: 1 font held	the CFC Kh- fonts of 1991 to 2000
 Khbachmool Regular		ftc	ftc	held	ftc: 1 font held	
 kheang		limon	limon	held	limon: 1 font held	
 kheang 01		limon	limon	held	limon: 1 font held	
-Khek Anlongvill	Khek Anlongvill  Bold | Khek Anlongvill Bold | Khek Anlongvill Bold Italic | Khek Anlongvill Italic | Khek-Anlongvill | KhekAnlongvill		khek khek-mac	PAN,held,text	khek: 9 fonts held, 7 texts of 251,250 letters read at 95.3 %, PAN's Khek table; khek-mac: 3 texts of 227,819 letters read at 95.2 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
+Khek Anlongvill	Khek Anlongvill  Bold | Khek Anlongvill Bold | Khek Anlongvill Bold Italic | Khek Anlongvill Italic | Khek-Anlongvill | KhekAnlongvill		khek khek-mac	PAN,held,text	khek: 9 fonts held, 7 texts of 255,677 letters read at 97.2 %, PAN's Khek table; khek-mac: 3 texts of 231,989 letters read at 97.0 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
 Khek Battambang	Khek Battambang Italic	khek	khek	PAN,held	khek: 2 fonts held, PAN's Khek table	
 Khek Huysavy	Khek Huysavy Italic | KhekHuysavyItalic	khek	khek	PAN,held,text	khek: 2 fonts held, 2 texts of 2,565 letters read at 99.2 %, PAN's Khek table	
-KhekMool	Khek Mool		khek khek-mac	PAN,text	khek: 1 text of 732 letters read at 88.1 %, PAN's Khek table; khek-mac: 1 text of 730 letters read at 87.8 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
+KhekMool	Khek Mool		khek khek-mac	PAN,text	khek: 1 text of 754 letters read at 90.8 %, PAN's Khek table; khek-mac: 1 text of 752 letters read at 90.6 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
 Khek Riel		khek	khek	PAN	khek: PAN's Khek table	
-Khek Sambot	Khek Sambot  Bold | Khek Sambot Bold | KhekSambot		khek khek-mac	PAN,held,text	khek: 5 fonts held, 1 text of 669 letters read at 94.2 %, PAN's Khek table; khek-mac: 1 text of 667 letters read at 94.2 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
-Khek Samreth	Khek Samreth Italic | KhekSamreth | KhekSamrethItalic		khek khek-mac	PAN,held,text	khek: 2 fonts held, 6 texts of 6,441 letters read at 96.2 %, PAN's Khek table; khek-mac: 2 texts of 302 letters read at 86.4 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
+Khek Sambot	Khek Sambot  Bold | Khek Sambot Bold | KhekSambot		khek khek-mac	PAN,held,text	khek: 5 fonts held, 1 text of 677 letters read at 97.5 %, PAN's Khek table; khek-mac: 1 text of 675 letters read at 97.5 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
+Khek Samreth	Khek Samreth Italic | KhekSamreth | KhekSamrethItalic		khek khek-mac	PAN,held,text	khek: 2 fonts held, 6 texts of 6,451 letters read at 96.6 %, PAN's Khek table; khek-mac: 2 texts of 312 letters read at 95.2 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
 Khek Sangker	Khek Sangker  Bold | Khek Sangker  BoldItalic | Khek Sangker  Italic | Khek Sangker Bold | Khek Sangker Bold Italic | Khek Sangker Italic	khek	khek	PAN,held	khek: 10 fonts held, PAN's Khek table	
-Khek Sattawat	Khek Sattawat  Bold | Khek Sattawat Bold | KhekSattawat		khek khek-mac	PAN,held,text	khek: 4 fonts held, 6 texts of 353,427 letters read at 98.3 %, PAN's Khek table; khek-mac: 2 texts of 739 letters read at 97.4 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
+Khek Sattawat	Khek Sattawat  Bold | Khek Sattawat Bold | KhekSattawat		khek khek-mac	PAN,held,text	khek: 4 fonts held, 6 texts of 353,451 letters read at 98.3 %, PAN's Khek table; khek-mac: 2 texts of 764 letters read at 100.0 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
 Khek Sovannak	Khek Sovannak Italic	khek	khek	PAN,held	khek: 2 fonts held, PAN's Khek table	
 Khek Vannserey	Khek Vannserey Italic	khek	khek	PAN,held	khek: 2 fonts held, PAN's Khek table	
-Khek Wat Sangker	Khek Wat Sangker  Italic | Khek Wat Sangker Italic | KhekWatSangker		khek khek-mac	PAN,held,text	khek: 6 fonts held, 1 text of 110 letters read at 98.2 %, PAN's Khek table; khek-mac: 1 text of 110 letters read at 98.2 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
+Khek Wat Sangker	Khek Wat Sangker  Italic | Khek Wat Sangker Italic | KhekWatSangker		khek khek-mac	PAN,held,text	khek: 6 fonts held, 1 text of 112 letters read at 100.0 %, PAN's Khek table; khek-mac: 1 text of 112 letters read at 100.0 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
 Kh-Kham Samnar			cfc	held	cfc: 2 fonts held	the CFC Kh- fonts of 1991 to 2000 are legacy fonts of this layout, but their names were given to Unicode fonts from 2003 (cfcambodge.org's pages of 2004, Kh-KohRussey of 2003): a document of 2003 or later in a font of this name may hold Unicode text
 Kh-KohAchSes Regular			cfc	held	cfc: 2 fonts held	the CFC Kh- fonts of 1991 to 2000 are legacy fonts of this layout, but their names were given to Unicode fonts from 2003 (cfcambodge.org's pages of 2004, Kh-KohRussey of 2003): a document of 2003 or later in a font of this name may hold Unicode text
 Kh-KohKrachakSes Regular			cfc	held	cfc: 2 fonts held	the CFC Kh- fonts of 1991 to 2000 are legacy fonts of this layout, but their names were given to Unicode fonts from 2003 (cfcambodge.org's pages of 2004, Kh-KohRussey of 2003): a document of 2003 or later in a font of this name may hold Unicode text
@@ -377,7 +377,7 @@ Kh-Kramoun Sar	Kh-KramounSar		cfc	held	cfc: 2 fonts held	the CFC Kh- fonts of 19
 Kh-Meat Chrouk Roman	Kh-MeatChrouk		cfc	held	cfc: 2 fonts held	the CFC Kh- fonts of 1991 to 2000 are legacy fonts of this layout, but their names were given to Unicode fonts from 2003 (cfcambodge.org's pages of 2004, Kh-KohRussey of 2003): a document of 2003 or later in a font of this name may hold Unicode text
 Khmer1		khmer1	khmer1	held	khmer1: 2 fonts held	
 Khmerb		limon	limon	held	limon: 1 font held	
-KhmerBaley		abc-zwsp-cks	abc-zwsp-cks	held,text	abc-zwsp-cks: known from the subsets PDFs embed, 6 texts of 9,339 letters read at 97.9 %	
+KhmerBaley		abc-zwsp-cks	abc-zwsp-cks	held,text	abc-zwsp-cks: known from the subsets PDFs embed, 6 texts of 9,349 letters read at 97.9 %	
 Khmer Bold Chrung		letter	letter	held	letter: 1 font held	
 Khmer Bold Kbach		letter	letter	held	letter: 1 font held	
 Khmer Bold Kveak		letter	letter	held	letter: 1 font held	
@@ -408,7 +408,7 @@ Khmer Mondulkiri A space		abc-zwsp-mondulkiri	abc-zwsp-mondulkiri	held	abc-zwsp-
 Khmer Mondulkiri K		kscii	kscii	held	kscii: 1 font held	
 Khmer Mondulkiri L		limon	limon	held	limon: 1 font held	
 Khmer Mool			unicode	unicode	unicode: a Unicode font	a Unicode font of Top Rithy (2003) or of the Ministry of Economy and Finance (2006), not a legacy one: a PDF that embeds it gives its text as Latin Extended and Cyrillic glyph codes, which no table reads; the PAN converter of 2006 puts it in place of legacy fonts
-Khmer N1		limon	limon	held,text	limon: 1 font held, 3 texts of 236,360 letters read at 98.6 %	
+Khmer N1		limon	limon	held,text	limon: 1 font held, 3 texts of 236,352 letters read at 98.6 %	
 Khmer Nettra			unicode	unicode	unicode: a Unicode font	a Unicode font of Top Rithy (2003) or of the Ministry of Economy and Finance (2006), not a legacy one: a PDF that embeds it gives its text as Latin Extended and Cyrillic glyph codes, which no table reads; the PAN converter of 2006 puts it in place of legacy fonts
 Khmer Normal Kveak		letter	letter	held	letter: 1 font held	
 Khmer Normal Letter		letter	letter	held	letter: 1 font held	
@@ -446,7 +446,7 @@ Konthanittes-CondensedBo		abc-zwsp-cks	abc-zwsp-cks	text	abc-zwsp-cks: 6 texts o
 Kraches New		new	new	held	new: 1 font held	
 Krakor		ftc	ftc	held,text	ftc: known from the subsets PDFs embed, 1 text of 434 letters read at 95.4 %	
 KSW Battambang		kaohkong	kaohkong	held	kaohkong: 1 font held	
-KSW Kaoh Kong	KSW_Kaoh_Kong	kaohkong-quotes	kaohkong-quotes	held,text	kaohkong-quotes: 1 font held, 2 texts of 2,767 letters read at 91.0 %	
+KSW Kaoh Kong	KSW_Kaoh_Kong	kaohkong-quotes	kaohkong-quotes	held,text	kaohkong-quotes: 1 font held, 2 texts of 2,761 letters read at 92.0 %	
 KSW Kompong Cham		kaohkong	kaohkong	held	kaohkong: 1 font held	
 KSW Kom Pot		kaohkong-quotes	kaohkong-quotes	held	kaohkong-quotes: 1 font held	
 KSW Preh Vihia		kaohkong	kaohkong	held	kaohkong: 2 fonts held	
@@ -464,9 +464,9 @@ Lemon S2D	LemonS2D	limon	limon	held,text	limon: 2 fonts held, 1 text of 4,104 le
 Lhumphat Regular		ftc	ftc	held	ftc: 1 font held	
 Limon F1	LimonF1 | Limon_F1	limon	limon	PAN,held,text	limon: 5 fonts held, 37 texts of 72,589 letters read at 99.1 %, PAN's Limon table	
 LimonF1L		limon	limon	text	limon: 1 text of 250 letters read at 100.0 %	
-Limon F2	LimonF2 | Limon_F2	limon	limon	PAN,held,text	limon: 5 fonts held, 150 texts of 101,041 letters read at 99.1 %, PAN's Limon table	
-LimonF2L		limon	limon	text	limon: 3 texts of 592 letters read at 90.0 %	
-Limon F3	LimonF3 | Limon_F3	limon	limon	PAN,held,text	limon: 5 fonts held, 192 texts of 1,192,962 letters read at 98.0 %, PAN's Limon table	
+Limon F2	LimonF2 | Limon_F2	limon	limon	PAN,held,text	limon: 5 fonts held, 150 texts of 101,038 letters read at 99.1 %, PAN's Limon table	
+LimonF2L		limon	limon	text	limon: 3 texts of 591 letters read at 90.5 %	
+Limon F3	LimonF3 | Limon_F3	limon	limon	PAN,held,text	limon: 5 fonts held, 192 texts of 1,191,724 letters read at 98.4 %, PAN's Limon table	
 Limon F4	LimonF4	limon	limon	PAN,held	limon: 5 fonts held, PAN's Limon table	
 Limon F5	LimonF5	limon	limon	PAN,held	limon: 5 fonts held, PAN's Limon table	
 Limon F6	LimonF6	limon	limon	PAN,held	limon: 5 fonts held, PAN's Limon table	
@@ -474,29 +474,29 @@ Limon F7	LimonF7	limon	limon	PAN,held	limon: 5 fonts held, PAN's Limon table
 Limon F8	LimonF8	limon	limon	PAN,held,text	limon: 4 fonts held, 3 texts of 2,406 letters read at 99.9 %, PAN's Limon table	
 LimonFantHigh Medium		limon-b	limon-b	held	limon-b: 1 font held	
 LimonFantStand Medium		limon-b	limon-b	held	limon-b: 1 font held	
-Limon R1	LimonR1 | LimonR1-Normal | Limon_R1	limon	limon	PAN,held,text	limon: 7 fonts held, 432 texts of 900,522 letters read at 98.0 %, PAN's Limon table	
-LimonR1L		limon	limon	text	limon: 149 texts of 35,002 letters read at 97.2 %	
-Limon R2	LimonR2 | Limon_R2	limon	limon	PAN,held,text	limon: 5 fonts held, 17 texts of 13,132 letters read at 98.2 %, PAN's Limon table	
+Limon R1	LimonR1 | LimonR1-Normal | Limon_R1	limon	limon	PAN,held,text	limon: 7 fonts held, 432 texts of 900,506 letters read at 98.0 %, PAN's Limon table	
+LimonR1L		limon	limon	text	limon: 149 texts of 35,000 letters read at 97.2 %	
+Limon R2	LimonR2 | Limon_R2	limon	limon	PAN,held,text	limon: 5 fonts held, 17 texts of 13,131 letters read at 98.3 %, PAN's Limon table	
 Limon R3	LimonR3 | Limon_R3	limon	limon	PAN,held,text	limon: 5 fonts held, 21 texts of 23,896 letters read at 94.9 %, PAN's Limon table	
 Limon R4	LimonR4 | Limon_R4	limon	limon	PAN,held,text	limon: 5 fonts held, 11 texts of 11,225 letters read at 99.1 %, PAN's Limon table	
 LimonR4L		limon	limon	text	limon: 1 text of 50 letters read at 100.0 %	
-Limon R5	LimonR5 | Limon_R5	limon	limon	PAN,held,text	limon: 4 fonts held, 4 texts of 1,076 letters read at 91.0 %, PAN's Limon table	
+Limon R5	LimonR5 | Limon_R5	limon	limon	PAN,held,text	limon: 4 fonts held, 4 texts of 1,055 letters read at 96.8 %, PAN's Limon table	
 LimonRoundHigh Medium		limon-b	limon-b	held	limon-b: 1 font held	
 LimonRoundLow Medium		limon-b	limon-b	held	limon-b: 1 font held	
 LimonRoundStand		limon-b	limon-b	held	limon-b: 1 font held	
 Limon S0	LimonS0	limon	limon	held,text	limon: 3 fonts held, 2 texts of 314 letters read at 98.4 %	
 Limon S01		limon	limon	text	limon: 1 text of 1,656 letters read at 96.2 %	
 LimonS0-MediumA		limon	limon	held,text	limon: known from the subsets PDFs embed, 1 text of 359 letters read at 97.5 %	
-Limon S1	LimonS1 | LimonS1-Normal | LimonS1Bold | LimonS1_Bold | LimonS1_BoldItalic | LimonS1_Italic | Limon_S1	limon	limon	PAN,held,text	limon: 6 fonts held, 607 texts of 34,231,544 letters read at 98.6 %, PAN's Limon table	
-Limon S1 L	LimonS1L	limon	limon	held,text	limon: 1 font held, 8 texts of 269,993 letters read at 99.2 %	
-Limon S2	LimonS2 | Limon_S2	limon	limon	PAN,held,text	limon: 6 fonts held, 233 texts of 2,786,508 letters read at 97.9 %, PAN's Limon table	
+Limon S1	LimonS1 | LimonS1-Normal | LimonS1Bold | LimonS1_Bold | LimonS1_BoldItalic | LimonS1_Italic | Limon_S1	limon	limon	PAN,held,text	limon: 6 fonts held, 607 texts of 34,223,398 letters read at 98.7 %, PAN's Limon table	
+Limon S1 L	LimonS1L	limon	limon	held,text	limon: 1 font held, 8 texts of 269,983 letters read at 99.2 %	
+Limon S2	LimonS2 | Limon_S2	limon	limon	PAN,held,text	limon: 6 fonts held, 233 texts of 2,786,280 letters read at 97.9 %, PAN's Limon table	
 LimonS2L		limon	limon	text	limon: 2 texts of 694 letters read at 81.4 %	
-Limon S3	LimonS3	limon	limon	PAN,held,text	limon: 5 fonts held, 10 texts of 457,540 letters read at 97.3 %, PAN's Limon table	
-Limon S4	LimonS4 | Limon_S4	limon	limon	PAN,held,text	limon: 6 fonts held, 21 texts of 136,119 letters read at 99.1 %, PAN's Limon table	
+Limon S3	LimonS3	limon	limon	PAN,held,text	limon: 5 fonts held, 10 texts of 457,522 letters read at 97.3 %, PAN's Limon table	
+Limon S4	LimonS4 | Limon_S4	limon	limon	PAN,held,text	limon: 6 fonts held, 21 texts of 136,114 letters read at 99.1 %, PAN's Limon table	
 Limon S4 Karaoke Takeo		limon	limon	held	limon: 1 font held	
-Limon S5	LimonS5 | Limon_S5	limon	limon	PAN,held,text	limon: 5 fonts held, 23 texts of 1,895,631 letters read at 99.6 %, PAN's Limon table	
-Limon S6	LimonS6 | Limon_S6	limon	limon	PAN,held,text	limon: 5 fonts held, 12 texts of 168,923 letters read at 96.7 %, PAN's Limon table	
-Limon S7	LimonS7 | Limon_S7	limon	limon	PAN,held,text	limon: 5 fonts held, 11 texts of 195,231 letters read at 98.4 %, PAN's Limon table	
+Limon S5	LimonS5 | Limon_S5	limon	limon	PAN,held,text	limon: 5 fonts held, 23 texts of 1,895,618 letters read at 99.7 %, PAN's Limon table	
+Limon S6	LimonS6 | Limon_S6	limon	limon	PAN,held,text	limon: 5 fonts held, 12 texts of 168,912 letters read at 96.7 %, PAN's Limon table	
+Limon S7	LimonS7 | Limon_S7	limon	limon	PAN,held,text	limon: 5 fonts held, 11 texts of 195,226 letters read at 98.4 %, PAN's Limon table	
 LimonS7L		limon	limon	text	limon: 1 text of 2,562 letters read at 99.2 %	
 LimonSampleBig Medium		limon-b	limon-b	held	limon-b: 1 font held	
 LimonSampleHigh Medium		limon-b	limon-b	held	limon-b: 1 font held	
@@ -505,9 +505,9 @@ LimonSampleStand Medium		limon-b-sample	limon-b-sample	held	limon-b-sample: 1 fo
 Llumphat Regular		ftc	ftc	held	ftc: 1 font held	
 LMN_No_Space		limon	limon	text	limon: 1 text of 15,903 letters read at 98.3 %	
 LMNS1		limon	limon	text	limon: 1 text of 13,507 letters read at 98.1 %	
-LmnTT-F2		limon	limon	text	limon: 35 texts of 32,019 letters read at 98.3 %	
-LmnTTFantBig		limon	limon	text	limon: 15 texts of 341,980 letters read at 99.2 %	
-LmnTTFantBig-TT		limon	limon	text	limon: 4 texts of 65,414 letters read at 98.9 %	
+LmnTT-F2		limon	limon	text	limon: 35 texts of 32,015 letters read at 98.4 %	
+LmnTTFantBig		limon	limon	text	limon: 15 texts of 341,932 letters read at 99.3 %	
+LmnTTFantBig-TT		limon	limon	text	limon: 4 texts of 65,411 letters read at 98.9 %	
 Lmumphat Regular		ftc	ftc	held	ftc: 1 font held	
 Lumphat Regular		ftc	ftc	held	ftc: 1 font held	
 Lumphat New		new	new	held	new: 2 fonts held	
@@ -532,8 +532,8 @@ MoolsMA		ftc	ftc	held	ftc: 1 font held
 MORN_MON_A01		mornmon	mornmon	held	mornmon: 1 font held	
 MORN_MON_B04		mornmon	mornmon	held	mornmon: 1 font held	
 MORN_MON_C01		mornmon	mornmon	held	mornmon: 1 font held	
-Moul			abc-zwsp-cks	held,text	abc-zwsp-cks: known from the subsets PDFs embed, 6 texts of 17,219 letters read at 95.3 %	a generic name: the Moul of the readers of the Center for Khmer Studies is Moolkhom's drawings on the keys of their layout; other faces named so follow other layouts
-MoulKonthanittes		abc-zwsp-cks	abc-zwsp-cks	held,text	abc-zwsp-cks: known from the subsets PDFs embed, 3 texts of 12,793 letters read at 92.8 %	
+Moul			abc-zwsp-cks	held,text	abc-zwsp-cks: known from the subsets PDFs embed, 6 texts of 17,342 letters read at 95.9 %	a generic name: the Moul of the readers of the Center for Khmer Studies is Moolkhom's drawings on the keys of their layout; other faces named so follow other layouts
+MoulKonthanittes		abc-zwsp-cks	abc-zwsp-cks	held,text	abc-zwsp-cks: known from the subsets PDFs embed, 3 texts of 12,969 letters read at 95.5 %	
 Mrt Big Bold		limon-b	limon-b	held	limon-b: 1 font held	
 Mrt Big Fant		limon-b	limon-b	held	limon-b: 1 font held	
 Mrt Big Stand		limon-b	limon-b	held	limon-b: 1 font held	
@@ -554,7 +554,7 @@ Otaki New		new	new	held	new: 1 font held
 Peterawin		new-baktouk	new-baktouk	held	new-baktouk: 1 font held	
 PHAN RAVI R1		limon	limon	held	limon: 1 font held	
 Phnomyat New		new	new	held	new: 1 font held	
-pisnulok		limon	limon	text	limon: 31 texts of 45,681 letters read at 95.8 %	
+pisnulok		limon	limon	text	limon: 31 texts of 45,656 letters read at 96.2 %	
 Pixel Regular		abc-mac	abc-mac	held	abc-mac: 1 font held	
 Pnomthom		vihear-pnomthom	vihear-pnomthom	held	vihear-pnomthom: 1 font held	
 Pnomthom New		new	new	held	new: 1 font held	
@@ -581,7 +581,7 @@ S_A3		sekmeas-2006	sekmeas-2006	held	sekmeas-2006: 1 font held
 Sakal New		new	new	held	new: 1 font held	
 Sampeuv		vihear-pnomthom	vihear-pnomthom	held	vihear-pnomthom: 1 font held	
 Sampoeu New		new	new	held	new: 1 font held	
-SamrethKhek			khek khek-mac	text	khek: 1 text of 962 letters read at 91.8 %; khek-mac: 1 text of 962 letters read at 91.8 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
+SamrethKhek			khek khek-mac	text	khek: 1 text of 985 letters read at 98.1 %; khek-mac: 1 text of 985 letters read at 98.1 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
 Samroang New		new	new	held	new: 1 font held	
 SARA_Limon S1		limon	limon	text	limon: 1 text of 6,450 letters read at 98.6 %	
 S_B1		sekmeas-2006	sekmeas-2006	held	sekmeas-2006: 1 font held	
@@ -639,18 +639,18 @@ Taprom New		new	new	held	new: 1 font held
 Taprum Regular		ftc	ftc	held	ftc: 1 font held	
 Tboukmeas		thom-toch-thoukmeas	thom-toch-thoukmeas	held	thom-toch-thoukmeas: 1 font held	
 Thaprum Regular		ftc	ftc	held	ftc: 1 font held	
-ThoeunA1		limon	limon	held,text	limon: 1 font held, 1 text of 773,880 letters read at 97.8 %	
-Thoeun-B		limon	limon	text	limon: 1 text of 8,360 letters read at 85.2 %	
+ThoeunA1		limon	limon	held,text	limon: 1 font held, 1 text of 775,141 letters read at 98.3 %	
+Thoeun-B		limon	limon	text	limon: 1 text of 8,368 letters read at 85.4 %	
 ThoeunB1		limon	limon	text	limon: 1 text of 24,966 letters read at 100.0 %	
 Thoukmeas		thom-toch-thoukmeas	thom-toch-thoukmeas	held	thom-toch-thoukmeas: 1 font held	
 Tlaprum Regular		ftc	ftc	held	ftc: 1 font held	
 Toukmeas		new	new	held	new: 1 font held	
 Toukmeas New		new	new	held	new: 1 font held	
 Truth			limon	held	limon: 1 font held	DC-Cam's Truth and Truth 11 follow Limon, but the Truth-1 and Truth-5 faces of DC-Cam's texts follow a layout of their own (truth), and a document may name any of them Truth
-Truth1	Truth-1	truth	truth	text	truth: 19 texts of 195,212 letters read at 98.8 %	
-Truth11	Truth    11 | Truth 11	limon	limon	held,text	limon: 1 font held, known from pictures, 1 text of 1,479,379 letters read at 99.1 %, 3 texts of 97,559 letters read at 98.7 % with truth	
+Truth1	Truth-1	truth	truth	text	truth: 19 texts of 195,211 letters read at 98.8 %	
+Truth11	Truth    11 | Truth 11	limon	limon	held,text	limon: 1 font held, known from pictures, 1 text of 1,481,364 letters read at 99.2 %, 3 texts of 97,556 letters read at 98.7 % with truth	
 Truth15		limon	limon	held,text	limon: known from pictures, 1 text of 1,332 letters read at 97.4 %, 1 text of 432 letters read at 96.1 % with truth	
-Truth5	Truth-5	truth	truth	text	truth: 18 texts of 16,701 letters read at 87.8 %	
+Truth5	Truth-5	truth	truth	text	truth: 18 texts of 16,699 letters read at 87.8 %	
 TSGKanToutGras		ts	ts	held	ts: 1 font held	
 TSGPurSatGras		ts	ts	held	ts: 1 font held	
 TSKanTout		ts	ts	held	ts: 1 font held	
@@ -663,11 +663,11 @@ TSPursat		ts	ts	held	ts: 1 font held
 TSSeSann		ts	ts	held,text	ts: 1 font held, 1 text of 635 letters read at 73.1 %	
 TT738O00		limon	limon	text	limon: 1 text of 163 letters read at 100.0 %	
 TT73DOI00		limon	limon	text	limon: 1 text of 875 letters read at 97.7 %	
-TT743O00		limon	limon	text	limon: 1 text of 12,365 letters read at 97.8 %	
+TT743O00		limon	limon	text	limon: 1 text of 12,364 letters read at 97.8 %	
 TT746O00		limon	limon	text	limon: 1 text of 374 letters read at 96.8 %	
 TT749OI00		limon	limon	text	limon: 1 text of 695 letters read at 95.1 %	
 TT766O00		limon	limon	text	limon: 1 text of 169 letters read at 98.8 %	
-TTE4E32F40t00		limon	limon	text	limon: 1 text of 233,235 letters read at 96.6 %	
+TTE4E32F40t00		limon	limon	text	limon: 1 text of 233,231 letters read at 96.6 %	
 TTE4F04A08t00		limon	limon	text	limon: 1 text of 5,342 letters read at 99.1 %	
 Tuolkork		new	new	held	new: 2 fonts held	
 Tuolkork New		new	new	held	new: 1 font held	

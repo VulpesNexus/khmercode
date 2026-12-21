@@ -1388,7 +1388,16 @@
   "singles": {
    "khmeros": 6,
    "catalog": 13
-  }
+  },
+  "readOnly": [
+   "ª",
+   "²",
+   "º",
+   "ÿ",
+   "Š",
+   "•",
+   "‹"
+  ]
  },
  {
   "id": "abc-zwsp-head01",
@@ -2025,7 +2034,18 @@
   "singles": {
    "catalog": 12,
    "khmeros": 5
-  }
+  },
+  "readOnly": [
+   "ª",
+   "²",
+   "º",
+   "Æ",
+   "ÿ",
+   "Š",
+   "‡",
+   "•",
+   "‹"
+  ]
  },
  {
   "id": "abc3",
@@ -2566,7 +2586,10 @@
   "singles": {
    "khmeros": 5,
    "catalog": 7
-  }
+  },
+  "readOnly": [
+   ":"
+  ]
  },
  {
   "id": "abc-head08",
@@ -3177,7 +3200,13 @@
    "catalog": 17,
    "teuktrey": 3,
    "khmeros": 4
-  }
+  },
+  "readOnly": [
+   "ˆ",
+   "‚",
+   "„",
+   "…"
+  ]
  },
  {
   "id": "abc-zwsp",
@@ -3766,7 +3795,11 @@
    "khmeros": 5,
    "catalog": 5,
    "teuktrey": 3
-  }
+  },
+  "readOnly": [
+   "TL",
+   "¹"
+  ]
  },
  {
   "id": "abc-zwsp-head08",
@@ -4361,7 +4394,14 @@
    "catalog": 14,
    "teuktrey": 3,
    "khmeros": 4
-  }
+  },
+  "readOnly": [
+   "TL",
+   "¹",
+   "ˆ",
+   "‚",
+   "„"
+  ]
  },
  {
   "id": "abc-zwsp-1996",
@@ -4958,7 +4998,10 @@
   "singles": {
    "catalog": 10,
    "machine": 11
-  }
+  },
+  "readOnly": [
+   "TL"
+  ]
  },
  {
   "id": "abc-zwsp-mondulkiri",
@@ -5733,9 +5776,9 @@
    "ž": "ៃ",
    "‘": "៊",
    "’": "៌",
-   "†": "ឳ",
+   "†": "តិ",
    "‡": "៌",
-   "•": "‖",
+   "•": "វិ",
    "…": "|",
    "‰": "៝",
    "€": "ឱ្យ",
@@ -5743,7 +5786,6 @@
   },
   "marked": {
    " ": "single:catalog",
-   ".": "single:catalog",
    "BJ": "single:catalog",
    "BaØ": "single:catalog",
    "B§": "single:catalog",
@@ -5751,15 +5793,12 @@
    "bJ": "single:catalog",
    "e&": "single:catalog",
    "À": "single:catalog",
-   "Â": "single:catalog",
-   "Ã": "single:catalog",
    "Ò": "single:catalog",
    "Õ": "single:catalog",
    "Ù": "single:catalog",
    "Û": "single:catalog",
    "Ý": "single:catalog",
    "à": "single:catalog",
-   "â": "single:catalog",
    "ã": "single:catalog",
    "ê": "single:catalog",
    "ë": "ruled",
@@ -5776,23 +5815,20 @@
    "œ": "single:catalog",
    "Š": "single:catalog",
    "š": "single:catalog",
-   "Ÿ": "single:catalog",
    "Ž": "single:catalog",
    "ž": "single:catalog",
-   "‘": "single:catalog",
-   "’": "single:catalog",
-   "†": "single:catalog",
+   "†": "ruled",
    "‡": "single:catalog",
-   "•": "single:catalog",
+   "•": "ruled",
    "…": "single:catalog",
    "‰": "single:catalog",
    "€": "single:catalog",
    "™": "single:catalog"
   },
   "count": {
-   "single": 45,
-   "agreed": 146,
-   "ruled": 1,
+   "single": 36,
+   "agreed": 153,
+   "ruled": 3,
    "open": 0
   },
   "draft": false,
@@ -5803,7 +5839,7 @@
    "&": "agreed",
    "+": "agreed",
    ",": "agreed",
-   ".": "single:catalog",
+   ".": "agreed",
    "/": "agreed",
    "0": "agreed",
    "1": "agreed",
@@ -5914,8 +5950,8 @@
    "¿": "agreed",
    "À": "single:catalog",
    "Á": "agreed",
-   "Â": "single:catalog",
-   "Ã": "single:catalog",
+   "Â": "agreed",
+   "Ã": "agreed",
    "Ä": "agreed",
    "Å": "agreed",
    "Æ": "agreed",
@@ -5944,7 +5980,7 @@
    "ß": "agreed",
    "à": "single:catalog",
    "á": "agreed",
-   "â": "single:catalog",
+   "â": "agreed",
    "ã": "single:catalog",
    "ä": "agreed",
    "å": "agreed",
@@ -5977,14 +6013,14 @@
    "œ": "single:catalog",
    "Š": "single:catalog",
    "š": "single:catalog",
-   "Ÿ": "single:catalog",
+   "Ÿ": "agreed",
    "Ž": "single:catalog",
    "ž": "single:catalog",
-   "‘": "single:catalog",
-   "’": "single:catalog",
-   "†": "single:catalog",
+   "‘": "agreed",
+   "’": "agreed",
+   "†": "ruled",
    "‡": "single:catalog",
-   "•": "single:catalog",
+   "•": "ruled",
    "…": "single:catalog",
    "‰": "single:catalog",
    "€": "single:catalog",
@@ -6177,21 +6213,24 @@
     "ž",
     "‘",
     "’",
-    "†",
     "‡",
-    "•",
     "…",
     "‰",
     "€",
     "™"
    ],
    "no": [
-    "ë"
+    "ë",
+    "†",
+    "•"
    ]
   },
   "singles": {
-   "catalog": 45
-  }
+   "catalog": 36
+  },
+  "readOnly": [
+   "ë"
+  ]
  },
  {
   "id": "abc-mac",
@@ -7328,7 +7367,15 @@
   "singles": {
    "catalog": 40,
    "machine": 3
-  }
+  },
+  "readOnly": [
+   ":",
+   "¬",
+   "È",
+   "å",
+   "ñ",
+   "ó"
+  ]
  },
  {
   "id": "limon",
@@ -7643,9 +7690,11 @@
    "Æ": "្ឍ",
    "Ç": "្ឃ",
    "É": "ឯ",
+   "Ê": "័",
    "Í": "ី",
    "Ð": "្ឌ",
    "Ñ": "្ណ",
+   "Ò": "្ត",
    "Ó": "ឿ",
    "Õ": "ឺ",
    "Ö": "្ភ",
@@ -7700,6 +7749,8 @@
    "{": "ruled",
    "}": "ruled",
    "¤": "ruled",
+   "Ê": "ruled",
+   "Ò": "ruled",
    "ì": "single:catalog",
    "û": "single:machine",
    "Š": "single:teuktrey",
@@ -7715,7 +7766,7 @@
   },
   "count": {
    "agreed": 164,
-   "ruled": 4,
+   "ruled": 6,
    "single": 15,
    "open": 18
   },
@@ -7857,9 +7908,11 @@
    "Æ": "agreed",
    "Ç": "agreed",
    "É": "agreed",
+   "Ê": "ruled",
    "Í": "agreed",
    "Ð": "agreed",
    "Ñ": "agreed",
+   "Ò": "ruled",
    "Ó": "agreed",
    "Õ": "agreed",
    "Ö": "agreed",
@@ -8025,6 +8078,7 @@
     "{",
     "|",
     "}",
+    " ",
     "¡",
     "¢",
     "¥",
@@ -8056,10 +8110,10 @@
     "Æ",
     "Ç",
     "É",
-    "Ê",
     "Í",
     "Ð",
     "Ñ",
+    "Ò",
     "Ó",
     "Õ",
     "Ö",
@@ -8101,14 +8155,20 @@
     "•",
     "…"
    ],
-   "no": []
+   "no": [
+    "Ê"
+   ]
   },
   "singles": {
    "catalog": 6,
    "machine": 1,
    "teuktrey": 5,
    "khmeros": 3
-  }
+  },
+  "readOnly": [
+   "Ê",
+   "Ò"
+  ]
  },
  {
   "id": "apsara",
@@ -9183,7 +9243,12 @@
   },
   "singles": {
    "catalog": 11
-  }
+  },
+  "readOnly": [
+   "£",
+   "Å",
+   "Ú"
+  ]
  },
  {
   "id": "sekmeas-2006",
@@ -10148,7 +10213,16 @@
   "singles": {
    "catalog": 16,
    "machine": 10
-  }
+  },
+  "readOnly": [
+   "º",
+   "À",
+   "È",
+   "õ",
+   "ù",
+   "û",
+   "Ÿ"
+  ]
  },
  {
   "id": "limon-b-sample",
@@ -10609,7 +10683,20 @@
   "singles": {
    "machine": 10,
    "catalog": 14
-  }
+  },
+  "readOnly": [
+   "!",
+   "$",
+   "&",
+   ")",
+   "º",
+   "À",
+   "È",
+   "õ",
+   "ù",
+   "û",
+   "Ÿ"
+  ]
  },
  {
   "id": "truth",
@@ -11158,7 +11245,16 @@
    "khmeros": 13,
    "machine": 1,
    "catalog": 4
-  }
+  },
+  "readOnly": [
+   "#",
+   "$",
+   "@",
+   "B£",
+   "b£",
+   "~",
+   "ú"
+  ]
  },
  {
   "id": "limon-aksarchreang",
@@ -11306,9 +11402,11 @@
    "Æ": "្ឍ",
    "Ç": "្ឃ",
    "É": "ឯ",
+   "Ê": "័",
    "Í": "ី",
    "Ð": "្ឌ",
    "Ñ": "្ណ",
+   "Ò": "្ត",
    "Ó": "ឿ",
    "Õ": "ឺ",
    "Ö": "្ភ",
@@ -11365,6 +11463,8 @@
    "}": "ruled",
    "¤": "ruled",
    "Ã": "ruled",
+   "Ê": "ruled",
+   "Ò": "ruled",
    "ì": "single:catalog",
    "û": "single:machine",
    "Š": "single:teuktrey",
@@ -11380,7 +11480,7 @@
   },
   "count": {
    "agreed": 163,
-   "ruled": 6,
+   "ruled": 8,
    "single": 15,
    "open": 17
   },
@@ -11523,9 +11623,11 @@
    "Æ": "agreed",
    "Ç": "agreed",
    "É": "agreed",
+   "Ê": "ruled",
    "Í": "agreed",
    "Ð": "agreed",
    "Ñ": "agreed",
+   "Ò": "ruled",
    "Ó": "agreed",
    "Õ": "agreed",
    "Ö": "agreed",
@@ -11600,7 +11702,13 @@
    "machine": 1,
    "teuktrey": 5,
    "khmeros": 3
-  }
+  },
+  "readOnly": [
+   "¤",
+   "Ã",
+   "Ê",
+   "Ò"
+  ]
  },
  {
   "id": "angkorian",
@@ -12257,6 +12365,7 @@
    "~": "្ន",
    "": "ឳ",
    "": "្ច",
+   " ": "្ត",
    "¡": "•",
    "¢": "4",
    "£": "3",
@@ -12383,10 +12492,10 @@
    "‚": "ruled"
   },
   "count": {
-   "agreed": 156,
+   "agreed": 157,
    "single": 13,
    "ruled": 15,
-   "open": 5
+   "open": 4
   },
   "draft": false,
   "older": true,
@@ -12481,6 +12590,7 @@
    "~": "agreed",
    "": "single:catalog",
    "": "agreed",
+   " ": "agreed",
    "¡": "ruled",
    "¢": "agreed",
    "£": "agreed",
@@ -12577,7 +12687,6 @@
    "”": "agreed"
   },
   "open": {
-   "-": "weak reading of the drawings only: ៑ (63% of 111)",
    "Ê": "ruled open: no held font draws it",
    "à": "ruled open: no held font draws it but as a mark the labels cannot name; the catalog gives an ornament, PAN *",
    "ˆ": "ruled open: no held font draws it",
@@ -12671,6 +12780,7 @@
     "~",
     "",
     "",
+    " ",
     "¡",
     "¢",
     "£",
@@ -12773,7 +12883,12 @@
    "pan": 2,
    "catalog": 8,
    "khmeros": 2
-  }
+  },
+  "readOnly": [
+   " ",
+   "À",
+   "Ü"
+  ]
  },
  {
   "id": "khek-mac",
@@ -12961,6 +13076,7 @@
    "”": "ឧ",
    "”ﬂ": "ឨ",
    "„": "ឺ",
+   "†": "្ត",
    "•": "8",
    "…": "ឬ",
    "‰": "ឯ",
@@ -13016,10 +13132,10 @@
    "Ç": "ruled"
   },
   "count": {
-   "agreed": 156,
+   "agreed": 157,
    "single": 13,
    "ruled": 15,
-   "open": 5
+   "open": 4
   },
   "draft": false,
   "older": true,
@@ -13114,6 +13230,7 @@
    "~": "agreed",
    "Å": "single:catalog",
    "ç": "agreed",
+   "†": "agreed",
    "°": "ruled",
    "¢": "agreed",
    "£": "agreed",
@@ -13210,7 +13327,6 @@
    "î": "agreed"
   },
   "open": {
-   "-": "weak reading of the drawings only: ៑ (63% of 111)",
    " ": "ruled open: no held font draws it",
    "‡": "ruled open: no held font draws it but as a mark the labels cannot name; the catalog gives an ornament, PAN *",
    "à": "ruled open: no held font draws it",
@@ -13372,6 +13488,7 @@
     "“",
     "”",
     "„",
+    "†",
     "•",
     "…",
     "‰",
@@ -13406,7 +13523,11 @@
    "pan": 2,
    "catalog": 8,
    "khmeros": 2
-  }
+  },
+  "readOnly": [
+   "¿",
+   "‹"
+  ]
  },
  {
   "id": "new",
@@ -14133,7 +14254,11 @@
   "singles": {
    "catalog": 19,
    "teuktrey": 6
-  }
+  },
+  "readOnly": [
+   "#",
+   "%"
+  ]
  },
  {
   "id": "baidok",
@@ -14157,7 +14282,6 @@
    ")": "៊",
    "*": "៏",
    ",": "្ក",
-   "-": "៑",
    ".": "។",
    ".l.": "៘",
    "/": "?",
@@ -14308,6 +14432,7 @@
    "ž": ">",
    "ƒ": "«",
    "˜": "ឰ",
+   "—": "ឪ",
    "‘": "(",
    "’": ")",
    "‚": "្ណ",
@@ -14319,7 +14444,6 @@
    "™": "៛"
   },
   "marked": {
-   "-": "single:machine",
    ".l.": "single:khmeros",
    ";": "ruled",
    "=": "ruled",
@@ -14341,13 +14465,14 @@
    "ö": "ruled",
    "ž": "single:catalog",
    "ƒ": "single:catalog",
+   "—": "ruled",
    "„": "single:catalog"
   },
   "count": {
    "agreed": 146,
-   "single": 15,
-   "ruled": 8,
-   "open": 4
+   "ruled": 9,
+   "single": 14,
+   "open": 3
   },
   "draft": false,
   "older": true,
@@ -14361,7 +14486,6 @@
    ")": "agreed",
    "*": "agreed",
    ",": "agreed",
-   "-": "single:machine",
    ".": "agreed",
    ".l.": "single:khmeros",
    "/": "agreed",
@@ -14512,6 +14636,7 @@
    "ž": "single:catalog",
    "ƒ": "single:catalog",
    "˜": "agreed",
+   "—": "ruled",
    "‘": "agreed",
    "’": "agreed",
    "‚": "agreed",
@@ -14525,8 +14650,7 @@
   "open": {
    "'": "ruled open: no held font draws it; × and x are both Latin",
    "¥": "weak reading of the drawings only: ៑ (100% of 0.8)",
-   "–": "ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: ឪ and ឳ cannot be told apart in Baidok3D, and the drawings and the catalog swap them",
-   "—": "ruled open: as for –"
+   "–": "ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: ឪ and ឳ cannot be told apart in Baidok3D, and the drawings and the catalog swap them"
   },
   "catalog": {
    "yes": [
@@ -14684,6 +14808,7 @@
     "ž",
     "ƒ",
     "˜",
+    "—",
     "‘",
     "’",
     "‚",
@@ -14699,10 +14824,13 @@
    ]
   },
   "singles": {
-   "machine": 1,
    "catalog": 10,
    "khmeros": 4
-  }
+  },
+  "readOnly": [
+   "Å",
+   "å"
+  ]
  },
  {
   "id": "new-baktouk",
@@ -15347,7 +15475,13 @@
   "singles": {
    "catalog": 25,
    "teuktrey": 5
-  }
+  },
+  "readOnly": [
+   "#",
+   "%",
+   "^",
+   "˜"
+  ]
  },
  {
   "id": "kuhear",
@@ -16146,7 +16280,11 @@
   },
   "singles": {
    "catalog": 80
-  }
+  },
+  "readOnly": [
+   "+",
+   "|"
+  ]
  },
  {
   "id": "vihear",
@@ -16946,7 +17084,11 @@
   },
   "singles": {
    "catalog": 78
-  }
+  },
+  "readOnly": [
+   "+",
+   "|"
+  ]
  },
  {
   "id": "vihear-pnomthom",
@@ -17747,7 +17889,11 @@
   },
   "singles": {
    "catalog": 78
-  }
+  },
+  "readOnly": [
+   "+",
+   "|"
+  ]
  },
  {
   "id": "ftc",
@@ -18368,7 +18514,11 @@
   "singles": {
    "catalog": 11,
    "eye": 1
-  }
+  },
+  "readOnly": [
+   "È",
+   "ƒ"
+  ]
  },
  {
   "id": "ftc333",
@@ -19582,7 +19732,11 @@
    "machine": 2,
    "catalog": 20,
    "khmeros": 2
-  }
+  },
+  "readOnly": [
+   " ¬",
+   "­"
+  ]
  },
  {
   "id": "kaohkong-quotes",
@@ -19792,7 +19946,6 @@
    "™": "✌"
   },
   "marked": {
-   " ¬": "single:khmeros",
    "Uæ": "single:catalog",
    "Wæ": "single:catalog",
    "^": "single:machine",
@@ -19822,15 +19975,14 @@
    "™": "single:catalog"
   },
   "count": {
-   "agreed": 155,
-   "single": 21,
+   "agreed": 156,
+   "single": 20,
    "ruled": 7,
    "open": 1
   },
   "draft": false,
-  "older": true,
   "grades": {
-   " ¬": "single:khmeros",
+   " ¬": "agreed",
    "0": "agreed",
    "1": "agreed",
    "2": "agreed",
@@ -20202,9 +20354,12 @@
   },
   "singles": {
    "machine": 2,
-   "catalog": 18,
-   "khmeros": 1
-  }
+   "catalog": 18
+  },
+  "readOnly": [
+   " ¬",
+   "­"
+  ]
  },
  {
   "id": "fk",
@@ -20835,7 +20990,11 @@
   "singles": {
    "catalog": 3,
    "khmeros": 2
-  }
+  },
+  "readOnly": [
+   "ö",
+   "–"
+  ]
  },
  {
   "id": "khmer1",
@@ -21677,7 +21836,10 @@
   "singles": {
    "khmeros": 46,
    "machine": 4
-  }
+  },
+  "readOnly": [
+   "ô"
+  ]
  },
  {
   "id": "cfc",
@@ -22314,7 +22476,10 @@
   "singles": {
    "machine": 6,
    "catalog": 26
-  }
+  },
+  "readOnly": [
+   "\""
+  ]
  },
  {
   "id": "thom-toch",
@@ -22932,7 +23097,13 @@
   "singles": {
    "eye": 17,
    "catalog": 11
-  }
+  },
+  "readOnly": [
+   "Í",
+   "˜",
+   "—",
+   "™"
+  ]
  },
  {
   "id": "thom-toch-thoukmeas",
@@ -23384,7 +23555,18 @@
    "machine": 11,
    "catalog": 11,
    "eye": 4
-  }
+  },
+  "readOnly": [
+   "¿",
+   "œ",
+   "Ÿ",
+   "˜",
+   "–",
+   "—",
+   "“",
+   "”",
+   "™"
+  ]
  },
  {
   "id": "jayavarman",
@@ -26230,7 +26412,10 @@
   },
   "singles": {
    "catalog": 14
-  }
+  },
+  "readOnly": [
+   "j"
+  ]
  },
  {
   "id": "kampot",
@@ -26891,7 +27076,11 @@
   },
   "singles": {
    "catalog": 17
-  }
+  },
+  "readOnly": [
+   "Ò",
+   "æ"
+  ]
  },
  {
   "id": "aphnom",
@@ -27962,7 +28151,10 @@
   "singles": {
    "machine": 1,
    "catalog": 8
-  }
+  },
+  "readOnly": [
+   "î"
+  ]
  },
  {
   "id": "angkor",
@@ -29481,7 +29673,13 @@
   },
   "singles": {
    "catalog": 82
-  }
+  },
+  "readOnly": [
+   "S",
+   "~",
+   "¤",
+   "ó"
+  ]
  },
  {
   "id": "kscii",
@@ -30121,7 +30319,10 @@
   "singles": {
    "machine": 5,
    "catalog": 16
-  }
+  },
+  "readOnly": [
+   "ß"
+  ]
  },
  {
   "id": "mornmon",
@@ -31721,7 +31922,11 @@
    "machine": 1,
    "paeak": 1,
    "catalog": 37
-  }
+  },
+  "readOnly": [
+   "J",
+   "Ô"
+  ]
  },
  {
   "id": "vri",
@@ -32303,7 +32508,11 @@
   "singles": {
    "machine": 1,
    "catalog": 21
-  }
+  },
+  "readOnly": [
+   "©",
+   "Ò"
+  ]
  },
  {
   "id": "unitype",
@@ -33015,7 +33224,10 @@
   },
   "singles": {
    "catalog": 42
-  }
+  },
+  "readOnly": [
+   "Ñ"
+  ]
  },
  {
   "id": "cks",

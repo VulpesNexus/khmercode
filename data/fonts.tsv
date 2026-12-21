@@ -330,8 +330,8 @@ KhmerSmart ZS2	ec3ec5369bd75745	limon	group 2	0.97	127
 KhmerSmart ZS3	a66f5a2a9565b920	limon	group 2	0.94	131	
 Khmerb	97aeb5e62eee4f59	limon	group 2	0.93	132	
 Khmerf	cd905e5e374fcb19	limon	group 2	0.98	126	
-Lemon S2D	42bf9b8958320281	limon	by file	0.89	101	
-Lemon S2D	f66ee46c3785e33b	limon	group 2	0.89	102	
+Lemon S2D	42bf9b8958320281	limon	by file	0.88	102	
+Lemon S2D	f66ee46c3785e33b	limon	group 2	0.88	103	
 Limon F1	22337cd897be0744	limon	by file, by eye	0.78	105	
 Limon F1	42f835f77021bd91	limon	by file, by eye	0.79	104	
 Limon F1	5aca198ffc6036a7	limon	by file, by eye	0.78	103	
@@ -447,7 +447,7 @@ Sipar Style 6	4ca0bd2a6e51fd94	limon	by file	0.87	119
 Sipar Style 8	9161a5757c7ae09e	limon	by file	0.92	117	
 Sipar Text 2	797807db97d7c795	limon	by file, by eye	0.91	129	
 Sipar Text 3	bb8bd66d07c371b0	limon	by file	0.89	108	
-ThoeunA1	79d7974e32b87fa9	limon	group 5	0.92	133	
+ThoeunA1	79d7974e32b87fa9	limon	group 5	0.93	134	
 Truth	191df73a80fa3921	limon	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Truth    11	4926b5e8a2700508	limon	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Udaya_Kh	3f8b0b29ae51fff5	limon	group 5	0.91	79	
@@ -537,72 +537,72 @@ Angkor2 10th-11th Centuries	d403d47f7a93c7c2	angkorian	by file, by eye, set asid
 Angkor3 12th-14th Centuries	de1828e0486fddd5	angkorian	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Angkor4 10th-14th Centuries	c75b358d85c64431	angkorian	by file, by eye, set aside by the build (labels unlike Khmer)		0	
 Angkor5 15th-19th Centuries	acad66b2527774b2	angkorian	by file, by eye	0.84	45	
-@Anlongvill Khek	7b6b839723756cbf	khek	group 6	0.94	142	
-@Battambang Khek	f649f65518f1640a	khek	group 31, by eye	0.80	132	
-@Mool Khek	056a4fee97dea21f	khek	group 6	0.95	141	
-@Mool Khek	425be73c9ec08474	khek	group 6	0.94	141	
+@Anlongvill Khek	7b6b839723756cbf	khek	group 6	0.94	143	
+@Battambang Khek	f649f65518f1640a	khek	group 31, by eye	0.80	133	
+@Mool Khek	056a4fee97dea21f	khek	group 6	0.95	142	
+@Mool Khek	425be73c9ec08474	khek	group 6	0.94	142	
 @Riel Khek	b9925773c3d51351	khek	group 6	0.93	130	
-@Sambot Khek	226fea8614df9ba5	khek	group 6	0.97	145	
+@Sambot Khek	226fea8614df9ba5	khek	group 6	0.97	146	
 @Samreth Khek	e9aaeea333e444d3	khek	group 6	0.94	134	
 @Sangker Khek	2b7b641a72e2f47d	khek	group 6	0.94	125	
-@Sovannak Khek	7e36b13c38afcbcb	khek	group 6	0.98	140	
-@Wat Sangker Khek	d74b99992f13cafe	khek	group 6	0.96	144	
-AAAksardai Kham	98840d62a72f985f	khek	group 6	0.91	132	
-AAToukmeas Kham	85973dbd94f11d66	khek	group 6	0.91	140	
-AAToulkork  Kham	ec2316aa81ead414	khek	group 6	0.95	137	
-AAngkor Wat Kham	55e7d0f15486bdca	khek	group 6	0.93	131	
-Khek Anlongvill	81fdc92b15de3384	khek	group 6	0.94	144	
-Khek Anlongvill	95224a6032b7da42	khek	group 9, by its Mac bytes	0.94	124	
-Khek Anlongvill	f3351fc96fd2fa16	khek	group 6	0.94	144	
-Khek Anlongvill  Bold	03fa71813d57f9ba	khek	group 6	0.94	141	
-Khek Anlongvill Bold	dfab58a3b6d916a5	khek	group 9, by its Mac bytes	0.94	122	
-Khek Anlongvill Bold Italic	4814f1d7fe667b1d	khek	group 9, by its Mac bytes	0.95	111	
-Khek Anlongvill Italic	85755423e90d9763	khek	group 9, by its Mac bytes	0.96	123	
-Khek Anlongvill Italic	9a70c30732a15601	khek	group 6	0.98	141	
-Khek Anlongvill Italic	a7b832e28e6c3edb	khek	group 6	0.98	141	
-Khek Battambang	c95306f02dc81368	khek	group 31, by eye	0.79	134	
-Khek Battambang Italic	b977d3f60f6fff4f	khek	group 6	0.88	129	
-Khek Huysavy	1386e25f3888a949	khek	group 6	0.91	128	
-Khek Huysavy Italic	d1215bf52eb6a76a	khek	group 6	0.92	126	
-Khek Sambot	140dadb1c74ad4d0	khek	group 9, by its Mac bytes	0.97	125	
-Khek Sambot	67359c8c5c5aeddb	khek	group 6	0.97	146	
-Khek Sambot	682f0e9f3e9539a6	khek	group 6	0.98	146	
-Khek Sambot  Bold	51c497a4580dd7cf	khek	group 6	0.95	146	
-Khek Sambot Bold	9cc3736d07b8027e	khek	group 9, by its Mac bytes	0.94	126	
+@Sovannak Khek	7e36b13c38afcbcb	khek	group 6	0.98	141	
+@Wat Sangker Khek	d74b99992f13cafe	khek	group 6	0.96	145	
+AAAksardai Kham	98840d62a72f985f	khek	group 6	0.91	133	
+AAToukmeas Kham	85973dbd94f11d66	khek	group 6	0.91	141	
+AAToulkork  Kham	ec2316aa81ead414	khek	group 6	0.95	138	
+AAngkor Wat Kham	55e7d0f15486bdca	khek	group 6	0.93	132	
+Khek Anlongvill	81fdc92b15de3384	khek	group 6	0.94	145	
+Khek Anlongvill	95224a6032b7da42	khek	group 9, by its Mac bytes	0.93	125	
+Khek Anlongvill	f3351fc96fd2fa16	khek	group 6	0.94	145	
+Khek Anlongvill  Bold	03fa71813d57f9ba	khek	group 6	0.94	142	
+Khek Anlongvill Bold	dfab58a3b6d916a5	khek	group 9, by its Mac bytes	0.94	123	
+Khek Anlongvill Bold Italic	4814f1d7fe667b1d	khek	group 9, by its Mac bytes	0.96	112	
+Khek Anlongvill Italic	85755423e90d9763	khek	group 9, by its Mac bytes	0.96	124	
+Khek Anlongvill Italic	9a70c30732a15601	khek	group 6	0.98	142	
+Khek Anlongvill Italic	a7b832e28e6c3edb	khek	group 6	0.98	142	
+Khek Battambang	c95306f02dc81368	khek	group 31, by eye	0.79	135	
+Khek Battambang Italic	b977d3f60f6fff4f	khek	group 6	0.88	130	
+Khek Huysavy	1386e25f3888a949	khek	group 6	0.91	129	
+Khek Huysavy Italic	d1215bf52eb6a76a	khek	group 6	0.92	127	
+Khek Sambot	140dadb1c74ad4d0	khek	group 9, by its Mac bytes	0.97	126	
+Khek Sambot	67359c8c5c5aeddb	khek	group 6	0.97	147	
+Khek Sambot	682f0e9f3e9539a6	khek	group 6	0.98	147	
+Khek Sambot  Bold	51c497a4580dd7cf	khek	group 6	0.95	147	
+Khek Sambot Bold	9cc3736d07b8027e	khek	group 9, by its Mac bytes	0.94	127	
 Khek Samreth	3ed696761d7cf431	khek	group 6	0.94	136	
 Khek Samreth Italic	f92841b684bea887	khek	by file, by eye	0.84	61	
 Khek Sangker	6ce1aeb9720ae826	khek	group 6	0.94	140	
 Khek Sangker	92ab8d480423b16b	khek	group 9, by its Mac bytes	0.93	110	
 Khek Sangker	d4a3ae560f3cb8da	khek	group 6	0.94	127	
-Khek Sangker  Bold	26a86ca7f96fc482	khek	group 6	0.96	136	
+Khek Sangker  Bold	26a86ca7f96fc482	khek	group 6	0.96	137	
 Khek Sangker  BoldItalic	e5f8022331ab28ff	khek	group 6	0.88	93	
 Khek Sangker  Italic	9fce9871cf2615f6	khek	group 6	0.90	61	
-Khek Sangker Bold	5705f4c476d5f47a	khek	group 9, by its Mac bytes	0.96	115	
+Khek Sangker Bold	5705f4c476d5f47a	khek	group 9, by its Mac bytes	0.96	116	
 Khek Sangker Bold Italic	3c9e7840d39565c3	khek	by file, by eye	0.59	68	
 Khek Sangker Italic	c8d012b735accd6f	khek	group 9, by its Mac bytes	0.88	49	
 Khek Sangker Italic	cca5b748773d02c0	khek	group 6	0.90	59	
-Khek Sattawat	33d8456086aafe35	khek	group 6	0.94	132	
-Khek Sattawat	fe5546965a643edd	khek	group 9, by its Mac bytes	0.96	112	
-Khek Sattawat  Bold	401ca8eeeb759783	khek	group 6	0.92	129	
-Khek Sattawat Bold	711afae094fa4796	khek	group 9, by its Mac bytes	0.94	112	
-Khek Sovannak	d9665419b2cfec68	khek	group 6	0.98	141	
-Khek Sovannak Italic	b04308743014b44c	khek	group 6	0.94	109	
+Khek Sattawat	33d8456086aafe35	khek	group 6	0.94	133	
+Khek Sattawat	fe5546965a643edd	khek	group 9, by its Mac bytes	0.96	113	
+Khek Sattawat  Bold	401ca8eeeb759783	khek	group 6	0.92	130	
+Khek Sattawat Bold	711afae094fa4796	khek	group 9, by its Mac bytes	0.94	113	
+Khek Sovannak	d9665419b2cfec68	khek	group 6	0.98	142	
+Khek Sovannak Italic	b04308743014b44c	khek	group 6	0.95	110	
 Khek Vannserey	45d763af1a3b48a0	khek	group 6	0.92	78	
 Khek Vannserey Italic	39a0783f0d1e0f84	khek	group 6	0.97	71	
-Khek Wat Sangker	34c636039cf132d6	khek	group 6	0.96	147	
-Khek Wat Sangker	b220cd0f0dac6aa9	khek	group 6	0.96	147	
-Khek Wat Sangker	be6ce62a10fed69b	khek	group 9, by its Mac bytes	0.97	125	
+Khek Wat Sangker	34c636039cf132d6	khek	group 6	0.96	148	
+Khek Wat Sangker	b220cd0f0dac6aa9	khek	group 6	0.96	148	
+Khek Wat Sangker	be6ce62a10fed69b	khek	group 9, by its Mac bytes	0.97	126	
 Khek Wat Sangker  Italic	4e2e69f2aa2de307	khek	group 6	0.92	73	
 Khek Wat Sangker Italic	c2f9533950c68546	khek	group 9, by its Mac bytes	0.92	60	
 Khek Wat Sangker Italic	c5c9cb4e3e97cbed	khek	group 6	0.90	73	
-Khmer Kasskeo	1724b3f4e4544099	khek	group 6	0.96	144	
-Khmer Kasskeo	f6e6c36598c58e30	khek	group 9, by its Mac bytes	0.95	124	
-Khmer Kasskeo Italic	ac8e3fd3a922906c	khek	group 6	0.91	116	
-Khmer Kasskeo Italic	fb82abae419ff35f	khek	group 9, by its Mac bytes	0.91	101	
-Khmer Lumphat	075b7e2d6889fa2c	khek	group 9, by its Mac bytes	0.96	109	
-Khmer Lumphat	775d2a913f20cf3c	khek	group 6	0.94	131	
-Khmer Lumphat  Italic	718007e1f55d31eb	khek	by file, by eye	0.85	92	
-Khmer Lumphat Italic	1637ee04fb0aaf7c	khek	group 9, by its Mac bytes	0.88	72	
+Khmer Kasskeo	1724b3f4e4544099	khek	group 6	0.96	145	
+Khmer Kasskeo	f6e6c36598c58e30	khek	group 9, by its Mac bytes	0.95	125	
+Khmer Kasskeo Italic	ac8e3fd3a922906c	khek	group 6	0.91	117	
+Khmer Kasskeo Italic	fb82abae419ff35f	khek	group 9, by its Mac bytes	0.91	102	
+Khmer Lumphat	075b7e2d6889fa2c	khek	group 9, by its Mac bytes	0.96	110	
+Khmer Lumphat	775d2a913f20cf3c	khek	group 6	0.94	132	
+Khmer Lumphat  Italic	718007e1f55d31eb	khek	by file, by eye	0.85	93	
+Khmer Lumphat Italic	1637ee04fb0aaf7c	khek	group 9, by its Mac bytes	0.88	73	
 Aksardai	0f9c4ecedd380f7e	new	by file, by eye	0.84	80	
 Aksardai New	6fd7130c70be58fa	new	group 3	0.92	119	
 Bakprea	bc08e0e3d9c101b9	new	group 3	0.92	130	
@@ -675,11 +675,11 @@ VNI Cambodia	b143f598b192e66f	new	by file	0.90	111
 Vealsbev	34916ffb2e89c465	new	by file	0.88	118	
 Vealsbev New	4176eb488943042c	new	by file	0.86	114	
 kb006	5ff61411d025d9ab	new	group 3	0.94	107	
-Baidok3C	01ef0711f4465ac8	baidok	by file	0.95	142	
-Baidok3D	e5d3ccad5e6874df	baidok	by file	0.95	142	
-Baidok3D_new	a1b6228d910ee748	baidok	by name	0.95	141	
-Baidok3D_no_space	2c1ea675c9b06805	baidok	by name	0.95	141	
-Baiduk3A	f589a3d1a1dc1431	baidok	by file	0.95	142	
+Baidok3C	01ef0711f4465ac8	baidok	by file	0.94	142	
+Baidok3D	e5d3ccad5e6874df	baidok	by file	0.94	142	
+Baidok3D_new	a1b6228d910ee748	baidok	by name	0.94	141	
+Baidok3D_no_space	2c1ea675c9b06805	baidok	by name	0.94	141	
+Baiduk3A	f589a3d1a1dc1431	baidok	by file	0.94	142	
 Baktoukwin	a3e435d2f454ad26	new-baktouk	by file, a copy of a held font, not voting	0.84	85	
 Baktoukwin	c4ee973cd6cfeb61	new-baktouk	by file, by eye	0.83	86	
 Channa Peterawin	f7d46d3c1e6ec1cd	new-baktouk	by file, a copy of a held font, not voting	0.84	61	

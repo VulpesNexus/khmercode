@@ -46,7 +46,9 @@ for (const list of lists) {
     let known = 0, all = 0;
     const words = result.unknown[group] = result.unknown[group] || {};
     // Word by word, so that each unknown word can be shown with what was typed for it.
-    for (const chunk of text.split(/\s+/)) {
+    // Cut at whitespace, but not inside a key that holds whitespace (Kaoh Kong's " ¬", Khek's no-break space): since
+    // 2026-12-21; before, the measure never saw those keys (hunt/oddities13 in the work folder).
+    for (const chunk of (K.pieces ? K.pieces(text, id) : text.split(/\s+/))) {
       if (!chunk) continue;
       const khmer = K.toUnicode(chunk, id), s = score(khmer);
       known += s.known; all += s.all;

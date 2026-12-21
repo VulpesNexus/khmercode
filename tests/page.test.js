@@ -1,6 +1,7 @@
 const { test } = require("node:test"), assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path");
 const { open, available } = require("./browser.js");
+const fixtures = require("./fixtures.js");
 const skip = !available && "no Edge or Chrome found";
 const text = id => `document.getElementById("${id}").textContent`;
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -40,7 +41,7 @@ test("the page, opened from disk: verdicts, menu, output, copy, themes", { skip,
     assert.equal(await b.run(verdict), "The font is very likely FK or one of its derivatives.");
     assert.equal(await b.run(outputText), KHMER.river);
     await b.run(put(typed(KHMER.language, "limon")));
-    assert.match(await b.run(verdict), /^The font appears to be Limon or one of its derivatives\. If the result looks only partly right, try .+, whose layouts? (is|are) closely related\.$/);
+    assert.match(await b.run(verdict), /^The font appears to be Limon or one of its derivatives\. If the result looks only partly right, (choose .+ in the menu below; (its layout is|their layouts are) closely related|try one of the \d+ other candidate layouts in the menu below)\.$/);
     await b.run(put(typed(KHMER.fields, "mornmon")));
     assert.equal(await b.run(verdict), "The font may be Morn Mon, but its table is too weak to be sure.");
     await b.run(put(`"GkSrbBa©Úl ¬lIm:Un¦"`));
@@ -137,7 +138,7 @@ test("documents: a dropped text file, its encodings, and each error", { skip, ti
     // Save writes the Khmer under the document's name.
     await b.run(`window.saved = []; HTMLAnchorElement.prototype.click = function () { saved.push(this.download); }`);
     await b.run(`document.getElementById("saveBtn").click()`);
-    assert.deepEqual(await b.run(`saved`), ["lesson (Unicode).txt"]);
+    assert.deepEqual(await b.run(`saved`), ["lesson-unicode.txt"]);
     // UTF-8 and UTF-16, and the count of one character.
     await b.run(drop([["one.txt", "x"]]));
     assert.equal(await b.run(text("dropFormats")), "1 character, read as UTF-8. Drop or click to open another.Tap to open another.");
@@ -146,7 +147,7 @@ test("documents: a dropped text file, its encodings, and each error", { skip, ti
     assert.equal(await b.run(outputText), "អក្សរបញ្ចូល (លីម៉ូន)");
     // Closing the document empties the text.
     await b.run(`document.getElementById("closeDocument").click()`); await wait(300);
-    assert.deepEqual(await b.run(`[document.getElementById("legacyInput").value, ${text("dropLead")}, document.getElementById("saveBtn").hidden]`), ["", "Drop a document here, or click to choose oneTap to choose a document", true]);
+    assert.deepEqual(await b.run(`[document.getElementById("legacyInput").value, ${text("dropLead")}, document.getElementById("saveBtn").hidden]`), ["", "Drop a document here, or click to choose one.Tap to choose a document.", true]);
 
     // Each error, in words of its own; the text in the frame is left as it was.
     await b.run(put(`"kept"`));
@@ -156,15 +157,20 @@ test("documents: a dropped text file, its encodings, and each error", { skip, ti
     await b.run(drop([["blank.txt", " \r\n \n"]]));
     assert.equal(await b.run(message), "blank.txt holds only spaces and line breaks.");
     await b.run(drop([["report.pdf", "%PDF-1.4\n%âãÏÓ\n1 0 obj"]]));
-    assert.equal(await b.run(message), "report.pdf is a PDF, which this page does not read. Save its text as plain text (.txt), then open that file.");
+    assert.equal(await b.run(message), "report.pdf is a PDF, which this page does not read. It reads Word (.docx), OpenDocument (.odt), RTF, and plain text (.txt) files.");
     await b.run(drop([["letter.docx", [0x50, 0x4B, 0x03, 0x04, 20, 0, 6, 0]]]));
-    assert.equal(await b.run(message), "letter.docx is a Word document, which this page does not read. Save its text as plain text (.txt), then open that file.");
+    assert.equal(await b.run(message), "letter.docx could not be read: the file is damaged, or is not what its name says.");
+    await b.run(drop([["old.doc", [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1, 0, 0, 0, 0]]]));
+    assert.equal(await b.run(message), "old.doc: .doc files are not read yet; save it as .docx and open that.");
+    const locked = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1, ...new Array(600).fill(0), ...Buffer.from("EncryptedPackage", "utf16le")];
+    await b.run(drop([["secret.docx", locked]]));
+    assert.equal(await b.run(message), "secret.docx is protected by a password. Remove the password in the program that made it, save it, and open the copy here.");
     await b.run(drop([["photo.txt", [0x89, 0x50, 0x4E, 0x47, 13, 10, 26, 10, 0, 0, 0, 13]]]));
-    assert.equal(await b.run(message), "photo.txt is an image, which this page does not read. Save its text as plain text (.txt), then open that file.");
+    assert.equal(await b.run(message), "photo.txt is an image, which this page does not read. It reads Word (.docx), OpenDocument (.odt), RTF, and plain text (.txt) files.");
     await b.run(drop([["data.txt", [0x41, 0x00, 0x00, 0x13, 0x42, 0x07, 0x01, 0x00, 0x7F, 0x44, 0x00, 0x00, 0x00, 0x45, 0x02, 0x03, 0x00, 0x10]]]));
     assert.equal(await b.run(message), "data.txt does not look like a text file. Open a plain text (.txt) file.");
     await b.run(`(async () => { const dt = new DataTransfer(); dt.items.add(new File([new Uint8Array(12 * 1024 * 1024)], "huge.txt")); document.getElementById("dropZone").dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 400)); })()`);
-    assert.equal(await b.run(message), "huge.txt is too large (12 MB). The page reads documents of up to 10 MB.");
+    assert.equal(await b.run(message), "huge.txt is too large (12 MB). The page reads text files of up to 10 MB.");
     await b.run(`(async () => { const f = new File(["x"], "gone.txt"); f.arrayBuffer = () => Promise.reject(new DOMException("gone", "NotReadableError")); const dt = new DataTransfer(); dt.items.add(f);
       const e = new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true }); Object.defineProperty(e, "dataTransfer", { value: { types: ["Files"], files: [f] } }); document.getElementById("dropZone").dispatchEvent(e); await new Promise(r => setTimeout(r, 400)); })()`);
     assert.equal(await b.run(message), "gone.txt could not be read. It may have been moved or deleted, or another program may be holding it.");
@@ -214,7 +220,9 @@ test("the header measures as Khmeroman's, and the two frames are of one size, fr
         const k = await open({ width, height: 900, mobile, file: sister });
         try { await wait(500); theirs = await k.run(measure); } finally { await k.close(); }
       }
-      assert.equal(mine, theirs, width + " px");
+      // Equal within half a pixel: a layout may round a measure a hair otherwise.
+      const [m, t] = [JSON.parse(mine), JSON.parse(theirs)];
+      for (const k of Object.keys(t)) t[k].forEach((v, i) => assert.ok(Math.abs(m[k][i] - v) < 0.5, `${width} px ${k}: ${m[k][i]} against ${v}`));
       assert.equal(await b.run(`document.querySelector(".wordmark [title]")`), null);
       // The text frame and the document frame, empty, are of one size.
       assert.equal(await b.run(`document.getElementById("textCard").getBoundingClientRect().height`), await b.run(`document.getElementById("dropCard").getBoundingClientRect().height`), width + " px");
@@ -267,7 +275,7 @@ test("About, the layouts, and the footer", { skip, timeout: 120000 }, async () =
   try {
     await b.run(`document.getElementById("aboutDetails").open = true`);
     assert.deepEqual(await b.run(`[...document.querySelectorAll("#aboutDetails .how-block h3")].map(h => h.textContent)`),
-      ["Khmer Fonts and Unicode", "Legacy Fonts", "How Detection Works", "Offline & Private", "Accuracy", "Limits", "Wanted Fonts", "Sources & Credits", "Relevant Projects"]);
+      ["Khmer Fonts and Unicode", "Legacy Fonts", "How Detection Works", "Accuracy", "Limits", "Wanted Fonts", "Offline & Private", "Sources & Credits", "Sister Project"]);
     // The history opens About, across the page.
     assert.equal(await b.run(`document.querySelector("#aboutDetails .how-block").classList.contains("how-lead") && !!document.querySelector("#aboutDetails .how-block .timeline")`), true);
     // What About says a legacy font stores is what the page reads back as the Khmer beside it.
@@ -304,5 +312,71 @@ test("a text of a million characters does not hold the page", { skip, timeout: 1
     assert.ok(result.chars > 900000);
     // No part of the work holds the page for as long as a second.
     assert.ok(longest < 1000, `longest task ${longest} ms`);
+  } finally { await b.close(); }
+});
+
+test("documents in Word, OpenDocument, and RTF: each font with its layout, the Khmer, and the file written back", { skip, timeout: 180000 }, async () => {
+  const b = await open({ width: 1280, height: 900 });
+  try {
+    for (const [name, make] of [["lesson.docx", fixtures.docx], ["lesson.odt", fixtures.odt], ["lesson.rtf", fixtures.rtf]]) {
+      const bytes = [...await make()];
+      await b.run(drop([[name, bytes]]));
+      await wait(400);
+      assert.equal(await b.run(text("documentMessage")), "", name);
+      assert.equal(await b.run(`document.getElementById("docSummary").hidden`), false, name);
+      const rows = await b.run(`[...document.querySelectorAll("#docFonts tr")].map(r => [r.cells[0].textContent, r.querySelector("select").value, r.cells[3].textContent])`);
+      const byFont = Object.fromEntries(rows.map(r => [r[0], r.slice(1)]));
+      assert.deepEqual(byFont["Limon S1"], ["limon", "Named by the font."], name);
+      assert.deepEqual(byFont["Times New Roman"], ["", "Not legacy text: left as it is."], name);
+      assert.match(await b.run(text("docLine")), /^\d+ fonts, \d+ converted\. Converted text is set in Khmer OS Battambang: a computer without that font shows the text in another Khmer font, or as boxes where it has none\.$/);
+      const preview = await b.run(outputText);
+      for (const k of ["language", "market"]) assert.ok(preview.includes(fixtures.KH[k]), name + " " + k);
+      assert.ok(preview.includes(fixtures.LATIN), name);
+      // A font's layout changed by hand: Khek left as it is.
+      await b.run(`(m => { m.value = ""; m.dispatchEvent(new Event("change")); })([...document.querySelectorAll("#docFonts tr")].find(r => r.cells[0].textContent === "Khek Battambang").querySelector("select"))`);
+      assert.ok(!(await b.run(outputText)).includes(fixtures.KH.market), name);
+      assert.ok(await b.run(`[...document.querySelectorAll("#docFonts tr")].find(r => r.cells[0].textContent === "Khek Battambang").cells[3].textContent === "Left as it is, by hand."`));
+      // Save writes the document under a name ending in -unicode.
+      await b.run(`window.saved = []; HTMLAnchorElement.prototype.click = function () { saved.push(this.download); }`);
+      await b.run(`document.getElementById("saveBtn").click()`); await wait(400);
+      assert.deepEqual(await b.run(`saved`), [name.replace(".", "-unicode.")]);
+    }
+    // Typing in the text frame leaves the document.
+    await b.run(put(`"GkSrbBa©Úl ¬lIm:Un¦"`));
+    assert.deepEqual(await b.run(`[document.getElementById("docSummary").hidden, document.getElementById("closeDocument").hidden]`), [true, true]);
+    // A document with no legacy text says which fonts it saw.
+    const plain = `<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/></w:rPr><w:t>Only English here, nothing more to see.</w:t></w:r></w:p></w:body></w:document>`;
+    const bytes = [...await require("../js/zip.js").make([["word/document.xml", plain]])];
+    await b.run(drop([["english.docx", bytes]]));
+    assert.equal(await b.run(text("documentMessage")), "No legacy text was found in english.docx. Font seen: Arial.");
+    assert.deepEqual(b.requests.filter(u => !/^(file|data|blob):/.test(u)), []);
+    assert.deepEqual(b.errors, []);
+  } finally { await b.close(); }
+});
+
+test("the hint of the empty box, legacy text that starts late, and Latin passages", { skip, timeout: 180000 }, async () => {
+  const b = await open({ width: 320, height: 800, mobile: true });
+  try {
+    // The hint: shown while the box is empty, hidden from assistive technology, never in the way of a click.
+    const hint = `(h => [getComputedStyle(h).display !== "none", h.getAttribute("aria-hidden"), getComputedStyle(h).pointerEvents])(document.getElementById("inputHint"))`;
+    assert.deepEqual(await b.run(hint), [true, "true", "none"]);
+    assert.equal(await b.run(`document.getElementById("inputHint").textContent`), "បញ្ចូលអត្ថបទដែលវាយដោយពុម្ពអក្សរចាស់នៅទីនេះ។ / Enter text typed with a legacy font here, such as xJuMcUlcitþeronPasaExµr.");
+    // It stays inside the frame at 320 px, and the box is under it to take a click.
+    assert.ok(await b.run(`(h => h.getBoundingClientRect().bottom <= document.getElementById("legacyInput").getBoundingClientRect().bottom + 1 && document.elementFromPoint(h.getBoundingClientRect().left + 5, h.getBoundingClientRect().top + 5) === document.getElementById("legacyInput"))(document.getElementById("inputHint"))`));
+    // Its own example is recognized, and reads as the Khmer it was typed from.
+    await b.run(put(`document.getElementById("hintExample").textContent`));
+    assert.equal(await b.run(verdict), "The font is very likely Limon or one of its derivatives.");
+    assert.equal(await b.run(outputText), "ខ្ញុំចូលចិត្តរៀនភាសាខ្មែរ");
+    assert.equal(await b.run(`getComputedStyle(document.getElementById("inputHint")).display`), "none");
+    // Legacy text that starts after a long English part.
+    await b.run(put(`"This report was prepared for the provincial office and describes the work of the year.\\n".repeat(300) + (${typed(KHMER.fields, "limon")} + "\\n").repeat(20)`));
+    assert.match(await b.run(verdict), /^The legacy text starts after the first [\d,]+ characters\. The font /);
+    // A Latin passage among legacy text is left as it is, counted, and converted on request.
+    await b.run(put(`${typed(KHMER.country, "limon")} + "\\nHuman Rights Watch\\n" + ${typed(KHMER.family, "limon")}`));
+    assert.deepEqual(await b.run(`[...document.querySelectorAll("#output .is-latin")].map(s => s.textContent)`), ["Human Rights Watch"]);
+    assert.match(await b.run(text("leftNote")), /^1 passage was left in Latin letters, underlined with dots: it reads as ordinary Latin writing and not as Khmer\. Convert it too$/);
+    await b.run(`document.getElementById("convertLatin").click()`); await wait(400);
+    assert.equal(await b.run(`document.querySelectorAll("#output .is-latin").length`), 0);
+    assert.deepEqual(b.errors, []);
   } finally { await b.close(); }
 });

@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  const K = window.Khmercode;
+  const K = window.Khmercode, Docs = window.KhmercodeDocuments, Latin = window.KhmercodeLatin;
   const $ = id => document.getElementById(id);
   const el = (tag, props = {}, ...kids) => {
     const n = document.createElement(tag);
@@ -62,44 +62,58 @@
     return !!d.querySelector("select hr");
   })();
   const ALL = [...K.layouts.values()].sort((a, b) => a.name.localeCompare(b.name, "en"));
+  // "first" is an option standing before the layouts: "Choose a layout" (not to be chosen), or "Leave as it is".
+  function options(candidates, first) {
+    const top = candidates.filter(id => K.layouts.has(id));
+    const option = id => el("option", { value: id, textContent: NAME(id) });
+    const rest = ALL.filter(L => !top.includes(L.id)).map(L => option(L.id));
+    const kids = first ? [first] : [];
+    if (!top.length) kids.push(...rest);
+    else if (SEPARATOR) kids.push(...top.map(option), document.createElement("hr"), ...rest);
+    else {
+      kids.push(option(top[0]));
+      if (top.length > 1) kids.push(el("optgroup", { label: "Other candidates" }, ...top.slice(1).map(option)));
+      kids.push(el("optgroup", { label: "Unlikely layouts" }, ...rest));
+    }
+    return kids;
+  }
   let offered = null;
   function fillMenu(candidates, value) {
-    const top = candidates.filter(id => K.layouts.has(id)), key = top.join(" ") + (value ? "" : " -");
+    const key = candidates.join(" ") + (value ? "" : " -");
     if (key !== offered) {
       offered = key;
-      const option = id => el("option", { value: id, textContent: NAME(id) });
-      const rest = ALL.filter(L => !top.includes(L.id)).map(L => option(L.id));
-      const kids = value ? [] : [el("option", { value: "", textContent: "Choose a layout", disabled: true })];
-      if (!top.length) kids.push(...rest);
-      else if (SEPARATOR) kids.push(...top.map(option), document.createElement("hr"), ...rest);
-      else {
-        kids.push(option(top[0]));
-        if (top.length > 1) kids.push(el("optgroup", { label: "Other candidates" }, ...top.slice(1).map(option)));
-        kids.push(el("optgroup", { label: "Unlikely layouts" }, ...rest));
-      }
-      pick.replaceChildren(...kids);
+      pick.replaceChildren(...options(candidates, value ? null : el("option", { value: "", textContent: "Choose a layout", disabled: true })));
     }
     pick.value = value || "";
   }
 
   // ---- The verdict, in words ----
   const ISSUES = "https://github.com/VulpesNexus/khmercode/issues";
+  // A name in italics. Before a tall upright sign, a colon or a full stop among them, it takes the small margin of
+  // Khmeroman's .lean rule, so that its slant does not run into the sign.
+  const italic = (text, upright) => el("i", { className: upright ? "lean" : "", textContent: text });
+  const b = (id, upright) => italic(NAME(id), upright);
   function sentence(v) {
-    const b = id => el("i", { textContent: NAME(id) });
+    const n = v.rivals.length;
+    const start = v.from > 0 ? [`The legacy text starts after the first ${count(v.from, "character", "characters")}. `] : [];
     switch (v.kind) {
-      case "likely": return ["The font is very likely ", b(v.layout), " or one of its derivatives."];
-      case "close": return ["The font appears to be ", b(v.layout), " or one of its derivatives. If the result looks only partly right, try ",
-        ...(v.rivals.length === 1 ? [b(v.rivals[0]), ", whose layout is closely related."] : [b(v.rivals[0]), " and ", b(v.rivals[1]), ", whose layouts are closely related."])];
-      case "draft": return ["The font may be ", b(v.layout), ", but its table is too weak to be sure."];
-      case "short": return [v.reason === "short" ? "This text is too short to tell which layout it uses." : "Several layouts fit this text about equally well.",
+      case "likely": return [...start, "The font is very likely ", b(v.layout), " or one of its derivatives."];
+      case "close": return [...start, "The font appears to be ", b(v.layout), " or one of its derivatives. If the result looks only partly right, ",
+        ...(n === 1 ? ["choose ", b(v.rivals[0]), " in the menu below; its layout is closely related."]
+          : n === 2 ? ["choose ", b(v.rivals[0]), " or ", b(v.rivals[1]), " in the menu below; their layouts are closely related."]
+          : [`try one of the ${n} other candidate layouts in the menu below.`])];
+      case "draft": return [...start, "The font may be ", b(v.layout), ", but its table is too weak to be sure."];
+      case "short": return [...start, v.reason === "short" ? "This text is too short to tell which layout it uses." : "Several layouts fit this text about equally well.",
         " Add more text from the same source, typed with one legacy font."];
-      case "mixed": return ["Parts of this text read as ", b(v.layouts[0]), " and others as ", b(v.layouts[1]),
-        ": it was likely typed with several fonts. Convert it one part at a time, choosing the layout of each."];
+      case "mixed": return [...start, "Parts of this text read as ", b(v.layouts[0]), " and others as ", b(v.layouts[1], true),
+        ": it was likely typed with several fonts. Pasted text carries no font names, so paste it one part at a time, or open the document itself, which keeps its fonts and is converted font by font."];
       case "unicode": return ["This text is already in Khmer Unicode: there is nothing to convert."];
-      case "unknown": return ["This looks like Khmer typed with a legacy font, but no layout known here reads it. If you know the font, please ",
+      case "unknown": return [...start, "This looks like Khmer typed with a legacy font, but no layout known here reads it. If you know the font, please ",
         el("a", { href: ISSUES, target: "_blank", rel: "noopener", textContent: "open an issue" }), " with a sample of the text and the font’s name."];
       case "not-khmer": return ["This does not look like Khmer typed with a legacy font. Such text shows as Latin letters mixed with signs, such as ",
-        el("i", { textContent: "GkSrbBa©Úl" }), "."];
+        italic("GkSrbBa©Úl", true), "."];
+      case "sampled": return ["The sampled text does not appear to contain legacy text. Extend the analysis to the whole document? It may take some time on a large document. ",
+        Object.assign(el("button", { type: "button", className: "btn btn-sm", id: "extendBtn", textContent: "Extend the analysis" }), { onclick: () => { whole = true; update(); } })];
       default: return [];
     }
   }
@@ -130,18 +144,32 @@
     return made.get(id);
   }
   const leftOver = (c, signs) => /[A-Za-z]|[^\x00-\x7F]/.test(c) && !/[\s\u1780-\u17FF\u19E0-\u19FF\u200B-\u200D\u2060\uFEFF]/.test(c) && !signs.has(c);
-  let job = 0, converted = "";
+  let job = 0, converted = "", keepLatin = true;
+  // The text cut where it is left in Latin letters: [text, true] for a passage left so.
+  function latinCuts(text, id) {
+    if (!keepLatin) return [[text, false]];
+    const out = [];
+    let at = 0;
+    for (const [s, e] of Latin.passages(K, text, id)) { if (s > at) out.push([text.slice(at, s), false]); out.push([text.slice(s, e), true]); at = e; }
+    if (at < text.length || !out.length) out.push([text.slice(at), false]);
+    return out;
+  }
   async function convert(text, id) {
     const mine = ++job, signs = producedBy(id), frag = document.createDocumentFragment();
-    const t0 = performance.now(), ps = parts(text), long = text.length > 200000;
-    let out = "", left = 0, marks = 0;
+    const t0 = performance.now(), long = text.length > 200000;
+    let out = "", left = 0, marks = 0, latin = 0, ps = [];
+    const report = { lostBytes: 0, controls: 0, loneSigns: 0, invalidClusters: 0, doubledKeys: 0, twins: new Set() };
     $("outputPanel").setAttribute("aria-busy", "true");
     if (long) { $("leftNote").hidden = false; $("leftNote").textContent = "Converting…"; }
+    for (const [cut, kept] of latinCuts(text, id)) if (kept) ps.push([cut, true]); else ps.push(...parts(cut).map(p => [p, false]));
     for (let k = 0; k < ps.length; k++) {
-      if (k) { await new Promise(r => setTimeout(r)); if (mine !== job) return; }
-      const pieces = ps[k].split(ADDRESS);
+      if (k && !ps[k][1]) { await new Promise(r => setTimeout(r)); if (mine !== job) return; }
+      if (ps[k][1]) { latin++; out += ps[k][0]; frag.append(el("span", { className: "is-latin", textContent: ps[k][0] })); continue; }
+      const pieces = ps[k][0].split(ADDRESS);
       for (let i = 0; i < pieces.length; i++) {
-        const piece = i % 2 ? pieces[i] : K.toUnicode(pieces[i], id);
+        const rep = {}, piece = i % 2 ? pieces[i] : K.toUnicode(pieces[i], id, rep);
+        for (const k of ["lostBytes", "controls", "loneSigns", "invalidClusters", "doubledKeys"]) report[k] += rep[k] || 0;
+        if (rep.macTwin) report.twins.add(rep.macTwin);
         out += piece;
         if (i % 2) { frag.append(piece); continue; }
         let from = 0;
@@ -160,10 +188,32 @@
     converted = out;
     output.replaceChildren(frag);
     output.scrollTop = 0;
-    $("leftNote").hidden = !left;
-    $("leftNote").textContent = left ? `${count(left, "character", "characters")} ${left === 1 ? "was" : "were"} left as ${left === 1 ? "it was" : "they were"}, underlined with dots: the layout has no Khmer sign for ${left === 1 ? "it" : "them"}.` : "";
+    showNotes(left, latin, report);
     $("outputPanel").removeAttribute("aria-busy");
-    window.khmercodeLastConversion = { characters: text.length, ms: Math.round(performance.now() - t0), parts: ps.length, left };
+    window.khmercodeLastConversion = { characters: text.length, ms: Math.round(performance.now() - t0), parts: ps.length, left, latin };
+  }
+
+  // What was left as it was, under the frame: characters no sign is known for, and passages left in Latin letters,
+  // which a button converts too.
+  // What the converter says of the text, where it is not nothing: one sentence each, worded by its number.
+  const REPORT = {
+    lostBytes: n => `${count(n, "character was", "characters were")} lost in copying and ${n === 1 ? "shows" : "show"} as �: the ${n === 1 ? "sign it stood for is" : "signs they stood for are"} gone.`,
+    controls: n => `${count(n, "control character was", "control characters were")} found: the codes of the text were lost on the way, as when it is copied out of some PDFs.`,
+    loneSigns: n => `${count(n, "sign stands", "signs stand")} with no letter before ${n === 1 ? "it" : "them"}: a word may have been cut by a space or a line break.`,
+    invalidClusters: n => `${count(n, "cluster holds", "clusters hold")} two vowels on one letter, or three subscripts, and ${n === 1 ? "is" : "are"} kept as typed.`,
+    doubledKeys: n => `${count(n, "key was", "keys were")} typed twice in a row and read once.`
+  };
+  function showNotes(left, latin, report) {
+    const lines = [];
+    if (report) {
+      for (const [k, say] of Object.entries(REPORT)) if (report[k]) lines.push(el("span", { textContent: say(report[k]) }));
+      for (const id of report.twins) lines.push(el("span", {}, "The text holds characters only a Macintosh gives: it was read with ", italic(NAME(id)), "."));
+    }
+    if (left) lines.push(el("span", { textContent: `${count(left, "character", "characters")} ${left === 1 ? "was" : "were"} left as ${left === 1 ? "it was" : "they were"}, underlined with dots: the layout has no Khmer sign for ${left === 1 ? "it" : "them"}.` }));
+    if (latin) lines.push(el("span", { textContent: `${count(latin, "passage was", "passages were")} left in Latin letters, underlined with dots: ${latin === 1 ? "it reads" : "they read"} as ordinary Latin writing and not as Khmer.` }),
+      Object.assign(el("button", { type: "button", className: "btn btn-sm", id: "convertLatin", textContent: latin === 1 ? "Convert it too" : "Convert them too" }), { onclick: () => { keepLatin = false; render(); } }));
+    $("leftNote").hidden = !lines.length;
+    $("leftNote").replaceChildren(...lines.flatMap((l, i) => i ? [" ", l] : [l]));
   }
 
   // ---- Examples: one line each, typed with the converter in three layouts ----
@@ -189,7 +239,7 @@
   // ---- The page follows the text ----
   // A layout chosen by hand is kept while the menu offers it, which it does as long as the text is the same text: it is
   // dropped when the text is cleared, or replaced whole by a paste, a drop, an example, or a document.
-  let chosen = "", replaced = false, verdict = null, timer = 0, spoken = "", speakTimer = 0;
+  let chosen = "", replaced = false, verdict = null, timer = 0, spoken = "", speakTimer = 0, whole = false;
   const CONVERTS = new Set(["likely", "close", "draft", "short", "mixed"]);
   input.addEventListener("beforeinput", e => {
     if (/^insertFrom|^insertReplacement/.test(e.inputType) && input.selectionStart === 0 && input.selectionEnd === input.value.length) replaced = true;
@@ -204,12 +254,15 @@
     clearTimeout(timer);
     const text = input.value;
     $("clearBtn").hidden = !text;
-    if (replaced || !text.trim()) chosen = "";
+    // A new text is judged anew: by its sample, its Latin passages kept, its layout not chosen.
+    if (replaced || !text.trim()) { chosen = ""; whole = false; keepLatin = true; }
     replaced = false;
-    verdict = K.verdict(text);
+    verdict = K.verdict(text, undefined, { whole });
     render();
   }
   function render() {
+    if (docMode()) return renderDocument();
+    $("docSummary").hidden = true;
     const v = verdict, words = sentence(v);
     $("verdict").hidden = !words.length;
     $("verdict").replaceChildren(...words);
@@ -227,6 +280,8 @@
   }
   pick.addEventListener("change", () => { chosen = pick.value; render(); });
   $("clearBtn").addEventListener("click", () => { closeDocument(false); input.value = ""; update(); input.focus(); });
+  // Typing in the text frame leaves a document that was open: the frame then holds text of its own.
+  input.addEventListener("input", () => { if (docMode()) closeDocument(false); }, true);
 
   // ---- Copy and save ----
   async function copyText(button) {
@@ -247,21 +302,38 @@
   $("copyBtn").append(ICONS.copy());
   $("copyBtn").addEventListener("click", () => copyText($("copyBtn")));
   $("saveBtn").append(ICONS.save());
-  $("saveBtn").addEventListener("click", () => {
-    if (!doc) return;
-    const name = doc.name.replace(/\.[^.]*$/, "") + " (Unicode).txt";
-    // With a byte order mark, so that older Windows programs read it as UTF-8.
-    const a = el("a", { href: URL.createObjectURL(new Blob(["\uFEFF" + converted], { type: "text/plain;charset=utf-8" })), download: name });
+  const MIME = { docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", odt: "application/vnd.oasis.opendocument.text", rtf: "application/rtf" };
+  function download(data, name, type) {
+    const a = el("a", { href: URL.createObjectURL(new Blob([data], { type })), download: name });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     $("status").textContent = `Saved as ${name}.`;
+  }
+  $("saveBtn").addEventListener("click", async () => {
+    if (!doc) return;
+    if (docMode()) {
+      try { download(await doc.structured.write(), doc.structured.outputName, MIME[doc.structured.format]); }
+      catch { $("status").textContent = "The document could not be written."; message(`${doc.name} could not be written back. Nothing was saved.`); }
+      return;
+    }
+    // A text document: the Khmer, with a byte order mark, so that older Windows programs read it as UTF-8.
+    download("\uFEFF" + converted, doc.name.replace(/(\.[^.]+)?$/, "-unicode.txt"), "text/plain;charset=utf-8");
   });
 
   // ---- Documents ----
-  const LIMIT = 10 * 1024 * 1024;
+  // Text goes into the frame, so it is held to 10 MB; a document is read in the page alone.
+  const LIMIT = 10 * 1024 * 1024, DOC_LIMIT = 50 * 1024 * 1024;
+  const docMode = () => !!(doc && doc.structured);
   const zone = $("dropZone"), files = $("fileInput");
   let doc = null;
-  const message = text => { $("documentMessage").textContent = text; };
+  // A message about a document, its name and the file names in it set in italics, as the page sets file names.
+  let naming = "";
+  function message(text) {
+    const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`(${naming ? esc(naming) + "|" : ""}\\.(?:docx|doc|odt|txt)\\b)`, "g");
+    const parts = text ? text.split(re) : [];
+    $("documentMessage").replaceChildren(...parts.map((t, i) => i % 2 ? italic(t, /^[:)!?”’"']/.test(parts[i + 1] || "")) : t).filter(t => t !== ""));
+  }
   const size = n => n >= 1024 * 1024 ? (n / 1024 / 1024).toLocaleString("en", { maximumFractionDigits: 1 }) + " MB" : Math.ceil(n / 1024).toLocaleString("en") + " KB";
   // Formats that are not plain text, by their first bytes, or by their name where the bytes say nothing.
   const starts = (b, ...xs) => xs.every((x, i) => b[i] === x);
@@ -298,31 +370,42 @@
     const controls = (text.match(/[\x00-\x08\x0B\x0E-\x1F\x7F]/g) || []).length;
     return controls > Math.max(2, text.length * 0.005) ? null : { text, encoding };
   }
+  const FORMAT = { docx: "a Word document", odt: "an OpenDocument text", rtf: "an RTF document" };
+  function formats() {
+    return ["Word (", italic(".docx", true), "), OpenDocument (", italic(".odt", true), "), RTF, or plain text (", italic(".txt", true), ")."];
+  }
   function showDocument() {
-    if (doc) $("dropLead").textContent = doc.name;
-    else $("dropLead").replaceChildren(el("span", { className: "drop-point", textContent: "Drop a document here, or click to choose one" }), el("span", { className: "drop-tap", textContent: "Tap to choose a document" }));
-    if (doc) $("dropFormats").replaceChildren(`${count(doc.characters, "character", "characters")}, read as ${doc.encoding}. `,
-      el("span", { className: "drop-point", textContent: "Drop or click to open another." }), el("span", { className: "drop-tap", textContent: "Tap to open another." }));
-    else $("dropFormats").replaceChildren("Plain text (.txt), in ", el("span", { className: "solid", textContent: "UTF-8" }), " or a Windows ", el("span", { className: "solid", textContent: "code page" }));
+    if (doc) $("dropLead").replaceChildren(italic(doc.name));
+    else $("dropLead").replaceChildren(el("span", { className: "drop-point", textContent: "Drop a document here, or click to choose one." }), el("span", { className: "drop-tap", textContent: "Tap to choose a document." }));
+    const what = !doc ? null : docMode() ? `${FORMAT[doc.structured.format]}, ${count(doc.structured.fonts.length, "font", "fonts")}. ` : `${count(doc.characters, "character", "characters")}, read as ${doc.encoding}. `;
+    if (doc) $("dropFormats").replaceChildren(what, el("span", { className: "drop-point", textContent: "Drop or click to open another." }), el("span", { className: "drop-tap", textContent: "Tap to open another." }));
+    else $("dropFormats").replaceChildren(...formats());
     $("closeDocument").hidden = $("saveBtn").hidden = !doc;
   }
   function closeDocument(clear = true) {
     if (!doc) return;
+    const was = docMode();
     doc = null; showDocument(); message("");
-    if (clear) { input.value = ""; update(); }
+    if (clear || was) { if (clear) input.value = ""; update(); }
   }
   async function open(list) {
     message("");
     if (!list || !list.length) return;
     if (list.length > 1) return message("Drop one document at a time.");
     const file = list[0], name = file.name || "The file";
-    if (file.size > LIMIT) return message(`${name} is too large (${size(file.size)}). The page reads documents of up to 10 MB.`);
+    naming = file.name || "";
+    if (file.size > DOC_LIMIT) return message(`${name} is too large (${size(file.size)}). The page reads documents of up to 50 MB, and text files of up to 10 MB.`);
     let bytes;
     try { bytes = new Uint8Array(await file.arrayBuffer()); }
     catch { return message(`${name} could not be read. It may have been moved or deleted, or another program may be holding it.`); }
     if (!bytes.length) return message(`${name} is empty.`);
-    const kind = format(bytes, name);
-    if (kind) return message(`${name} is ${kind}, which this page does not read. Save its text as plain text (.txt), then open that file.`);
+    const kind = Docs.kindOf(bytes, name);
+    if (kind === "doc") return message(`${name}: .doc files are not read yet; save it as .docx and open that.`);
+    if (kind === "password") return message(`${name} is protected by a password. Remove the password in the program that made it, save it, and open the copy here.`);
+    if (kind === "docx" || kind === "odt" || kind === "rtf") return openDocument(bytes, name);
+    const other = kind === "pdf" ? "a PDF" : kind === "zip" ? "a ZIP archive" : format(bytes, name);
+    if (other) return message(`${name} is ${other}, which this page does not read. It reads Word (.docx), OpenDocument (.odt), RTF, and plain text (.txt) files.`);
+    if (file.size > LIMIT) return message(`${name} is too large (${size(file.size)}). The page reads text files of up to 10 MB.`);
     const read = decode(bytes);
     if (!read) return message(`${name} does not look like a text file. Open a plain text (.txt) file.`);
     if (!read.text.trim()) return message(`${name} holds only spaces and line breaks.`);
@@ -331,6 +414,65 @@
     showDocument();
     update();
     $("status").textContent = `${name} opened.`;
+  }
+  // A Word, OpenDocument, or RTF document: its fonts, each with the layout chosen for it, then the Khmer of the whole.
+  async function openDocument(bytes, name) {
+    let d;
+    try { d = await Docs.open(K, bytes, name, decode); }
+    catch (e) {
+      const kind = e && e.kind;
+      return message(kind === "password" ? `${name} is protected by a password. Remove the password in the program that made it, save it, and open the copy here.`
+        : `${name} could not be read: the file is damaged, or is not what its name says.`);
+    }
+    if (!d.fonts.some(f => f.layout)) {
+      const seen = d.fonts.map(f => f.name).filter(Boolean);
+      return message(`No legacy text was found in ${name}.` + (seen.length ? ` ${seen.length === 1 ? "Font" : "Fonts"} seen: ${seen.length === 1 ? seen[0] : seen.slice(0, -1).join(", ") + (seen.length > 2 ? "," : "") + " and " + seen.at(-1)}.` : ""));
+    }
+    doc = { name, structured: d };
+    input.value = ""; $("clearBtn").hidden = true; chosen = "";
+    showDocument();
+    summaryFor = null;
+    render();
+    $("status").textContent = `${name} opened: ${count(d.fonts.filter(f => f.layout).length, "font is", "fonts are")} converted.`;
+  }
+  // How sure the layout of a font is, in a few words.
+  function sureness(f) {
+    if (f.byHand) return f.layout ? "Chosen by hand." : "Left as it is, by hand.";
+    const d = f.decision;
+    return {
+      named: "Named by the font.", candidates: "Its name stands for several layouts; its text chose this one.", likely: "Very likely, by its text.",
+      close: "Likely, by its text; look-alikes are in the menu.", draft: "A draft’s table: unsure.", mixed: "Several layouts in this font: unsure.",
+      short: d.reason === "short" ? "Too little text to be sure." : "Several layouts fit about equally well.",
+      unicode: "Already Unicode: left as it is.", "not-khmer": "Not legacy text: left as it is.", empty: "No text.", unknown: "No known layout: left as it is."
+    }[d.kind] || "Left as it is.";
+  }
+  let summaryFor = null;
+  function renderDocument() {
+    const d = doc.structured, used = d.fonts.filter(f => f.layout).length;
+    $("verdict").hidden = $("layoutBar").hidden = true;
+    $("docSummary").hidden = false;
+    if (summaryFor !== d) {
+      summaryFor = d;
+      $("docFonts").replaceChildren(...d.fonts.map(f => {
+        const menu = el("select", { className: "legacy-select layout-select", "aria-label": `Layout of ${f.name || "the text with no font named"}` });
+        menu.replaceChildren(...options(f.decision.candidates || [], el("option", { value: "", textContent: "Leave as it is" })));
+        menu.value = f.layout || "";
+        const sure = el("td", { className: "font-sure", textContent: sureness(f) });
+        menu.addEventListener("change", () => { f.layout = menu.value || null; f.byHand = true; sure.textContent = sureness(f); renderDocument(); });
+        return el("tr", {}, el("td", { className: "font-name" }, f.name ? f.name : el("i", { textContent: "No font named" })), el("td", { className: "num", textContent: count(f.chars, "character", "characters") }), el("td", {}, menu), sure);
+      }));
+    }
+    $("docLine").replaceChildren(`${count(d.fonts.length, "font", "fonts")}, ${count(used, "converted", "converted")}. Converted text is set in `, italic("Khmer OS Battambang", true),
+      ": a computer without that font shows the text in another Khmer font, or as boxes where it has none.");
+    const text = d.convert();
+    converted = text;
+    $("outputRow").hidden = false; $("outputEmpty").hidden = true;
+    output.textContent = text.length > 200000 ? text.slice(0, 200000) + "…" : text;
+    output.scrollTop = 0;
+    $("leftNote").hidden = true;
+    clearTimeout(speakTimer);
+    const say = plain([...$("docLine").childNodes]);
+    speakTimer = setTimeout(() => { if (say !== spoken) $("verdictLive").textContent = spoken = say; }, 900);
   }
   zone.addEventListener("click", () => files.click());
   files.addEventListener("change", () => { open(files.files); files.value = ""; });
@@ -361,7 +503,7 @@
   }
   // A layout that is another's table keyed otherwise, not a layout of fonts of its own.
   const REKEYED = { "khek-mac": "khek" };
-  $("layoutList").append(...ALL.map(L => el("tr", {}, el("td", { textContent: L.name }), el("td", { className: "num", textContent: L.fonts.length.toLocaleString("en") }), el("td", { textContent: restsOn(L) }))));
+  $("layoutList").append(...ALL.map(L => el("tr", {}, el("td", { textContent: L.name }), el("td", { className: "num", textContent: L.fonts.length.toLocaleString("en") }), el("td", { textContent: restsOn(L) + "." }))));
 
   showDocument();
   update();

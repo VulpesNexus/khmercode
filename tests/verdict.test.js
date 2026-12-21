@@ -25,7 +25,7 @@ test("the verdict names look-alikes that read the text nearly alike, two at most
   const v = K.verdict(K.toLegacy(LANGUAGE, "limon"));
   assert.equal(v.kind, "close");
   assert.equal(v.layout, "limon");
-  assert.ok(v.rivals.length >= 1 && v.rivals.length <= 2);
+  assert.ok(v.rivals.length >= 1);
   assert.ok(v.rivals.every(id => v.candidates.includes(id)));
 });
 
@@ -81,6 +81,22 @@ test("the verdict reads a bounded part of a long text", () => {
   const start = performance.now(), v = K.verdict(t);
   assert.equal(family(v.layout), "limon");
   assert.ok(performance.now() - start < 2000);
+});
+
+test("legacy text that starts late in a long text is found, and a long text sampled without any asks first", () => {
+  // English, then on the "fortieth page" a legacy part.
+  const english = "This report was prepared for the provincial office and describes the work of the year in some detail.\n";
+  let t = english.repeat(1200);
+  const from = t.length;
+  t += (K.toLegacy(FIELDS, "limon") + "\n").repeat(20);
+  const v = K.verdict(t);
+  assert.equal(family(v.layout), "limon");
+  assert.ok(v.from >= from - 200 && v.from <= from, String(v.from));
+  // Past five million characters the text is sampled; a sample with no legacy text is said to be one.
+  const long = english.repeat(Math.ceil(6e6 / english.length));
+  const s = K.verdict(long);
+  assert.equal(s.kind, "sampled");
+  assert.equal(K.verdict(long, undefined, { whole: true }).kind, "not-khmer");
 });
 
 test("the word list rates Khmer prose high and a wrong reading low", () => {

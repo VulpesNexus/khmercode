@@ -16,9 +16,11 @@
     const table = Object.assign({}, base ? base.table : null, l.table);
     // Unicode -> the character to type: a letter or a digit before punctuation, a single character before a
     // sequence, then the lowest code.
+    // A key the layout reads but never writes ("readOnly": one a few of its fonts draw, where most draw the sign elsewhere).
     const back = new Map(), rank = c => (c.length > 1 ? 4 : /[A-Za-z0-9]/.test(c) ? 0 : c < "\u0080" ? 1 : 2) * 0x10000 + c.codePointAt(0);
-    for (const [c, s] of Object.entries(table)) if (!back.has(s) || rank(c) < rank(back.get(s))) back.set(s, c);
-    layouts.set(l.id, { id: l.id, name: l.name, family: l.family || l.id, parent: l.parent || null, draft: !!l.draft, fonts: l.fonts || [], table, back, max: Math.max(1, ...Object.keys(table).map(k => k.length)) });
+    const readOnly = new Set([...(base && base.readOnly || []), ...(l.readOnly || [])]);
+    for (const [c, s] of Object.entries(table)) if (!readOnly.has(c) && (!back.has(s) || rank(c) < rank(back.get(s)))) back.set(s, c);
+    layouts.set(l.id, { id: l.id, name: l.name, family: l.family || l.id, parent: l.parent || null, draft: !!l.draft, fonts: l.fonts || [], table, back, readOnly: [...readOnly], max: Math.max(1, ...Object.keys(table).map(k => k.length)) });
   }
 
   const isBase = u => u.length === 1 && u >= "\u1780" && u <= "\u17B3";
@@ -40,21 +42,33 @@
   const isKhmer = u => u >= "\u1780" && u <= "\u17FF";
   const isMark = u => u.length === 1 && (u >= "\u17B6" && u <= "\u17D3" || u === "\u17DD");
 
-  // Signs in the order of writing -> the order of Unicode.
-  function reorder(visual) {
+  // Signs in the order of writing -> the order of Unicode. "rep", an object, counts what was typed that no cluster of
+  // Khmer holds (see toUnicode).
+  const FINAL = "\u17CB\u17C6\u17CD\u17C7";   // ់ ំ ៍ ះ
+  function reorder(visual, rep) {
     const us = units(visual), out = [];
+    const count = k => { if (rep) rep[k] = (rep[k] || 0) + 1; };
     let pending = [], cur = null;
     const flush = () => {
       if (!cur) return;
       const { base, subs, pre, marks } = cur;
-      let ro = "", vowel = "", before = "";
+      let ro = "", vowel = "", before = "", colon = "";
       const rest = [], shifts = [], after = [];
-      for (const s of subs) if (s === RO) ro = s; else rest.push(s);
-      for (const p of pre) if (p === RO) ro = p; else before = p;
-      for (const m of marks) {
-        if (SHIFT.includes(m)) { if (!shifts.includes(m)) shifts.push(m); }
-        else if (VOWELS.includes(m)) vowel = vowel && vowel !== m ? vowel + m : m;
-        else if (!after.includes(m)) after.push(m);
+      for (const s of subs) if (s === RO) { if (ro) count("doubledKeys"); ro = s; } else rest.push(s);
+      for (const p of pre) if (p === RO) { if (ro) count("doubledKeys"); ro = p; } else before = p;
+      if (rest.length > 2) count("invalidClusters");
+      for (let k = 0; k < marks.length; k++) {
+        const m = marks[k];
+        // ៈ typed after a final sign of the syllable (់ ំ ៍ ះ) is the colon after the word, which the fonts draw alike
+        // and typists type with the key of ៈ: សម្គាល់: typed smÁal;³ is សម្គាល់៖, not សម្គាលៈ់. Since the study of
+        // 2026-12-21 (the work folder's hunt/oddities13): 9,970 chunks of the lists read better, 2 worse.
+        if (m === "\u17C8" && marks.slice(0, k).some(x => FINAL.includes(x))) { colon = "\u17D6"; continue; }
+        if (SHIFT.includes(m)) { if (!shifts.includes(m)) shifts.push(m); else count("doubledKeys"); }
+        else if (VOWELS.includes(m)) {
+          if (vowel === m) count("doubledKeys"); else if (vowel && vowel !== "\u17BB" && m !== "\u17BB") count("invalidClusters");
+          vowel = vowel && vowel !== m ? vowel + m : m;
+        }
+        else if (!after.includes(m)) after.push(m); else count("doubledKeys");
       }
       // Where a sign stands above the letter, both shifters are drawn below it, like ុ, and were typed as ុ: សុី is
       // ស៊ី, ញុាំ is ញ៉ាំ. The shifter meant is the one the consonant can take: the subscript's before the base's.
@@ -66,7 +80,7 @@
       if (before) vowel = before === "េ" && SPLIT[vowel] ? SPLIT[vowel] : before + (vowel === before ? "" : vowel);
       // Two subscripts at most; a third is kept as written, for the reader to see.
       after.sort((a, b) => (AFTER.includes(a) ? AFTER.indexOf(a) : 9) - (AFTER.includes(b) ? AFTER.indexOf(b) : 9));
-      out.push(base + rest.join("") + ro + shifts.join("") + vowel + after.join(""));
+      out.push(base + rest.join("") + ro + shifts.join("") + vowel + after.join("") + colon);
       cur = null;
     };
     for (let i = 0; i < us.length; i++) {
@@ -86,18 +100,24 @@
       }
       // An invisible space typed inside a cluster would cut the signs after it from their letter.
       if (u === "\u200B" && cur && us[i + 1] && (isSub(us[i + 1]) || isMark(us[i + 1]) && !PRE.includes(us[i + 1]))) continue;
+      // Nor one typed between a vowel written before its consonant and that consonant (េ, an invisible space, ន).
+      if (u === "\u200B" && pending.length && us[i + 1] && (isBase(us[i + 1]) || PRE.includes(us[i + 1]) || us[i + 1] === RO)) continue;
       if (isBase(u)) { flush(); cur = { base: u, subs: [], pre: pending, marks: [] }; pending = []; }
       else if (PRE.includes(u) || u === RO) {
         // Before its consonant when one follows, with only other signs of the kind between them.
         let j = i + 1;
-        while (j < us.length && (PRE.includes(us[j]) || us[j] === RO)) j++;
+        while (j < us.length && (PRE.includes(us[j]) || us[j] === RO || us[j] === "\u200B")) j++;
         if (j < us.length && isBase(us[j])) { flush(); pending.push(u); }
         else if (cur) (u === RO ? cur.subs : cur.marks).push(u);
         else out.push(u);
       }
       else if (isSub(u) && cur) cur.subs.push(u);
       else if (isMark(u) && cur) cur.marks.push(u);
-      else { flush(); out.push(...pending, u); pending = []; }
+      else {
+        // A sign that must follow a letter, with none before it: a word cut by a space or a line end, mostly.
+        if ((isMark(u) || isSub(u)) && u !== "\u17C8" && !cur && (!out.length || /\s$/.test(out[out.length - 1]))) count("loneSigns");
+        flush(); out.push(...pending, u); pending = [];
+      }
     }
     flush();
     return out.join("") + pending.join("");
@@ -148,10 +168,6 @@
     // its key after ័ and the final consonant 432 times of 460 (ព័ន្ធ as ព័ន្ក្ធ, កងទ័ព as កងទ័ព្ក), where it draws
     // under that consonant and shows no more. Since 2026-12-21; no other text checked has it.
     .replace(/(\u17D0[\u1780-\u17A2])\u17D2ក/gu, (m, a) => (a[1] === "ក" || a[1] === "ង" ? m : a));
-  // Text -> Unicode. "report", an object, is given what a reader may want to know of the conversion: how many ៈ end a
-  // word (wordFinalVisarga). The fonts draw ៈ and the colon ៖ alike and typists type both with the key of ៈ; the
-  // converter reads that key as ៈ at the end of a word too (no rule tried does better on every kind of text:
-  // docs/FINDINGS.md), so a page can say how many of those it read, which may be colons.
   // Text already in Khmer Unicode is left as it is, whatever layout or font name is given: half or more of its letters
   // are of the Khmer block, or a fifth or more and the rest does not look like legacy text (a few Khmer letters left over
   // in a legacy text do not make it Unicode, nor does a Unicode quotation after a legacy page: a CFC page of 2001).
@@ -160,10 +176,62 @@
     const all = k + (head.match(/[A-Za-z\u00C0-\u00FF]/g) || []).length;
     return k >= 3 && (k >= 0.5 * all || k >= 0.2 * all && !looksLegacy(head.replace(/[\u1780-\u17FF\u200B-\u200D]+/g, " ")));
   }
+  // Characters a Macintosh gives that Windows-1252 lacks: a text that holds them was saved or extracted as Mac Roman, and
+  // a layout with a Macintosh twin keyed by those characters (Khek's khek-mac) reads it. Since 2026-12-21: two Khek pages
+  // of a news site of 2007 and 2008 read 74 and 75 % of their letters into known words with khek, 96 % with khek-mac.
+  const MAC_ONLY = /[\u03A9\u0394\u2206\u221A\u222B\u2248\u2260\u2264\u2265\u03C0\u2211\u220F\u2202\u25CA\uFB01\uFB02\u0131\u02D8\u02D9\u02DA\u02DD\u02DB\u02C7\uF8FF]/g;
+  function macTwin(text, L) {
+    const twin = layouts.get(L.id + "-mac");
+    if (!twin) return null;
+    const found = String(text).slice(0, 4000).match(MAC_ONLY) || [];
+    return found.filter(c => L.table[c] === undefined && twin.table[c] !== undefined).length >= 3 ? twin : null;
+  }
+  // Pieces of a text as it is measured word by word: cut at whitespace, but not inside a key that holds whitespace or
+  // is one (Kaoh Kong's " ¬" for ូ, Khek's no-break space for ្ត), so that a measure sees what the converter reads.
+  function pieces(text, layout) {
+    const L = typeof layout === "string" ? layouts.get(layout) : layout;
+    const ws = Object.keys(L.table).filter(k => /\s/.test(k) && /[^\s\u200B]/.test(L.table[k])).sort((a, b) => b.length - a.length);
+    if (!ws.length) return String(text).split(/\s+/).filter(Boolean);
+    const esc = x => x.replace(/[\\^$.*+?()[\]{}|\/-]/g, "\\$&");
+    return String(text).match(new RegExp("(?:" + ws.map(esc).join("|") + "|\\S)+", "g")) || [];
+  }
+  // A word cut at the end of a line by a hyphen, joined again where the layout has no key for the hyphen and the judge
+  // (a function rating a reading from 0 to 1, as for detect()) rates the joined word above its two halves. Not applied
+  // by toUnicode(): a caller with a judge applies it first.
+  function joinLineEnds(text, layout, judge) {
+    const L = typeof layout === "string" ? layouts.get(layout) : layout;
+    if (!judge || L.table["-"] !== undefined) return String(text);
+    return String(text).replace(/(\S+)-(\r?\n)([ \t]*)(\S+)/g, (m, a, nl, sp, b) => {
+      const joined = judge(toUnicode(a + b, L)), apart = judge(toUnicode(a + "- " + b, L));
+      return joined > apart ? a + b + nl + sp : m;
+    });
+  }
+  // Text -> Unicode. "report", an object, is given what a reader may want to know of the conversion and what the
+  // converter does not repair (the study of 2026-12-21, hunt/oddities13: none of these can be undone safely):
+  //   wordFinalVisarga  words read as ending in ៈ, some of which may be colons: the fonts draw ៈ and the colon ៖ alike
+  //                     and typists type both with the key of ៈ, which is read as ៈ at the end of a word too (no rule
+  //                     tried does better on every kind of text: docs/FINDINGS.md), but as ៖ after a final sign;
+  //   lostBytes         U+FFFD: a byte lost in copying or extraction, the sign it stood for gone;
+  //   controls          control characters (a PDF's own glyph numbers: the codes were lost);
+  //   loneSigns         signs that must follow a letter with none before them: a word cut by a space or a line end;
+  //   invalidClusters   two vowels on one letter, or three subscripts: kept as typed;
+  //   doubledKeys       a vowel, sign, or subscript typed twice and read once;
+  //   macTwin           the Macintosh twin used where the text holds characters only a Macintosh gives.
   function toUnicode(text, layout, report) {
-    if (isKhmerUnicode(text)) { if (report && typeof report === "object") { report.unicode = true; report.wordFinalVisarga = 0; } return text; }
-    const out = after(reorder(draw(text, layout)));
-    if (report && typeof report === "object") report.wordFinalVisarga = (out.match(/[\u1780-\u17D3]\u17C8(?![\u1780-\u17D3])/gu) || []).length;
+    const rep = report && typeof report === "object" ? report : null;
+    if (isKhmerUnicode(text)) { if (rep) { rep.unicode = true; rep.wordFinalVisarga = 0; } return text; }
+    let L = typeof layout === "string" ? layouts.get(layout) : layout;
+    const twin = macTwin(text, L);
+    if (twin) L = twin;
+    const counts = rep ? { loneSigns: 0, invalidClusters: 0, doubledKeys: 0 } : null;
+    const out = after(reorder(draw(text, L), counts));
+    if (rep) {
+      Object.assign(rep, counts);
+      rep.wordFinalVisarga = (out.match(/[\u1780-\u17D3]\u17C8(?![\u1780-\u17D3])/gu) || []).length;
+      rep.lostBytes = (String(text).match(/\uFFFD/g) || []).length;
+      rep.controls = (String(text).match(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g) || []).length;
+      rep.macTwin = twin ? twin.id : null;
+    }
     return out;
   }
 
@@ -459,7 +527,7 @@
    * when its rating is 0.9 or more and no other family comes within 5 %; two parts then name two families when each
    * reads 5 % worse with the other's: one text of the 700 and none of 640 of the library's list are called mixed.
    */
-  const V = { short: 20, unknown: 60, rating: 0.3, rival: 0.1, near: 0.015, alike: 0.95, candidate: 0.75, offered: 8, part: 200, parts: 4, span: 200000, sure: 0.05 };
+  const V = { short: 20, unknown: 60, rating: 0.3, rival: 0.1, near: 0.015, alike: 0.95, candidate: 0.75, offered: 8, part: 200, parts: 4, span: 200000, sure: 0.05, scan: 5000000, samples: 400 };
   // How alike two readings are: 1 less the share of characters one has and the other lacks, counted as bags.
   function alike(a, b) {
     const n = new Map();
@@ -508,14 +576,45 @@
   }
   // Latin letters with a sign beside them, or a capital after a small letter: what a few characters of legacy text show.
   const SOME = new RegExp(BESIDE.source), hint = s => SOME.test(s) || /[a-z][A-Z]|[A-Za-z][0-9][a-z]/.test(s);
-  function verdict(text, judge) {
+  // Where the legacy text of a text starts, which need not be its beginning (a document whose legacy part starts on its
+  // fortieth page): windows of 2,000 characters every 1,000, the last one at the end, are checked, and the first that
+  // looks legacy is narrowed to the first passage of 500 that does, from the start of its line. A text longer than
+  // V.scan is sampled at V.samples places instead, unless "whole" is asked; { at: -1, sampled } says that none was found.
+  function legacyStart(text, whole) {
+    if (looksLegacy(text.slice(0, 4000))) return { at: 0, sampled: false };
+    const n = text.length, sampled = !whole && n > V.scan, at = [];
+    if (n > 4000) {
+      if (sampled) for (let k = 0; k < V.samples; k++) at.push(Math.floor(k * (n - 2000) / (V.samples - 1)));
+      else { for (let p = 2000; p < n - 2000; p += 1000) at.push(p); at.push(n - 2000); }
+    }
+    for (const p of at) {
+      if (!looksLegacy(text.slice(p, p + 2000))) continue;
+      for (let q = p; q < p + 2000; q += 250) if (looksLegacy(text.slice(q, q + 500))) {
+        // From the first line, at or after the start of the line it found, that shows signs of legacy text itself.
+        let line = Math.max(p - 500, text.lastIndexOf("\n", q) + 1);
+        for (;;) {
+          const next = text.indexOf("\n", line), own = text.slice(line, next < 0 ? line + 500 : Math.min(next, line + 500));
+          if (looksLegacy(own) || hint(own) || next < 0 || next >= q + 500) break;
+          line = next + 1;
+        }
+        return { at: line, sampled };
+      }
+      return { at: p, sampled };
+    }
+    return { at: -1, sampled };
+  }
+  function verdict(text, judge, options) {
     text = String(text == null ? "" : text);
     if (judge === undefined) judge = words ? knownShare : null;
+    const found0 = legacyStart(text, options && options.whole), from = Math.max(0, found0.at);
+    if (from) text = text.slice(from);
     const head = text.slice(0, 1500), length = head.replace(/\s/g, "").length;
-    const result = (kind, more) => Object.assign({ kind, layout: null, rivals: [], layouts: [], candidates: [], length }, more);
+    const result = (kind, more) => Object.assign({ kind, layout: null, rivals: [], layouts: [], candidates: [], length, from }, more);
     if (!length) return result("empty");
-    if (isKhmerUnicode(text)) return result("unicode");
-    const legacy = looksLegacy(text);
+    if (found0.at < 0 && isKhmerUnicode(text)) return result("unicode");
+    const legacy = found0.at >= 0 || looksLegacy(text);
+    // A long text sampled and found with no legacy text: the reader is asked before the whole of it is read.
+    if (!legacy && found0.sampled && length >= V.short) return result("sampled");
     if (!legacy && !(length < V.short && hint(head))) {
       // A text the check misses (it misses 47 of the 2,589 texts of the lists) is legacy text all the same when a
       // layout reads it into words the list knows.
@@ -535,13 +634,14 @@
       d.score >= top.score * (1 - (familyOf(d.id) === fam ? V.near : V.rival)));
     if (!rivals.length) return result("likely", { layout: top.id, candidates });
     if (rivals.every(d => alike(d.text, top.text) >= V.alike)) {
-      const named = rivals.slice(0, 2).map(d => d.id);
+      // Every look-alike, the likeliest first: a page names one or two, and counts more.
+      const named = rivals.slice(0, V.offered - 1).map(d => d.id);
       return result("close", { layout: top.id, rivals: named, candidates: [...new Set([top.id, ...named, ...candidates])].slice(0, V.offered) });
     }
     return result("short", { reason: "ambiguous", layout: top.id, rivals: rivals.slice(0, 2).map(d => d.id), candidates });
   }
 
-  const api = { addLayout, setModel, setSpelling, setNames, setWords, layouts, units, reorder, draw, toUnicode, toLegacy, soundness, likelihood, knownShare, looksLegacy, isKhmerUnicode, detect, verdict, fontInfo, layoutOfFont };
+  const api = { addLayout, setModel, setSpelling, setNames, setWords, layouts, units, reorder, draw, pieces, joinLineEnds, toUnicode, toLegacy, soundness, likelihood, knownShare, looksLegacy, isKhmerUnicode, detect, verdict, fontInfo, layoutOfFont };
   root.Khmercode = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

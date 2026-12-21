@@ -395,3 +395,82 @@ test("Kaoh Kong: the faces that draw \" and ' as quotation marks, and ឪ on Í 
   assert.equal(K.layouts.get("kaohkong").table['"'], "\u17C9");
   assert.equal(K.layouts.get("kaohkong-quotes").table['"'], undefined);
 });
+test("the key of ៈ typed after a final sign is the colon after the word (2026-12-21)", () => {
+  // smÁal;³ is សម្គាល់: as a table header types it; the converter sorted ៈ into the cluster (សម្គាលៈ់)
+  assert.equal(K.toUnicode("smÁal;³", "limon"), "សម្គាល់៖");
+  assert.equal(K.toUnicode("]TahrN_³", "limon"), "ឧទាហរណ៍៖");
+  assert.equal(K.toUnicode("qñaM³", "limon"), "ឆ្នាំ៖");
+  // ៈ that ends a word without a final sign is still ៈ, and ³ alone after a space is the colon
+  assert.equal(K.toUnicode("sßan³", "limon"), "ស្ថានៈ");
+  assert.equal(K.toUnicode("xageRkam ³", "limon"), "ខាងក្រោម\u00A0៖");
+});
+test("an invisible space between a vowel written first and its consonant is dropped (2026-12-21)", () => {
+  assert.equal(K.toUnicode("e\u200bnH", "limon"), "នេះ");
+  assert.equal(K.toUnicode("e\u200bFVI", "limon"), "ធ្វើ");
+  // inside a word elsewhere it stays, as before
+  assert.equal(K.toUnicode("kar\u200bmYy", "limon"), "ការ\u200bមួយ");
+});
+test("the report counts what the converter does not repair (2026-12-21)", () => {
+  const r = {};
+  K.toUnicode("liixit kMNt;; \uFFFD \u0001\u0002 ka a kiI", "limon", r);
+  assert.equal(r.doubledKeys, 2);      // ii and ;;, read once
+  assert.equal(r.lostBytes, 1);
+  assert.equal(r.controls, 2);
+  assert.equal(r.loneSigns, 1);        // the ា after a space
+  assert.equal(r.invalidClusters, 1);  // ី and ិ on one letter
+  assert.equal(r.macTwin, null);
+  const clean = {};
+  K.toUnicode("GkSrbBa©Úl", "limon", clean);
+  for (const k of ["doubledKeys", "lostBytes", "controls", "loneSigns", "invalidClusters"]) assert.equal(clean[k], 0, k);
+});
+test("a text with characters only a Macintosh gives is read with the Macintosh twin of its layout (2026-12-21)", () => {
+  const mac = "rdΩaPiVl ∫ ≈ √", r = {};
+  const out = K.toUnicode(mac, "khek", r);
+  assert.equal(r.macTwin, "khek-mac");
+  assert.equal(out, K.toUnicode(mac, "khek-mac"));
+  // a Windows text, or a layout without a twin, is read as asked
+  const w = {}; K.toUnicode("rdæaPiVl", "khek", w); assert.equal(w.macTwin, null);
+  const l = {}; K.toUnicode(mac, "limon", l); assert.equal(l.macTwin, null);
+});
+test("keys that hold whitespace are read, and measured, whole (2026-12-21)", () => {
+  // Kaoh Kong types ូ as a space and ¬; Khek's byte A0 (a no-break space read as Windows-1252) is ្ត, † as the Mac editions give it
+  assert.deepEqual(K.pieces("UW¡h ¬T PåW", "kaohkong-quotes"), ["UW¡h ¬T", "PåW"]);
+  assert.equal(K.toUnicode("UW¡h ¬T", "kaohkong-quotes"), "បញ្ជូន");
+  assert.deepEqual(K.pieces("esckI\u00A0 ab", "khek"), ["esckI\u00A0", "ab"]);
+  assert.equal(K.layouts.get("khek").table["\u00A0"], "\u17D2ត");
+  assert.equal(K.layouts.get("khek-mac").table["\u2020"], "\u17D2ត");
+  // a no-break space stays one where no layout's evidence reads it
+  assert.equal(K.layouts.get("limon").table["\u00A0"], undefined);
+  assert.deepEqual(K.pieces("a b", "limon"), ["a", "b"]);
+});
+test("a word cut by a hyphen at a line end is joined only with a judge, and only where the hyphen is no key (2026-12-21)", () => {
+  const judge = s => (/ការប្រជុំ/.test(s) ? 1 : 0.5);
+  assert.equal(K.joinLineEnds("kar-\nRbCuM", "limon", judge), "karRbCuM\n");
+  assert.equal(K.joinLineEnds("kar-\nRbCuM", "limon"), "kar-\nRbCuM");
+  // two words of their own stay apart when the judge knows them both as well
+  assert.equal(K.joinLineEnds("kar-\nRbCuM", "limon", () => 1), "kar-\nRbCuM");
+  assert.equal(K.joinLineEnds("abc-\nde", "fk", () => 1), "abc-\nde");   // FK's - is ្ច
+});
+test("codes settled by the fonts embedded in PDFs and by real text (2026-12-21)", () => {
+  const t = (id, c) => K.layouts.get(id).table[c];
+  assert.equal(t("abc-zwsp-cks", "\u2020"), "តិ");
+  assert.equal(t("abc-zwsp-cks", "\u2022"), "វិ");
+  assert.equal(t("baidok", "-"), undefined);        // a hyphen, left as it is
+  assert.equal(t("baidok", "\u2014"), "ឪ");
+  assert.equal(t("limon", "\u00D2"), "\u17D2ត");
+  assert.equal(t("limon", "\u00CA"), "័");
+  assert.equal(K.toUnicode("GnÒrCati", "limon"), "អន្តរជាតិ");
+  assert.equal(K.toUnicode("vinÊy", "limon"), "វិន័យ");
+});
+test("the command line says on standard error what the converter did not mend, and joins words cut at line ends (2026-12-21)", () => {
+  const { spawnSync } = require("node:child_process"), path = require("node:path");
+  const run = input => spawnSync(process.execPath, [path.join(__dirname, "..", "bin", "khmercode.js"), "--layout", "limon"], { input, encoding: "utf8" });
+  const r = run("liixit \uFFFD \u0001 sMx-\nan;");
+  assert.equal(r.status, 0);
+  assert.equal(r.stdout, "លិខិត \uFFFD \u0001 សំខាន់\n");
+  assert.match(r.stderr, /1 character was lost in copying/);
+  assert.match(r.stderr, /1 control character/);
+  assert.match(r.stderr, /1 key typed twice in one cluster was read once/);
+  const clean = run("GkSrbBa©Úl");
+  assert.equal(clean.stderr, "");
+});

@@ -142,3 +142,13 @@ elib-aksarchreang	00C3	ឮ	12	ស្ដាប់ឮ, បានឮ, កម្រ�
 web-kaohkong	0057 0073	ឰ	21	the words typed with it read 98.8 % in known words (ប្រារឰ, in ប្រារឰពិធី); the pages typed in Kaoh Kong, kaohkong12/codes-kk2.json
 web-kaohkong	0057 00A1 006A	ញ្ញ	45	the words typed with it read 98.7 % in known words (អនុញ្ញាត, សន្ធិសញ្ញា); the pages typed in Kaoh Kong, kaohkong12/codes-kk2.json
 web-kaohkong	00FE 00C1 00FE	៘	10	every word typed with it reads as known (ជាដើម៘); the pages typed in Kaoh Kong, kaohkong12/codes-kk2.json
+pdf-subsets-cks	2018	៊	1195	the drawing is ៊ in 20 of 20 subsets (អ៊ីតាលី, ស៊ុំ, ហ៊ាន)
+pdf-subsets-cks	2019	៌	1062	the drawing is ៌ in 21 of 23 subsets (វប្បធម៌, ព័ត៌មាន)
+pdf-subsets-cks	0178	៙	194	the drawing is ៙ in 3 subsets
+pdf-subsets-cks	00C2	ប	190	the text: ប 1.000 and 0.833 of letters in known words against ឥ 0.636 and 0.641 (សប្ដាហ៍, ប៉ាលី)
+pdf-subsets-cks	002E	 	72410	a space the typist typed before ៗ and ។ (នីមួយ ៗ, តំបន់ ។), 31 subsets
+pdf-subsets-cks	00E2	្ល	4	the drawing is ្ល in 2 of 3 subsets (ហ្វ្លរីដា)
+pdf-subsets-cks	00C3	ឞ	6	the drawing is ឞ in 2 subsets
+pdf-subsets-khek	00A0	្ត	157	the drawing is ្ត in 9 of 9 subsets (read through @Mool Khek and the other held Khek fonts), and in 56 of 56 subsets of the Mac editions, whose PDFs give byte A0 as † (6,005 uses); the text: ្ត 0.933 against ្ឌ 0.786 (សេចក្ដី, ប្រវត្តិ, រាស្ត្រ)
+khek-mac-books	00A0	្ត	6309	byte A0 read as Windows-1252, a no-break space: the books read 703,840 of 735,677 letters into known words without it and 731,833 of 749,443 with ្ត (hunt/apply14/tablecheck14.js)
+web-kaohkong	0020 00AC	ូ	552	typed as a space and ¬ (ថ្លៃថ្នូរ, បញ្ជូន, ចង់ប្ដូរ): the words that type it read 99.0 % in known words; the lists' measure cut text at every space and never saw it until 2026-12-21, when Radio Free Asia's and FUNCINPEC's pages read 98.765 % instead of 98.193 % (hunt/oddities13)

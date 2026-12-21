@@ -596,7 +596,7 @@ p, li { text-wrap: pretty; }
   .result-row .btn-copy { justify-self: end; margin-top: 0; width: 44px; min-height: 44px; }
   .icon-btn { width: 44px; height: 44px; margin: -5px -8px -5px 0; }
   .brand { row-gap: 9px; }
-  :root { --inset: 16px; --frame: 136px; }
+  :root { --inset: 16px; --frame: 150px; }
   .app-shell { padding-bottom: 24px; }
   .site-footer { padding: 0 16px 32px; }
   .legacy-input { font-size: 18px; }
@@ -623,4 +623,28 @@ p, li { text-wrap: pretty; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---- Second round: the hint, italics, documents ---- */
+/* Cambo has no italic: its slanted letters lean into a tall sign after them, a colon or a quotation mark (Khmeroman's rule). */
+.lean { margin-right: 0.12em; }
+/* The hint of the empty text box stands in the box itself, in its type, until a first character is typed or pasted. */
+.input-wrap { display: grid; }
+.input-wrap > * { grid-area: 1 / 1; }
+.input-hint { pointer-events: none; font-family: var(--font-sans); font-size: 19px; line-height: 1.65; color: var(--ink-quiet); overflow-wrap: anywhere; }
+.input-hint [lang="km"] { font-family: var(--font-khmer); }
+.legacy-input:not(:placeholder-shown) + .input-hint { display: none; }
+/* A passage left in Latin letters is underlined like a character left as it was. */
+.is-latin { text-decoration: underline dotted var(--ink-muted); text-underline-offset: 6px; text-decoration-thickness: 1.5px; font-family: var(--font-sans); font-size: 0.8em; }
+.left-note .btn { margin-left: 4px; vertical-align: baseline; }
+.verdict .btn { margin-top: 6px; }
+/* A document's fonts: the table of the layouts, with a menu in each row. */
+.doc-summary { margin-bottom: 14px; }
+.font-table .layout-select { min-width: 10rem; max-width: 16rem; }
+.font-table td { vertical-align: middle; }
+.font-table td:first-child { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .input-hint { font-size: 18px; }
+  .font-table td:nth-child(3) { grid-column: 1 / -1; margin-top: 6px; }
+  .font-table .layout-select { width: 100%; max-width: none; }
 }

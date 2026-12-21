@@ -24,6 +24,10 @@
 <script defer src="data/model.js"></script>
 <script defer src="data/spelling.js"></script>
 <script defer src="data/words.js"></script>
+<script defer src="data/names.js"></script>
+<script defer src="js/zip.js"></script>
+<script defer src="js/documents.js"></script>
+<script defer src="js/latin.js"></script>
 <script defer src="js/app.js"></script>
 <script defer src="js/wordmark.js"></script>
 </head>
@@ -54,8 +58,13 @@
         <button type="button" class="icon-btn" id="clearBtn" title="Clear" aria-label="Clear the text" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </span>
       </div>
-      <textarea id="legacyInput" class="khmer-input legacy-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="legacyHelp" placeholder="Paste text that shows as Latin letters, such as GkSrbBa©Úl"></textarea>
-      <p class="sr-only" id="legacyHelp">Khmer typed with a legacy font. Its layout is found as you type.</p>
+      <!-- The hint shows while the box is empty: a placeholder of one space lets CSS tell (:placeholder-shown), and the
+           hint, which mixes faces and italics, stands over the box without taking clicks or being read twice. -->
+      <div class="input-wrap">
+        <textarea id="legacyInput" class="khmer-input legacy-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="legacyHelp" placeholder=" "></textarea>
+        <p class="input-hint" id="inputHint" aria-hidden="true"><span lang="km">បញ្ចូលអត្ថបទដែលវាយដោយពុម្ពអក្សរចាស់នៅទីនេះ។</span> / Enter text typed with a legacy font here, such as <i class="lean" id="hintExample">xJuMcUlcitþeronPasaExµr</i>.</p>
+      </div>
+      <p class="sr-only" id="legacyHelp"><span lang="km">បញ្ចូលអត្ថបទដែលវាយដោយពុម្ពអក្សរចាស់នៅទីនេះ។</span> Enter text typed with a legacy font here, such as xJuMcUlcitþeronPasaExµr. Its layout is found as you type.</p>
     </div>
 
     <div class="card input-card drop-card" id="dropCard">
@@ -67,16 +76,23 @@
       </div>
       <button type="button" class="drop-zone" id="dropZone" aria-describedby="dropFormats documentMessage">
         <svg class="drop-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="11"/><polyline points="9 14 12 11 15 14"/></svg>
-        <span class="drop-lead" id="dropLead"><span class="drop-point">Drop a document here, or click to choose one</span><span class="drop-tap">Tap to choose a document</span></span>
-        <span class="drop-formats" id="dropFormats">Plain text (.txt), in <span class="solid">UTF-8</span> or a Windows <span class="solid">code page</span></span>
+        <span class="drop-lead" id="dropLead"><span class="drop-point">Drop a document here, or click to choose one.</span><span class="drop-tap">Tap to choose a document.</span></span>
+        <span class="drop-formats" id="dropFormats">Word (<i class="lean">.docx</i>), OpenDocument (<i class="lean">.odt</i>), RTF, or plain text (<i class="lean">.txt</i>).</span>
       </button>
-      <input type="file" id="fileInput" accept=".txt,text/plain" hidden>
+      <input type="file" id="fileInput" accept=".docx,.odt,.rtf,.txt,text/plain,text/rtf,application/rtf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.oasis.opendocument.text" hidden>
       <p class="drop-message" id="documentMessage" role="status"></p>
     </div>
 
     <section class="results-panel" id="outputPanel" aria-labelledby="outputTitle">
       <div class="card-header"><h2 class="card-label" id="outputTitle">Khmer Unicode</h2></div>
       <p class="verdict" id="verdict" hidden></p>
+      <div class="doc-summary" id="docSummary" hidden>
+        <p class="verdict" id="docLine"></p>
+        <table class="layout-table font-table">
+          <thead><tr><th scope="col">Font</th><th scope="col" class="num">Text</th><th scope="col">Layout</th><th scope="col">How sure</th></tr></thead>
+          <tbody id="docFonts"></tbody>
+        </table>
+      </div>
       <div class="layout-bar" id="layoutBar" hidden>
         <label class="layout-label" for="layoutPick">Layout</label>
         <select id="layoutPick" class="legacy-select layout-select"></select>
@@ -106,7 +122,7 @@
       <div class="folded-body">
         <p class="folded-note">Each layout is a table of the Khmer sign every key draws, read from the fonts that follow it. A variant is a layout for fonts that draw a few signs of their own; a draft rests on one kind of evidence only.</p>
         <table class="layout-table">
-          <thead><tr><th scope="col">Layout</th><th scope="col" class="num">Fonts</th><th scope="col">Rests on</th></tr></thead>
+          <thead><tr><th scope="col">Layout</th><th scope="col" class="num">Fonts</th><th scope="col">Evidence</th></tr></thead>
           <tbody id="layoutList"></tbody>
         </table>
       </div>
@@ -128,8 +144,8 @@
               <li><span class="when">1997</span><span class="what">A website sets the track lists of twelve CDs in an encoding of its own, in the order of the alphabet rather than on the keys of a keyboard.</span></li>
               <li><span class="when">1999</span><span class="what">Khmer enters Unicode. Fonts in legacy layouts are still made that year, such as UniType’s UT Khmer and, in November, CAK Text2.</span></li>
               <li><span class="when">2003</span><span class="what">The CFC’s Kh- names are given to Unicode fonts: since then, a font’s name alone does not tell which kind of text a document holds.</span></li>
-              <li><span class="when">2008</span><span class="what">The Khmer Converter of the KhmerOS project, with tables written by hand for eleven layouts, reaches the revision read here.</span></li>
-              <li><span class="when">2011–2018</span><span class="what">khmerfonts.info, then at selapa.net, draws charts of its fonts and pictures of their characters. Archived copies of them are all that is left of some fonts.</span></li>
+              <li><span class="when">2008</span><span class="what">The Khmer Converter of the <a href="https://sourceforge.net/p/khmer/code/" target="_blank" rel="noopener">KhmerOS project</a>, with tables written by hand for eleven layouts, reaches the revision read here.</span></li>
+              <li><span class="when">2011–2018</span><span class="what"><a href="https://www.khmerfonts.info/" target="_blank" rel="noopener">khmerfonts.info</a>, at its former address, draws charts of its fonts and pictures of their characters. Archived copies of them are all that is left of some fonts.</span></li>
               <li><span class="when">2013–2016</span><span class="what">Legacy fonts are still used: Khmer translations of Buddhist books are set in AKSARCHREANG, a font of 2006 on Limon’s keys.</span></li>
               <li><span class="when">2026</span><span class="what"><i>Khmercode</i> reads the layouts of <span data-figure="fonts">973</span> fonts from their drawings.</span></li>
             </ol>
@@ -142,40 +158,41 @@
           </div>
           <div class="how-block">
             <h3>How Detection Works</h3>
-            <p>The page converts the beginning of the text with every layout, and rates each reading by how usual its signs are in Khmer words and by the share of its letters that fall in words of a word list. The best reading names the layout, and its sentence says how sure that is:</p>
+            <p>The page looks through the whole text for the first passage that looks like legacy text, wherever it starts, and converts that passage with every layout. It rates each reading by how usual its signs are in Khmer words and by the share of its letters that fall in words of a word list. The best reading names the layout, and its sentence says how sure that is:</p>
             <ul class="how-list">
-              <li><i>Very likely</i>: no other layout reads the text otherwise and nearly as well.</li>
-              <li><i>Appears to be</i>: look-alike layouts read it nearly as well; the result may be right only in part with the first.</li>
-              <li><i>May be</i>: the best reading is a draft’s, whose table is too weak to be sure.</li>
+              <li><i class="lean">Very likely</i>: no other layout reads the text otherwise and nearly as well.</li>
+              <li><i class="lean">Appears to be</i>: look-alike layouts read it nearly as well; the result may be right only in part with the first.</li>
+              <li><i class="lean">May be</i>: the best reading is a draft’s, whose table is too weak to be sure.</li>
               <li>A text too short, or read as well by unrelated layouts, needs more text from the same source.</li>
             </ul>
-          </div>
-          <div class="how-block">
-            <h3>Offline &amp; Private</h3>
-            <p>Everything runs in your browser, even offline. The text you type and the documents you open never leave the page: nothing is sent anywhere.</p>
-            <p>The page loads only its own files, its tables, scripts, and fonts among them, and works from a copy on disk as it does online. Only the links you follow open other sites.</p>
-            <p><i>Khmercode</i> is free and open source.</p>
+            <p>A text of more than five million characters is read at 400 places spread over it; when none of them looks like legacy text, the page asks before it reads the whole. A document names the font of each run of its text: a font whose name stands for a layout takes that layout, and another is judged by its text.</p>
           </div>
           <div class="how-block">
             <h3>Accuracy</h3>
             <p><i>Khmercode</i> holds <span data-figure="layouts">58</span> layouts, <span data-figure="variants">10</span> of them variants and <span data-figure="drafts">3</span> drafts, read from <span data-figure="fonts">973</span> fonts and <span data-figure="charted">10</span> more known from pictures only.</p>
-            <p>Of their <span data-figure="codes">10,254</span> codes, <span data-figure="agreed">7,836</span> are agreed by two kinds of evidence or more, <span data-figure="single">2,009</span> rest on one, <span data-figure="catalog">1,599</span> of them on the khmerfonts.info catalog alone, and <span data-figure="ruled">409</span> were ruled where the evidence disagreed; <span data-figure="open">336</span> are left open.</p>
-            <p>On <span data-figure="letters">58.17 million</span> letters of real text, <span data-figure="share">98.3 %</span> fall in words <i>Khmeroman</i>’s dictionaries know. From the first 1,500 characters of a text, this page names the right family first for <span data-figure="detected">643 of 675</span> real texts; what it calls very likely was right for <span data-figure="likely">319 of 331</span>.</p>
+            <p>Of their <span data-figure="codes">10,259</span> codes, <span data-figure="agreed">7,845</span> are agreed by two kinds of evidence or more, <span data-figure="single">1,998</span> rest on one, <span data-figure="catalog">1,590</span> of them on the <a href="https://www.khmerfonts.info/" target="_blank" rel="noopener">khmerfonts.info</a> catalog alone, and <span data-figure="ruled">416</span> were ruled where the evidence disagreed; <span data-figure="open">334</span> are left open.</p>
+            <p>On <span data-figure="letters">58.19 million</span> letters of real text, <span data-figure="share">98.5 %</span> fall in words <a href="../khmeroman/"><i class="lean">Khmeroman</i></a>’s dictionaries know. From the first 1,500 characters of a text, this page names the right family first for <span data-figure="detected">648 of 676</span> real texts; what it calls very likely was right for <span data-figure="likely">324 of 335</span>.</p>
           </div>
           <div class="how-block">
             <h3>Limits</h3>
             <ul class="how-list">
-              <li>A text is taken for one layout: a document typed with several fonts is converted one part at a time.</li>
+              <li>Pasted text carries no font names, so it is taken for one layout: a text typed with several fonts has to be pasted one part at a time. A document keeps its fonts, and is converted font by font.</li>
               <li>Layouts that differ on a few codes only cannot be told apart from a short text.</li>
-              <li>Latin text inside a legacy document is converted with the rest.</li>
-              <li>Typos in the source, and characters changed by other software, such as automatic capitals, curly quotation marks, or replaced dashes, can make a conversion wrong in places: the font drew a Khmer sign on each of them.</li>
-              <li>Documents are read as plain text only.</li>
+              <li>In pasted text, Latin set among legacy text is converted with the rest, unless it reads clearly as ordinary Latin writing; in a document, text in a font that is not a legacy font is left as it is.</li>
+              <li>Typos in the source, words cut by a space or a line break, and characters lost in copying or extraction can make a conversion wrong in places, as can a Macintosh copy read as a Windows one. Curly quotation marks, dashes, and capitals almost never do: the fonts draw Khmer signs on them, and typists typed them on purpose.</li>
+              <li>Documents are read in Word (<i class="lean">.docx</i>), OpenDocument (<i class="lean">.odt</i>), RTF, and plain text; not yet in the older Word format (<i class="lean">.doc</i>) or as PDFs. Text in pictures, symbols inserted as symbols, and the text boxes of RTF documents are left as they are. Converted text is set in <i>Khmer OS Battambang</i>, a font name, not a font carried in the file.</li>
             </ul>
           </div>
           <div class="how-block">
             <h3>Wanted Fonts</h3>
             <p>Some fonts are known only by name, by a picture, or by the text a document sets in them. Their files would give their layouts, or settle codes still open.</p>
-            <p>The list, with every name known and what would help, is in <a href="docs/WANTED.md" target="_blank" rel="noopener">WANTED.md</a>.</p>
+            <p>The list, with every name known and what would help, is in <a href="docs/WANTED.md" target="_blank" rel="noopener"><i class="lean">WANTED.md</i></a>.</p>
+          </div>
+          <div class="how-block">
+            <h3>Offline &amp; Private</h3>
+            <p>Everything runs in your browser, even offline. The text you type and the documents you open never leave the page: they are read, converted, and written back in it, and nothing is sent anywhere.</p>
+            <p>The page loads only its own files, its tables, scripts, and fonts among them, and works from a copy on disk as it does online. Only the links you follow open other sites.</p>
+            <p><i>Khmercode</i> is free and open source.</p>
           </div>
           <div class="how-block how-lead">
             <h3>Sources &amp; Credits</h3>
@@ -184,12 +201,12 @@
               <li><a href="https://sourceforge.net/p/khmer/code/" target="_blank" rel="noopener">KhmerOS Khmer Converter</a><span class="source-note">Its tables give the codes that rest on them alone. LGPL 2.1 or later. Those of PAN Localization Cambodia and Teuk Trey are kept as evidence.</span></li>
               <li><a href="https://github.com/silnrsi/khmerlbdict" target="_blank" rel="noopener">SIL Khmer <span class="whole">line-breaking</span> dictionary</a><span class="source-note">Its words rate each reading. MIT.</span></li>
               <li><a href="https://github.com/google/language-resources/tree/master/km/data" target="_blank" rel="noopener">Google Khmer lexicon</a><span class="source-note">How usual each sign is after another, counted over its words. CC BY 4.0.</span></li>
-              <li><span class="credit-name">The makers of the fonts</span><span class="source-note">Om Mony, Khek Brothers, Long Bolay, Vann Chansaren, Pierre Thivet, D. Kanjahn, Phal Channa, Vong Sotheara, <span class="whole">DC-Cam</span>, UniType, and many more, some unnamed. <i>FINDINGS.md</i> names them where they are known.</span></li>
+              <li><span class="credit-name">The makers of the fonts</span><span class="source-note">Om Mony, Khek Brothers, Long Bolay, Vann Chansaren, Pierre Thivet, D. Kanjahn, Phal Channa, Vong Sotheara, <span class="whole">DC-Cam</span>, UniType, and many more, some unnamed. <a href="docs/FINDINGS.md" target="_blank" rel="noopener"><i>FINDINGS.md</i></a> names them where they are known.</span></li>
               <li><span class="credit-name">This page</span><span class="source-note">Set in Arimo, Cambo, Tinos, and Noto Serif Khmer, under the SIL Open Font License. The wordmark and the icon are built from AngloAngkor, a commercial font, under its license, and are not covered by the MIT License.</span></li>
             </ul>
           </div>
           <div class="how-block how-lead">
-            <h3>Relevant Projects</h3>
+            <h3>Sister Project</h3>
             <ul class="how-list related">
               <li><a href="../khmeroman/" id="sisterLink">Khmeroman</a><span class="source-note">The sister project: Khmer in four romanizations and IPA, with the meaning of each word. Also at <a href="https://vulpesnexus.github.io/khmeroman/" target="_blank" rel="noopener">vulpesnexus.github.io/khmeroman</a>.</span></li>
             </ul>
@@ -201,7 +218,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>Made by Pu Barang with love. <span class="solid">Phnom Penh, 2026.</span><br>MIT License. Version <span id="version">0.1</span>, see the <a href="https://github.com/VulpesNexus/khmercode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.</p>
+  <p>Made by Pu Barang with love. <span class="solid">Phnom Penh, 2026.</span><br>MIT License. Version <span id="version">0.2</span>, see the <a href="https://github.com/VulpesNexus/khmercode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.</p>
 </footer>
 <noscript><p class="notice">This page needs JavaScript: the conversion is computed in your browser.</p></noscript>
 </body>

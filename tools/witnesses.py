@@ -54,7 +54,8 @@ CHARTS = "hunt/charts"
 # texts of desktop batches 8 and 9, and, since the evening of 2026-12-21, the texts of the NCDD library, the eLibrary of
 # Cambodia, and the web pages (hunt/recheck10-run).
 REALTEXT = ["hunt/desktop/batch5/data/realtext-codes.tsv", "hunt/desktop/batch6/data/realtext-codes8.tsv", "hunt/desktop/batch9/data/realtext-codes9.tsv",
-            "hunt/recheck10-run/realtext-codes10.tsv", "hunt/kaohkong12/realtext-codes12.tsv"]
+            "hunt/recheck10-run/realtext-codes10.tsv", "hunt/kaohkong12/realtext-codes12.tsv",
+            "hunt/apply14/realtext-codes14.tsv"]
 # Fonts read through a twin (hunt/tools/twin9.py and twinwit9.py of the work folder).
 TWIN = ["hunt/recheck9-run/twin-codes9.tsv"]
 # The fonts read from pictures: the code charts (charmap.php, 2011) and per-character images (char.php, 2015 to 2018)

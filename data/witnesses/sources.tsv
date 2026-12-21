@@ -93,3 +93,5 @@ realtext	fk-texts	fk	realtext	the FK texts of the lists, those of the NCDD libra
 realtext	web-khmer1	khmer1	realtext	SEAsite's pages in SEAsiteKhmer1 and KhmerJava, 2003 to 2012, 94,000 letters
 realtext	elib-aksarchreang	limon-aksarchreang	realtext	four Khmer translations of Buddhist books in AKSARCHREANG (eLibrary of Cambodia), 147,000 letters
 realtext	web-kaohkong	kaohkong-quotes	realtext	the pages typed in Kaoh Kong: Radio Free Asia's of 2004 and 2005 and FUNCINPEC's, with Khmer Smart Writer's own samples in the faces of the variant, 56,000 words
+realtext	pdf-subsets-cks	abc-zwsp-cks	subsets	the drawings of the Center for Khmer Studies faces embedded in seven PDFs and the text they type (hunt/pdfrescue: SUBSETS.md, data/evidence.tsv), read glyph by glyph
+realtext	pdf-subsets-khek	khek	subsets	the Khek faces embedded in PDFs, read through the held Khek fonts their glyphs are (hunt/pdfrescue: SUBSETS.md, data/evidence.tsv)
