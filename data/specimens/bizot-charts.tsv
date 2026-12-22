@@ -1,0 +1,231 @@
+volume	print_page	pdf_page	half	column	row	reference_width	x0	y0	x1	y1	label_key	reading	unicode	lower_form	grade	source_byte
+Guirlande	233	172	left	k.	1	1020	220	224	292	268	k	ក	U+1780		label and form	unknown
+Guirlande	233	172	left	k.	2	1020	220	269	292	313	kh	ខ	U+1781		label and form	unknown
+Guirlande	233	172	left	k.	4	1020	219	359	291	403	g	គ	U+1782		label and form	unknown
+Guirlande	233	172	left	k.	6	1020	218	448	290	493	gh	ឃ	U+1783		label and form	unknown
+Guirlande	233	172	left	k.	7	1020	218	493	290	537	ṅ	ង	U+1784		label and form	unknown
+Guirlande	233	172	left	k.	8	1020	217	538	289	582	c	ច	U+1785		label and form	unknown
+Guirlande	233	172	left	k.	9	1020	217	583	289	627	ch	ឆ	U+1786		label and form	unknown
+Guirlande	233	172	left	k.	10	1020	217	628	289	672	j	ជ	U+1787		label and form	unknown
+Guirlande	233	172	left	k.	12	1020	216	718	288	762	jh	ឈ	U+1788		label and form	unknown
+Guirlande	233	172	left	k.	13	1020	216	763	288	807	ñ	ញ	U+1789		label and form	unknown
+Guirlande	233	172	left	k.	14	1020	215	808	287	852	ṭ	ដ	U+178A		label and form	unknown
+Guirlande	233	172	left	k.	16	1020	215	897	287	942	ṭh	ឋ	U+178B		label and form	unknown
+Guirlande	233	172	left	k.	17	1020	214	942	286	986	ḍ	ឌ	U+178C		label and form	unknown
+Guirlande	233	172	left	k.	18	1020	214	987	286	1031	ḍh	ឍ	U+178D		label and form	unknown
+Guirlande	233	172	left	k.	19	1020	214	1032	286	1076	ṇ	ណ	U+178E		label and form	unknown
+Guirlande	233	172	left	k.	20	1020	213	1077	285	1121	t	ត	U+178F		label and form	unknown
+Guirlande	233	172	left	k.	22	1020	212	1167	284	1211	th	ថ	U+1790		label and form	unknown
+Guirlande	233	172	left	k.	23	1020	212	1212	284	1256	d	ទ	U+1791		label and form	unknown
+Guirlande	233	172	left	k.	24	1020	212	1257	284	1301	dh	ធ	U+1792		label and form	unknown
+Guirlande	233	172	left	k.	25	1020	211	1302	283	1346	n	ន	U+1793		label and form	unknown
+Guirlande	233	172	right	k.	1	1020	597	230	671	274	p	ប	U+1794		label and form	unknown
+Guirlande	233	172	right	k.	3	1020	597	316	671	360	ph	ផ	U+1795		label and form	unknown
+Guirlande	233	172	right	k.	5	1020	597	405	671	449	b	ព	U+1796		label and form	unknown
+Guirlande	233	172	right	k.	7	1020	596	494	670	537	bh	ភ	U+1797		label and form	unknown
+Guirlande	233	172	right	k.	8	1020	596	538	670	582	m	ម	U+1798		label and form	unknown
+Guirlande	233	172	right	k.	9	1020	596	583	670	626	y	យ	U+1799		label and form	unknown
+Guirlande	233	172	right	k.	11	1020	596	672	670	715	r	រ	U+179A		label and form	unknown
+Guirlande	233	172	right	k.	12	1020	596	716	670	760	ṛ	ឫ	U+17AB		provisional	unknown
+Guirlande	233	172	right	k.	13	1020	596	761	670	804	ṝ	ឬ	U+17AC		provisional	unknown
+Guirlande	233	172	right	k.	14	1020	596	805	670	849	l	ល	U+179B		label and form	unknown
+Guirlande	233	172	right	k.	15	1020	596	850	670	893	Ḷ	ឭ	U+17AD		provisional	unknown
+Guirlande	233	172	right	k.	16	1020	596	894	670	938	Ḹ	ឮ	U+17AE		provisional	unknown
+Guirlande	233	172	right	k.	17	1020	596	938	670	982	v	វ	U+179C		label and form	unknown
+Guirlande	233	172	right	k.	18	1020	595	983	669	1026	ś	ឝ	U+179D		provisional	unknown
+Guirlande	233	172	right	k.	19	1020	595	1027	669	1071	ṣ	ឞ	U+179E		provisional	unknown
+Guirlande	233	172	right	k.	20	1020	595	1072	669	1115	s	ស	U+179F		label and form	unknown
+Guirlande	233	172	right	k.	21	1020	595	1116	669	1160	h	ហ	U+17A0		label and form	unknown
+Guirlande	233	172	right	k.	22	1020	595	1161	669	1204	ḷ	ឡ	U+17A1		provisional	unknown
+Guirlande	234	173	left	k.	4	1020	218	359	290	403	breve	័	U+17D0		provisional	unknown
+Guirlande	234	173	left	k.	5	1020	217	404	289	447	caron	៌	U+17CC		provisional	unknown
+Guirlande	234	173	left	k.	6	1020	217	448	289	491	apostrophe	់	U+17CB		provisional	unknown
+Guirlande	234	173	left	k.	8	1020	216	537	288	580	double-quote	៍	U+17CD		provisional	unknown
+Guirlande	234	173	left	k.	9	1020	215	581	287	625	ṅ-mark	៉	U+17C9		provisional	unknown
+Guirlande	234	173	left	k.	13	1020	214	758	286	802	ṃ	ំ	U+17C6		label and form	unknown
+Guirlande	234	173	left	k.	18	1020	211	980	283	1024	A	អ	U+17A2		label and form	unknown
+Guirlande	234	173	left	k.	19	1020	211	1025	283	1068	I	ឥ	U+17A5		label and form	unknown
+Guirlande	234	173	left	k.	20	1020	210	1069	282	1112	Ī	ឦ	U+17A6		label and form	unknown
+Guirlande	234	173	left	k.	21	1020	210	1113	282	1157	U	ឧ	U+17A7		label and form	unknown
+Guirlande	234	173	left	k.	22	1020	210	1158	282	1201	Ū	ឩ	U+17A9		provisional	unknown
+Guirlande	234	173	left	k.	23	1020	209	1202	281	1245	Ak				variants unresolved	unknown
+Guirlande	234	173	left	k.	24	1020	209	1246	281	1290	Ūk				variants unresolved	unknown
+Guirlande	234	173	right	k.	1	1020	606	226	664	270	O,Ao	ឱ	U+17B1		variants unresolved	unknown
+Guirlande	234	173	right	k.	2	1020	606	270	664	314	Au	ឳ	U+17B3		provisional	unknown
+Guirlande	234	173	right	k.	3	1020	606	314	664	358	E	ឯ	U+17AF		label and form	unknown
+Guirlande	234	173	right	k.	4	1020	606	359	664	402	ḥ	ះ	U+17C7		provisional	unknown
+Guirlande	234	173	right	k.	5	1020	605	403	663	446	ā	ា	U+17B6		label and form	unknown
+Guirlande	234	173	right	k.	6	1020	605	447	663	490	i	ិ	U+17B7		label and form	unknown
+Guirlande	234	173	right	k.	7	1020	605	491	663	534	ī	ី	U+17B8		label and form	unknown
+Guirlande	234	173	right	k.	8	1020	605	535	663	578	ị	ឹ	U+17B9		label and form	unknown
+Guirlande	234	173	right	k.	9	1020	605	579	663	622	ị̄	ឺ	U+17BA		label and form	unknown
+Guirlande	234	173	right	k.	10	1020	605	623	663	666	u	ុ	U+17BB		label and form	unknown
+Guirlande	234	173	right	k.	11	1020	604	667	662	710	ū	ូ	U+17BC		label and form	unknown
+Guirlande	234	173	right	k.	12	1020	604	711	662	754	v,uo	ួ	U+17BD		label and form	unknown
+Guirlande	234	173	right	k.	13	1020	604	755	662	798	e	េ	U+17C1		label and form	unknown
+Guirlande	234	173	right	k.	15	1020	604	843	662	886	ö	ើ	U+17BE		label and form	unknown
+Guirlande	234	173	right	k.	16	1020	604	887	662	930	īe	ៀ	U+17C0		label and form	unknown
+Guirlande	234	173	right	k.	18	1020	603	975	661	1018	īö	ឿ	U+17BF		label and form	unknown
+Guirlande	234	173	right	k.	20	1020	603	1063	661	1107	è	ែ	U+17C2		label and form	unknown
+Guirlande	234	173	right	k.	21	1020	603	1107	661	1151	o,ao	ោ	U+17C4		label and form	unknown
+Guirlande	234	173	right	k.	22	1020	603	1151	661	1195	au	ៅ	U+17C5		label and form	unknown
+Guirlande	234	173	right	k.	24	1020	603	1240	661	1283	ai	ៃ	U+17C3		label and form	unknown
+Purete	271	255	single	k.	1	820	158	238	222	270	k	ក	U+1780	្ក	label and form	unknown
+Purete	271	255	single	k.	2	820	158	271	222	304	kh	ខ	U+1781	្ខ	label and form	unknown
+Purete	271	255	single	k.	4	820	158	338	222	371	g	គ	U+1782	្គ	label and form	unknown
+Purete	271	255	single	k.	6	820	158	406	222	438	gh	ឃ	U+1783	្ឃ	label and form	unknown
+Purete	271	255	single	k.	7	820	157	439	221	472	ṅ	ង	U+1784	្ង	label and form	unknown
+Purete	271	255	single	k.	8	820	157	473	221	506	c	ច	U+1785	្ច	label and form	unknown
+Purete	271	255	single	k.	9	820	157	506	221	539	ch	ឆ	U+1786	្ឆ	label and form	unknown
+Purete	271	255	single	k.	10	820	157	540	221	573	j	ជ	U+1787	្ជ	label and form	unknown
+Purete	271	255	single	k.	12	820	157	607	221	640	jh	ឈ	U+1788	្ឈ	label and form	unknown
+Purete	271	255	single	k.	13	820	157	641	221	674	ñ	ញ	U+1789	្ញ	label and form	unknown
+Purete	271	255	single	k.	14	820	157	674	221	707	ṭ	ដ	U+178A	្ដ	label and form	unknown
+Purete	271	255	single	k.	16	820	157	742	221	774	ṭh	ឋ	U+178B	្ឋ	label and form	unknown
+Purete	271	255	single	k.	17	820	157	775	221	808	ḍ	ឌ	U+178C	្ឌ	label and form	unknown
+Purete	271	255	single	k.	18	820	156	809	220	842	ḍh	ឍ	U+178D	្ឍ	label and form	unknown
+Purete	271	255	single	k.	19	820	156	842	220	875	ṇ	ណ	U+178E	្ណ	label and form	unknown
+Purete	271	255	single	k.	20	820	156	876	220	909	t	ត	U+178F	្ត	label and form	unknown
+Purete	271	255	single	k.	22	820	156	943	220	976	th	ថ	U+1790	្ថ	label and form	unknown
+Purete	271	255	single	k.	23	820	156	977	220	1010	d	ទ	U+1791	្ទ	label and form	unknown
+Purete	271	255	single	k.	24	820	156	1010	220	1043	dh	ធ	U+1792	្ធ	label and form	unknown
+Purete	271	255	single	k.	25	820	156	1044	220	1077	n	ន	U+1793	្ន	label and form	unknown
+Purete	271	255	single	m.	1	820	243	238	307	270	k	ក	U+1780	្ក	label and form	unknown
+Purete	271	255	single	m.	2	820	243	271	307	304	kh	ខ	U+1781	្ខ	label and form	unknown
+Purete	271	255	single	m.	4	820	243	338	307	371	g	គ	U+1782	្គ	label and form	unknown
+Purete	271	255	single	m.	6	820	243	406	307	438	gh	ឃ	U+1783	្ឃ	label and form	unknown
+Purete	271	255	single	m.	7	820	242	439	306	472	ṅ	ង	U+1784	្ង	label and form	unknown
+Purete	271	255	single	m.	8	820	242	473	306	506	c	ច	U+1785	្ច	label and form	unknown
+Purete	271	255	single	m.	9	820	242	506	306	539	ch	ឆ	U+1786	្ឆ	label and form	unknown
+Purete	271	255	single	m.	10	820	242	540	306	573	j	ជ	U+1787	្ជ	label and form	unknown
+Purete	271	255	single	m.	12	820	242	607	306	640	jh	ឈ	U+1788	្ឈ	label and form	unknown
+Purete	271	255	single	m.	13	820	242	641	306	674	ñ	ញ	U+1789	្ញ	label and form	unknown
+Purete	271	255	single	m.	14	820	242	674	306	707	ṭ	ដ	U+178A	្ដ	label and form	unknown
+Purete	271	255	single	m.	16	820	242	742	306	774	ṭh	ឋ	U+178B	្ឋ	label and form	unknown
+Purete	271	255	single	m.	17	820	242	775	306	808	ḍ	ឌ	U+178C	្ឌ	label and form	unknown
+Purete	271	255	single	m.	18	820	241	809	305	842	ḍh	ឍ	U+178D	្ឍ	label and form	unknown
+Purete	271	255	single	m.	19	820	241	842	305	875	ṇ	ណ	U+178E	្ណ	label and form	unknown
+Purete	271	255	single	m.	20	820	241	876	305	909	t	ត	U+178F	្ត	label and form	unknown
+Purete	271	255	single	m.	22	820	241	943	305	976	th	ថ	U+1790	្ថ	label and form	unknown
+Purete	271	255	single	m.	23	820	241	977	305	1010	d	ទ	U+1791	្ទ	label and form	unknown
+Purete	271	255	single	m.	24	820	241	1010	305	1043	dh	ធ	U+1792	្ធ	label and form	unknown
+Purete	271	255	single	m.	25	820	241	1044	305	1077	n	ន	U+1793	្ន	label and form	unknown
+Purete	272	256	single	k.	1	820	212	203	276	235	p	ប	U+1794	្ប	label and form	unknown
+Purete	272	256	single	k.	3	820	212	270	276	303	ph	ផ	U+1795	្ផ	label and form	unknown
+Purete	272	256	single	k.	5	820	212	337	276	370	b	ព	U+1796	្ព	label and form	unknown
+Purete	272	256	single	k.	7	820	213	404	277	437	bh	ភ	U+1797	្ភ	label and form	unknown
+Purete	272	256	single	k.	8	820	213	438	277	471	m	ម	U+1798	្ម	label and form	unknown
+Purete	272	256	single	k.	9	820	213	472	277	505	y	យ	U+1799	្យ	label and form	unknown
+Purete	272	256	single	k.	11	820	213	539	277	572	r	រ	U+179A	្រ	label and form	unknown
+Purete	272	256	single	k.	12	820	213	573	277	606	ṛ	ឫ	U+17AB		provisional	unknown
+Purete	272	256	single	k.	13	820	213	606	277	639	ṝ	ឬ	U+17AC		provisional	unknown
+Purete	272	256	single	k.	14	820	214	640	278	673	l	ល	U+179B	្ល	label and form	unknown
+Purete	272	256	single	k.	15	820	214	674	278	707	Ḷ	ឭ	U+17AD		provisional	unknown
+Purete	272	256	single	k.	16	820	214	707	278	740	Ḹ	ឮ	U+17AE		provisional	unknown
+Purete	272	256	single	k.	17	820	214	741	278	774	v	វ	U+179C	្វ	label and form	unknown
+Purete	272	256	single	k.	18	820	214	775	278	808	ś	ឝ	U+179D		provisional	unknown
+Purete	272	256	single	k.	19	820	214	808	278	841	ṣ	ឞ	U+179E		provisional	unknown
+Purete	272	256	single	k.	20	820	214	842	278	875	s	ស	U+179F	្ស	label and form	unknown
+Purete	272	256	single	k.	21	820	214	876	278	908	h	ហ	U+17A0	្ហ	label and form	unknown
+Purete	272	256	single	k.	22	820	215	909	279	942	ḷ	ឡ	U+17A1		provisional	unknown
+Purete	272	256	single	m.	1	820	298	203	362	235	p	ប	U+1794	្ប	label and form	unknown
+Purete	272	256	single	m.	3	820	298	270	362	303	ph	ផ	U+1795	្ផ	label and form	unknown
+Purete	272	256	single	m.	5	820	298	337	362	370	b	ព	U+1796	្ព	label and form	unknown
+Purete	272	256	single	m.	7	820	299	404	363	437	bh	ភ	U+1797	្ភ	label and form	unknown
+Purete	272	256	single	m.	8	820	299	438	363	471	m	ម	U+1798	្ម	label and form	unknown
+Purete	272	256	single	m.	9	820	299	472	363	505	y	យ	U+1799	្យ	label and form	unknown
+Purete	272	256	single	m.	11	820	299	529	363	571	r	រ	U+179A	្រ	label and form	unknown
+Purete	272	256	single	m.	12	820	299	573	363	606	ṛ	ឫ	U+17AB		provisional	unknown
+Purete	272	256	single	m.	13	820	299	606	363	639	ṝ	ឬ	U+17AC		provisional	unknown
+Purete	272	256	single	m.	14	820	300	640	364	673	l	ល	U+179B	្ល	label and form	unknown
+Purete	272	256	single	m.	15	820	300	674	364	707	Ḷ	ឭ	U+17AD		provisional	unknown
+Purete	272	256	single	m.	16	820	300	707	364	740	Ḹ	ឮ	U+17AE		provisional	unknown
+Purete	272	256	single	m.	17	820	300	741	364	774	v	វ	U+179C	្វ	label and form	unknown
+Purete	272	256	single	m.	20	820	300	842	364	875	s	ស	U+179F	្ស	label and form	unknown
+Purete	272	256	single	m.	21	820	300	876	364	908	h	ហ	U+17A0	្ហ	label and form	unknown
+Purete	272	256	single	m.	22	820	301	909	365	942	ḷ	ឡ	U+17A1		provisional	unknown
+Purete	273	257	single	k.	3	820	166	269	230	302	breve	័	U+17D0		provisional	unknown
+Purete	273	257	single	k.	4	820	165	303	229	336	caron	៌	U+17CC		provisional	unknown
+Purete	273	257	single	k.	5	820	165	337	229	370	apostrophe	់	U+17CB		provisional	unknown
+Purete	273	257	single	k.	7	820	165	404	229	438	double-quote	៍	U+17CD		provisional	unknown
+Purete	273	257	single	k.	8	820	164	438	228	471	ṅ-mark	៉	U+17C9		provisional	unknown
+Purete	273	257	single	k.	12	820	163	574	227	607	ṃ	ំ	U+17C6		label and form	unknown
+Purete	273	257	single	k.	17	820	162	743	226	776	A	អ	U+17A2	្អ	label and form	unknown
+Purete	273	257	single	k.	18	820	162	777	226	810	I	ឥ	U+17A5		label and form	unknown
+Purete	273	257	single	k.	19	820	162	810	226	844	Ī	ឦ	U+17A6		label and form	unknown
+Purete	273	257	single	k.	20	820	161	844	225	877	U	ឧ	U+17A7		label and form	unknown
+Purete	273	257	single	k.	21	820	161	878	225	911	Ū	ឩ	U+17A9		provisional	unknown
+Purete	273	257	single	k.	22	820	161	912	225	945	Ak				variants unresolved	unknown
+Purete	273	257	single	k.	23	820	161	946	225	979	Ūk				variants unresolved	unknown
+Purete	273	257	single	k.	24	820	169	980	215	1013	O,Ao				variants unresolved	unknown
+Purete	273	257	single	k.	25	820	169	1013	215	1046	Au	ឳ	U+17B3		provisional	unknown
+Purete	273	257	single	k.	26	820	169	1047	215	1080	E	ឯ	U+17AF		label and form	unknown
+Purete	273	257	single	m.	3	820	251	269	315	302	breve	័	U+17D0		provisional	unknown
+Purete	273	257	single	m.	4	820	250	303	314	336	caron	៌	U+17CC		provisional	unknown
+Purete	273	257	single	m.	5	820	250	337	314	370	apostrophe	់	U+17CB		provisional	unknown
+Purete	273	257	single	m.	7	820	250	404	314	438	double-quote	៍	U+17CD		provisional	unknown
+Purete	273	257	single	m.	12	820	248	574	312	607	ṃ	ំ	U+17C6		label and form	unknown
+Purete	273	257	single	m.	17	820	247	743	311	776	A	អ	U+17A2	្អ	label and form	unknown
+Purete	273	257	single	m.	18	820	247	777	311	810	I	ឥ	U+17A5		label and form	unknown
+Purete	273	257	single	m.	19	820	247	810	311	844	Ī	ឦ	U+17A6		label and form	unknown
+Purete	273	257	single	m.	20	820	246	844	310	877	U	ឧ	U+17A7		label and form	unknown
+Purete	273	257	single	m.	21	820	246	878	310	911	Ū	ឩ	U+17A9		provisional	unknown
+Purete	273	257	single	m.	22	820	246	912	310	945	Ak				variants unresolved	unknown
+Purete	273	257	single	m.	23	820	246	946	310	979	Ūk				variants unresolved	unknown
+Purete	273	257	single	m.	24	820	254	980	300	1013	O,Ao				variants unresolved	unknown
+Purete	273	257	single	m.	25	820	254	1013	300	1046	Au	ឳ	U+17B3		provisional	unknown
+Purete	273	257	single	m.	26	820	254	1047	300	1080	E	ឯ	U+17AF		label and form	unknown
+Purete	274	258	single	k.	1	820	204	210	266	252	ḥ	ះ	U+17C7		provisional	unknown
+Purete	274	258	single	k.	2	820	204	252	266	294	ā	ា	U+17B6		label and form	unknown
+Purete	274	258	single	k.	3	820	204	295	266	336	i	ិ	U+17B7		label and form	unknown
+Purete	274	258	single	k.	4	820	205	337	267	378	ī	ី	U+17B8		label and form	unknown
+Purete	274	258	single	k.	5	820	205	379	267	420	ị	ឹ	U+17B9		label and form	unknown
+Purete	274	258	single	k.	6	820	205	421	267	462	ị̄	ឺ	U+17BA		label and form	unknown
+Purete	274	258	single	k.	7	820	205	463	267	504	u	ុ	U+17BB		label and form	unknown
+Purete	274	258	single	k.	8	820	205	505	267	546	ū	ូ	U+17BC		label and form	unknown
+Purete	274	258	single	k.	9	820	206	547	268	588	v,uo	ួ	U+17BD		label and form	unknown
+Purete	274	258	single	k.	10	820	206	589	268	631	e	េ	U+17C1		label and form	unknown
+Purete	274	258	single	k.	12	820	206	673	268	715	ö	ើ	U+17BE		label and form	unknown
+Purete	274	258	single	k.	13	820	206	715	268	757	īe	ៀ	U+17C0		label and form	unknown
+Purete	274	258	single	k.	15	820	207	798	269	840	īö	ឿ	U+17BF		label and form	unknown
+Purete	274	258	single	k.	17	820	207	884	269	925	è	ែ	U+17C2		label and form	unknown
+Purete	274	258	single	k.	18	820	207	926	269	967	o,ao	ោ	U+17C4		label and form	unknown
+Purete	274	258	single	k.	19	820	208	968	270	1009	au	ៅ	U+17C5		label and form	unknown
+Purete	274	258	single	k.	21	820	208	1052	270	1094	ai	ៃ	U+17C3		label and form	unknown
+Purete	274	258	single	m.	1	820	291	210	353	252	ḥ	ះ	U+17C7		provisional	unknown
+Purete	274	258	single	m.	2	820	291	252	353	294	ā	ា	U+17B6		label and form	unknown
+Purete	274	258	single	m.	3	820	291	295	353	336	i	ិ	U+17B7		label and form	unknown
+Purete	274	258	single	m.	4	820	292	337	354	378	ī	ី	U+17B8		label and form	unknown
+Purete	274	258	single	m.	5	820	292	379	354	420	ị	ឹ	U+17B9		label and form	unknown
+Purete	274	258	single	m.	6	820	292	421	354	462	ị̄	ឺ	U+17BA		label and form	unknown
+Purete	274	258	single	m.	7	820	292	463	354	504	u	ុ	U+17BB		label and form	unknown
+Purete	274	258	single	m.	8	820	292	505	354	546	ū	ូ	U+17BC		label and form	unknown
+Purete	274	258	single	m.	9	820	293	547	355	588	v,uo	ួ	U+17BD		label and form	unknown
+Purete	274	258	single	m.	10	820	293	589	355	631	e	េ	U+17C1		label and form	unknown
+Purete	274	258	single	m.	12	820	293	673	355	715	ö	ើ	U+17BE		label and form	unknown
+Purete	274	258	single	m.	13	820	293	715	355	757	īe	ៀ	U+17C0		label and form	unknown
+Purete	274	258	single	m.	15	820	294	798	356	840	īö	ឿ	U+17BF		label and form	unknown
+Purete	274	258	single	m.	17	820	294	884	356	925	è	ែ	U+17C2		label and form	unknown
+Purete	274	258	single	m.	18	820	294	926	356	967	o,ao	ោ	U+17C4		label and form	unknown
+Purete	274	258	single	m.	19	820	295	968	357	1009	au	ៅ	U+17C5		label and form	unknown
+Purete	274	258	single	m.	21	820	295	1052	357	1094	ai	ៃ	U+17C3		label and form	unknown
+Purete	275	259	single	k.	1	820	144	221	200	255	1	១	U+17E1		label and form	unknown
+Purete	275	259	single	k.	2	820	144	256	200	290	2	២	U+17E2		label and form	unknown
+Purete	275	259	single	k.	3	820	144	291	200	325	3	៣	U+17E3		label and form	unknown
+Purete	275	259	single	k.	4	820	144	326	200	360	4	៤	U+17E4		label and form	unknown
+Purete	275	259	single	k.	5	820	144	361	200	396	5	៥	U+17E5		label and form	unknown
+Purete	275	259	single	k.	6	820	144	396	200	431	6	៦	U+17E6		label and form	unknown
+Purete	275	259	single	k.	7	820	144	431	200	466	7	៧	U+17E7		label and form	unknown
+Purete	275	259	single	k.	8	820	144	467	200	501	8	៨	U+17E8		label and form	unknown
+Purete	275	259	single	k.	9	820	144	502	200	536	9	៩	U+17E9		label and form	unknown
+Purete	275	259	single	k.	10	820	144	537	200	571	0	០	U+17E0		label and form	unknown
+Purete	275	259	single	m.	1	820	221	221	277	255	1	១	U+17E1		label and form	unknown
+Purete	275	259	single	m.	2	820	221	256	277	290	2	២	U+17E2		label and form	unknown
+Purete	275	259	single	m.	3	820	221	291	277	325	3	៣	U+17E3		label and form	unknown
+Purete	275	259	single	m.	4	820	221	326	277	360	4	៤	U+17E4		label and form	unknown
+Purete	275	259	single	m.	5	820	221	361	277	396	5	៥	U+17E5		label and form	unknown
+Purete	275	259	single	m.	6	820	221	396	277	431	6	៦	U+17E6		label and form	unknown
+Purete	275	259	single	m.	7	820	221	431	277	466	7	៧	U+17E7		label and form	unknown
+Purete	275	259	single	m.	8	820	221	467	277	501	8	៨	U+17E8		label and form	unknown
+Purete	275	259	single	m.	9	820	221	502	277	536	9	៩	U+17E9		label and form	unknown
+Purete	275	259	single	m.	10	820	221	537	277	571	0	០	U+17E0		label and form	unknown

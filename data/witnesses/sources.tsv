@@ -171,3 +171,26 @@ pictures16	abc2	abc2	machine	the held fonts' drawings read by the matcher calibr
 pictures16	angkorian	angkorian	machine	the held fonts' drawings read by the matcher calibrated on the answered rows of hunt/confirm15/sheet15 (share >= 0.6, distance <= 0.3, fonts >= 0.5; held out, 0 wrong of 124 passed; of the codes an earlier fit passed, 0 wrong of the 46 a reader answered since)
 pictures16	aphnom	aphnom	machine	the held fonts' drawings read by the matcher calibrated on the answered rows of hunt/confirm15/sheet15 (share >= 0.6, distance <= 0.3, fonts >= 0.5; held out, 0 wrong of 124 passed; of the codes an earlier fit passed, 0 wrong of the 46 a reader answered since)
 pictures16	new	new	machine	the held fonts' drawings read by the matcher calibrated on the answered rows of hunt/confirm15/sheet15 (share >= 0.6, distance <= 0.3, fonts >= 0.5; held out, 0 wrong of 124 passed; of the codes an earlier fit passed, 0 wrong of the 46 a reader answered since)
+pictures18	abc-head08	abc-head08	machine	the held fonts read by exact outline, by the matcher calibrated on the answered sheets, or by the advance of the space bar (hunt/rebuild13 and hunt/confirm15/leftover18)
+pictures18	abc-zwsp-1996	abc-zwsp-1996	machine	the held fonts read by exact outline, by the matcher calibrated on the answered sheets, or by the advance of the space bar (hunt/rebuild13 and hunt/confirm15/leftover18)
+pictures18	abc-zwsp-head01	abc-zwsp-head01	machine	the held fonts read by exact outline, by the matcher calibrated on the answered sheets, or by the advance of the space bar (hunt/rebuild13 and hunt/confirm15/leftover18)
+pictures18	abc-zwsp-mondulkiri	abc-zwsp-mondulkiri	machine	the held fonts read by exact outline, by the matcher calibrated on the answered sheets, or by the advance of the space bar (hunt/rebuild13 and hunt/confirm15/leftover18)
+pictures18	abc2	abc2	machine	the held fonts read by exact outline, by the matcher calibrated on the answered sheets, or by the advance of the space bar (hunt/rebuild13 and hunt/confirm15/leftover18)
+pictures18	angkor	angkor	machine	the held fonts read by exact outline, by the matcher calibrated on the answered sheets, or by the advance of the space bar (hunt/rebuild13 and hunt/confirm15/leftover18)
+pictures18	kuhear	kuhear	machine	the held fonts read by exact outline, by the matcher calibrated on the answered sheets, or by the advance of the space bar (hunt/rebuild13 and hunt/confirm15/leftover18)
+pictures18	new	new	machine	the held fonts read by exact outline, by the matcher calibrated on the answered sheets, or by the advance of the space bar (hunt/rebuild13 and hunt/confirm15/leftover18)
+twin	anlong21	anlongvill-khek	twin	Anlongvill Khek beside Kh-Anlongvill Khek (CFC), by outline, position, and visual comparison
+eye	anlong21	anlongvill-khek	eye	Anlongvill Khek, Anlongvill Khek1, Anlongvill Khek Fixed, Anlongvill Khek 1 Fixed
+eye	jay21	jayavarman	eye	JAYAVARMANHead 1
+eye	kscii21	kscii	eye	.Mondulkiri K, Khmer Mondulkiri K
+eye	v21	vanthear	eye	New Vanthear by Windows characters at 100 px, checked with the proposed readings in view and with the keys set together (hunt/close21/vanthear)
+twin	vanthear21	vanthear	twin	Matching outline fingerprints and lower bounds in both Sekmeas P1 and Sekmeas02, read by the settled keys of sekmeas08
+eye	ut21	unitype	eye	UT Khmer Angkor and UT Khmer Aksardai (regular and bold). FontKe character maps 10305282, 10305284, 10305290, and 10305292, sampled at U+F000 through U+F0FF.
+twin	vihear-parts	vihear	twin	The separated drawings of joined forms compared with settled keys of Vihear Regular (hunt/deep-review/singles).
+twin	sekmeas-parts	sekmeas-2006	twin	The separated drawings of joined forms compared with settled keys of six Sekmeas faces (hunt/deep-review/singles).
+twin	aphnom-parts	aphnom	twin	The separated drawings of joined forms compared with settled keys of the A fonts (hunt/deep-review/singles).
+twin	thoukmeas-parts	thom-toch-thoukmeas	twin	Full outlines compared with settled keys of the same face in Tboukmeas, Thoukmeas, and AngkorKhmer (hunt/deep-review/singles).
+twin	mornmon-a01	mornmon	twin	Compare the joined forms and base consonants in MORN_MON_A01 and its Channa counterpart. The repeated outlines count once. Scores use the area of intersection divided by the area of union (hunt/deep-review/singles).
+twin	rasmei-parts	rasmei	twin	Compare the base and shifter separately with settled glyphs of A Rasmei Kampuchea Text. Scores use the centered area of intersection divided by the area of union (hunt/deep-review/singles).
+twin	jayavarman-parts	jayavarman	twin	Control points and advances compared with a settled sign of JAYAVARMANHead 1 (hunt/deep-review/singles).
+eye	srai	srai	catalog	SraiKhmer Normal, e9f911d8b20a632d. The drawings were checked with the original key list in view. Count each once. See docs/HELD-REVIEW.md.

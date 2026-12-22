@@ -1,0 +1,162 @@
+layout	code	reason
+abc	F001	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc	F002	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-head08	F001	Read-only alias inherited from abc.
+abc-head08	F002	Read-only alias inherited from abc.
+abc-mac	0302	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac	0303	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac	03A3	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac-abc	02BA	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac-abc	0302	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac-abc	0303	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac-abc	03A3	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac-abc	2219	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac-abc	F000	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac-abc	F001	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac-abc	F002	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-zwsp	F001	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-zwsp	F002	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-zwsp-1996	F001	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-zwsp-1996	F002	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-zwsp-head08	F001	Read-only alias inherited from abc-zwsp.
+abc-zwsp-head08	F002	Read-only alias inherited from abc-zwsp.
+apsara	011E	Reviewed alternate character. Keep the ordinary spelling when writing.
+cks	004A 031C	Reviewed alternate character. Keep the ordinary spelling when writing.
+cks	0065 0300	Reviewed alternate character. Keep the ordinary spelling when writing.
+cks	0312	Reviewed alternate character. Keep the ordinary spelling when writing.
+cks	0313	Reviewed alternate character. Keep the ordinary spelling when writing.
+cks	0314	Reviewed alternate character. Keep the ordinary spelling when writing.
+cks	031D	Reviewed alternate character. Keep the ordinary spelling when writing.
+cks	032D	Reviewed alternate character. Keep the ordinary spelling when writing.
+jayavarman	03A3	Reviewed alternate character. Keep the ordinary spelling when writing.
+jayavarman	2215	Reviewed alternate character. Keep the ordinary spelling when writing.
+jayavarman	2219	Reviewed alternate character. Keep the ordinary spelling when writing.
+jayavarman	F000	Reviewed alternate character. Keep the ordinary spelling when writing.
+jayavarman	F001	Reviewed alternate character. Keep the ordinary spelling when writing.
+jayavarman	F002	Reviewed alternate character. Keep the ordinary spelling when writing.
+khek	0114	Reviewed alternate character. Keep the ordinary spelling when writing.
+khek	0115	Reviewed alternate character. Keep the ordinary spelling when writing.
+khek	2219	Reviewed alternate character. Keep the ordinary spelling when writing.
+khek-mac	0114	Read-only alias inherited from khek.
+khek-mac	0115	Read-only alias inherited from khek.
+khek-mac	2219	Read-only alias inherited from khek.
+kscii	E005	Reviewed alternate character. Keep the ordinary spelling when writing.
+kscii	E006	Reviewed alternate character. Keep the ordinary spelling when writing.
+kscii	E007	Reviewed alternate character. Keep the ordinary spelling when writing.
+kscii	E008	Reviewed alternate character. Keep the ordinary spelling when writing.
+kscii	E009	Reviewed alternate character. Keep the ordinary spelling when writing.
+kscii	E00A	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon	011E	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon	013E	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon	013F	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon	F13B	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon	F13C	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-aksarchreang	011E	Read-only alias inherited from limon.
+limon-aksarchreang	013E	Read-only alias inherited from limon.
+limon-aksarchreang	013F	Read-only alias inherited from limon.
+limon-aksarchreang	F13B	Read-only alias inherited from limon.
+limon-aksarchreang	F13C	Read-only alias inherited from limon.
+limon-b	011D	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	011E	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	0122	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F101	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F102	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F103	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F105	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F10D	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F110	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F112	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F113	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F115	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F116	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F119	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F11D	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F11E	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F11F	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F120	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F121	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F126	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F127	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F128	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F129	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F12A	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F12F	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F135	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F139	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F141	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	F143	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b-sample	011D	Read-only alias inherited from limon-b.
+limon-b-sample	011E	Read-only alias inherited from limon-b.
+limon-b-sample	0122	Read-only alias inherited from limon-b.
+limon-b-sample	F101	Read-only alias inherited from limon-b.
+limon-b-sample	F102	Read-only alias inherited from limon-b.
+limon-b-sample	F103	Read-only alias inherited from limon-b.
+limon-b-sample	F105	Read-only alias inherited from limon-b.
+limon-b-sample	F10D	Read-only alias inherited from limon-b.
+limon-b-sample	F110	Read-only alias inherited from limon-b.
+limon-b-sample	F112	Read-only alias inherited from limon-b.
+limon-b-sample	F113	Read-only alias inherited from limon-b.
+limon-b-sample	F115	Read-only alias inherited from limon-b.
+limon-b-sample	F116	Read-only alias inherited from limon-b.
+limon-b-sample	F119	Read-only alias inherited from limon-b.
+limon-b-sample	F11D	Read-only alias inherited from limon-b.
+limon-b-sample	F11E	Read-only alias inherited from limon-b.
+limon-b-sample	F11F	Read-only alias inherited from limon-b.
+limon-b-sample	F120	Read-only alias inherited from limon-b.
+limon-b-sample	F121	Read-only alias inherited from limon-b.
+limon-b-sample	F126	Read-only alias inherited from limon-b.
+limon-b-sample	F127	Read-only alias inherited from limon-b.
+limon-b-sample	F128	Read-only alias inherited from limon-b.
+limon-b-sample	F129	Read-only alias inherited from limon-b.
+limon-b-sample	F12A	Read-only alias inherited from limon-b.
+limon-b-sample	F12F	Read-only alias inherited from limon-b.
+limon-b-sample	F135	Read-only alias inherited from limon-b.
+limon-b-sample	F139	Read-only alias inherited from limon-b.
+limon-b-sample	F141	Read-only alias inherited from limon-b.
+limon-b-sample	F143	Read-only alias inherited from limon-b.
+new	F18A	Reviewed alternate character. Keep the ordinary spelling when writing.
+new	F249	Reviewed alternate character. Keep the ordinary spelling when writing.
+new	F279	Reviewed alternate character. Keep the ordinary spelling when writing.
+new-baktouk	F18A	Read-only alias inherited from new.
+new-baktouk	F249	Read-only alias inherited from new.
+new-baktouk	F279	Read-only alias inherited from new.
+thom-toch-thoukmeas	2219	Reviewed alternate character. Keep the ordinary spelling when writing.
+thom-toch-thoukmeas	F002	Reviewed alternate character. Keep the ordinary spelling when writing.
+unitype	F101	Reviewed alternate character. Keep the ordinary spelling when writing.
+unitype	F102	Reviewed alternate character. Keep the ordinary spelling when writing.
+vri	F100	Reviewed alternate character. Keep the ordinary spelling when writing.
+vri	F105	Reviewed alternate character. Keep the ordinary spelling when writing.
+vri	F10D	Reviewed alternate character. Keep the ordinary spelling when writing.
+vri	F10E	Reviewed alternate character. Keep the ordinary spelling when writing.
+vri	F10F	Reviewed alternate character. Keep the ordinary spelling when writing.
+limon-b	0167	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b	F012	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b	F123	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b	F131	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b	0042 F012	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b	0062 F012	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b-sample	0167	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b-sample	F012	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b-sample	F123	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b-sample	F131	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b-sample	0042 F012	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+limon-b-sample	0062 F012	Alternate drawing in a subset of the files. Keep the ordinary spelling when writing.
+abc	00AB F002	Alternate sequence. Retain the existing write key for this vowel.
+abc-head08	00AB F002	Alternate sequence. Retain the existing write key for this vowel.
+abc-zwsp	00AB F002	Alternate sequence. Retain the existing write key for this vowel.
+abc-zwsp-head08	00AB F002	Alternate sequence. Retain the existing write key for this vowel.
+limon	005D 013E	Alternate sequence. Retain the existing write key for this vowel.
+limon-aksarchreang	005D 013E	Alternate sequence. Retain the existing write key for this vowel.
+limon	005D F13B	Alternate sequence. Retain the existing write key for this vowel.
+limon-aksarchreang	005D F13B	Alternate sequence. Retain the existing write key for this vowel.
+vri	F10E 004A	Alternate sequence. Retain the existing write key for this vowel.
+vri	F10E 00A3	Alternate sequence. Retain the existing write key for this vowel.
+vri	F10E 00A4	Alternate sequence. Retain the existing write key for this vowel.
+vihear	00D0	Read the joined form in Vihear Regular. Keep writing រ and ំ separately.
+vihear	00D1	Read the joined form in Vihear Regular. Keep writing រ and ៉ separately.
+vihear	00E2	Read the joined form in Vihear Regular. Keep writing ហ, ្ន, and ឹ separately.
+srai	00B5 02DB	The single-key spelling has the same drawing.
+srai	00E2 02DB	The single-key spelling has the same drawing.
+srai	201C 00F6	The single-key spelling has the same drawing.
+srai	2211 02DB	The single-key spelling has the same drawing.
+srai	2211 F000	The single-key spelling has the same drawing.

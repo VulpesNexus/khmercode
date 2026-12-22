@@ -1,0 +1,16 @@
+reference_GID	reader_positions	recovered	remaining	basis	scope
+0	3	0	3	missing	No ink. d23 p. 91 may need ៌ and d24 p. 20 may need ្គ twice. Neither the bullet nor U+FFFD is a key.
+34	8	6	2	Latin tokens	PHFs, Foley, 41°F, CHF, and two occurrences of U CSF. Initial F before Khmer remains open on d21 pp. 112 and 263.
+49	71	71	0	vowel sequence	Consume preposed េ and V together. The sequence followed by ៉ gives ប៉ៅ. Other uses give បៅ.
+49	2	2	0	Latin tokens	CVA in parentheses and VR across the font boundary after កម្មវិធី.
+49	4	4	0	context	Initial វ in វា and វិល.
+49	10	10	0	whole heading	Two V keys in each of five all-caps copies of អ្វីដែលត្រូវចៀសវាង. Ten mixed-case parallels.
+49	7	7	0	whole heading	Initial V in seven copies of វិធីបង្ការ. Eight parallels support restoring the damaged final រ as well.
+97	6	6	0	mixed	Bantak after the stems of ទំនាក់, សម្រាប់, and របស់. Preserve the visible right bracket in three other cases.
+99	1	1	0	caption	Opening bracket preceding រូប in d25. Inside a quotation the other rule still applies.
+116	3	3	0	spelling	Read the raised cross as bantak in របស់, ថ្នាក់, and រាល់ in d21 p. 328. Preserve kakabat in ចា៎ះ.
+131	5	5	0	spelling	The whole erroneous sequence in d21 p. 49 supports ឧបសគ្គ. The next subscript also changes.
+132	1	1	0	spelling	The whole erroneous sequence in d24 p. 56 supports បង្កើត.
+140	17	17	0	inferred	Conjunction ឬ between alternatives, including two instances of និង/ឬ. Includes one simple U+00DA on d21 p. 42.
+166	3	3	0	spelling	Overlapping signs in អ្វី and ធ្វើ and the vowel of ប៊ឺក្តៅ. The isolated drawing resembles ឹ.
+179	74	74	0	punctuation	Dot in lists, short forms, and three consecutive dots.

@@ -1,0 +1,224 @@
+decimal	hex	key_cp1252	kind	lines	output	output_unicode	prepass_bytes	held_kampot	held_unicode	held_grade	comparison
+32	20	U+0020	final	702	​	U+200B					no held entry
+33	21	U+0021	final	703	!	U+0021		៏	U+17CF	agreed	different
+34	22	U+0022	final	620	៉	U+17C9		៉	U+17C9	agreed	same
+35	23	U+0023	expanded	56+57+66,570+578+592,637	ភា	U+1797 U+17B6	80 97	ឲ	U+17B2	ruled	different
+36	24	U+0024	expanded	56+57+66,570+578+592,637	បា	U+1794 U+17B6	98 97	បា	U+1794 U+17B6	agreed	same
+37	25	U+0025	final	705	%	U+0025		ដ៏	U+178A U+17CF	agreed	different
+38	26	U+0026	final	624	៊	U+17CA		៊	U+17CA	agreed	same
+39	27	U+0027	final	673	់	U+17CB		់	U+17CB	agreed	same
+40	28	U+0028	final	707	(	U+0028					no held entry
+41	29	U+0029	final	708	)	U+0029					no held entry
+42	2A	U+002A	final	709	*	U+002A		បៅ	U+1794 U+17C5	agreed	different
+43	2B	U+002B	final	710	+	U+002B					held open
+44	2C	U+002C	final	711	,	U+002C					no held entry
+45	2D	U+002D	final	712	-	U+002D					no held entry
+46	2E	U+002E	final	713	.	U+002E					no held entry
+47	2F	U+002F	final	714	/	U+002F					held open
+48	30	U+0030	final	588+587+683	០	U+17E0		០	U+17E0	agreed	same
+49	31	U+0031	final	588+587+683	១	U+17E1		១	U+17E1	agreed	same
+50	32	U+0032	final	588+587+683	២	U+17E2		២	U+17E2	agreed	same
+51	33	U+0033	final	588+587+683	៣	U+17E3		៣	U+17E3	agreed	same
+52	34	U+0034	final	588+587+683	៤	U+17E4		៤	U+17E4	agreed	same
+53	35	U+0035	final	588+587+683	៥	U+17E5		៥	U+17E5	agreed	same
+54	36	U+0036	final	588+587+683	៦	U+17E6		៦	U+17E6	agreed	same
+55	37	U+0037	final	588+587+683	៧	U+17E7		៧	U+17E7	agreed	same
+56	38	U+0038	final	588+587+683	៨	U+17E8		៨	U+17E8	agreed	same
+57	39	U+0039	final	588+587+683	៩	U+17E9		៩	U+17E9	agreed	same
+58	3A	U+003A	final	688	៖	U+17D6		ៈ	U+17C8	agreed	different
+59	3B	U+003B	final	715	;	U+003B		។	U+17D4	agreed	different
+60	3C	U+003C	final	686	។	U+17D4					no held entry
+61	3D	U+003D	final	716	=	U+003D					no held entry
+62	3E	U+003E	final	692	៚	U+17DA					no held entry
+63	3F	U+003F	final	717	?	U+003F					no held entry
+64	40	U+0040	expanded	56+57+66,570+578+592,637	តា	U+178F U+17B6	116 97				held open
+65	41	U+0041	vowel component	556				ៅ	U+17C5	agreed	context or absent
+66	42	U+0042	final	570+578+592	ផ	U+1795		ផ	U+1795	agreed	same
+67	43	U+0043	final	570+578+592	ឆ	U+1786		ឆ	U+1786	agreed	same
+68	44	U+0044	final	570+578+592	ឋ	U+178B		ឋ	U+178B	agreed	same
+69	45	U+0045	final	661	ែ	U+17C2		ែ	U+17C2	agreed	same
+70	46	U+0046	final	570+578+592	ធ	U+1792		ធ	U+1792	agreed	same
+71	47	U+0047	final	570+578+592	អ	U+17A2		អ	U+17A2	agreed	same
+72	48	U+0048	final	671	ះ	U+17C7		ះ	U+17C7	agreed	same
+73	49	U+0049	final	641	ី	U+17B8		ី	U+17B8	agreed	same
+74	4A	U+004A	final	595	ញ	U+1789		ពា	U+1796 U+17B6	ruled	different
+75	4B	U+004B	final	570+578+592	ខ	U+1781		ខ	U+1781	agreed	same
+76	4C	U+004C	final	598	ឡ	U+17A1		ឡ	U+17A1	agreed	same
+77	4D	U+004D	final	669	ំ	U+17C6		ំ	U+17C6	agreed	same
+78	4E	U+004E	final	570+578+592	ណ	U+178E		ណ	U+178E	agreed	same
+79	4F	U+004F	final	644	ឺ	U+17BA		ឺ	U+17BA	agreed	same
+80	50	U+0050	final	570+578+592	ភ	U+1797		ភ	U+1797	agreed	same
+81	51	U+0051	final	570+578+592	ឃ	U+1783		ឃ	U+1783	agreed	same
+82	52	U+0052	final	583+578+626	្រ	U+17D2 U+179A		ៀ	U+17C0	agreed	different
+83	53	U+0053	final	718	 	U+2003		ឝ	U+179D	agreed	different
+84	54	U+0054	final	570+578+592	ថ	U+1790		ថ	U+1790	agreed	same
+85	55	U+0055	final	648	ូ	U+17BC		ូ	U+17BC	agreed	same
+86	56	U+0056	final	719	 	U+2002		ប៉ៅ	U+1794 U+17C9 U+17C5	agreed	different
+87	57	U+0057	vowel component	551				ឿ	U+17BF	agreed	context or absent
+88	58	U+0058	final	570+578+592	ឈ	U+1788		ឈ	U+1788	agreed	same
+89	59	U+0059	final	650	ួ	U+17BD		ួ	U+17BD	agreed	same
+90	5A	U+005A	final	570+578+592	ឍ	U+178D		ឍ	U+178D	agreed	same
+91	5B	U+005B	no single output					×	U+00D7	agreed	context or absent
+92	5C	U+005C	no single output					៎	U+17CE	agreed	context or absent
+93	5D	U+005D	no single output					ឫ	U+17AB	agreed	context or absent
+94	5E	U+005E	expanded	56+57+66,570+578+592,637	ចា	U+1785 U+17B6	99 97	្ឫ	U+17D2 U+17AB	agreed	different
+95	5F	U+005F	final	721	_	U+005F		ឥ	U+17A5	agreed	different
+96	60	U+0060	expanded	56+57+66,570+578+592,637	កា	U+1780 U+17B6	107 97	្ឈ	U+17D2 U+1788	ruled	different
+97	61	U+0061	final	637	ា	U+17B6		ា	U+17B6	agreed	same
+98	62	U+0062	final	570+578+592	ប	U+1794		ប	U+1794	agreed	same
+99	63	U+0063	final	570+578+592	ច	U+1785		ច	U+1785	agreed	same
+100	64	U+0064	final	570+578+592	ដ	U+178A		ដ	U+178A	agreed	same
+101	65	U+0065	final	660	េ	U+17C1		េ	U+17C1	agreed	same
+102	66	U+0066	final	570+578+592	ទ	U+1791		ទ	U+1791	agreed	same
+103	67	U+0067	final	570+578+592	ង	U+1784		ង	U+1784	agreed	same
+104	68	U+0068	final	570+578+592	ហ	U+17A0		ហ	U+17A0	agreed	same
+105	69	U+0069	final	638	ិ	U+17B7		ិ	U+17B7	agreed	same
+106	6A	U+006A	final	594	ញ	U+1789		ញ	U+1789	agreed	same
+107	6B	U+006B	final	570+578+592	ក	U+1780		ក	U+1780	agreed	same
+108	6C	U+006C	final	570+578+592	ល	U+179B		ល	U+179B	agreed	same
+109	6D	U+006D	final	570+578+592	ម	U+1798		ម	U+1798	agreed	same
+110	6E	U+006E	final	570+578+592	ន	U+1793		ន	U+1793	agreed	same
+111	6F	U+006F	final	642	ឹ	U+17B9		ឹ	U+17B9	agreed	same
+112	70	U+0070	final	570+578+592	ព	U+1796		ព	U+1796	agreed	same
+113	71	U+0071	final	570+578+592	គ	U+1782		គ	U+1782	agreed	same
+114	72	U+0072	final	570+578+592	រ	U+179A		រ	U+179A	agreed	same
+115	73	U+0073	final	570+578+592	ស	U+179F		ស	U+179F	agreed	same
+116	74	U+0074	final	570+578+592	ត	U+178F		ត	U+178F	agreed	same
+117	75	U+0075	final	646	ុ	U+17BB		ុ	U+17BB	agreed	same
+118	76	U+0076	final	570+578+592	វ	U+179C		វ	U+179C	agreed	same
+119	77	U+0077	vowel component	553				ឿ	U+17BF	agreed	context or absent
+120	78	U+0078	final	570+578+592	ជ	U+1787		ជ	U+1787	agreed	same
+121	79	U+0079	final	570+578+592	យ	U+1799		យ	U+1799	agreed	same
+122	7A	U+007A	final	570+578+592	ឌ	U+178C		ឌ	U+178C	agreed	same
+123	7B	U+007B	final	608	ឬ	U+17AC		ឪ	U+17AA	agreed	different
+124	7C	U+007C	no single output					៑	U+17D1	agreed	context or absent
+125	7D	U+007D	final	607	ឫ	U+17AB		ឬ	U+17AC	agreed	different
+126	7E	U+007E	final	583+578+626	្ន	U+17D2 U+1793		្ន	U+17D2 U+1793	agreed	same
+128	80	U+20AC	no single output					្រ	U+17D2 U+179A	agreed	context or absent
+129	81	U+0081	final	583+578+626	្ឍ	U+17D2 U+178D					no held entry
+130	82	U+201A	final	606	ឪ	U+17AA		៛	U+17DB	agreed	different
+131	83	U+0192	no single output					្ទ	U+17D2 U+1791	agreed	context or absent
+132	84	U+201E	no single output					្ឞ	U+17D2 U+179E	single:catalog	context or absent
+133	85	U+2026	no single output					៖	U+17D6	agreed	context or absent
+134	86	U+2020	no single output					្ត	U+17D2 U+178F	agreed	context or absent
+135	87	U+2021	no single output					្គ	U+17D2 U+1782	agreed	context or absent
+136	88	U+02C6	final	675	៍	U+17CD		្ឡ	U+17D2 U+17A1	agreed	different
+137	89	U+2030	no single output					្ម	U+17D2 U+1798	agreed	context or absent
+138	8A	U+0160	no single output					ឝ	U+179D	single:catalog	context or absent
+139	8B	U+2039	no single output					ច	U+1785	agreed	context or absent
+140	8C	U+0152	no single output					ធ	U+1792	agreed	context or absent
+141	8D	U+008D	final	617	៌	U+17CC					no held entry
+142	8E	U+017D	final	689	ៗ	U+17D7		;	U+003B	single:catalog	different
+143	8F	U+008F	final	610	ឮ	U+17AE					no held entry
+144	90	U+0090	final	662	ៃ	U+17C3					no held entry
+145	91	U+2018	final	725,728	"	U+0022		ឩ	U+17A9	agreed	different
+146	92	U+2019	final	726	’	U+2019		់	U+17CB	agreed	different
+147	93	U+201C	no single output					ឧ	U+17A7	agreed	context or absent
+148	94	U+201D	final	639	ិ	U+17B7		៉	U+17C9	agreed	different
+149	95	U+2022	final	640	ី	U+17B8		វ៍	U+179C U+17CD	agreed	different
+150	96	U+2013	no single output					ឭ	U+17AD	agreed	context or absent
+151	97	U+2014	no single output					ឮ	U+17AE	agreed	context or absent
+152	98	U+02DC	no single output					ឡ្ឡ	U+17A1 U+17D2 U+17A1	agreed	context or absent
+153	99	U+2122	expanded	56+57+66,570+578+592,637	ធា	U+1792 U+17B6	70 97	្ថ	U+17D2 U+1790	agreed	different
+154	9A	U+0161	no single output					្ឝ	U+17D2 U+179D	single:catalog	context or absent
+155	9B	U+203A	final	730	›	U+203A		ឆ	U+1786	agreed	different
+156	9C	U+0153	no single output					ត	U+178F	agreed	context or absent
+157	9D	U+009D	expanded	69,570+578+592,678	ក៏	U+1780 U+17CF	107 243				no held entry
+158	9E	U+017E	no single output					ប	U+1794	single:catalog	context or absent
+159	9F	U+0178	no single output					ួ	U+17BD	agreed	context or absent
+160	A0	U+00A0	final	583+578+626	្ត	U+17D2 U+178F					no held entry
+161	A1	U+00A1	needs vowel context	61+62+67			67 65	ឱ	U+17B1	agreed	context or absent
+162	A2	U+00A2	final	583+578+626	្ឆ	U+17D2 U+1786		្ឆ	U+17D2 U+1786	agreed	same
+163	A3	U+00A3	expanded	56+57+66,570+578+592,637	គា	U+1782 U+17B6	113 97	្ល	U+17D2 U+179B	agreed	different
+164	A4	U+00A4	final	679	័	U+17D0		្រ	U+17D2 U+179A	agreed	different
+165	A5	U+00A5	final	729	•	U+2022					held open
+166	A6	U+00A6	final	680	័	U+17D0					no held entry
+167	A7	U+00A7	final	583+578+626	្ប	U+17D2 U+1794		័	U+17D0	agreed	different
+168	A8	U+00A8	final	633	្រ	U+17D2 U+179A		្ព	U+17D2 U+1796	agreed	different
+169	A9	U+00A9	final	583+578+626	្ច	U+17D2 U+1785		្ច	U+17D2 U+1785	agreed	same
+170	AA	U+00AA	final	583+578+626	្ថ	U+17D2 U+1790		ូ	U+17BC	agreed	different
+171	AB	U+00AB	final	603	ឦ	U+17A6		ឰ	U+17B0	agreed	different
+172	AC	U+00AC	expanded	56+57+66,570+578+592,637	ឆា	U+1786 U+17B6	67 97	្ល	U+17D2 U+179B	agreed	different
+173	AD	U+00AD	final	732	×	U+00D7					no held entry
+174	AE	U+00AE	needs vowel context	61+62+67			99 65	្រ	U+17D2 U+179A	agreed	context or absent
+175	AF	U+00AF	expanded	70,675	៍	U+17CD	136				held open
+176	B0	U+00B0	expanded	391,673	់	U+17CB	39				no held entry
+177	B1	U+00B1	final	677	៎	U+17CE		៎	U+17CE	agreed	same
+178	B2	U+00B2	final	687	៕	U+17D5					no held entry
+179	B3	U+00B3	final	720	 	U+2004					no held entry
+180	B4	U+00B4	no single output					⸰	U+2E30	agreed	context or absent
+181	B5	U+00B5	final	583+578+626	្ម	U+17D2 U+1798		្ម	U+17D2 U+1798	agreed	same
+182	B6	U+00B6	final	583+578+626	្ដ	U+17D2 U+178A		ឯ	U+17AF	agreed	different
+183	B7	U+00B7	no single output					្ធ	U+17D2 U+1792	agreed	context or absent
+184	B8	U+00B8	final	583+578+626	្ភ	U+17D2 U+1797		្ឳ	U+17D2 U+17B3	agreed	different
+185	B9	U+00B9	final	583+578+626	្ព	U+17D2 U+1796					no held entry
+186	BA	U+00BA	final	583+578+626	្ផ	U+17D2 U+1795		ុ	U+17BB	agreed	different
+187	BB	U+00BB	final	649	ូ	U+17BC		្ឫ	U+17D2 U+17AB	agreed	different
+188	BC	U+00BC	final	647	ុ	U+17BB					no held entry
+189	BD	U+00BD	final	583+578+626	្ឃ	U+17D2 U+1783					no held entry
+190	BE	U+00BE	needs vowel context	61+62+67			107 65				context or absent
+191	BF	U+00BF	expanded	78,614,583+578+626	ឲ្យ	U+17B2 U+17D2 U+1799	31 242	ប៉ា	U+1794 U+17C9 U+17B6	agreed	different
+192	C0	U+00C0	no single output					្ស	U+17D2 U+179F	agreed	context or absent
+193	C1	U+00C1	final	611	ឯ	U+17AF		ឰ	U+17B0	agreed	different
+194	C2	U+00C2	final	583+578+626	្ល	U+17D2 U+179B		្ឌ	U+17D2 U+178C	agreed	different
+195	C3	U+00C3	no single output					្ឥ	U+17D2 U+17A5	agreed	context or absent
+196	C4	U+00C4	final	583+578+626	្ទ	U+17D2 U+1791		«	U+00AB	agreed	different
+197	C5	U+00C5	final	583+578+626	្ជ	U+17D2 U+1787		្ឍ	U+17D2 U+178D	ruled	different
+198	C6	U+00C6	final	583+578+626	្ឋ	U+17D2 U+178B		្ឞ	U+17D2 U+179E	agreed	different
+199	C7	U+00C7	final	612	ឰ	U+17B0		ឳ	U+17B3	agreed	different
+200	C8	U+00C8	final	609	ឭ	U+17AD		្ក	U+17D2 U+1780	agreed	different
+201	C9	U+00C9	final	736	ù	U+00F9		្ឝ	U+17D2 U+179D	agreed	different
+202	CA	U+00CA	final	722	 	U+2004		ឞា	U+179E U+17B6	agreed	different
+203	CB	U+00CB	no single output					្ខ	U+17D2 U+1781	agreed	context or absent
+204	CC	U+00CC	no single output					្ហ	U+17D2 U+17A0	agreed	context or absent
+205	CD	U+00CD	no single output					្ញ	U+17D2 U+1789	agreed	context or absent
+206	CE	U+00CE	final	645	ឺ	U+17BA		្ហ	U+17D2 U+17A0	agreed	different
+207	CF	U+00CF	final	643	ឹ	U+17B9		្ញ	U+17D2 U+1789	agreed	different
+208	D0	U+00D0	needs vowel context	61+62+67			80 65	៙៉	U+17D9 U+17C9	agreed	context or absent
+209	D1	U+00D1	needs vowel context	61+62+67			116 65	្វ	U+17D2 U+179C	agreed	context or absent
+210	D2	U+00D2	final	734	«	U+00AB		្ស	U+17D2 U+179F	ruled	different
+211	D3	U+00D3	final	735	»	U+00BB		ឝ	U+179D	agreed	different
+212	D4	U+00D4	final	604	ឧ	U+17A7		ឞៅ	U+179E U+17C5	agreed	different
+213	D5	U+00D5	final	613	ឱ	U+17B1		្ស	U+17D2 U+179F	agreed	different
+214	D6	U+00D6	final	706	:	U+003A		[	U+005B	agreed	different
+215	D7	U+00D7	final	583+578+626	្វ	U+17D2 U+179C					no held entry
+216	D8	U+00D8	no single output					ិ៍	U+17B7 U+17CD	agreed	context or absent
+217	D9	U+00D9	final	651	ួ	U+17BD		%	U+0025	agreed	different
+218	DA	U+00DA	final	583+578+626	្ឈ	U+17D2 U+1788		្យ	U+17D2 U+1799	ruled	different
+219	DB	U+00DB	expanded	71,583+578+626	្រ	U+17D2 U+179A	82	!	U+0021	agreed	different
+220	DC	U+00DC	vowel component	554				]	U+005D	agreed	context or absent
+221	DD	U+00DD	vowel component	552				ឝ	U+179D	agreed	context or absent
+222	DE	U+00DE	final	583+578+626	្ង	U+17D2 U+1784		|	U+007C	agreed	different
+223	DF	U+00DF	final	583+578+626	្អ	U+17D2 U+17A2		្ប	U+17D2 U+1794	ruled	different
+224	E0	U+00E0	final	583+578+626	្គ	U+17D2 U+1782		៍	U+17CD	agreed	different
+225	E1	U+00E1	final	583+578+626	្ធ	U+17D2 U+1792		ឱ	U+17B1	agreed	different
+226	E2	U+00E2	needs vowel context	61+62+67			98 65	៝	U+17DD	agreed	context or absent
+227	E3	U+00E3	final	621	៉	U+17C9		៍	U+17CD	agreed	different
+228	E4	U+00E4	no single output					»	U+00BB	agreed	context or absent
+229	E5	U+00E5	final	583+578+626	្ឌ	U+17D2 U+178C		ឨ	U+17A8	agreed	different
+230	E6	U+00E6	no single output					ៀ	U+17C0	ruled	context or absent
+231	E7	U+00E7	no single output					៌	U+17CC	agreed	context or absent
+232	E8	U+00E8	final	583+578+626	្ខ	U+17D2 U+1781					held open
+233	E9	U+00E9	final	583+578+626	្ក	U+17D2 U+1780		ៗ	U+17D7	agreed	different
+234	EA	U+00EA	final	630	្ញ	U+17D2 U+1789		ៃ	U+17C3	agreed	different
+235	EB	U+00EB	final	672	ៈ	U+17C8		ឦ	U+17A6	agreed	different
+236	EC	U+00EC	final	629	្ញ	U+17D2 U+1789		៉	U+17C9	agreed	different
+237	ED	U+00ED	final	583+578+626	្ហ	U+17D2 U+17A0		្ជ្ញ	U+17D2 U+1787 U+17D2 U+1789	agreed	different
+238	EE	U+00EE	final	670	ំ	U+17C6					no held entry
+239	EF	U+00EF	no single output					គ	U+1782	agreed	context or absent
+240	F0	U+00F0	final	602	ឥ	U+17A5		៙៉	U+17D9 U+17C9	agreed	different
+241	F1	U+00F1	final	583+578+626	្ស	U+17D2 U+179F		ា	U+17B6	agreed	different
+242	F2	U+00F2	final	583+578+626	្យ	U+17D2 U+1799		្ឧ	U+17D2 U+17A7	agreed	different
+243	F3	U+00F3	final	678	៏	U+17CF					no held entry
+244	F4	U+00F4	expanded	73,570+578+592,678	ដ៏	U+178A U+17CF	100 243	“	U+201C	agreed	different
+245	F5	U+00F5	final	583+578+626	្ណ	U+17D2 U+178E		ៃ	U+17C3	agreed	different
+246	F6	U+00F6	no single output					្ត	U+17D2 U+178F	agreed	context or absent
+247	F7	U+00F7	no single output					។	U+17D4	agreed	context or absent
+248	F8	U+00F8	no single output					ឱ្យ	U+17B1 U+17D2 U+1799	agreed	context or absent
+249	F9	U+00F9	no single output					ក៏	U+1780 U+17CF	agreed	context or absent
+250	FA	U+00FA	no single output					្ឯ	U+17D2 U+17AF	agreed	context or absent
+251	FB	U+00FB	no single output					ូ	U+17BC	agreed	context or absent
+252	FC	U+00FC	no single output					ូ	U+17BC	agreed	context or absent
+253	FD	U+00FD	no single output					ឳ	U+17B3	agreed	context or absent
+254	FE	U+00FE	no single output					‖	U+2016	agreed	context or absent
+255	FF	U+00FF	no single output					្ស	U+17D2 U+179F	agreed	context or absent

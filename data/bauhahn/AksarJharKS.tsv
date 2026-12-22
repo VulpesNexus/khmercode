@@ -1,0 +1,223 @@
+embedded_hex	name	GID	inked	phonetic_uses	DV_uses	TECkit_comparison_only
+20	space	1	0	4	2	U+0020
+21	exclam	2	1	0	0	U+0021
+22	quotedbl	3	1	0	0	U+201D
+23	numbersign	4	1	0	0	U+0023
+24	dollar	5	1	0	0	U+0024
+25	percent	6	1	0	0	U+0025
+26	ampersand	7	1	0	0	U+0026
+27	quotesingle	8	1	0	0	U+0027
+28	parenleft	9	1	0	0	U+0028
+29	parenright	10	1	0	0	U+0029
+2A	asterisk	11	1	0	0	U+002A
+2B	plus	12	1	4	4	U+002B
+2C	comma	13	1	9	9	U+002C
+2D	hyphen	14	1	0	0	U+002D
+2E	period	15	1	0	0	U+002E
+2F	slash	16	1	0	0	U+002F
+30	zero	17	1	1	1	U+17E0
+31	one	18	1	1	1	U+17E1
+32	two	19	1	1	1	U+17E2
+33	three	20	1	1	1	U+17E3
+34	four	21	1	1	1	U+17E4
+35	five	22	1	1	1	U+17E5
+36	six	23	1	1	1	U+17E6
+37	seven	24	1	1	1	U+17E7
+38	eight	25	1	1	1	U+17E8
+39	nine	26	1	1	1	U+17E9
+3A	colon	27	1	0	0	U+003A
+3B	semicolon	28	1	0	0	U+003B
+3C	less	29	1	0	0	U+003C
+3D	equal	30	1	0	0	U+003D
+3E	greater	31	1	0	0	U+003E
+3F	question	32	1	0	0	U+003F
+40	at	33	1	0	0	U+0040
+41	A	34	1	1	1	U+1780
+42	B	35	1	1	1	U+1781
+43	C	36	1	2	2	U+1782
+44	D	37	1	1	1	U+1783
+45	E	38	1	1	1	U+1784
+46	F	39	1	1	1	U+1785
+47	G	40	1	1	1	U+1786
+48	H	41	1	1	1	U+1787
+49	I	42	1	1	1	U+1788
+4A	J	43	1	1	1	U+1789
+4B	K	44	1	0	0	U+1789
+4C	L	45	1	1	1	U+178A
+4D	M	46	0	0	0	
+4E	N	47	1	1	1	U+178B
+4F	O	48	1	1	1	U+178C
+50	P	49	1	1	1	U+178D
+51	Q	50	1	1	1	U+178E
+52	R	51	1	1	1	U+178F
+53	S	52	1	1	1	U+1790
+54	T	53	1	1	1	U+1791
+55	U	54	1	1	1	U+1792
+56	V	55	1	1	1	U+1793
+57	W	56	1	7	9	U+1794
+58	X	57	1	1	1	U+1794 U+17B6
+59	Y	58	1	1	2	U+1795
+5A	Z	59	1	1	1	U+1796
+5B	bracketleft	60	1	0	0	U+005B
+5C	backslash	61	1	0	0	U+005C
+5D	bracketright	62	1	0	0	U+005D
+5E	asciicircum	63	1	0	0	U+005E
+5F	underscore	64	1	0	0	U+005F
+60	grave	65	1	0	0	U+0060
+61	a	66	1	1	1	U+1797
+62	b	67	1	1	1	U+1798
+63	c	68	1	1	1	U+1799
+64	d	69	1	1	1	U+179A
+65	e	70	1	1	1	U+17AB
+66	f	71	1	1	1	U+17AC
+67	g	72	1	2	2	U+179B
+68	h	73	1	1	1	U+17AD
+69	i	74	1	1	1	U+17AE
+6A	j	75	1	1	1	U+179C
+6B	k	76	1	1	1	U+179F
+6C	l	77	1	1	1	U+17A0
+6D	m	78	1	1	1	U+17A1
+6E	n	79	1	5	2	U+17A2
+6F	o	80	1	1	1	U+17A5
+70	p	81	1	1	1	U+17A6
+71	q	82	1	1	1	U+17A7
+72	r	83	1	1	1	U+17A8
+73	s	84	1	1	1	U+17AA
+74	t	85	1	1	1	U+17A9
+75	u	86	1	1	1	U+17AF
+76	v	87	1	1	1	U+17B0
+77	w	88	1	0	0	U+17B2 U+17D2 U+1799
+78	x	89	1	1	1	U+17B1
+79	y	90	1	1	1	U+17B3
+7A	z	91	1	6	6	U+17B6
+7B	braceleft	92	1	0	0	U+007B
+7C	bar	93	1	0	0	U+007C
+7D	braceright	94	1	0	0	U+007D
+7E	asciitilde	95	1	1	1	U+17B7
+80	Adieresis	96	1	0	0	U+1780 U+17B6
+81	Aring	97	1	0	0	U+1782 U+17B6
+82	Ccedilla	98	1	0	0	U+1783 U+17B6
+83	Eacute	99	1	0	0	U+17D2 U+1783 U+17B6
+84	Ntilde	100	1	0	0	U+1785 U+17B6
+85	Odieresis	101	1	0	0	U+1786 U+17B6
+86	Udieresis	102	1	0	0	U+1788 U+17B6
+87	aacute	103	1	0	0	U+17D2 U+1788 U+17B6
+88	agrave	104	1	0	0	U+178D U+17B6
+89	acircumflex	105	1	0	0	U+17D2 U+178D U+17B6
+8A	adieresis	106	1	0	0	U+178F U+17B6
+8B	atilde	107	1	0	0	U+1792 U+17B6
+8C	aring	108	1	1	1	U+17D2 U+1794 U+17B6
+8D	ccedilla	109	1	0	0	U+1797 U+17B6
+8E	eacute	110	1	0	0	U+1798 U+17B6
+8F	egrave	111	1	0	0	U+1799 U+17B6
+90	ecircumflex	112	1	0	0	U+17D2 U+1799 U+17B6
+91	edieresis	113	1	0	0	U+179A U+17B6
+92	iacute	114	1	0	0	U+179B U+17B6
+93	igrave	115	1	0	0	U+179F U+17B6
+94	icircumflex	116	1	0	0	U+17D2 U+179F U+17B6
+95	idieresis	117	1	0	0	U+17A1 U+17B6
+96	ntilde	118	1	1	1	U+17A2 U+17B6
+97	oacute	119	1	1	1	
+98	ograve	120	1	0	0	U+179D
+99	ocircumflex	121	1	1	1	U+179E
+9A	odieresis	122	0	9	9	
+9B	otilde	123	1	1	1	U+17D6
+9C	uacute	124	1	0	0	U+271D
+9D	ugrave	125	1	1	1	U+17DA
+9E	ucircumflex	126	1	0	0	U+17B6
+9F	udieresis	127	1	0	0	U+17D2 U+1798
+A0	dagger	128	1	0	0	U+17B7
+A1	degree	129	1	2	2	U+17B8
+A2	cent	130	1	0	0	U+17B8
+A3	sterling	131	1	0	0	U+17B9
+A4	section	132	1	1	1	U+17B9
+A5	bullet	133	1	1	1	U+17BA
+A6	paragraph	134	1	0	0	U+17BA
+A7	germandbls	135	1	1	1	U+17BB
+A8	registered	136	1	0	0	U+17BB
+A9	copyright	137	1	1	1	U+17BC
+AA	trademark	138	1	0	0	U+17BC
+AB	acute	139	1	1	1	U+17BD
+AC	dieresis	140	1	0	0	U+17BD
+AD	notequal	141	0	6	6	U+200B
+AE	AE	142	1	1	1	
+AF	Oslash	143	1	0	0	
+B0	infinity	144	1	0	0	U+17D2 U+1786
+B1	plusminus	145	1	0	0	U+17D2 U+1799
+B2	lessequal	146	1	0	0	U+17D2 U+1799 U+17B6
+B3	greaterequal	147	1	0	0	U+17D2 U+179B
+B4	yen	148	1	0	0	U+17D2 U+179C
+B5	mu	149	1	0	0	U+17D0
+B6	partialdiff	150	1	0	0	U+17CD
+B7	summation	151	1	0	0	U+17D2 U+17AB
+B8	product	152	1	0	0	U+17CB
+B9	pi	153	1	0	0	U+17CC
+BA	integral	154	1	1	1	
+BB	ordfeminine	155	1	0	0	
+BC	ordmasculine	156	1	8	8	U+17C1
+BD	Omega	157	1	1	1	U+17C2
+BE	ae	158	1	1	1	U+17C3
+BF	oslash	159	1	0	0	U+17D2 U+179F
+C0	questiondown	160	1	3	1	U+17D4
+C1	exclamdown	161	1	0	0	U+17D2 U+1780
+C2	logicalnot	162	1	0	0	U+17D2 U+1781
+C3	radical	163	1	0	0	U+17D2 U+1782
+C4	florin	164	1	0	0	U+17D2 U+1783
+C5	approxequal	165	1	0	0	U+17D2 U+1784
+C6	Delta	166	1	0	0	U+17D2 U+1785
+C7	guillemotleft	167	1	0	1	U+17D2 U+1786
+C8	guillemotright	168	1	0	0	U+17D2 U+1787
+C9	ellipsis	169	1	0	0	U+17D2 U+1788
+CA	nbspace	170	1	0	0	U+17D2 U+1789
+CB	Agrave	171	1	0	0	U+17D2 U+1789
+CC	Atilde	172	1	0	0	U+17D2 U+178A
+CD	Otilde	173	1	2	2	
+CE	OE	174	1	0	0	U+17D2 U+178B
+CF	oe	175	1	0	0	U+17D2 U+178C
+D0	endash	176	1	0	0	U+17D2 U+178D
+D1	emdash	177	1	0	0	U+17D2 U+178E
+D2	quotedblleft	178	1	0	0	U+17D2 U+178F
+D3	quotedblright	179	1	0	0	U+17D2 U+1790
+D4	quoteleft	180	1	0	0	U+17D2 U+1791
+D5	quoteright	181	1	0	0	U+17D2 U+1792
+D6	divide	182	1	0	0	U+17D2 U+1793
+D7	lozenge	183	1	1	1	U+17D2 U+1794
+D8	ydieresis	184	1	1	1	U+17D5
+D9	Ydieresis	185	1	0	1	U+17D2 U+1795
+DA	fraction	186	1	0	0	U+17D2 U+1796
+DB	currency	187	1	0	0	
+DC	guilsinglleft	188	1	1	1	U+17C6
+DD	guilsinglright	189	1	1	1	U+17D7
+DE	fi	190	1	0	0	U+17C6
+DF	fl	191	1	0	0	U+17CA
+E0	daggerdbl	192	1	1	1	U+17C7
+E1	periodcentered	193	1	0	0	U+17D2 U+1797
+E2	quotesinglbase	194	1	0	0	U+17D2 U+1798
+E3	quotedblbase	195	1	0	0	U+17D2 U+1799
+E4	perthousand	196	1	0	0	U+17D2 U+179A
+E5	Acircumflex	197	1	0	0	U+17D2 U+179A
+E6	Ecircumflex	198	1	0	0	U+17D2 U+17AB
+E7	Aacute	199	1	0	0	U+17D2 U+179B
+E8	Edieresis	200	1	0	0	
+E9	Egrave	201	1	1	1	U+17C8
+EA	Iacute	202	1	0	0	U+17D2 U+179C
+EB	Icircumflex	203	1	0	0	U+17D2 U+179F
+EC	Idieresis	204	1	0	0	U+17D2 U+17A0
+ED	Igrave	205	1	0	0	
+EE	Oacute	206	1	1	0	U+17D2 U+17A2
+EF	Ocircumflex	207	1	18	14	
+F0	apple	208	1	1	1	U+17C9
+F1	Ograve	209	1	0	0	U+17C9
+F2	Uacute	210	1	2	2	U+17CB
+F3	Ucircumflex	211	1	1	1	U+17CF
+F4	Ugrave	212	1	1	1	U+17CE
+F5	dotlessi	213	1	1	2	U+17D0
+F6	circumflex	214	1	1	1	U+17CD
+F7	tilde	215	1	0	0	U+17B7 U+17CD
+F8	macron	216	1	1	1	U+17CC
+F9	breve	217	1	0	0	
+FA	dotaccent	218	1	1	1	U+17CA
+FB	ring	219	1	1	1	U+17D9
+FC	cedilla	220	1	0	0	
+FD	hungarumlaut	221	1	1	1	U+17DB
+FE	ogonek	222	1	0	0	U+17D2 U+1789

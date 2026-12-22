@@ -3123,3 +3123,489 @@ c15-cic	00AA	្ឫ	sure	by eye (sheet16, row 24): 2 of the 8 fonts that draw th
 c15-upp	00A3	ឪ	sure	by eye (sheet16, row 25)
 c15-cic	0069	ប	sure	by eye (sheet16, row 31): 2 of the 8 fonts that draw the key draw it, none otherwise; 6 not judged
 c15-upp	0069	ប	sure	by eye (sheet16, row 36)
+anlong21	201A	ក	sure	Upper half, byte 82.
+anlong21	0192	ខ	sure	Upper half, byte 83.
+anlong21	201E	គ	sure	Upper half, byte 84.
+anlong21	2026	ឃ	sure	Upper half, byte 85.
+anlong21	2020	ង	sure	Upper half, byte 86.
+anlong21	2021	ច	sure	Upper half, byte 87.
+anlong21	02C6	ឆ	sure	Upper half, byte 88.
+anlong21	2030	ជ	sure	Upper half, byte 89.
+anlong21	0160	ឈ	sure	Upper half, byte 8A.
+anlong21	0152	ញ	sure	Upper half, byte 8C.
+anlong21	008D	៚	sure	Upper half, byte 8D.
+anlong21	2018	ដ	sure	Upper half, byte 91.
+anlong21	2019	ឋ	sure	Upper half, byte 92.
+anlong21	201C	ឌ	sure	Upper half, byte 93.
+anlong21	201D	ឍ	sure	Upper half, byte 94.
+anlong21	2022	ណ	sure	Upper half, byte 95.
+anlong21	2013	ត	sure	Upper half, byte 96.
+anlong21	2014	ថ	sure	Upper half, byte 97.
+anlong21	02DC	ទ	sure	Upper half, byte 98.
+anlong21	2122	ធ	sure	Upper half, byte 99.
+anlong21	0161	ន	sure	Upper half, byte 9A.
+anlong21	203A	ប	sure	Upper half, byte 9B.
+anlong21	0153	ប	sure	Upper half, byte 9C.
+anlong21	0178	ផ	sure	Upper half, byte 9F.
+anlong21	00A1	ព	sure	Upper half, byte A1.
+anlong21	00A2	ភ	sure	Upper half, byte A2.
+anlong21	00A3	ម	sure	Upper half, byte A3.
+anlong21	00A4	យ	sure	Upper half, byte A4.
+anlong21	00A5	រ	sure	Upper half, byte A5.
+anlong21	00A6	ល	sure	Upper half, byte A6.
+anlong21	00A7	វ	sure	Upper half, byte A7.
+anlong21	00A8	ស	sure	Upper half, byte A8.
+anlong21	00A9	ហ	sure	Upper half, byte A9.
+anlong21	00AA	ឡ	sure	Upper half, byte AA.
+anlong21	00AB	អ	sure	Upper half, byte AB.
+anlong21	00AC	ឥ	sure	Upper half, byte AC.
+anlong21	00AD	ឦ	sure	Upper half, byte AD.
+anlong21	00AE	ឧ	sure	Upper half, byte AE.
+anlong21	00B0	ឫ	sure	Upper half, byte B0.
+anlong21	00B1	ឬ	sure	Upper half, byte B1.
+anlong21	00B2	ឭ	sure	Upper half, byte B2.
+anlong21	00B3	ឮ	sure	Upper half, byte B3.
+anlong21	00B4	ឯ	sure	Upper half, byte B4.
+anlong21	00B5	ឰ	sure	Upper half, byte B5.
+anlong21	00B6	ឱ	sure	Upper half, byte B6.
+anlong21	00B8	ឱ្យ	sure	Upper half, byte B8.
+anlong21	00B9	ឩ	sure	Upper half, byte B9.
+anlong21	00BA	ា	sure	Upper half, byte BA.
+anlong21	00BB	ិ	sure	Upper half, byte BB.
+anlong21	00BC	ិ	sure	Upper half, byte BC.
+anlong21	00BD	ី	sure	Upper half, byte BD.
+anlong21	00BE	ី	sure	Upper half, byte BE.
+anlong21	00BF	ឹ	sure	Upper half, byte BF.
+anlong21	00C0	ឹ	sure	Upper half, byte C0.
+anlong21	00C1	ឺ	sure	Upper half, byte C1.
+anlong21	00C2	ឺ	sure	Upper half, byte C2.
+anlong21	00C3	ុ	sure	Upper half, byte C3.
+anlong21	00C4	ុ	sure	Upper half, byte C4.
+anlong21	00C5	ូ	sure	Upper half, byte C5.
+anlong21	00C6	ូ	sure	Upper half, byte C6.
+anlong21	00C7	ួ	sure	Upper half, byte C7.
+anlong21	00C8	ួ	sure	Upper half, byte C8.
+anlong21	00CD	េ	sure	Upper half, byte CD.
+anlong21	00CE	ែ	sure	Upper half, byte CE.
+anlong21	00CF	ៃ	sure	Upper half, byte CF.
+anlong21	00D1	ំ	sure	Upper half, byte D1.
+anlong21	00D2	ំ	sure	Upper half, byte D2.
+anlong21	00D3	ះ	sure	Upper half, byte D3.
+anlong21	00D4	្ក	sure	Upper half, byte D4.
+anlong21	00D5	្ខ	sure	Upper half, byte D5.
+anlong21	00D6	្គ	sure	Upper half, byte D6.
+anlong21	00D7	្ឃ	sure	Upper half, byte D7.
+anlong21	00D8	្ង	sure	Upper half, byte D8.
+anlong21	00D9	្ច	sure	Upper half, byte D9.
+anlong21	00DA	្ឆ	sure	Upper half, byte DA.
+anlong21	00DB	្ជ	sure	Upper half, byte DB.
+anlong21	00DC	្ឈ	sure	Upper half, byte DC.
+anlong21	00DD	្ញ	sure	Upper half, byte DD.
+anlong21	00DE	្ញ	sure	Upper half, byte DE.
+anlong21	00DF	្ធ	sure	Upper half, byte DF.
+anlong21	00E0	្ឌ	sure	Upper half, byte E0.
+anlong21	00E1	្ឍ	sure	Upper half, byte E1.
+anlong21	00E2	្ណ	sure	Upper half, byte E2.
+anlong21	00E3	្ត	sure	Upper half, byte E3.
+anlong21	00E4	្ថ	sure	Upper half, byte E4.
+anlong21	00E5	្ទ	sure	Upper half, byte E5.
+anlong21	00E6	្ឋ	sure	Upper half, byte E6.
+anlong21	00E7	្ន	sure	Upper half, byte E7.
+anlong21	00E8	្ប	sure	Upper half, byte E8.
+anlong21	00E9	្ផ	sure	Upper half, byte E9.
+anlong21	00EA	្ព	sure	Upper half, byte EA.
+anlong21	00EB	្ភ	sure	Upper half, byte EB.
+anlong21	00EC	្ម	sure	Upper half, byte EC.
+anlong21	00ED	្យ	sure	Upper half, byte ED.
+anlong21	00EE	្រ	sure	Upper half, byte EE.
+anlong21	00EF	្ល	sure	Upper half, byte EF.
+anlong21	00F0	្វ	sure	Upper half, byte F0.
+anlong21	00F1	្ស	sure	Upper half, byte F1.
+anlong21	00F2	្ហ	sure	Upper half, byte F2.
+anlong21	00F3	្អ	sure	Upper half, byte F3.
+anlong21	00F4	៊	sure	Upper half, byte F4.
+anlong21	00F5	់	sure	Upper half, byte F5.
+anlong21	00F6	៉	sure	Upper half, byte F6.
+anlong21	00F7	៍	sure	Upper half, byte F7.
+anlong21	00F8	៌	sure	Upper half, byte F8.
+anlong21	00F9	៏	sure	Upper half, byte F9.
+anlong21	00FA	័	sure	Upper half, byte FA.
+anlong21	00FB	៖	sure	Upper half, byte FB.
+anlong21	00FC	។	sure	Upper half, byte FC.
+anlong21	00FD	៕	sure	Upper half, byte FD.
+anlong21	00FE	ៗ	sure	Upper half, byte FE.
+anlong21	0022	៉	sure	Khmer digit or vertical mark in the Latin half.
+anlong21	0027	់	sure	Khmer digit or vertical mark in the Latin half.
+anlong21	0031	១	sure	Khmer digit or vertical mark in the Latin half.
+anlong21	0032	២	sure	Khmer digit or vertical mark in the Latin half.
+anlong21	0033	៣	sure	Khmer digit or vertical mark in the Latin half.
+anlong21	0034	៤	sure	Khmer digit or vertical mark in the Latin half.
+anlong21	0035	៥	sure	Khmer digit or vertical mark in the Latin half.
+anlong21	0036	៦	sure	Khmer digit or vertical mark in the Latin half.
+anlong21	0037	៧	sure	Khmer digit or vertical mark in the Latin half.
+anlong21	0038	៨	sure	Khmer digit or vertical mark in the Latin half.
+anlong21	0039	៩	sure	Khmer digit or vertical mark in the Latin half.
+jay21	0031	១	sure	Display face, digit row.
+jay21	0032	២	sure	Display face, digit row.
+jay21	0033	៣	sure	Display face, digit row.
+jay21	0034	៤	sure	Display face, digit row.
+jay21	0035	៥	sure	Display face, digit row.
+jay21	0036	៦	sure	Display face, digit row.
+jay21	0037	៧	sure	Display face, digit row.
+jay21	0038	៨	sure	Display face, digit row.
+jay21	0039	៩	sure	Display face, digit row.
+jay21	0042	ព	sure	Display face, letter keys.
+jay21	0043	ជ	sure	Display face, letter keys.
+jay21	0044	ឌ	sure	Display face, letter keys.
+jay21	0045	ែ	sure	Display face, letter keys.
+jay21	0046	ធ	sure	Display face, letter keys.
+jay21	0047	អ	sure	Display face, letter keys.
+jay21	0048	ះ	sure	Display face, letter keys.
+jay21	0049	ី	sure	Display face, letter keys.
+jay21	004B	គ	sure	Display face, letter keys.
+jay21	004C	ឡ	sure	Display face, letter keys.
+jay21	004D	ំ	sure	Display face, letter keys.
+jay21	004E	ណ	sure	Display face, letter keys.
+jay21	0050	ភ	sure	Display face, letter keys.
+jay21	0051	ឈ	sure	Display face, letter keys.
+jay21	0054	ទ	sure	Display face, letter keys.
+jay21	0055	ូ	sure	Display face, letter keys.
+jay21	0057	ឺ	sure	Display face, letter keys.
+jay21	0058	ឃ	sure	Display face, letter keys.
+jay21	0059	ួ	sure	Display face, letter keys.
+jay21	005A	ឍ	sure	Display face, letter keys.
+jay21	0061	ា	sure	Display face, letter keys.
+jay21	0062	ប	sure	Display face, letter keys.
+jay21	0063	ច	sure	Display face, letter keys.
+jay21	0064	ដ	sure	Display face, letter keys.
+jay21	0065	េ	sure	Display face, letter keys.
+jay21	0066	ថ	sure	Display face, letter keys.
+jay21	0067	ង	sure	Display face, letter keys.
+jay21	0068	ហ	sure	Display face, letter keys.
+jay21	0069	ិ	sure	Display face, letter keys.
+jay21	006A	ញ	sure	Display face, letter keys.
+jay21	006B	ក	sure	Display face, letter keys.
+jay21	006C	ល	sure	Display face, letter keys.
+jay21	006D	ម	sure	Display face, letter keys.
+jay21	006E	ន	sure	Display face, letter keys.
+jay21	0070	ផ	sure	Display face, letter keys.
+jay21	0071	ឆ	sure	Display face, letter keys.
+jay21	0072	រ	sure	Display face, letter keys.
+jay21	0073	ស	sure	Display face, letter keys.
+jay21	0074	ត	sure	Display face, letter keys.
+jay21	0075	ុ	sure	Display face, letter keys.
+jay21	0076	វ	sure	Display face, letter keys.
+jay21	0077	ឹ	sure	Display face, letter keys.
+jay21	0078	ខ	sure	Display face, letter keys.
+jay21	0079	យ	sure	Display face, letter keys.
+jay21	007A	ឋ	sure	Display face, letter keys.
+jay21	0040	ខ្ញុំ	sure	Distinctive sign or ligature on the display face.
+jay21	0052	្រ	sure	Distinctive sign or ligature on the display face.
+jay21	0053	បា	sure	Distinctive sign or ligature on the display face.
+jay21	2026	ឬ	sure	Distinctive sign or ligature on the display face.
+jay21	2030	ឯ	sure	Distinctive sign or ligature on the display face.
+jay21	0178	។	sure	Distinctive sign or ligature on the display face.
+jay21	00A7	៛	sure	Distinctive sign or ligature on the display face.
+jay21	00A8	ុ	sure	Distinctive sign or ligature on the display face.
+jay21	00AA	៍	sure	Distinctive sign or ligature on the display face.
+jay21	00AC	្ល	sure	Distinctive sign or ligature on the display face.
+jay21	00AE	្រ	sure	Distinctive sign or ligature on the display face.
+jay21	00B4	ៃ	sure	Distinctive sign or ligature on the display face.
+jay21	00B9	៛	sure	Distinctive sign or ligature on the display face.
+jay21	00BA	ំ	sure	Distinctive sign or ligature on the display face.
+jay21	00C1	ួ	sure	Distinctive sign or ligature on the display face.
+jay21	00C5	៕	sure	Distinctive sign or ligature on the display face.
+jay21	00C8	ី	sure	Distinctive sign or ligature on the display face.
+jay21	00CB	ូ	sure	Distinctive sign or ligature on the display face.
+jay21	00CC	្អ	sure	Distinctive sign or ligature on the display face.
+jay21	00D2	្ល	sure	Distinctive sign or ligature on the display face.
+jay21	00D3	្ហ	sure	Distinctive sign or ligature on the display face.
+jay21	00D4	្ញ	sure	Distinctive sign or ligature on the display face.
+jay21	00D7	ិ៍	sure	Distinctive sign or ligature on the display face.
+jay21	00DA	ឫ	sure	Distinctive sign or ligature on the display face.
+jay21	00DC	ួ	sure	Distinctive sign or ligature on the display face.
+jay21	00E7	្ច	sure	Distinctive sign or ligature on the display face.
+jay21	00ED	ិ	sure	Distinctive sign or ligature on the display face.
+jay21	00FA	ុ	sure	Distinctive sign or ligature on the display face.
+kscii21	0077	ឱ្យ	sure	Both builds draw the complete word.
+v21	0022	៉	sure	two strokes above
+v21	0023	្ព	sure	subscript below or beside the base
+v21	0024	្ហ	sure	subscript below or beside the base
+v21	0025	្ក	sure	subscript below or beside the base
+v21	0026	័	sure	read at the original baseline
+v21	0027	់	sure	read at the original baseline
+v21	002A	៏	sure	curled knot above the line
+v21	002E	។	sure	read at the original baseline
+v21	0030	០	sure	squared ring on the line
+v21	0031	១	sure	Khmer digit
+v21	0032	២	sure	Khmer digit
+v21	0033	៣	sure	Khmer digit
+v21	0034	៤	sure	Khmer digit
+v21	0035	៥	sure	Khmer digit
+v21	0036	៦	sure	Khmer digit
+v21	0037	៧	sure	Khmer digit
+v21	0038	៨	sure	Khmer digit
+v21	0039	៩	sure	Khmer digit
+v21	003A	ៈ	sure	read at the original baseline
+v21	0040	ៗ	sure	read at the original baseline
+v21	0041	ៅ	sure	read at the original baseline
+v21	0042	ព	sure	full letter on the line
+v21	0043	ជ	sure	full letter on the line
+v21	0044	ឌ	sure	full letter on the line
+v21	0045	ែ	sure	read at the original baseline
+v21	0046	ធ	sure	full letter on the line
+v21	0047	អ	sure	full letter on the line
+v21	0048	ះ	sure	read at the original baseline
+v21	0049	ី	sure	read at the original baseline
+v21	004A	ពា	likely	the body of j without the tail, also drawn by Ba
+v21	004B	គ	sure	full letter on the line
+v21	004C	ឡ	sure	full letter on the line
+v21	004D	ំ	sure	read at the original baseline
+v21	004E	ណ	sure	full letter on the line
+v21	004F	ឿ	sure	read at the original baseline
+v21	0050	ភ	sure	full letter on the line
+v21	0051	ឈ	sure	full letter on the line
+v21	0053	ាំ	sure	the vowel stroke and ring of aM together
+v21	0054	ទ	sure	full letter on the line
+v21	0055	ូ	sure	read at the original baseline
+v21	0056	បា	sure	ប joined to ា
+v21	0057	ឺ	sure	read at the original baseline
+v21	0058	ឃ	sure	full letter on the line
+v21	0059	ួ	sure	read at the original baseline
+v21	005A	ឍ	sure	full letter on the line
+v21	005B	ឱ្យ	sure	single ligature of ឲ and subscript យ, normalized to ឱ្យ
+v21	005C	ូ	sure	lower position of U
+v21	005D	ឰ	sure	the two loops below are the ones of BÏ, compare Æ and æ
+v21	005E	្ខ	sure	single open curl with a rising stroke, below
+v21	005F	៍	sure	read at the original baseline
+v21	0060	្វ	sure	subscript below or beside the base
+v21	0061	ា	sure	read at the original baseline
+v21	0062	ប	sure	full letter on the line
+v21	0063	ច	sure	full letter on the line
+v21	0064	ដ	sure	full letter on the line
+v21	0065	េ	sure	read at the original baseline
+v21	0066	ថ	sure	full letter on the line
+v21	0067	ង	sure	full letter on the line
+v21	0068	ហ	sure	full letter on the line
+v21	0069	ិ	sure	read at the original baseline
+v21	006A	ញ	sure	complete ញ with a tail, compare J and J}
+v21	006B	ក	sure	full letter on the line
+v21	006C	ល	sure	full letter on the line
+v21	006D	ម	sure	full letter on the line
+v21	006E	ន	sure	full letter on the line
+v21	006F	ៀ	sure	read at the original baseline
+v21	0070	ផ	sure	full letter on the line
+v21	0071	ឆ	sure	full letter on the line
+v21	0072	រ	sure	full letter on the line
+v21	0073	ស	sure	full letter on the line
+v21	0074	ត	sure	full letter on the line
+v21	0075	ុ	sure	read at the original baseline
+v21	0076	វ	sure	full letter on the line
+v21	0077	ឹ	sure	ring above the vowel, as on •
+v21	0078	ខ	sure	full letter on the line
+v21	0079	យ	sure	full letter on the line
+v21	007A	ឋ	sure	full letter on the line
+v21	007B	ឱ	sure	full letter on the line
+v21	007C	្ភ	sure	subscript below or beside the base
+v21	007D	្ញ	sure	bare tail below the base, compare J} with j
+v21	007E	្ន	sure	low horizontal stroke with a small rectangular loop at left
+v21	00A1	៚	sure	read at the original baseline
+v21	00A2	ៀ	sure	read at the original baseline
+v21	00A3	.	sure	single point on the baseline
+v21	00A4	ឳ	likely	small loop at the join of the upper curl, compare Å and “
+v21	00A5	្យ	sure	subscript below or beside the base
+v21	00A7	បៅ	sure	as V with a right-hand flag above
+v21	00A8	ុ	sure	read at the original baseline
+v21	00A9	្ង	sure	subscript below or beside the base
+v21	00AC	្ល	sure	subscript below or beside the base
+v21	00AE	្រ	sure	subscript below or beside the base
+v21	00AF	ឦ	sure	full letter on the line
+v21	00B0	៊	sure	read at the original baseline
+v21	00B1	្គ	sure	subscript below or beside the base
+v21	00B4	ៃ	sure	read at the original baseline
+v21	00B5	្ម	sure	subscript below or beside the base
+v21	00B6	្ជ	sure	subscript below or beside the base
+v21	00B7	៌	sure	read at the original baseline
+v21	00B8	ឩ	sure	full letter on the line
+v21	00BA	ិ៍	sure	hook to the right of the vowel, compare Ÿ
+v21	00C1	ួ	sure	read at the original baseline
+v21	00C2	្រ	sure	subscript below or beside the base
+v21	00C5	ឳ	likely	same shape as ¤, compare “ without the small loop
+v21	00C6	ឭ	sure	rounded tail under ព, compare B}
+v21	00C7	្ជ	sure	subscript below or beside the base
+v21	00C8	ី	sure	read at the original baseline
+v21	00CA	្ទ	sure	subscript below or beside the base
+v21	00CB	្ផ	sure	subscript below or beside the base
+v21	00CC	្អ	sure	two loops below the line under two short uprights
+v21	00CD	ាះ	sure	the stroke and pair of rings of aH together
+v21	00CE	្ឌ	sure	subscript below or beside the base
+v21	00CF	្ធ	sure	subscript below or beside the base
+v21	00D3	ៈ	sure	read at the original baseline
+v21	00D4	្ញ	sure	full small ញ below, compare JÔ and BaÔ
+v21	00D8	ឿ	sure	read at the original baseline
+v21	00D9	្ឃ	sure	subscript below or beside the base
+v21	00DA	ឫ	sure	rounded tail under ប, compare b}
+v21	00DB	្ឍ	sure	subscript below or beside the base
+v21	00DF	្ស	sure	subscript below or beside the base
+v21	00E5	ឩ	sure	full letter on the line
+v21	00E6	ឮ	sure	the tail under ព with an extra curl at the right
+v21	00E7	្ច	sure	subscript below or beside the base
+v21	00E9	ឥ	sure	full letter on the line
+v21	0152	្ឈ	sure	subscript below or beside the base
+v21	0153	្ឆ	sure	subscript below or beside the base
+v21	0178	ិ៍	sure	same combined marks as º
+v21	0192	្ថ	sure	subscript below or beside the base
+v21	02C6	្ណ	sure	subscript below or beside the base
+v21	02DC	ំ	sure	read at the original baseline
+v21	2013	៖	sure	two hollow rings separated by a dash
+v21	2014	_	sure	single stroke below the line
+v21	2018	្ត	sure	subscript below or beside the base
+v21	2019	្ឋ	sure	subscript below or beside the base
+v21	201A	×	sure	diagonal cross
+v21	201C	ឪ	likely	upper curl turns back to the left without a loop at its join
+v21	201D	ឧ	sure	plain body, compare the additional downstroke on å
+v21	201E	ឺ	sure	read at the original baseline
+v21	2020	្ត	sure	subscript below or beside the base
+v21	2021	៕	sure	read at the original baseline
+v21	2022	ឹ	sure	narrower form of w
+v21	2026	ឬ	sure	the tail under ប with an extra curl at the right
+v21	2030	ឯ	sure	hook above a rising right stroke and angular foot as on Sekmeas É, compare v
+v21	2039	្ប	sure	rounded lower stroke of subscript ប, compare the angular lower stroke on ¿
+v21	203A	៛	sure	loop below the line under a stem and crossbar
+v21	2122	្ច	sure	subscript below or beside the base
+ut21	009D	៍	sure	The high sign of 8D, also on ED and FD. All four show the mark at F09D.
+ut21	00B7	្ជ	sure	The bottom of subscript ជ between ឆ and ឈ in both styles and weights, checked alongside the two held faces.
+srai	005C	០	likely	Windows glyph in SraiKhmer Normal.
+srai	005E	១	likely	Windows glyph in SraiKhmer Normal.
+srai	0060	២	likely	Windows glyph in SraiKhmer Normal.
+srai	007C	៣	likely	Windows glyph in SraiKhmer Normal.
+srai	007E	៤	likely	Windows glyph in SraiKhmer Normal.
+srai	00A1	អ	likely	Windows glyph in SraiKhmer Normal.
+srai	00A2	ខ	likely	Windows glyph in SraiKhmer Normal.
+srai	00A3	គ	likely	Windows glyph in SraiKhmer Normal.
+srai	00A4	ៅ	likely	Windows glyph in SraiKhmer Normal.
+srai	00A5	ន	likely	Windows glyph in SraiKhmer Normal.
+srai	00A7	ឃ	likely	Windows glyph in SraiKhmer Normal.
+srai	00A8	ឋ	likely	Windows glyph in SraiKhmer Normal.
+srai	00A9	ឈ	likely	Windows glyph in SraiKhmer Normal.
+srai	00AA	រ	likely	Windows glyph in SraiKhmer Normal.
+srai	00AB	ឹ	likely	Windows glyph in SraiKhmer Normal.
+srai	00AC	ិ	likely	Windows glyph in SraiKhmer Normal.
+srai	00AE	ជ	likely	Windows glyph in SraiKhmer Normal.
+srai	00AF	្រ	likely	Windows glyph in SraiKhmer Normal.
+srai	00B0	ក	likely	Windows glyph in SraiKhmer Normal.
+srai	00B1	ថ	likely	Windows glyph in SraiKhmer Normal.
+srai	00B4	ដ	likely	Windows glyph in SraiKhmer Normal.
+srai	00B5	ប	likely	Windows glyph in SraiKhmer Normal.
+srai	00B6	ច	likely	Windows glyph in SraiKhmer Normal.
+srai	00B7	្គ	likely	Windows glyph in SraiKhmer Normal.
+srai	00B8	្ស	likely	Windows glyph in SraiKhmer Normal.
+srai	00B9	៛	likely	Windows glyph in SraiKhmer Normal.
+srai	00BA	ល	likely	Windows glyph in SraiKhmer Normal.
+srai	00BB	ឺ	likely	Windows glyph in SraiKhmer Normal.
+srai	00BC	៚	likely	Windows glyph in SraiKhmer Normal.
+srai	00BD	៙	likely	Windows glyph in SraiKhmer Normal.
+srai	00BF	ឡ	likely	Windows glyph in SraiKhmer Normal.
+srai	00C0	ុ	likely	Windows glyph in SraiKhmer Normal.
+srai	00C1	្ឈ	likely	Windows glyph in SraiKhmer Normal.
+srai	00C2	្ឆ	likely	Windows glyph in SraiKhmer Normal.
+srai	00C3	ុ	likely	Windows glyph in SraiKhmer Normal.
+srai	00C4	៥	likely	Windows glyph in SraiKhmer Normal.
+srai	00C5	៦	likely	Windows glyph in SraiKhmer Normal.
+srai	00C6	ឍ	likely	Windows glyph in SraiKhmer Normal.
+srai	00C7	៧	likely	Windows glyph in SraiKhmer Normal.
+srai	00C8	្ឋ	likely	Windows glyph in SraiKhmer Normal.
+srai	00C9	ឧ	likely	Windows glyph in SraiKhmer Normal.
+srai	00CA	្ជ	likely	Windows glyph in SraiKhmer Normal.
+srai	00CD	្ឌ	likely	Windows glyph in SraiKhmer Normal.
+srai	00CE	្ឍ	likely	Windows glyph in SraiKhmer Normal.
+srai	00CF	្ណ	likely	Windows glyph in SraiKhmer Normal.
+srai	00D1	ឩ	likely	Windows glyph in SraiKhmer Normal.
+srai	00D2	្ន	likely	Windows glyph in SraiKhmer Normal.
+srai	00D3	្ថ	likely	Windows glyph in SraiKhmer Normal.
+srai	00D4	្ទ	likely	Windows glyph in SraiKhmer Normal.
+srai	00D5	ូ	likely	Windows glyph in SraiKhmer Normal.
+srai	00D6	ឱ	likely	Windows glyph in SraiKhmer Normal.
+srai	00D8	ណ	likely	Windows glyph in SraiKhmer Normal.
+srai	00D9	្ព	likely	Windows glyph in SraiKhmer Normal.
+srai	00DA	្ប	likely	Windows glyph in SraiKhmer Normal.
+srai	00DB	្ផ	likely	Windows glyph in SraiKhmer Normal.
+srai	00DC	ឪ	likely	Windows glyph in SraiKhmer Normal.
+srai	00DF	ឆ	likely	Windows glyph in SraiKhmer Normal.
+srai	00E0	ឯ	likely	Windows glyph in SraiKhmer Normal.
+srai	00E1	ឳ	likely	Windows glyph in SraiKhmer Normal.
+srai	00E3	ឫ	likely	Windows glyph in SraiKhmer Normal.
+srai	00E4	ឥ	likely	Windows glyph in SraiKhmer Normal.
+srai	00E5	ឬ	likely	Windows glyph in SraiKhmer Normal.
+srai	00E6	ស	likely	Windows glyph in SraiKhmer Normal.
+srai	00E7	បា	likely	Windows glyph in SraiKhmer Normal.
+srai	00E8	ឭ	likely	Windows glyph in SraiKhmer Normal.
+srai	00E9	បៅ	likely	Windows glyph in SraiKhmer Normal.
+srai	00EA	ឮ	likely	Windows glyph in SraiKhmer Normal.
+srai	00ED	ឰ	likely	Windows glyph in SraiKhmer Normal.
+srai	00EE	ឦ	likely	Windows glyph in SraiKhmer Normal.
+srai	00EF	ំ	likely	Windows glyph in SraiKhmer Normal.
+srai	00F1	៉	likely	Windows glyph in SraiKhmer Normal.
+srai	00F2	៌	likely	Windows glyph in SraiKhmer Normal.
+srai	00F3	៊	likely	Windows glyph in SraiKhmer Normal.
+srai	00F4	៎	likely	Windows glyph in SraiKhmer Normal.
+srai	00F5	់	likely	Windows glyph in SraiKhmer Normal.
+srai	00F6	័	likely	Windows glyph in SraiKhmer Normal.
+srai	00F7	ឿ	likely	Windows glyph in SraiKhmer Normal.
+srai	00F8	ហ	likely	Windows glyph in SraiKhmer Normal.
+srai	00F9	៍	likely	Windows glyph in SraiKhmer Normal.
+srai	00FA	៏	likely	Windows glyph in SraiKhmer Normal.
+srai	00FB	៨	likely	Windows glyph in SraiKhmer Normal.
+srai	00FC	៩	likely	Windows glyph in SraiKhmer Normal.
+srai	00FF	ៀ	likely	Windows glyph in SraiKhmer Normal.
+srai	0131	្ភ	likely	Windows glyph in SraiKhmer Normal.
+srai	0152	ូ	likely	Windows glyph in SraiKhmer Normal.
+srai	0153	ួ	likely	Windows glyph in SraiKhmer Normal.
+srai	0178	ះ	likely	Windows glyph in SraiKhmer Normal.
+srai	0192	ី	likely	Windows glyph in SraiKhmer Normal.
+srai	02C6	្ម	likely	Windows glyph in SraiKhmer Normal.
+srai	02C7	្អ	likely	Windows glyph in SraiKhmer Normal.
+srai	02C9	្រ	likely	Windows glyph in SraiKhmer Normal.
+srai	02D8	្រ	likely	Windows glyph in SraiKhmer Normal.
+srai	02D9	្ល	likely	Windows glyph in SraiKhmer Normal.
+srai	02DA	្វ	likely	Windows glyph in SraiKhmer Normal.
+srai	02DB	្ញ	likely	Windows glyph in SraiKhmer Normal.
+srai	02DC	្យ	likely	Windows glyph in SraiKhmer Normal.
+srai	02DD	្ហ	likely	Windows glyph in SraiKhmer Normal.
+srai	0394	ឹ	likely	Windows glyph in SraiKhmer Normal.
+srai	03A9	វ	likely	Windows glyph in SraiKhmer Normal.
+srai	03BC	ប	likely	Windows glyph in SraiKhmer Normal.
+srai	03C0	ម	likely	Windows glyph in SraiKhmer Normal.
+srai	2013	ួ	likely	Windows glyph in SraiKhmer Normal.
+srai	2018	ៃ	likely	Windows glyph in SraiKhmer Normal.
+srai	2019	ឿ	likely	Windows glyph in SraiKhmer Normal.
+srai	201A	្ឃ	likely	Windows glyph in SraiKhmer Normal.
+srai	201C	េ	likely	Windows glyph in SraiKhmer Normal.
+srai	201D	ែ	likely	Windows glyph in SraiKhmer Normal.
+srai	201E	្ង	likely	Windows glyph in SraiKhmer Normal.
+srai	2020	។	likely	Windows glyph in SraiKhmer Normal.
+srai	2021	្ខ	likely	Windows glyph in SraiKhmer Normal.
+srai	2022	ង	likely	Windows glyph in SraiKhmer Normal.
+srai	2026	ឺ	likely	Windows glyph in SraiKhmer Normal.
+srai	2030	្ច	likely	Windows glyph in SraiKhmer Normal.
+srai	2039	ាំ	likely	Windows glyph in SraiKhmer Normal.
+srai	203A	ៗ	likely	Windows glyph in SraiKhmer Normal.
+srai	2044	ា	likely	Windows glyph in SraiKhmer Normal.
+srai	2122	ញ	likely	Windows glyph in SraiKhmer Normal.
+srai	2126	វ	likely	Windows glyph in SraiKhmer Normal.
+srai	2202	ផ	likely	Windows glyph in SraiKhmer Normal.
+srai	2206	ឹ	likely	Windows glyph in SraiKhmer Normal.
+srai	220F	ភ	likely	Windows glyph in SraiKhmer Normal.
+srai	2211	ព	likely	Windows glyph in SraiKhmer Normal.
+srai	2219	្គ	likely	Windows glyph in SraiKhmer Normal.
+srai	221A	ិ	likely	Windows glyph in SraiKhmer Normal.
+srai	221E	ត	likely	Windows glyph in SraiKhmer Normal.
+srai	222B	យ	likely	Windows glyph in SraiKhmer Normal.
+srai	2248	ី	likely	Windows glyph in SraiKhmer Normal.
+srai	2260	ឌ	likely	Windows glyph in SraiKhmer Normal.
+srai	2264	ទ	likely	Windows glyph in SraiKhmer Normal.
+srai	2265	ធ	likely	Windows glyph in SraiKhmer Normal.
+srai	22F2	ី	likely	Windows glyph in SraiKhmer Normal.
+srai	25CA	ៀ	likely	Windows glyph in SraiKhmer Normal.
+srai	F000	្ធ	likely	Windows glyph in SraiKhmer Normal.
+srai	F002	្ក	likely	Windows glyph in SraiKhmer Normal.

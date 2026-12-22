@@ -1,0 +1,71 @@
+PDF_resource	PDF_byte	Truth5_GID	placements	page_numbers	Truth5_Windows_cmap	Truth5_Mac_cmap	Truth5_advance_4096	Truth15_CharString	Truth15_Encoding	Truth15_AGL	ink_IoU	shared_key_reading	reading_codepoints	evidence
+Truth5	0x20	3	11	2 3 4 13 18 23 27 31 49	U+0020	0x20	1339					SPACE	U+0020	PDF byte and trace agree, blank
+Truth5	0x29	10	4	4 43 52 91	U+0029	0x29	1450	parenright	0x29	U+0029	0.996771	ប	U+1794	PDF byte and trace agree, matching shape
+Truth5	0x2C	13	3	2 4 66	U+002C	0x2C	827	comma	0x2C	U+002C	0.996217	្ប	U+17D2 U+1794	PDF byte and trace agree, matching shape
+Truth5	0x31	18	6	3 18 23 27 31 52	U+0031	0x31	1544	one	0x31	U+0031	0.996249	១	U+17E1	PDF byte and trace agree, matching shape
+Truth5	0x32	19	5	3 18 23 27 31	U+0032	0x32	1544	two	0x32	U+0032	0.996906	២	U+17E2	PDF byte and trace agree, matching shape
+Truth5	0x33	20	4	18 23 27 31	U+0033	0x33	1544	three	0x33	U+0033	0.996911	៣	U+17E3	PDF byte and trace agree, matching shape
+Truth5	0x34	21	2	18 23	U+0034	0x34	1544	four	0x34	U+0034	0.996431	៤	U+17E4	PDF byte and trace agree, matching shape
+Truth5	0x35	22	2	18 23	U+0035	0x35	1544	five	0x35	U+0035	0.996217	៥	U+17E5	PDF byte and trace agree, matching shape
+Truth5	0x36	23	2	18 23	U+0036	0x36	1544	six	0x36	U+0036	0.996397	៦	U+17E6	PDF byte and trace agree, matching shape
+Truth5	0x37	24	2	18 23	U+0037	0x37	1544	seven	0x37	U+0037	0.997203	៧	U+17E7	PDF byte and trace agree, matching shape
+Truth5	0x38	25	2	18 23	U+0038	0x38	1544	eight	0x38	U+0038	0.995918	៨	U+17E8	PDF byte and trace agree, matching shape
+Truth5	0x39	26	1	23	U+0039	0x39	1544	nine	0x39	U+0039	0.994697	៩	U+17E9	PDF byte and trace agree, matching shape
+Truth5	0x3B	28	8	4 6 43 52 91	U+003B	0x3B	0	semicolon	0x3B	U+003B	0.992365	់	U+17CB	PDF byte and trace agree, matching shape
+Truth5	0x3C	29	1	52	U+003C	0x3C	0	less	0x3C	U+003C	0.994963	្ព	U+17D2 U+1796	PDF byte and trace agree, matching shape
+Truth5	0x41	34	2	28 31	U+0041	0x41	721	A	0x41	U+0041	0.996328	ៅ	U+17C5	PDF byte and trace agree, matching shape
+Truth5	0x42	35	19	2 4 6 13 18 19 23 24 27 28 31 49 52 91 95	U+0042	0x42	1544	B	0x42	U+0042	0.996436	ព	U+1796	PDF byte and trace agree, matching shape
+Truth5	0x43	36	7	2 4 13 52	U+0043	0x43	1544	C	0x43	U+0043	0.996445	ជ	U+1787	PDF byte and trace agree, matching shape
+Truth5	0x45	38	6	2 3 4 91	U+0045	0x45	827	E	0x45	U+0045	0.995269	ែ	U+17C2	PDF byte and trace agree, matching shape
+Truth5	0x46	39	1	2	U+0046	0x46	1544	F	0x46	U+0046	0.996086	ធ	U+1792	PDF byte and trace agree, matching shape
+Truth5	0x47	40	3	3 4 91	U+0047	0x47	1544	G	0x47	U+0047	0.996096	អ	U+17A2	PDF byte and trace agree, matching shape
+Truth5	0x48	41	2	4 91	U+0048	0x48	827	H	0x48	U+0048	0.989611	ះ	U+17C7	PDF byte and trace agree, matching shape
+Truth5	0x49	42	15	2 3 4 8 52 91 95	U+0049	0x49	0	I	0x49	U+0049	0.994354	ី	U+17B8	PDF byte and trace agree, matching shape
+Truth5	0x4B	44	1	2	U+004B	0x4B	1544	K	0x4B	U+004B	0.996389	គ	U+1782	PDF byte and trace agree, matching shape
+Truth5	0x4D	46	2	49 52	U+004D	0x4D	0	M	0x4D	U+004D	0.991155	ំ	U+17C6	PDF byte and trace agree, matching shape
+Truth5	0x4E	47	11	2 6 13 18 19 23 24 27 28 31	U+004E	0x4E	2892	N	0x4E	U+004E	0.996692	ណ	U+178E	PDF byte and trace agree, matching shape
+Truth5	0x4F	48	2	19 23	U+004F	0x4F	827	O	0x4F	U+004F	0.996050	ឿ	U+17BF	PDF byte and trace agree, matching shape
+Truth5	0x51	50	3	4 13 91	U+0051	0x51	2892	Q	0x51	U+0051	0.996282	ឈ	U+1788	PDF byte and trace agree, matching shape
+Truth5	0x52	51	16	2 4 13 18 45 47 52 66	U+0052	0x52	827	R	0x52	U+0052	0.996779	្រ	U+17D2 U+179A	PDF byte and trace agree, matching shape
+Truth5	0x54	53	11	2 3 4 6 52 66	U+0054	0x54	1544	T	0x54	U+0054	0.996183	ទ	U+1791	PDF byte and trace agree, matching shape
+Truth5	0x55	54	5	2 34 45 47	U+0055	0x55	20	U	0x55	U+0055	0.994502	ូ	U+17BC	PDF byte and trace agree, matching shape
+Truth5	0x59	58	1	39	U+0059	0x59	20	Y	0x59	U+0059	0.994754	ួ	U+17BD	PDF byte and trace agree, matching shape
+Truth5	0x5F	64	2	4 91	U+005F	0x5F	0	underscore	0x5F	U+005F	0.995639	៍	U+17CD	PDF byte and trace agree, matching shape
+Truth5	0x61	66	43	2 3 4 6 13 39 43 45 47 49 52 66 91 95	U+0061	0x61	721	a	0x61	U+0061	0.996944	ា	U+17B6	PDF byte and trace agree, matching shape
+Truth5	0x62	67	16	2 3 4 6 43 52 91 95	U+0062	0x62	1602	b	0x62	U+0062	0.996191	ប	U+1794	PDF byte and trace agree, matching shape
+Truth5	0x63	68	7	2 3 8 43 52	U+0063	0x63	1544	c	0x63	U+0063	0.996410	ច	U+1785	PDF byte and trace agree, matching shape
+Truth5	0x64	69	4	4 49 52 91	U+0064	0x64	1544	d	0x64	U+0064	0.995736	ដ	U+178A	PDF byte and trace agree, matching shape
+Truth5	0x65	70	22	2 3 4 6 8 19 23 24 27 28 31 52 91 95	U+0065	0x65	827	e	0x65	U+0065	0.995513	េ	U+17C1	PDF byte and trace agree, matching shape
+Truth5	0x67	72	11	2 4 19 23 39 45 49 52 95	U+0067	0x67	1544	g	0x67	U+0067	0.996840	ង	U+1784	PDF byte and trace agree, matching shape
+Truth5	0x68	73	3	13 18 34	U+0068	0x68	2269	h	0x68	U+0068	0.996778	ហ	U+17A0	PDF byte and trace agree, matching shape
+Truth5	0x69	74	11	2 3 4 6 49 52	U+0069	0x69	0	i	0x69	U+0069	0.994281	ិ	U+17B7	PDF byte and trace agree, matching shape
+Truth5	0x6A	75	4	2 4 52 66	U+006A	0x6A	2372	j	0x6A	U+006A	0.996484	ញ	U+1789	PDF byte and trace agree, matching shape
+Truth5	0x6B	76	27	2 3 4 6 8 13 18 47 52 66 91 95	U+006B	0x6B	1544	k	0x6B	U+006B	0.996437	ក	U+1780	PDF byte and trace agree, matching shape
+Truth5	0x6C	77	10	2 4 6 19 23 34 91	U+006C	0x6C	2167	l	0x6C	U+006C	0.996268	ល	U+179B	PDF byte and trace agree, matching shape
+Truth5	0x6D	78	19	2 3 4 8 13 18 39 47 52 66 91	U+006D	0x6D	1602	m	0x6D	U+006D	0.995984	ម	U+1798	PDF byte and trace agree, matching shape
+Truth5	0x6E	79	17	2 4 6 13 49 52 66 91	U+006E	0x6E	1544	n	0x6E	U+006E	0.996729	ន	U+1793	PDF byte and trace agree, matching shape
+Truth5	0x6F	80	2	24 27	U+006F	0x6F	827	o	0x6F	U+006F	0.996620	ៀ	U+17C0	PDF byte and trace agree, matching shape
+Truth5	0x70	81	9	2 3 4 8 39 91	U+0070	0x70	1544	p	0x70	U+0070	0.996116	ផ	U+1795	PDF byte and trace agree, matching shape
+Truth5	0x72	83	11	2 4 6 43 45 49 52 95	U+0072	0x72	827	r	0x72	U+0072	0.995949	រ	U+179A	PDF byte and trace agree, matching shape
+Truth5	0x73	84	24	2 3 4 6 8 45 47 52 66 91 95	U+0073	0x73	2167	s	0x73	U+0073	0.996533	ស	U+179F	PDF byte and trace agree, matching shape
+Truth5	0x74	85	14	2 3 4 6 45 47 52 66	U+0074	0x74	1544	t	0x74	U+0074	0.996734	ត	U+178F	PDF byte and trace agree, matching shape
+Truth5	0x75	86	8	4 6 45 52 66	U+0075	0x75	0	u	0x75	U+0075	0.995510	ុ	U+17BB	PDF byte and trace agree, matching shape
+Truth5	0x76	87	4	6 24 27 52	U+0076	0x76	1446	v	0x76	U+0076	0.996117	វ	U+179C	PDF byte and trace agree, matching shape
+Truth5	0x78	89	5	2 24 27 28 31	U+0078	0x78	1544	x	0x78	U+0078	0.996186	ខ	U+1781	PDF byte and trace agree, matching shape
+Truth5	0x79	90	4	4 6 95	U+0079	0x79	2269	y	0x79	U+0079	0.996457	យ	U+1799	PDF byte and trace agree, matching shape
+Truth5	0x92	97	9	2 13 18 19 23 24 27 28 31	U+2019	0xD5	0	quoteright	0x27	U+2019	0.993658	៌	U+17CC	PDF byte and trace agree, matching shape
+Truth5	0xA2	99	5	4 52 91 95	U+00A2	0xA2	0	cent	0xA2	U+00A2	0.994523	្ជ	U+17D2 U+1787	PDF byte and trace agree, matching shape
+Truth5	0xA7	104	1	6	U+00A7	0xA4	0	section	0xA7	U+00A7	0.992571	្ធ	U+17D2 U+1792	PDF byte and trace agree, matching shape
+Truth5	0xA9	105	2	2 52	U+00A9	0xA9	0	copyright		U+00A9	0.995229	្ច	U+17D2 U+1785	PDF byte and trace agree, matching shape
+Truth5	0xB5	113	7	2 4 28 31 91	U+00B5	0xB5	0	mu		U+00B5	0.995354	្ម	U+17D2 U+1798	PDF byte and trace agree, matching shape
+Truth5	0xC9	126	2	4 95	U+00C9	0x83	1544	Eacute		U+00C9	0.995770	ឯ	U+17AF	PDF byte and trace agree, matching shape
+Truth5	0xD0	128	1	6	U+00D0		0	Eth		U+00D0	0.994282	្ឌ	U+17D2 U+178C	PDF byte and trace agree, matching shape
+Truth5	0xD6	131	2	4 91	U+00D6	0x85	0	Odieresis		U+00D6	0.996356	្ភ	U+17D2 U+1797	PDF byte and trace agree, matching shape
+Truth5	0xDE	136	2	4 66	U+00DE		0	Thorn		U+00DE	0.993934	្ទ	U+17D2 U+1791	PDF byte and trace agree, matching shape
+Truth5	0xDF	137	2	3 6	U+00DF	0xA7	0	germandbls	0xFB	U+00DF	0.994333	្ថ	U+17D2 U+1790	PDF byte and trace agree, matching shape
+Truth5	0xE7	142	3	4 52	U+00E7	0x8D	0	ccedilla		U+00E7	0.995038	្ខ	U+17D2 U+1781	PDF byte and trace agree, matching shape
+Truth5	0xE9	143	1	2	U+00E9	0x8E	827	eacute		U+00E9	0.995697	ៃ	U+17C3	PDF byte and trace agree, matching shape
+Truth5	0xF1	146	5	3 4 52 91	U+00F1	0x96	0	ntilde		U+00F1	0.994856	្ន	U+17D2 U+1793	PDF byte and trace agree, matching shape
+Truth5	0xFA	151	2	52	U+00FA	0x9C	0	uacute		U+00FA	0.995494	ុ	U+17BB	PDF byte and trace agree, matching shape
+Truth5	0xFC	152	3	6 52	U+00FC	0x9F	827	udieresis		U+00FC	0.996648	្យ	U+17D2 U+1799	PDF byte and trace agree, matching shape
+Truth5	0xFE	153	6	3 4 8 91	U+00FE		0	thorn		U+00FE	0.996659	្ត	U+17D2 U+178F	PDF byte and trace agree, outside Widths, matching shape

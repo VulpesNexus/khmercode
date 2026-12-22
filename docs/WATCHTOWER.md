@@ -1,10 +1,14 @@
 # The Watchtower (MEPS) Khmer encoding
 
-The Khmer publications of the Watch Tower Society are set in fonts of its own, embedded in its PDFs as subsets. This is the encoding of those fonts as read from 12 public PDFs of 2011–2018, and the proof of the table in *data/pdf/watchtower.tsv*; the codes never seen are in *data/pdf/watchtower-unseen.tsv*. The work is of 2026-12-20. The scripts and folders named below (*tools/…*, *proof/…*) belong to the study material, which is kept outside this repository together with the PDFs and the font subsets; they are named so that each figure can be traced.
+The Watch Tower Society's Khmer publications embed subsets of its own fonts. The study of 2026-12-20 reconstructed their encoding from 12 public PDFs (2011–2018). *data/pdf/watchtower.tsv* records observed codes, and *data/pdf/watchtower-unseen.tsv* records conjectures. The scripts and folders cited below (*tools/…*, *proof/…*, and the study tables) belong to the separate study material kept with the PDFs and font subsets.
+
+Sections 1 to 5 describe the first sample. Section 6 records the larger survey and its exceptions. The two TSV files combine both studies.
 
 ## 1. What was extracted
 
-*tools/extract.py* reads each PDF once: every font object (dictionary, */Differences*, */Widths*, embedded program) and every glyph shown on every page, with its position, by interpreting the content streams, Form XObjects included (1,749,007 glyphs in all; two dense pages needed pypdf's parsing budget raised). The Watchtower Khmer fonts are 236 font objects holding **216 distinct embedded programs** (Type 1C, no subroutines), 8,849 glyphs in all (*data/fonts.json*, *data/subsets.tsv*, *data/glyphs.tsv*, the programs in *data/subsets/*). Two programs occur in four PDFs each (*bh*, *gt*, *lr*, *my*); the earlier count of 222 subsets counted the *bh* and *w* extractions twice.
+*tools/extract.py* interpreted the content streams, including Form XObjects, and recorded the font dictionaries, */Differences*, */Widths*, embedded programs, and positions of 1,749,007 displayed glyphs. Two dense pages needed a higher parsing budget in pypdf. The original extraction counted 236 Khmer font objects containing **216 distinct embedded programs** (Type 1C, no subroutines) and 8,849 glyphs. The records are in *data/fonts.json*, *data/subsets.tsv*, and *data/glyphs.tsv*, with programs in *data/subsets/*. Two programs each occur in four PDFs (*bh*, *gt*, *lr*, and *my*). An earlier count of 222 subsets counted the *bh* and *w* extractions twice.
+
+A separate inventory (2026-12-22) found 238 font references across the same 12 PDFs. All pointed to one of those 216 programs by file hash. Comparing glyph names in each half reproduced all 8,849 glyph records and the same 220 MEPS codes. None of the 82 conjectured codes appeared.
 
 ## 2. The encoding
 
@@ -102,16 +106,37 @@ Readings settled by the text from the start: 66 is the Latin colon (*យ៉ូ�
 5. Rules for shared drawings: 02:47 is ញ with a subscript under it, else ពា; 44 (and 171, 195, 219) is ្ដ after ណ and ្ត elsewhere (or a fixed choice; the word lists accept both); ុ beside another vowel is the shifter, ៉ under ង ញ ម យ រ វ ប, ៊ elsewhere.
 6. Latin fonts of the same documents carry Latin text and some punctuation; the Khmer half 01 has its own Latin punctuation (66–81, 117–120, 127–128).
 
-## 6. Codes never seen
+## 6. Second sample (22 December 2026)
 
-*data/pdf/watchtower-unseen.tsv* (*tools/unseen.py*): 72 codes of half 01 and 10 of half 02, each with a **guess** from the order, marked as such. The firm-looking guesses: 14 ឍ, 49 ្ត, 94 ្ឡ, 141 ឩ (or ឨ), 147 ឳ, the 30 missing members of the subscript + ុ ូ ួ series (163 ្កុ, 168 ្ឆុ, 170 ្ញុ, 172 ្ឋុ, 173 ្ឌុ, 174 ្ណុ, 177 ្ធុ, 179 ្ផុ, 181 ្ភុ, 184 ្វុ, 189 ្គូ, 192 ្ឆូ, 196 ្ឋូ, 198 ្ណូ, 199 ្ថូ, 203 ្ផូ, 204 ្ពូ, 212 ្ខួ, 215 ្ចួ, 216 ្ឆួ, 218 ្ញួ, 220 ្ឋួ, 221 ្ឌួ, 222 ្ណួ, 223 ្ថួ, 225 ្ធួ, 227 ្ផួ, 228 ្ពួ, 229 ្ភួ, 232 ្វួ), 02:1 ា alone, 02:15 ឍា, 02:24 ពា. The others (63–64, 70–71, 74–75, 96, 109, 112, 114–115, 122–123, 126, 129–137, 160–162, 239, 241–250, 02:35–37, 41, 43, 44, 46) get only a kind of sign.
+The public [Khmer publication library](https://www.jw.org/km/បណ្ណាល័យ/ទស្សនាវដ្ដី/w20120615/) supplied a second sample of 53 PDFs. Of these, 52 used the target faces. Their 1,075 distinct Type 1C programs gave 237 positions in 4,665,470 text placements. Matching charsets across both studies yields **1,289 distinct programs, 47 face stems, and 238 positions** (187 in half 01 and 51 in half 02). Only the first sample supplied 01-139. The new material includes 32 Noto stems. These are embedded subsets.
+
+The [combined table](../data/pdf/watchtower.tsv) retains the original counts and evidence on the 220 older rows. The 18 rows marked “Second sample” account for 7,371 placements in the later PDFs. The methods record readings of drawings and their text, with an additional parallel publication for 02-44. The older Limon and Unicode raster scores apply only to the first sample.
+
+A scan of explicit CFF encodings alone missed positions. Some programs use StandardEncoding or ExpertEncoding. Check every glyph name in the charset and use the actual PDF encoding and Differences to resolve the shown byte. In these samples 02-24 is never displayed with byte 24. A MacRomanEncoding mapping in the songbook takes byte 253 to hungarumlaut (02-10).
+
+| Half | Positions | Evidence and reading |
+| --- | --- | --- |
+| 01 | 96 | A short ា after ្ប in the name of Spain, four times. This limits the first sample’s rule about ា never standing alone. |
+| 01 | 122, 123 | ៕ at song endings and ° after coordinates on maps. The latter occurs 52 times. |
+| 01 | 163, 170, 184, 189, 204 | The drawings and text support the earlier predictions ្កុ, ្ញុ, ្វុ, ្គូ, and ្ពូ. The sample for 170 is a single placement. |
+| 02 | 24, 47 | The predicted ពា at 24 occurs 1,918 times (1,912 Noto and six FormalBook). All 427 Noto examples of 47 carry a subscript, consistent with ញ. The contextual rule remains necessary for older cuts. |
+| 02 | 44 | ស៊ា twice in the spelling of Xhosa. See paragraph 6 in [Khmer](https://wol.jw.org/km/wol/d/r124/lp-cb/402017526) and [English](https://www.jw.org/en/library/magazines/watchtower-study-august-2017/put-on-keep-on-new-personality/). |
+| 02 | 58–61 | ្ត, ្តុ, ្តូ, and ្តួ. All 5,132 instances of 58 precede a base. Compare the spelling of ចិត្ត in the [chapter title](https://wol.jw.org/km/wol/d/r124/lp-cb/1102009072). Keep 01-44 distinct. |
+| 02 | 66, 67, 74, 75 | Western digits 1, 2, 9, and 0 in the year 1902. |
 
 ## Open points and concerns
 
-- **Medium**: the 72 + 10 unseen codes are guesses; the ranges 129–137, 160–162, 241–250 and half 02 35–46 are unknown in kind. More PDFs from the same API (other publications of 2011–2018) are the way to fill them.
+The [unseen register](../data/pdf/watchtower-unseen.tsv) has 64 positions in half 01 and eight in half 02. Ten positions from the old register have appeared. Eight more lie beyond its original range. The remaining 72 are conjectures within the original ranges. There is no evidence for a fixed upper bound on future extensions.
+
 - **Low**: the codes read partly from the order of their series (the subscript + vowel forms) are confirmed by words for the 42 that occur, but some occur in one to four runs only (166, 169, 187, 190, 197, 206, 211, 213, 233, 234).
-- **Low**: 02:47 and 44 are each one glyph for two signs; the rules of section 5 decode the text, but a different rule (for ្ដ/្ត) cannot be told apart by these word lists, which accept both.
+- **Low** (first sample) 02:47 and 01:44 are each one glyph for two signs; the rules of section 5 decode the text, but a different rule (for ្ដ/្ត) cannot be told apart by these word lists, which accept both.
 - **Low**: the Outline face occurs only in drop capitals (146 glyphs of 27 codes, one PDF); its 23 + 4 codes agree with the encoding on the eye sheets and route (b), but the text says little about it. No held Limon font is its twin.
 - **Low**: route (a)'s Limon labels for marks and route (b) in general are weak on these designs (section 3); the table rests on eye and text alone for 39 codes, which is stated row by row.
 - The order of signs inside a cluster follows Unicode's rules; where Khmeroman's lists hold a word in another order, it counts as unknown, which keeps the score a lower bound.
 - No Unicode edition of these texts was available offline, so the comparison with known text is limited to titles, citations, and fixed phrases.
+
+## Five additional daily readers
+
+The [2017–2021 register](../data/pdf/watchtower-editions.tsv) covers 650 pages and 1,545,560 glyph placements. The readers exercise 216 of the 238 known positions and add one face name. WtCaNotoSerifSemiCondBolIta and WtCaNotoSerifSmCondBoldIta have identical outlines and advance widths at all 134 positions they share. Count their overlap once. Their combined sample covers 169 positions.
+
+Comparing the [subscripts and vowels](../data/pdf/watchtower-components.tsv) strengthens nine of the thirteen original medium-confidence positions. At 166, 187, 190, 191, 194, 195, 201, and 208 both components match exactly in at least one face. At 180 the subscript and a compact short vowel match separately. Positions 96, 122, 170, and 184 still depend on partial or approximate matches. No Unicode assignment changed. The confidence and route counts in the original table describe the first two samples.

@@ -15,7 +15,8 @@ Written here:
 - teuktrey.tsv and teuktrey-fonts.tsv: the tables of the Teuk Trey converter (Open Forum of Cambodia, 2001-2003), by
   the name each gives the glyph, and the fonts each table is for.
 - makers.tsv: tables made by the makers of fonts or of their software: Lin Chear's ABC converter (2004) and UniType's
-  Khmer.map (Unicode to the byte of the UT fonts).
+  Khmer.map (Unicode to the byte of the UT fonts). Also the readings of drawings and space widths from the
+  confirmation work. These belong to the machine family, even when read by more than one method.
 - ommony-imp.tsv: the byte table of Paeak Khmer '98 from Ekreach New (Om Mony) to Aksor Khmer.
 - eye.tsv and eye-sheets.tsv: the readings by eye of the sheets, from large drawings, with the fonts each sheet drew.
 - charts.tsv and charts-fonts.tsv: this work's readings of fonts known from pictures (the code charts and images the
@@ -56,9 +57,10 @@ CHARTS = "hunt/charts"
 REALTEXT = ["hunt/desktop/batch5/data/realtext-codes.tsv", "hunt/desktop/batch6/data/realtext-codes8.tsv", "hunt/desktop/batch9/data/realtext-codes9.tsv",
             "hunt/recheck10-run/realtext-codes10.tsv", "hunt/kaohkong12/realtext-codes12.tsv",
             "hunt/apply14/realtext-codes14.tsv",
-            "hunt/confirm15/realtext-codes15.tsv"]
+            "hunt/confirm15/realtext-codes15.tsv",
+            "hunt/rebuild13/realtext-codes18.tsv"]
 # Fonts read through a twin (hunt/tools/twin9.py and twinwit9.py of the work folder).
-TWIN = ["hunt/recheck9-run/twin-codes9.tsv"]
+TWIN = ["hunt/recheck9-run/twin-codes9.tsv", "hunt/close21/verified/twin.tsv"]
 # The fonts read from pictures: the code charts (charmap.php, 2011) and per-character images (char.php, 2015 to 2018)
 # that the old khmerfonts.info catalog, then at selapa.net, drew from fonts on its server, as the Wayback Machine kept
 # them, and the two Type 1 Truth fonts, which the outlines of tools/outlines.py do not read, drawn here from their files.
@@ -204,6 +206,7 @@ def main():
         if u != k: rows.append(("unitype", "UT", code(k), u))
     # the drawings of the held fonts read again for the codes resting on the catalog alone (hunt/confirm15, 2026-12-21)
     rows += [(r["source"], r["table"], r["code"], r["sign"]) for r in tsv(os.path.join(W, "hunt/confirm15/pictures15.tsv"))]
+    rows += [(r["source"], r["table"], r["code"], r["sign"]) for r in tsv(os.path.join(W, "hunt/rebuild13/pictures18.tsv"))]
     write(os.path.join(out, "makers.tsv"), ["source", "table", "code", "sign"], rows)
     rows = [(code(char(int(r["source byte hex"], 16))), code(char(int(r["target byte hex"], 16)))) for r in tsv(os.path.join(W, OMMONY))
             if r["target byte hex"] and int(r["source byte hex"], 16) > 0x20]
@@ -226,6 +229,9 @@ def main():
     # the confirmation sheet of the codes resting on the catalog alone (hunt/confirm15, 2026-12-21), one sheet a layout
     rows += [(r["sheet"], r["code"], r["sign"], r["confidence"], r["note"]) for r in tsv(os.path.join(W, "hunt/confirm15/eye15.tsv"))]
     sheets += [(r["sheet"], r["fonts"]) for r in tsv(os.path.join(W, "hunt/confirm15/eye15-sheets.tsv"))]
+    extra = os.path.join(W, "hunt/close21/verified")
+    rows += [(r["sheet"], r["code"], r["sign"], r["confidence"], r["note"]) for r in tsv(os.path.join(extra, "eye.tsv"))]
+    sheets += [(r["sheet"], r["fonts"]) for r in tsv(os.path.join(extra, "eye-sheets.tsv"))]
     write(os.path.join(out, "eye.tsv"), ["sheet", "code", "sign", "confidence", "note"], rows)
     write(os.path.join(out, "eye-sheets.tsv"), ["sheet", "fonts"], sheets)
     # ---- readings of the fonts known from pictures ----

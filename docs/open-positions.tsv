@@ -1,0 +1,310 @@
+layout	key_hex	comparison	inked_builds_checked	builds_with_exact_match	distinct_outlines	candidate_unicode_hex	matched_build_sha256_prefixes
+abc	0060	partial	5	4	4	1781 17D2 1789 17BB 17C6 / 17DB	49c231c43233d32b 77a2083c914f21a4 801eb26989f888ea ff8d12d00805f079
+abc	0081	partial	3	2	3	17D2 178F / 17D2 1795	49c231c43233d32b 9f23fdabb233d876
+abc	00CA	no exact match	1	0	1	-	-
+abc	00CE	no exact match	1	0	1	-	-
+abc	02DC	no exact match	1	0	1	-	-
+abc	201C	partial	5	1	4	17AA	49c231c43233d32b
+abc	20AC	no direct comparison	0	0	0	-	-
+abc-zwsp-head01	005E	no exact match	4	0	3	-	-
+abc-head08	0060	no direct comparison	0	0	0	-	-
+abc-head08	00CA	no direct comparison	0	0	0	-	-
+abc-head08	00CC	no direct comparison	0	0	0	-	-
+abc-head08	00CE	no direct comparison	0	0	0	-	-
+abc-head08	00D2	no direct comparison	0	0	0	-	-
+abc-head08	00D5	no direct comparison	0	0	0	-	-
+abc-head08	02DC	no direct comparison	0	0	0	-	-
+abc-head08	20AC	no direct comparison	0	0	0	-	-
+abc-zwsp	00B1	partial	3	2	3	0039 / 17B7 / 17B8 / 17C3 / 17C6 / 17C9 / 17CA / 17CB / 17CE / 17D2 1782 / 17D2 1786 / 17D2 1788 / 17D2 1789 / 17D2 178D / 17D2 1790 / 17D2 1792 / 17D2 1794 / 17D2 1795 / 17D2 179A / 17D2 179C / 17D6	a3f59eb96e76ccdf b607f9237b5862d0
+abc-zwsp	00CA	partial	2	1	2	0039 / 17B7 / 17B8 / 17C3 / 17C6 / 17C9 / 17CA / 17CB / 17D2 1782 / 17D2 1786 / 17D2 1788 / 17D2 1789 / 17D2 178D / 17D2 1790 / 17D2 1792 / 17D2 1794 / 17D2 1795 / 17D2 179A / 17D2 179C / 17D6	b607f9237b5862d0
+abc-zwsp	00CE	partial	2	1	2	0039 / 17B7 / 17B8 / 17C3 / 17C6 / 17C9 / 17CA / 17CB / 17D2 1782 / 17D2 1786 / 17D2 1788 / 17D2 1789 / 17D2 178D / 17D2 1790 / 17D2 1792 / 17D2 1794 / 17D2 1795 / 17D2 179A / 17D2 179C / 17D6	b607f9237b5862d0
+abc-zwsp	02DC	partial	2	1	2	0039 / 17B7 / 17B8 / 17C3 / 17C6 / 17C9 / 17CA / 17CB / 17D2 1782 / 17D2 1786 / 17D2 1788 / 17D2 1789 / 17D2 178D / 17D2 1790 / 17D2 1792 / 17D2 1794 / 17D2 1795 / 17D2 179A / 17D2 179C / 17D6	b607f9237b5862d0
+abc-zwsp	2014	partial	3	1	3	0039 / 17B7 / 17B8 / 17C3 / 17C6 / 17C9 / 17CA / 17CB / 17D2 1782 / 17D2 1786 / 17D2 1788 / 17D2 1789 / 17D2 178D / 17D2 1790 / 17D2 1792 / 17D2 1794 / 17D2 1795 / 17D2 179A / 17D2 179C / 17D6	b607f9237b5862d0
+abc-zwsp	201C	conflicting	2	2	2	0039 / 17AA / 17B7 / 17B8 / 17C3 / 17C6 / 17C9 / 17CA / 17CB / 17D2 1782 / 17D2 1786 / 17D2 1788 / 17D2 1789 / 17D2 178D / 17D2 1790 / 17D2 1792 / 17D2 1794 / 17D2 1795 / 17D2 179A / 17D2 179C / 17D6	a3f59eb96e76ccdf b607f9237b5862d0
+abc-zwsp	201E	partial	3	1	3	0039 / 17B7 / 17B8 / 17C3 / 17C6 / 17C9 / 17CA / 17CB / 17D2 1782 / 17D2 1786 / 17D2 1788 / 17D2 1789 / 17D2 178D / 17D2 1790 / 17D2 1792 / 17D2 1794 / 17D2 1795 / 17D2 179A / 17D2 179C / 17D6	b607f9237b5862d0
+abc-zwsp	2020	partial	3	1	3	0039 / 17B7 / 17B8 / 17C3 / 17C6 / 17C9 / 17CA / 17CB / 17D2 1782 / 17D2 1786 / 17D2 1788 / 17D2 1789 / 17D2 178D / 17D2 1790 / 17D2 1792 / 17D2 1794 / 17D2 1795 / 17D2 179A / 17D2 179C / 17D6	b607f9237b5862d0
+abc-zwsp	2021	partial	2	1	2	0039 / 17B7 / 17B8 / 17C3 / 17C6 / 17C9 / 17CA / 17CB / 17D2 1782 / 17D2 1786 / 17D2 1788 / 17D2 1789 / 17D2 178D / 17D2 1790 / 17D2 1792 / 17D2 1794 / 17D2 1795 / 17D2 179A / 17D2 179C / 17D6	b607f9237b5862d0
+abc-zwsp	2026	partial	3	1	3	0039 / 17B7 / 17B8 / 17C3 / 17C6 / 17C9 / 17CA / 17CB / 17D2 1782 / 17D2 1786 / 17D2 1788 / 17D2 1789 / 17D2 178D / 17D2 1790 / 17D2 1792 / 17D2 1794 / 17D2 1795 / 17D2 179A / 17D2 179C / 17D6	b607f9237b5862d0
+abc-zwsp-head08	00B1	no direct comparison	0	0	0	-	-
+abc-zwsp-head08	00CA	no direct comparison	0	0	0	-	-
+abc-zwsp-head08	00CC	no direct comparison	0	0	0	-	-
+abc-zwsp-head08	00CE	no direct comparison	0	0	0	-	-
+abc-zwsp-head08	00D2	no direct comparison	0	0	0	-	-
+abc-zwsp-head08	00D5	no direct comparison	0	0	0	-	-
+abc-zwsp-head08	00EE	no direct comparison	0	0	0	-	-
+abc-zwsp-head08	02DC	no direct comparison	0	0	0	-	-
+abc-zwsp-head08	2014	no direct comparison	0	0	0	-	-
+abc-zwsp-head08	2021	no direct comparison	0	0	0	-	-
+abc-zwsp-1996	0060	partial	6	3	4	1781 17D2 1789 17BB 17C6	22e24c792caf3e5d 36979f05640ad309 41bf24ab658dc611
+abc-zwsp-1996	00B1	one candidate	5	5	2	17CE	22e24c792caf3e5d 36979f05640ad309 41bf24ab658dc611 bf745c28c1158a78 e86e162c9b68f179
+abc-zwsp-1996	00BA	no exact match	5	0	3	-	-
+abc-zwsp-1996	00CE	no exact match	3	0	2	-	-
+abc-zwsp-1996	00FF	one candidate	3	3	2	17D2 1789	22e24c792caf3e5d 36979f05640ad309 41bf24ab658dc611
+abc-zwsp-1996	2014	no exact match	5	0	3	-	-
+abc-zwsp-1996	201E	no exact match	5	0	3	-	-
+abc-zwsp-1996	2026	no exact match	5	0	3	-	-
+abc-mac	0025	no exact match	14	0	10	-	-
+abc-mac	002C	no exact match	14	0	10	-	-
+abc-mac	003B	no exact match	14	0	10	-	-
+abc-mac	003C	no exact match	14	0	10	-	-
+abc-mac	003E	no exact match	14	0	10	-	-
+abc-mac	003F	no exact match	14	0	10	-	-
+abc-mac	005C	no exact match	8	0	6	-	-
+abc-mac	005D	no exact match	10	0	6	-	-
+abc-mac	00AC	partial	14	4	10	17BB / 17BC	107f60cff9c678b6 365d3651fc13fed2 b8c81957ca787ae7 ea7fcd8bd9113e68
+abc-mac	00B1	no exact match	11	0	7	-	-
+abc-mac	00B7	no exact match	2	0	1	-	-
+abc-mac	00BC	partial	8	4	6	17E0	1cc77c7a5d83ec8b 365d3651fc13fed2 aabbbf9996dde881 b8c81957ca787ae7
+abc-mac	00C0	no exact match	11	0	7	-	-
+abc-mac	00D4	no exact match	10	0	8	-	-
+abc-mac	00D5	no exact match	10	0	8	-	-
+abc-mac	00D6	partial	8	1	5	17D6	dcdc4089aa2c1b83
+abc-mac	00DD	no exact match	8	0	6	-	-
+abc-mac	00E5	no exact match	12	0	9	-	-
+abc-mac	00EE	no exact match	14	0	10	-	-
+abc-mac	00F1	no exact match	14	0	10	-	-
+abc-mac	0161	no exact match	1	0	1	-	-
+abc-mac-abc	0025	no exact match	41	0	40	-	-
+abc-mac-abc	002C	no exact match	41	0	38	-	-
+abc-mac-abc	002F	no exact match	41	0	30	-	-
+abc-mac-abc	003B	no exact match	41	0	38	-	-
+abc-mac-abc	003C	partial	4	1	4	17CB	541b44aba31054f5
+abc-mac-abc	003E	partial	4	3	4	17C9 / 201D	541b44aba31054f5 83db45b3fa4cbadb ad0859c5e704ee65
+abc-mac-abc	003F	no exact match	41	0	41	-	-
+abc-mac-abc	005C	no exact match	1	0	1	-	-
+abc-mac-abc	005D	partial	3	1	3	17AA	e0dfc93ed2d7e45a
+abc-mac-abc	0081	no direct comparison	0	0	0	-	-
+abc-mac-abc	00B7	no exact match	1	0	1	-	-
+abc-mac-abc	00C0	no direct comparison	0	0	0	-	-
+abc-mac-abc	00C7	no exact match	41	0	39	-	-
+abc-mac-abc	00D4	no direct comparison	0	0	0	-	-
+abc-mac-abc	00D5	no direct comparison	0	0	0	-	-
+abc-mac-abc	00D6	no exact match	30	0	2	-	-
+abc-mac-abc	00D8	partial	2	1	2	17D2 1789	e0dfc93ed2d7e45a
+abc-mac-abc	0161	no direct comparison	0	0	0	-	-
+abc-mac-abc	2019	no exact match	2	0	2	-	-
+abc-mac-abc	2026	no exact match	1	0	1	-	-
+limon	0022	partial	15	3	12	17D2 1796 / 17D2 1798	191df73a80fa3921 7293454dc830a84f a27f840ae12017d4
+limon	0027	no exact match	9	0	7	-	-
+limon	00AA	no exact match	2	0	2	-	-
+limon	00AD	no exact match	3	0	3	-	-
+limon	00C2	no exact match	1	0	1	-	-
+limon	00C3	no exact match	1	0	1	-	-
+limon	00C8	no exact match	1	0	1	-	-
+limon	00E0	no exact match	1	0	1	-	-
+limon	00E3	partial	3	1	3	17BA	80e7fd01e9763576
+limon	00EB	no exact match	5	0	4	-	-
+limon	00EC	no exact match	5	0	4	-	-
+limon	00EF	no exact match	5	0	5	-	-
+limon	00F4	no exact match	3	0	3	-	-
+limon	00F5	no exact match	3	0	3	-	-
+limon	00F9	no exact match	4	0	2	-	-
+limon	00FF	no direct comparison	0	0	0	-	-
+limon	0161	no exact match	1	0	1	-	-
+limon	2030	no exact match	1	0	1	-	-
+limon	20AC	no exact match	4	0	2	-	-
+apsara	002F	partial	9	1	8	002C	327b271fd7d82bb4
+sekmeas08	0025	partial	16	4	9	00AB / 201C	62755fa0b72a8dc6 90d205d02efb8cdc daa78277449d276a f399d269a118dcbf
+sekmeas08	0027	no exact match	9	0	4	-	-
+sekmeas08	005E	partial	16	4	9	00BB / 201D	62755fa0b72a8dc6 90d205d02efb8cdc daa78277449d276a f399d269a118dcbf
+sekmeas08	20AC	no exact match	16	0	6	-	-
+limon-b	0022	no exact match	30	0	11	-	-
+limon-b	002C	no exact match	30	0	29	-	-
+limon-b	0081	no exact match	17	0	6	-	-
+limon-b	00A8	no exact match	29	0	13	-	-
+limon-b	00AA	partial	12	11	6	17BA / 17BC / 17C6	3da2dae380f663ea 8dbfb8c65da47c07 9bdf5ee9786d983d b572181a82533e3f c78b08f6895f845b d17c4571a79a9236 d9a9b1f38e7fb937 e08b7ddd15916334 ee3b9dd9bbb4c274 f42aa09409e27d60 f61b5d02877020b6
+limon-b	00AD	partial	3	2	3	17BA	3da2dae380f663ea f42aa09409e27d60
+limon-b	00B1	partial	5	2	5	17BD	3da2dae380f663ea f42aa09409e27d60
+limon-b	00B7	no exact match	4	0	4	-	-
+limon-b	00B8	partial	10	3	9	17BC	cddf557e19898948 d964e3e17517fb06 f7012cb20ebfc77a
+limon-b	00C3	partial	6	3	5	17BD	cddf557e19898948 d964e3e17517fb06 f7012cb20ebfc77a
+limon-b	00CA	no exact match	5	0	4	-	-
+limon-b	00CB	partial	13	1	7	17CA	5920bdba11ddb50b
+limon-b	00CE	partial	5	4	3	17BC	9bdf5ee9786d983d e08b7ddd15916334 ee3b9dd9bbb4c274 f61b5d02877020b6
+limon-b	00D5	no exact match	2	0	2	-	-
+limon-b	00DB	no exact match	1	0	1	-	-
+limon-b	00EA	no exact match	3	0	3	-	-
+limon-b	00EB	no exact match	1	0	1	-	-
+limon-b	00EC	partial	3	1	3	17D2 178F	577da6fd1deef886
+limon-b	00EF	no exact match	3	0	3	-	-
+limon-b	00F2	no exact match	4	0	4	-	-
+limon-b	00F4	partial	6	3	5	17BB	cddf557e19898948 d964e3e17517fb06 f7012cb20ebfc77a
+limon-b	00FF	partial	2	1	2	17D2 17A0	d17c4571a79a9236
+limon-b	0152	no exact match	2	0	2	-	-
+limon-b	0153	no exact match	13	0	6	-	-
+limon-b	0160	no exact match	2	0	2	-	-
+limon-b	0161	no exact match	1	0	1	-	-
+limon-b	0192	partial	17	6	4	002B	3da2dae380f663ea cddf557e19898948 d964e3e17517fb06 e0598f657e4a1e29 f42aa09409e27d60 f7012cb20ebfc77a
+limon-b	02C6	partial	5	3	5	17E0	3da2dae380f663ea 53f3650426cea715 f42aa09409e27d60
+limon-b	02DC	no exact match	4	0	4	-	-
+limon-b	201A	no exact match	18	0	7	-	-
+limon-b	2026	no exact match	10	0	10	-	-
+limon-b	203A	no exact match	6	0	5	-	-
+limon-b	20AC	no direct comparison	0	0	0	-	-
+limon-b	00D9 004A	no direct comparison	0	0	0	-	-
+limon-b-sample	0081	no direct comparison	0	0	0	-	-
+limon-b-sample	00AA	no direct comparison	0	0	0	-	-
+limon-b-sample	00AD	no direct comparison	0	0	0	-	-
+limon-b-sample	00B1	no direct comparison	0	0	0	-	-
+limon-b-sample	00B7	no direct comparison	0	0	0	-	-
+limon-b-sample	00B8	no direct comparison	0	0	0	-	-
+limon-b-sample	00C3	no direct comparison	0	0	0	-	-
+limon-b-sample	00CA	no direct comparison	0	0	0	-	-
+limon-b-sample	00CB	no direct comparison	0	0	0	-	-
+limon-b-sample	00CE	no direct comparison	0	0	0	-	-
+limon-b-sample	00D5	no direct comparison	0	0	0	-	-
+limon-b-sample	00DB	no direct comparison	0	0	0	-	-
+limon-b-sample	00EA	no direct comparison	0	0	0	-	-
+limon-b-sample	00EB	no direct comparison	0	0	0	-	-
+limon-b-sample	00EC	no direct comparison	0	0	0	-	-
+limon-b-sample	00EF	no direct comparison	0	0	0	-	-
+limon-b-sample	00F2	no direct comparison	0	0	0	-	-
+limon-b-sample	00F4	no direct comparison	0	0	0	-	-
+limon-b-sample	00FF	no direct comparison	0	0	0	-	-
+limon-b-sample	0152	no direct comparison	0	0	0	-	-
+limon-b-sample	0153	no direct comparison	0	0	0	-	-
+limon-b-sample	0160	no direct comparison	0	0	0	-	-
+limon-b-sample	0161	no direct comparison	0	0	0	-	-
+limon-b-sample	0192	no direct comparison	0	0	0	-	-
+limon-b-sample	02C6	no direct comparison	0	0	0	-	-
+limon-b-sample	02DC	no direct comparison	0	0	0	-	-
+limon-b-sample	201A	no direct comparison	0	0	0	-	-
+limon-b-sample	2026	no direct comparison	0	0	0	-	-
+limon-b-sample	203A	no direct comparison	0	0	0	-	-
+limon-b-sample	20AC	no direct comparison	0	0	0	-	-
+limon-b-sample	00D9 004A	no direct comparison	0	0	0	-	-
+limon-aksarchreang	0022	no direct comparison	0	0	0	-	-
+limon-aksarchreang	0027	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00AA	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00AD	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00C2	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00C8	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00E0	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00E3	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00EB	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00EC	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00EF	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00F4	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00F5	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00F9	no direct comparison	0	0	0	-	-
+limon-aksarchreang	00FF	no direct comparison	0	0	0	-	-
+limon-aksarchreang	0161	no direct comparison	0	0	0	-	-
+limon-aksarchreang	2030	no direct comparison	0	0	0	-	-
+limon-aksarchreang	20AC	no direct comparison	0	0	0	-	-
+angkorian	0045	no exact match	5	0	5	-	-
+angkorian	0063	no exact match	5	0	5	-	-
+angkorian	0075	no exact match	5	0	5	-	-
+angkorian	0076	no exact match	5	0	5	-	-
+angkorian	007A	no exact match	5	0	5	-	-
+angkorian	00BF	no exact match	5	0	5	-	-
+angkorian	00E5	no exact match	5	0	5	-	-
+angkorian	00E9	no exact match	5	0	5	-	-
+angkorian	02DC	no exact match	3	0	3	-	-
+angkorian	201E	no exact match	5	0	5	-	-
+angkorian	2022	no exact match	5	0	5	-	-
+khek	00CA	no exact match	1	0	1	-	-
+khek	00E0	no exact match	65	0	26	-	-
+khek	02C6	no exact match	1	0	1	-	-
+khek	02DC	no exact match	1	0	1	-	-
+new	00F4	conflicting	3	3	3	0036 / 179A 17C9 / 179C 17C9 / 17A0 17CA / 17C6 / 17C8 / 17D2 1780 / 17D2 1781 / 17D2 1782 / 17D2 1783 / 17D2 1784 / 17D2 1789 / 17D2 178B / 17D2 178D / 17D2 1794 / 17D2 1796 / 17D2 179C / 17D2 17A0 / 17D2 17A2	0205f679f24b9134 84156dcbd2b7c483 c392d0778b81597c
+new	00FB	partial	3	2	3	0036 / 179A 17C9 / 179C 17C9 / 17A0 17CA / 17C6 / 17D2 1781 / 17D2 1782 / 17D2 1783 / 17D2 1784 / 17D2 1789 / 17D2 178B / 17D2 178D / 17D2 1794 / 17D2 1796 / 17D2 179C / 17D2 17A0 / 17D2 17A2	0205f679f24b9134 84156dcbd2b7c483
+new	00FD	partial	4	3	4	0036 / 179A 17C9 / 179C 17C9 / 17A0 17CA / 17C6 / 17D2 1781 / 17D2 1782 / 17D2 1783 / 17D2 1784 / 17D2 1789 / 17D2 178B / 17D2 178D / 17D2 1794 / 17D2 1796 / 17D2 179C / 17D2 17A0 / 17D2 17A2 / 17D9	0205f679f24b9134 5ff61411d025d9ab 84156dcbd2b7c483
+new	02C6	partial	4	1	4	17B3	5ff61411d025d9ab
+new	2013	no exact match	3	0	3	-	-
+new	201C	no exact match	2	0	2	-	-
+new	201D	partial	2	1	2	0036 / 179A 17C9 / 179C 17C9 / 17A0 17CA / 17C6 / 17D2 1781 / 17D2 1782 / 17D2 1783 / 17D2 1784 / 17D2 1789 / 17D2 178B / 17D2 178D / 17D2 1794 / 17D2 1796 / 17D2 179C / 17D2 17A0 / 17D2 17A2	84156dcbd2b7c483
+new	20AC	partial	2	1	2	0036 / 179A 17C9 / 179C 17C9 / 17A0 17CA / 17C6 / 17D2 1781 / 17D2 1782 / 17D2 1783 / 17D2 1784 / 17D2 1789 / 17D2 178B / 17D2 178D / 17D2 1794 / 17D2 1796 / 17D2 179C / 17D2 17A0 / 17D2 17A2	84156dcbd2b7c483
+baidok	0027	no exact match	5	0	1	-	-
+baidok	00A5	no exact match	5	0	2	-	-
+baidok	2013	no exact match	5	0	3	-	-
+new-baktouk	007E	partial	4	2	2	17CA	a3e435d2f454ad26 c4ee973cd6cfeb61
+new-baktouk	00BD	no exact match	4	0	2	-	-
+new-baktouk	00CF	no exact match	2	0	1	-	-
+new-baktouk	00EA	no exact match	2	0	1	-	-
+new-baktouk	00F4	no direct comparison	0	0	0	-	-
+new-baktouk	00FB	no direct comparison	0	0	0	-	-
+new-baktouk	00FD	no direct comparison	0	0	0	-	-
+new-baktouk	02C6	no direct comparison	0	0	0	-	-
+new-baktouk	201C	no direct comparison	0	0	0	-	-
+new-baktouk	201D	no exact match	4	0	2	-	-
+new-baktouk	20AC	no direct comparison	0	0	0	-	-
+vihear-pnomthom	0053	no exact match	2	0	2	-	-
+ftc	00C4	no exact match	4	0	3	-	-
+ftc	00C5	no exact match	4	0	3	-	-
+ftc	00E3	no exact match	4	0	3	-	-
+ftc	00F2	no exact match	4	0	3	-	-
+ftc	02DC	no exact match	4	0	3	-	-
+ftc333	0038	no exact match	2	0	1	-	-
+ftc333	002C	no exact match	2	0	1	-	-
+ftc333	007E	no exact match	2	0	1	-	-
+ftc333	00C4	no exact match	2	0	1	-	-
+ftc333	00C5	no exact match	2	0	1	-	-
+ftc333	00E3	no exact match	2	0	1	-	-
+ftc333	2020	no exact match	2	0	1	-	-
+kaohkong	0027	partial	20	6	14	17CB	10beb25cb150dc4b 8a598f73ef61733a 910d757992615267 dc6bfa9254be3b09 dd27479abea4bd4d f790c95ad3c031c3
+kaohkong	2013	no exact match	20	0	13	-	-
+kaohkong-quotes	009D	no exact match	14	0	8	-	-
+kaohkong-quotes	017D	one candidate	1	1	1	260E	eb4bd52907e01f38
+kaohkong-quotes	2013	no exact match	14	0	8	-	-
+rasmei	00C8	no exact match	1	0	1	-	-
+rasmei	00D7	no exact match	1	0	1	-	-
+rasmei	0160	no exact match	1	0	1	-	-
+rasmei	2020	no exact match	1	0	1	-	-
+cfc	002C	no exact match	47	0	22	-	-
+cfc	005F	partial	41	8	18	005F / 17C9 / 17CB / 17F1	160764d701b413e2 2e798b1f6a733079 79d92e2ffc222155 8f214d0ba2eff486 a935bda0260b6493 c9674bd836afa6ac cc0413ec75cdbe73 e5ebedd1787eb30a
+cfc	0153	no exact match	4	0	3	-	-
+cfc	203A	partial	3	2	2	17AA	027c0784d6b256d1 dd6408c79a327292
+cfc	20AC	no direct comparison	0	0	0	-	-
+thom-toch-thoukmeas	00AF	no exact match	1	0	1	-	-
+thom-toch-thoukmeas	00B8	no exact match	1	0	1	-	-
+thom-toch-thoukmeas	00C8	no exact match	3	0	3	-	-
+thom-toch-thoukmeas	00D8	no exact match	3	0	3	-	-
+upp	002F	partial	12	9	8	002F	56b434e31c917a85 5a897ca6a9dd3120 5dc284159825bf93 71d9338975e9f178 bbcf1817c13d7ae6 c3066c9644a08f58 d8a627f482083a56 f1e44e17c73aec22 fcb4de57ce6c7c06
+upp	0040	partial	2	1	2	17AE	7f5379f42db7b160
+upp	00CA	no exact match	1	0	1	-	-
+upp	00E6	no exact match	1	0	1	-	-
+upp	005D 00AF	no direct comparison	0	0	0	-	-
+upp	006C 0041 00AF	no direct comparison	0	0	0	-	-
+ts	00BD	no exact match	11	0	11	-	-
+cjt	0022	no exact match	7	0	4	-	-
+cjt	0062	no exact match	7	0	4	-	-
+cjt	0069	no exact match	7	0	4	-	-
+cic	0022	no exact match	8	0	7	-	-
+cic	0040	no exact match	8	0	7	-	-
+cic	00DD	no exact match	1	0	1	-	-
+cic	201A	no exact match	2	0	2	-	-
+kampot	002B	no exact match	7	0	6	-	-
+kampot	002F	no exact match	7	0	6	-	-
+kampot	0040	no exact match	7	0	6	-	-
+kampot	00A5	no exact match	7	0	6	-	-
+kampot	00AF	no exact match	7	0	6	-	-
+kampot	00E8	partial	7	4	6	17D0 / 17D2 17A7	0a5f8a53df77d713 4ced9d809bed8192 8b15dc38c8d5ec15 fe0628419f64d23d
+aphnom	00D2	no exact match	2	0	2	-	-
+aphnom	00D9	no exact match	1	0	1	-	-
+aphnom	00ED	partial	8	4	8	17B3	0eff42317b2e677b 20c76e6349513b86 3f66f6c147a73a64 67df892632331ef7
+aphnom	2026	no exact match	1	0	1	-	-
+letter	003A	partial	11	2	8	17C8	7982296f9b90f1ee d98d8209793d59e7
+letter	005C	partial	11	2	5	005C	7982296f9b90f1ee d98d8209793d59e7
+letter	005E	no exact match	11	0	5	-	-
+letter	007C	no exact match	11	0	5	-	-
+letter	00A8	no exact match	11	0	8	-	-
+letter	00AF	no exact match	11	0	4	-	-
+letter	2013	no exact match	11	0	4	-	-
+letter	2014	no exact match	11	0	4	-	-
+letter	2019	no exact match	11	0	8	-	-
+letter	201D	no exact match	11	0	8	-	-
+angkor	0060	partial	2	1	2	17BC	ec295e5c0ae623de
+angkor	00C0	no exact match	1	0	1	-	-
+kscii	0078	one candidate	2	2	1	17AA	1d0d117ae3c0e852 7427b78c4eb7588c
+mornmon	003B	no exact match	6	0	3	-	-
+aksor	007C	no exact match	2	0	2	-	-
+aksor	00C3	no exact match	2	0	2	-	-
+vri	005E	no exact match	4	0	2	-	-
+vri	00D4	no exact match	4	0	2	-	-
+vri	02C6	no exact match	4	0	2	-	-
+unitype	00A6	no exact match	2	0	2	-	-
+unitype	2026	no exact match	2	0	2	-	-
+gocambodia	00A8	no exact match	1	0	1	-	-
+anlongvill	004C	no exact match	1	0	1	-	-
+anlongvill	0060	no exact match	1	0	1	-	-
+anlongvill	00A6	no exact match	1	0	1	-	-

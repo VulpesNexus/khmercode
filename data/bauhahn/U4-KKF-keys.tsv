@@ -1,0 +1,544 @@
+character	A_VOLT_GID	A_VOLT_name	B_VOLT_GID	B_VOLT_name	U4_Svayton_New_148_GID	DH_Rongdomrey_1341_GID	Kh_Preynokor_157_GID	region
+U+0020	1	space	1	glyph1	1	1	407	other
+U+0021	2	exclam	2	glyph2	2	2	1	other
+U+0022	3	quotedbl	3	glyph3	3	3	2	other
+U+0023	4	numbersign	4	glyph4	4	4	3	other
+U+0024	5	dollar			5	5	4	other
+U+0025	6	percent	5	glyph5	6	6	5	other
+U+0026	7	ampersand	6	glyph6	7	7	6	other
+U+0027	8	quotesingle	7	glyph7	8	8	7	other
+U+0028	9	parenleft	8	glyph8	9	9	8	other
+U+0029	10	parenright	9	glyph9	10	10	9	other
+U+002A	11	asterisk	10	glyph10	11	11	10	other
+U+002B	12	plus	11	glyph11	12	12	11	other
+U+002C	13	comma	12	glyph12	13	13	12	other
+U+002D	14	hyphen	13	hyphen	14	14	13	other
+U+002E	15	period	14	glyph14	15	15	14	other
+U+002F	16	slash	15	glyph15	16	16	15	other
+U+0030	17	zero	17	glyph17	17	17	16	other
+U+0031	18	one	18	glyph18	18	18	17	other
+U+0032	19	two	19	glyph19	19	19	18	other
+U+0033	20	three	20	glyph20	20	20	19	other
+U+0034	21	four	21	glyph21	21	21	20	other
+U+0035	22	five	22	glyph22	22	22	21	other
+U+0036	23	six	23	glyph23	23	23	22	other
+U+0037	24	seven	24	glyph24	24	24	23	other
+U+0038	25	eight	25	glyph25	25	25	24	other
+U+0039	26	nine	26	glyph26	26	26	25	other
+U+003A	27	colon	27	glyph27	27	27	26	other
+U+003B	28	semicolon	28	glyph28	28	28	27	other
+U+003C	29	less	29	glyph29	29	29	28	other
+U+003D	30	equal	30	glyph30	30	30	29	other
+U+003E	31	greater	31	glyph31	31	31	30	other
+U+003F	32	question	32	question	32	32	31	other
+U+0040	33	at	16	glyph16	33	33	32	other
+U+0041	34	A	350	glyph350	34	34	33	other
+U+0042	35	B	351	glyph351	35	35	34	other
+U+0043	36	C	352	glyph352	36	36	35	other
+U+0044	37	D	353	glyph353	37	37	36	other
+U+0045	38	E	354	glyph354	38	38	37	other
+U+0046	39	F	355	glyph355	39	39	38	other
+U+0047	40	G	356	glyph356	40	40	39	other
+U+0048	41	H	357	glyph357	41	41	40	other
+U+0049	42	I	358	glyph358	42	42	41	other
+U+004A	43	J	359	glyph359	43	43	42	other
+U+004B	44	K	360	glyph360	44	44	43	other
+U+004C	45	L	361	glyph361	45	45	44	other
+U+004D	46	M	362	glyph362	46	46	45	other
+U+004E	47	N	363	glyph363	47	47	46	other
+U+004F	48	O	364	glyph364	48	48	47	other
+U+0050	49	P	365	glyph365	49	49	48	other
+U+0051	50	Q	366	glyph366	50	50	49	other
+U+0052	51	R	367	glyph367	51	51	50	other
+U+0053	52	S	368	glyph368	52	52	51	other
+U+0054	53	T	369	glyph369	53	53	52	other
+U+0055	54	U	370	glyph370	54	54	53	other
+U+0056	55	V	371	glyph371	55	55	54	other
+U+0057	56	W	372	glyph372	56	56	55	other
+U+0058	57	X	373	glyph373	57	57	56	other
+U+0059	58	Y	374	glyph374	58	58	57	other
+U+005A	59	Z	375	glyph375	59	59	58	other
+U+005B	60	bracketleft	33	bracketleft	60	60	59	other
+U+005C	61	backslash	34	backslash	61	61	60	other
+U+005D	62	bracketright	35	brackright	62	62	61	other
+U+005E	63	asciicircum	36	asciicircum	63	63	62	other
+U+005F	64	underscore	37	underscore	64	64	63	other
+U+0060	65	grave			65	65	64	other
+U+0061	66	a	376	glyph376	66	66	65	other
+U+0062	67	b	377	glyph377	67	67	66	other
+U+0063	68	c	378	glyph378	68	68	67	other
+U+0064	69	d	379	glyph379	69	69	68	other
+U+0065	70	e	380	glyph380	70	70	69	other
+U+0066	71	f	381	glyph381	71	71	70	other
+U+0067	72	g	382	glyph382	72	72	71	other
+U+0068	73	h	383	glyph383	73	73	72	other
+U+0069	74	i	384	glyph384	74	74	73	other
+U+006A	75	j	385	glyph385	75	75	74	other
+U+006B	76	k	386	glyph386	76	76	75	other
+U+006C	77	l	387	glyph387	77	77	76	other
+U+006D	78	m	388	glyph388	78	78	77	other
+U+006E	79	n	389	glyph389	79	79	78	other
+U+006F	80	o	390	glyph390	80	80	79	other
+U+0070	81	p	391	glyph391	81	81	80	other
+U+0071	82	q	392	glyph392	82	82	81	other
+U+0072	83	r	393	glyph393	83	83	82	other
+U+0073	84	s	394	glyph394	84	84	83	other
+U+0074	85	t	395	glyph395	85	85	84	other
+U+0075	86	u	396	glyph396	86	86	85	other
+U+0076	87	v	397	glyph397	87	87	86	other
+U+0077	88	w	398	glyph398	88	88	87	other
+U+0078	89	x	399	glyph399	89	89	88	other
+U+0079	90	y	400	glyph400	90	90	89	other
+U+007A	91	z	401	glyph401	91	91	90	other
+U+007B	92	braceleft	38	braceleft	92	92	91	other
+U+007C	93	bar	39	bar	93	93	92	other
+U+007D	94	braceright	40	braceright	94	94	93	other
+U+007E	95	asciitilde	41	asciitilde	95	95		other
+U+00A0	157	nonbreakingspace			157	157		other
+U+00A1	151	exclamdown			151	151	99	other
+U+00A2	130	cent			130	130	100	other
+U+00A3	131	sterling			131	131	101	other
+U+00A4	172	currency			172	172	102	other
+U+00A5	144	yen			144	144	103	other
+U+00A6	227	brokenbar			227	227	104	other
+U+00A7	132	section			132	132	105	other
+U+00A8	140	dieresis			140	140	106	other
+U+00A9	137	copyright			137	137	107	other
+U+00AA	146	ordfeminine			146	146	108	other
+U+00AB	154	guillemotleft			154	154	109	other
+U+00AC	152	logicalnot			152	152	110	other
+U+00AD	234	minus			234	234	111	other
+U+00AE	136	registered			136	136	112	other
+U+00AF	197	macron	50	macron	197	197	113	other
+U+00B0	129	degree			129	129	114	other
+U+00B1	143	plusminus			143	143	115	other
+U+00B2	237	twosuperior			237	237	116	other
+U+00B3	238	threesuperior			238	238	117	other
+U+00B4	139	acute			139	139		other
+U+00B5	145	mu			145	145	118	other
+U+00B6	134	paragraph			134	134	119	other
+U+00B7	176	periodcentered			176	176	120	other
+U+00B8	198	cedilla			198	198	121	other
+U+00B9	236	onesuperior			236	236	122	other
+U+00BA	147	ordmasculine			147	147	123	other
+U+00BB	155	guillemotright			155	155	124	other
+U+00BC	240	onequarter			240	240	125	other
+U+00BD	239	onehalf			239	239	126	other
+U+00BE	241	threequarter			241	241	127	other
+U+00BF	150	questiondown			150	150	128	other
+U+00C0	158	Agrave			158	158	129	other
+U+00C1	182	Aacute			182	182	130	other
+U+00C2	180	Acircumflex	402	glyph402	180	180	131	other
+U+00C3	159	Atilde			159	159	132	other
+U+00C4	96	Adieresis			96	96	133	other
+U+00C5	97	Aring			97	97	134	other
+U+00C6	141	AE			141	141	135	other
+U+00C7	98	Ccedilla			98	98	136	other
+U+00C8	184	Egrave			184	184	137	other
+U+00C9	99	Eacute			99	99	138	other
+U+00CA	181	Ecircumflex	408	glyph408	181	181	139	other
+U+00CB	183	Edieresis			183	183	140	other
+U+00CC	188	Igrave			188	188	141	other
+U+00CD	185	Iacute			185	185	142	other
+U+00CE	186	Icircumflex			186	186	143	other
+U+00CF	187	Idieresis			187	187	144	other
+U+00D0					228		145	other
+U+00D1	100	Ntilde			100	100	146	other
+U+00D2	191	Ograve			191	191	147	other
+U+00D3	189	Oacute			189	189	148	other
+U+00D4	190	Ocircumflex	410	glyph410	190	190	149	other
+U+00D5	160	Otilde			160	160	150	other
+U+00D6	101	Odieresis			101	101	151	other
+U+00D7	235	multiply	51	multiply	235	235	152	other
+U+00D8	142	Oslash			142	142	153	other
+U+00D9	194	Ugrave			194	194	154	other
+U+00DA	192	Uacute			192	192	155	other
+U+00DB	193	Ucircumflex			193	193	156	other
+U+00DC	102	Udieresis			102	102	157	other
+U+00DD	230	Yacute			230	230	158	other
+U+00DE	232	Thorn			232	232	159	other
+U+00DF	135	germandbls			135	135	160	other
+U+00E0	104	agrave			104	104	161	other
+U+00E1	103	aacute			103	103	162	other
+U+00E2	105	acircumflex	403	glyph403	105	105	163	other
+U+00E3	107	atilde			107	107	164	other
+U+00E4	106	adieresis			106	106	165	other
+U+00E5	108	aring			108	108	166	other
+U+00E6	148	ae			148	148	167	other
+U+00E7	109	ccedilla			109	109	168	other
+U+00E8	111	egrave			111	111	169	other
+U+00E9	110	eacute			110	110	170	other
+U+00EA	112	ecircumflex	409	glyph409	112	112	171	other
+U+00EB	113	edieresis			113	113	172	other
+U+00EC	115	igrave			115	115	173	other
+U+00ED	114	iacute			114	114	174	other
+U+00EE	116	icircumflex			116	116	175	other
+U+00EF	117	idieresis			117	117	176	other
+U+00F0	229	eth			229	229	177	other
+U+00F1	118	ntilde			118	118	178	other
+U+00F2	120	ograve			120	120	179	other
+U+00F3	119	oacute			119	119		other
+U+00F4	121	ocircumflex	411	glyph411	121	121	405	other
+U+00F5	123	otilde			123	123	406	other
+U+00F6	122	odieresis			122	122	180	other
+U+00F7	169	divide	47	divide	169	169		other
+U+00F8	149	oslash			149	149		other
+U+00F9	125	ugrave			125	125		other
+U+00FA	124	uacute			124	124		other
+U+00FB	126	ucircumflex			126	126		other
+U+00FC	127	udieresis			127	127		other
+U+00FD	231	yacute			231	231		other
+U+00FE	233	thorn			233	233		other
+U+00FF	170	ydieresis			170	170		other
+U+0100	350	Amacron			350	350		other
+U+0101	351	amacron			351	351		other
+U+0102	291	Abreve	404	glyph404	291	291		other
+U+0103	292	abreve	405	glyph405	292	292		other
+U+0110	228	Dtroke	406	glyph406		228		other
+U+0111	293	dtroke	407	glyph407	293	293		other
+U+0128	223	Ititle				223		other
+U+0129	224	ititle				224		other
+U+012A	352	Imacron			352	352		other
+U+012B	353	imacron			353	353		other
+U+0131	216	dotlessi			216	216		other
+U+0141	242	Lslash			242	242		other
+U+0142	243	lslash			243	243		other
+U+0152	161	OE			161	161		other
+U+0153	162	oe			162	162		other
+U+015A	354	Sacute			354	354		other
+U+015B	355	sacute			355	355		other
+U+0160	225	Scaron			225	225		other
+U+0161	226	scaron			226	226		other
+U+016A	356	Umacron			356	356		other
+U+016B	357	umacron			357	357		other
+U+0178	171	Ydieresis			171	171		other
+U+017D	244	Zcaron			244	244		other
+U+017E	245	zcaron			245	245		other
+U+0192	153	florin			153	153		other
+U+01A0	294	Ohorn	412	glyph412	294	294		other
+U+01A1	295	ohorn	413	glyph413	295	295		other
+U+01AF	296	Uhorn	414	glyph414	296	296		other
+U+01B0	297	uhorn	415	glyph415	297	297		other
+U+02C6	195	circumflex			195	195		other
+U+02C7	222	caron			222	222		other
+U+02D8	217	breve			217	217		other
+U+02D9	218	dotaccent			218	218		other
+U+02DA	219	ring			219	219		other
+U+02DB	221	ogonek			221	221		other
+U+02DC	196	tilde			196	196		other
+U+02DD	220	hungarumlaut			220	220		other
+U+0300	299	glyph299	417	glyph417	299	299		other
+U+0301	298	glyph298	416	glyph416	298	298		other
+U+0303	301	glyph301	419	glyph419	301	301		other
+U+0309	300	hookabove	418	glyph418	300	300		other
+U+0323	302	dotbelow	420	glyph420	302	302		other
+U+0394	211	Delta			211	211		other
+U+03A9	208	Omega			208	208		other
+U+03C0	206	pi			206	206		other
+U+1780	562	uni1780	52	uni1780	562	562	183	Khmer
+U+1781	563	uni1781	53	uni1781	563	563	184	Khmer
+U+1782	564	uni1782	54	uni1782	564	564	185	Khmer
+U+1783	565	uni1783	55	uni1783	565	565	186	Khmer
+U+1784	566	uni1784	56	uni1784	566	566	187	Khmer
+U+1785	567	uni1785	57	uni1785	567	567	188	Khmer
+U+1786	568	uni1786	58	uni1786	568	568	189	Khmer
+U+1787	569	uni1787	59	uni1787	569	569	190	Khmer
+U+1788	570	uni1788	60	uni1788	570	570	191	Khmer
+U+1789	571	uni1789	61	uni1789	571	571	192	Khmer
+U+178A	572	uni178a	62	uni178a	572	572	193	Khmer
+U+178B	573	uni178b	63	uni178b	573	573	194	Khmer
+U+178C	574	uni178c	64	uni178c	574	574	195	Khmer
+U+178D	575	uni178d	65	uni178d	575	575	196	Khmer
+U+178E	576	uni178e	66	uni178e	576	576	197	Khmer
+U+178F	577	uni178f	67	uni178f	577	577	198	Khmer
+U+1790	578	uni1790	68	uni1790	578	578	199	Khmer
+U+1791	579	uni1791	69	uni1791	579	579	200	Khmer
+U+1792	580	uni1792	70	uni1792	580	580	201	Khmer
+U+1793	581	uni1793	71	uni1793	581	581	202	Khmer
+U+1794	582	uni1794	72	uni1794	582	582	203	Khmer
+U+1795	583	uni1795	73	uni1795	583	583	204	Khmer
+U+1796	584	uni1796	74	uni1796	584	584	205	Khmer
+U+1797	585	uni1797	75	uni1797	585	585	206	Khmer
+U+1798	586	uni1798	76	uni1798	586	586	207	Khmer
+U+1799	587	uni1799	77	uni1799	587	587	208	Khmer
+U+179A	588	uni179a	78	uni179a	588	588	209	Khmer
+U+179B	589	uni179b	79	uni179b	589	589	210	Khmer
+U+179C	590	uni179c	80	uni179c	590	590	211	Khmer
+U+179D	591	uni179d	81	uni179d	591	591	212	Khmer
+U+179E	592	uni179e	82	uni179e	592	592	213	Khmer
+U+179F	593	uni179f	83	uni179f	593	593	214	Khmer
+U+17A0	594	uni17a0	84	uni17a0	594	594	215	Khmer
+U+17A1	595	uni17a1	85	uni17a1	595	595	216	Khmer
+U+17A2	596	uni17a2	86	uni17a2	596	596	217	Khmer
+U+17A3	597	uni17a3	87	uni17a3	597	597	218	Khmer
+U+17A4	598	uni17a4	88	uni17a4	598	598	219	Khmer
+U+17A5	599	uni17a5	89	uni17a5	599	599	220	Khmer
+U+17A6	600	uni17a6	90	uni17a6	600	600	221	Khmer
+U+17A7	601	uni17a7	91	uni17a7	601	601	222	Khmer
+U+17A8	602	uni17a8	92	uni17a8	602	602	223	Khmer
+U+17A9	603	uni17a9	93	uni17a9	603	603	224	Khmer
+U+17AA	604	uni17aa	94	uni17aa	604	604	225	Khmer
+U+17AB	605	uni17ab	95	uni17ab	605	605	226	Khmer
+U+17AC	606	uni17ac	96	uni17ac	606	606	227	Khmer
+U+17AD	607	uni17ad	97	uni17ad	607	607	228	Khmer
+U+17AE	608	uni17ae	98	uni17ae	608	608	229	Khmer
+U+17AF	609	uni17af	99	uni17af	609	609	230	Khmer
+U+17B0	610	uni17b0	100	uni17b0	610	610	231	Khmer
+U+17B1	611	uni17b1	101	uni17b1	611	611	232	Khmer
+U+17B2	612	uni17b2	102	uni17b2	612	612	233	Khmer
+U+17B3	613	uni17b3	103	uni17b3	613	613	234	Khmer
+U+17B4	614	uni17b4	104	uni17b4	614	614	235	Khmer
+U+17B5	615	uni17b5	105	uni17b5	615	615	236	Khmer
+U+17B6	616	uni17b6	106	uni17b6	616	616	237	Khmer
+U+17B7	617	uni17b7	107	uni17b7	617	617	238	Khmer
+U+17B8	618	uni17b8	108	uni17b8	618	618	239	Khmer
+U+17B9	619	uni17b9	109	uni17b9	619	619	240	Khmer
+U+17BA	620	uni17ba	110	uni17ba	620	620	241	Khmer
+U+17BB	621	uni17bb	111	uni17bb	621	621	242	Khmer
+U+17BC	622	uni17bc	112	uni17bc	622	622	243	Khmer
+U+17BD	623	uni17bd	113	uni17bd	623	623	244	Khmer
+U+17BE	624	uni17be	114	uni17be	624	624	245	Khmer
+U+17BF	625	uni17bf	115	uni17bf	625	625	246	Khmer
+U+17C0	626	uni17c0	116	uni17c0	626	626	247	Khmer
+U+17C1	627	uni17c1	117	uni17c1	627	627	248	Khmer
+U+17C2	628	uni17c2	118	uni17c2	628	628	249	Khmer
+U+17C3	629	uni17c3	119	uni17c3	629	629	250	Khmer
+U+17C4	630	uni17c4	120	uni17c4	630	630	251	Khmer
+U+17C5	631	uni17c5	121	uni17c5	631	631	252	Khmer
+U+17C6	632	uni17c6	122	uni17c6	632	632	253	Khmer
+U+17C7	633	uni17c7	123	uni17c7	633	633	254	Khmer
+U+17C8	634	uni17c8	124	uni17c8	634	634	255	Khmer
+U+17C9	635	uni17c9	125	uni17c9	635	635	256	Khmer
+U+17CA	636	uni17ca	126	uni17ca	636	636	257	Khmer
+U+17CB	637	uni17cb	127	uni17cb	637	637	258	Khmer
+U+17CC	638	uni17cc	128	uni17cc	638	638	259	Khmer
+U+17CD	639	uni17cd	129	uni17cd	639	639	260	Khmer
+U+17CE	640	uni17ce	130	uni17ce	640	640	261	Khmer
+U+17CF	641	uni17cf	131	uni17cf	641	641	262	Khmer
+U+17D0	642	uni17d0	132	uni17d0	642	642	263	Khmer
+U+17D1	643	uni17d1	133	uni17d1	643	643	264	Khmer
+U+17D2	644	uni17d2	134	uni17d2	644	644	265	Khmer
+U+17D3	645	uni17d3	135	uni17d3	645	645	266	Khmer
+U+17D4	646	uni17d4	136	uni17d4	646	646	267	Khmer
+U+17D5	647	uni17d5	137	uni17d5	647	647	268	Khmer
+U+17D6	648	uni17d6	138	uni17d6	648	648	269	Khmer
+U+17D7	649	uni17d7	139	uni17d7	649	649	270	Khmer
+U+17D8	650	uni17d8	140	uni17d8	650	650	271	Khmer
+U+17D9	651	uni17d9	141	uni17d9	651	651	272	Khmer
+U+17DA	652	uni17da	142	uni17da	652	652	273	Khmer
+U+17DB	653	uni17db	143	uni17db	653	653	274	Khmer
+U+17DC	654	uni17dc	144	uni17dc	654	654	275	Khmer
+U+17DD	655	uni17dd			655	655		Khmer
+U+17E0	656	uni17e0	145	uni17e0	656	656	276	Khmer
+U+17E1	657	uni17e1	146	uni17e1	657	657	277	Khmer
+U+17E2	658	uni17e2	147	uni17e2	658	658	278	Khmer
+U+17E3	659	uni17e3	148	uni17e3	659	659	279	Khmer
+U+17E4	660	uni17e4	149	uni17e4	660	660	280	Khmer
+U+17E5	661	uni17e5	150	uni17e5	661	661	281	Khmer
+U+17E6	662	uni17e6	151	uni17e6	662	662	282	Khmer
+U+17E7	663	uni17e7	152	uni17e7	663	663	283	Khmer
+U+17E8	664	uni17e8	153	uni17e8	664	664	284	Khmer
+U+17E9	665	uni17e9	154	uni17e9	665	665	285	Khmer
+U+17F0	666	uni17f0			666	666		Khmer
+U+17F1	667	uni17f1			667	667		Khmer
+U+17F2	668	uni17f2			668	668		Khmer
+U+17F3	669	uni17f3			669	669		Khmer
+U+17F4	670	uni17f4			670	670		Khmer
+U+17F5	671	uni17f5			671	671		Khmer
+U+17F6	672	uni17f6			672	672		Khmer
+U+17F7	673	uni17f7			673	673		Khmer
+U+17F8	674	uni17f8			674	674		Khmer
+U+17F9	675	uni17f9			675	675		Khmer
+U+19E0	676	uni19e0			676	676		other
+U+19E1	677	uni19e1			677	677		other
+U+19E2	678	uni19e2			678	678		other
+U+19E3	679	uni19e3			679	679		other
+U+19E4	680	uni19e4			680	680		other
+U+19E5	681	uni19e5			681	681		other
+U+19E6	682	uni19e6			682	682		other
+U+19E7	683	uni19e7			683	683		other
+U+19E8	684	uni19e8			684	684		other
+U+19E9	685	uni19e9			685	685		other
+U+19EA	686	uni19ea			686	686		other
+U+19EB	687	uni19eb			687	687		other
+U+19EC	688	uni19ec			688	688		other
+U+19ED	689	uni19ed			689	689		other
+U+19EE	690	uni19ee			690	690		other
+U+19EF	691	uni19ef			691	691		other
+U+19F0	692	uni19f0			692	692		other
+U+19F1	693	uni19f1			693	693		other
+U+19F2	694	uni19f2			694	694		other
+U+19F3	695	uni19f3			695	695		other
+U+19F4	696	uni19f4			696	696		other
+U+19F5	697	uni19f5			697	697		other
+U+19F6	698	uni19f6			698	698		other
+U+19F7	699	uni19f7			699	699		other
+U+19F8	700	uni19f8			700	700		other
+U+19F9	701	uni19f9			701	701		other
+U+19FA	702	uni19fa			702	702		other
+U+19FB	703	uni19fb			703	703		other
+U+19FC	704	uni19fc			704	704		other
+U+19FD	705	uni19fd			705	705		other
+U+19FE	706	uni19fe			706	706		other
+U+19FF	707	uni19ff			707	707		other
+U+1E0C	358	Ddotbelow			358	358		other
+U+1E0D	359	ddotbelow			359	359		other
+U+1E24	360	Hdotbelow			360	360		other
+U+1E25	361	hdotbelow			361	361		other
+U+1E36	362	Ldotbelow			362	362		other
+U+1E37	363	ldotbelow			363	363		other
+U+1E38	364	Ldotbelowmacron			364	364		other
+U+1E39	365	ldotbelowmacron			365	365		other
+U+1E40	366	Mdotabove			366	366		other
+U+1E41	367	mdotabove			367	367		other
+U+1E42	368	Mdotbelow			368	368		other
+U+1E43	369	mdotbelow			369	369		other
+U+1E44	370	Ndotabove			370	370		other
+U+1E45	371	ndotabove			371	371		other
+U+1E46	372	Ndotbelow			372	372		other
+U+1E47	373	ndotbelow			373	373		other
+U+1E5A	374	Rdotbelow			374	374		other
+U+1E5B	375	rdotbelow			375	375		other
+U+1E5C	376	Rdotbelowmacron			376	376		other
+U+1E5D	377	rdotbelowmacron			377	377		other
+U+1E62	378	Sdotbelow			378	378		other
+U+1E63	379	sdotbelow			379	379		other
+U+1E6C	380	Tdotbelow			380	380		other
+U+1E6D	381	tdotbelow			381	381		other
+U+1EA0	247	Adotbelow			247	247		other
+U+1EA1	248	adotbelow			248	248		other
+U+1EA2	249	Ahookabove			249	249		other
+U+1EA3	250	ahookabove			250	250		other
+U+1EA4	251	Acircumflexacute			251	251		other
+U+1EA5	252	acircumflexacute			252	252		other
+U+1EA6	253	Acircumflexgrave			253	253		other
+U+1EA7	254	acircumflexgrave			254	254		other
+U+1EA8	255	Acircumflexhookabove			255	255		other
+U+1EA9	256	acircumflexhookabove			256	256		other
+U+1EAA	257	Acircumflextilde			257	257		other
+U+1EAB	258	acircumflextilde			258	258		other
+U+1EAC	259	Acircumflexdotbelow			259	259		other
+U+1EAD	260	acircumflexdotbelow			260	260		other
+U+1EAE	261	Abreveacute			261	261		other
+U+1EAF	262	abreveacute			262	262		other
+U+1EB0	263	Abrevegrave			263	263		other
+U+1EB1	264	abrevegrave			264	264		other
+U+1EB2	265	Abrevehookabove			265	265		other
+U+1EB3	266	abrevehookabove			266	266		other
+U+1EB4	267	Abrevetilde			267	267		other
+U+1EB5	268	abrevetilde			268	268		other
+U+1EB6	269	Abrevedotbelow			269	269		other
+U+1EB7	270	abrevedotbelow			270	270		other
+U+1EB8	271	Edotbelow			271	271		other
+U+1EB9	272	edotbelow			272	272		other
+U+1EBA	273	Ehookabove			273	273		other
+U+1EBB	274	ehookabove			274	274		other
+U+1EBC	275	Etilde			275	275		other
+U+1EBD	276	etilde			276	276		other
+U+1EBE	277	Ecircumflexacute			277	277		other
+U+1EBF	278	ecircumflexacute			278	278		other
+U+1EC0	279	Ecircumflexgrave			279	279		other
+U+1EC1	280	ecircumflexgrave			280	280		other
+U+1EC2	281	Ecircumflexhookabove			281	281		other
+U+1EC3	282	ecircumflexhookabove			282	282		other
+U+1EC4	283	Ecircumflextilde			283	283		other
+U+1EC5	284	ecircumflextilde			284	284		other
+U+1EC6	285	Ecircumflexdotbelow			285	285		other
+U+1EC7	286	ecircumflexdotbelow			286	286		other
+U+1EC8	287	Ihookabove			287	287		other
+U+1EC9	288	ihookabove			288	288		other
+U+1ECA	289	Idotbelow			289	289		other
+U+1ECB	290	idotbelow			290	290		other
+U+1ECC	303	Odotbelow			303	303		other
+U+1ECD	304	odotbelow			304	304		other
+U+1ECE	305	Ohookabove			305	305		other
+U+1ECF	306	ohookabove			306	306		other
+U+1ED0	307	Ocircumflexacute			307	307		other
+U+1ED1	308	ocircumflexacute			308	308		other
+U+1ED2	309	Ocircumflexgrave			309	309		other
+U+1ED3	310	ocircumflexgrave			310	310		other
+U+1ED4	311	Ocircumflexhookabove			311	311		other
+U+1ED5	312	ocircumflexhookabove			312	312		other
+U+1ED6	313	Ocircumflextilde			313	313		other
+U+1ED7	314	ocircumflextilde			314	314		other
+U+1ED8	315	Ocircumflexdotbelow			315	315		other
+U+1ED9	316	ocircumflexdotbelow			316	316		other
+U+1EDA	317	Ohornacute			317	317		other
+U+1EDB	318	ohornacute			318	318		other
+U+1EDC	319	Ohorngrave			319	319		other
+U+1EDD	320	ohorngrave			320	320		other
+U+1EDE	321	Ohornhookabove			321	321		other
+U+1EDF	322	ohornhookabove			322	322		other
+U+1EE0	323	Ohorntilde			323	323		other
+U+1EE1	324	ohorntilde			324	324		other
+U+1EE2	325	Ohorndotbelow			325	325		other
+U+1EE3	326	ohorndotbelow			326	326		other
+U+1EE4	327	Udotbelow			327	327		other
+U+1EE5	328	udotbelow			328	328		other
+U+1EE6	329	Uhookabove			329	329		other
+U+1EE7	330	uhookabove			330	330		other
+U+1EE8	331	Uhornacute			331	331		other
+U+1EE9	332	uhornacute			332	332		other
+U+1EEA	333	Uhorngrave			333	333		other
+U+1EEB	334	uhorngrave			334	334		other
+U+1EEC	335	Uhornhookabove			335	335		other
+U+1EED	336	uhornhookabove			336	336		other
+U+1EEE	337	Uhorntilde			337	337		other
+U+1EEF	338	uhorntilde			338	338		other
+U+1EF0	339	Uhorndotbelow			339	339		other
+U+1EF1	340	uhorndotbelow			340	340		other
+U+1EF2	341	Ygrave			341	341		other
+U+1EF3	342	ygrave			342	342		other
+U+1EF4	343	Ydotbelow			343	343		other
+U+1EF5	344	ydotbelow			344	344		other
+U+1EF6	345	Yhookaboe			345	345		other
+U+1EF7	346	yhookabove			346	346		other
+U+1EF8	347	Ytilde			347	347		other
+U+1EF9	348	ytilde			348	348		other
+U+200C	720	uni200c	334	glyph334	720	720	403	other
+U+200D	721	uni200d	335	glyph335	721	721	404	other
+U+2013	163	endash	43	endash	163	163		other
+U+2014	164	emdash	44	emdash	164	164		other
+U+2018	167	quoteleft	48	glyph48	167	167	95	other
+U+2019	168	quoteright			168	168	96	other
+U+201A	177	quotesinglbase			177	177		other
+U+201C	165	quotedblleft			165	165	181	other
+U+201D	166	quotedblright			166	166	182	other
+U+201E	178	quotedblbase			178	178		other
+U+2020	128	dagger			128	128		other
+U+2021	175	daggerdbl			175	175		other
+U+2022	133	bullet			133	133		other
+U+2026	156	ellipsis	42	ellipsis	156	156	94	other
+U+2030	179	perthousand			179	179		other
+U+2039	173	guilsinglleft			173	173		other
+U+203A	174	guilsinglright			174	174		other
+U+2044	213	fraction			213	213		other
+U+20AB	349	dong			349	349		other
+U+20AC	246	Euro			246	246		other
+U+2122	138	trademark			138	138		other
+U+2202	203	partialdiff			203	203		other
+U+220F	205	product			205	205		other
+U+2211	204	summation			204	204		other
+U+221A	209	radical			209	209		other
+U+221E	200	infinity			200	200		other
+U+222B	207	integral			207	207		other
+U+2248	210	approxequal			210	210		other
+U+2260	199	notequal			199	199		other
+U+2264	201	lessequal			201	201		other
+U+2265	202	greaterequal			202	202		other
+U+25CA	212	lozenge			212	212		other
+U+25CC	722	uni25cc	336	glyph336	722	722	398	other
+U+F14F	708	unif14f	322	glyph322	708	708		private use
+U+F150	709	unif150	323	glyph323	709	709		private use
+U+F151	710	unif151	324	glyph324	710	710		private use
+U+F152	711	unif152	325	uni17c4.h	711	711		private use
+U+F153	712	unif153	326	uni17c5.h	712	712		private use
+U+F154	713	unif154	327	glyph327	713	713		private use
+U+F155	714	unif155	328	uni17be.alt3	714	714		private use
+U+F156	715	unif156	329	glyph329	715	715		private use
+U+F157	716	unif157	330	glyph330	716	716		private use
+U+F158	717	unif158	331	glyph331	717	717		private use
+U+F159	718	unif159	332	glyph332	718	718		private use
+U+F15A	719	unif15a	333	glyph333	719	719		private use
+U+FB01	214	fi			214	214		other
+U+FB02	215	fl			215	215		other

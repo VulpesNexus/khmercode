@@ -48,6 +48,7 @@ WHY_TOP_RITHY = ("a Unicode font of Top Rithy (2003) or of the Ministry of Econo
 WHY_KH = ("the CFC Kh- fonts of 1991 to 2000 are legacy fonts of this layout, but their names were given to Unicode fonts from 2003 "
           "(cfcambodge.org's pages of 2004, Kh-KohRussey of 2003): a document of 2003 or later in a font of this name may hold Unicode text")
 SPECIAL = {
+    "abctext18a": "Only the 1997 Word sample is verified. Check the text before choosing this layout.",
     "bidokk1": "two fonts are embedded under this name: one on ABC's keys (the first pages of a commentary of 2008) and one on Limon's, "
                "AKSARCHREANG (Vann Chansaren, 2006), which reads ) as បា and ¤ as ឬ",
     "vongmool": "A16, a build of 1993 of Khek Brothers' Vongmool, is on the keys of the New fonts and Baidok; the Khek Mool of 1997 and 1999, "
@@ -84,6 +85,7 @@ def evidence(items, layout):
         if h == "text": t = texts[w[3]]; t[0] += w[0]; t[1] += w[1]; t[2] += w[2]
     for via, (n, a, k) in sorted(texts.items()):
         out.append(f"{n} {'text' if n == 1 else 'texts'} of {a:,} letters read at {100 * k / a:.1f} %" + ("" if via == layout else f" with {via}"))
+    out += sorted({w for h, w in items if h == "document"})
     out += sorted({f"PAN's {w} table" for h, w in items if h == "PAN"})
     if any(h == "unicode" for h, _ in items): out.append("a Unicode font")
     return ", ".join(out)
@@ -140,6 +142,9 @@ def main():
         if known and l not in known and l != "khek-mac":
             add(f, max(known, key=lambda x: sum(1 for h in e["how"][x] if h[0] == "held")), "text", (n, a, k, l))
         else: add(f, l, "text", (n, a, k, l))
+    # SEROSPAC.DOC has five nonblank runs in this face, including three uses of B9.
+    # Avoid assigning the missing original by name alone. The unlettered cut is separate.
+    add("ABC-TEXT-18A", "abc-zwsp-1996", "document", "SEROSPAC.DOC (1997), five runs totaling 1,409 characters")
     # the PAN converter's list of fonts
     pan, sec, table = [], None, {"Limon": "limon", "ABC-Z": "abc-zwsp", "ABC": "abc", "Khek": "khek", "FK": "fk", "ACLEDA": "ftc", "Apsara": "apsara", "VORLEAK": "apsara"}
     p = os.path.join(W, "hunt", "mefbat", "x", "khmer-unicode-converter-from-GDNT", "KhmerUnicodeConverter.exe.d", "named", "FontType.dat")

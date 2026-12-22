@@ -1,0 +1,387 @@
+face	PDF_byte	CharString	advance_1000	path_SHA256_16	earlier_CFF_SHA256_16_and_uses	current_CFF_SHA256_16	current_uses	evidence	comparison_key	TrueType_face	TrueType_SHA256_16	ink_IoU	Limon_S2_5b022523c9234d53_IoU	scope
+CAKText1	0x01	mu1	2	dcf4ab4654ed9012	7d4bc5d63272009b=46 c2e70be7f8acfb7b=46			earlier only	U+00B5	Limon S1	6f55a24740bdfb08	0.996235		local mu1 alias, compare by shape
+CAKText1	0x02	mu1	2	dcf4ab4654ed9012	cd75bcfb57232f26=1422			earlier only	U+00B5	Limon S1	6f55a24740bdfb08	0.996235		local mu1 alias, compare by shape
+CAKText1	0x23	numbersign	292	c5586f9de6dff836	cd75bcfb57232f26=1			earlier only	U+0023	Limon S1	6f55a24740bdfb08	0.993428		same PDF byte within face
+CAKText1	0x29	parenright	272	ccfcbc09f8d06eab	7d4bc5d63272009b=8 8b6f6b4fcfd246f2=2 c2e70be7f8acfb7b=8 cd75bcfb57232f26=952			earlier only	U+0029	Limon S1	6f55a24740bdfb08	0.997596		same PDF byte within face
+CAKText1	0x2C	comma	175	d6e0d6e0fa1a91cb	7d4bc5d63272009b=5 c2e70be7f8acfb7b=5 cd75bcfb57232f26=697			earlier only	U+002C	Limon S1	6f55a24740bdfb08	0.997015		same PDF byte within face
+CAKText1	0x2D	hyphen	270	1ab153532c96493e	7d4bc5d63272009b=79 8b6f6b4fcfd246f2=96 c2e70be7f8acfb7b=79 cd75bcfb57232f26=137			earlier only	U+002D	Limon S1	6f55a24740bdfb08	1.000000		same PDF byte within face
+CAKText1	0x2E	period	339	3337b2aedfb80f1c	7d4bc5d63272009b=42 c2e70be7f8acfb7b=42 cd75bcfb57232f26=823			earlier only	U+002E	Limon S1	6f55a24740bdfb08	0.998343		same PDF byte within face
+CAKText1	0x2F	slash	149	00a091cb930551f0	7d4bc5d63272009b=7 c2e70be7f8acfb7b=7 cd75bcfb57232f26=24			earlier only	U+002F	Limon S1	6f55a24740bdfb08	0.994671		same PDF byte within face
+CAKText1	0x30	zero	328	70b4ddb1f1a6e9b0	7d4bc5d63272009b=167 c2e70be7f8acfb7b=167 cd75bcfb57232f26=844			earlier only	U+0030	Limon S1	6f55a24740bdfb08	0.995594		same PDF byte within face
+CAKText1	0x31	one	381	296d9bb20ac977c1	7d4bc5d63272009b=55 8b6f6b4fcfd246f2=2 c2e70be7f8acfb7b=55 cd75bcfb57232f26=670			earlier only	U+0031	Limon S1	6f55a24740bdfb08	0.995645		same PDF byte within face
+CAKText1	0x32	two	374	e8e6a9994d9d62d6	7d4bc5d63272009b=67 c2e70be7f8acfb7b=67 cd75bcfb57232f26=801			earlier only	U+0032	Limon S1	6f55a24740bdfb08	0.996943		same PDF byte within face
+CAKText1	0x33	three	432	8602f0a7e27e7fcd	7d4bc5d63272009b=34 c2e70be7f8acfb7b=34 cd75bcfb57232f26=544			earlier only	U+0033	Limon S1	6f55a24740bdfb08	0.997107		same PDF byte within face
+CAKText1	0x34	four	322	accb6a8d8a7e267a	7d4bc5d63272009b=17 c2e70be7f8acfb7b=17 cd75bcfb57232f26=341			earlier only	U+0034	Limon S1	6f55a24740bdfb08	0.994668		same PDF byte within face
+CAKText1	0x35	five	323	fcf60b0ccfc6a1e9	7d4bc5d63272009b=24 c2e70be7f8acfb7b=24 cd75bcfb57232f26=364			earlier only	U+0035	Limon S1	6f55a24740bdfb08	0.997151		same PDF byte within face
+CAKText1	0x36	six	343	672e30763078ef2b	7d4bc5d63272009b=14 c2e70be7f8acfb7b=14 cd75bcfb57232f26=270			earlier only	U+0036	Limon S1	6f55a24740bdfb08	0.997634		same PDF byte within face
+CAKText1	0x37	seven	379	5f93419c9ff81e56	7d4bc5d63272009b=24 c2e70be7f8acfb7b=24 cd75bcfb57232f26=250			earlier only	U+0037	Limon S1	6f55a24740bdfb08	0.997748		same PDF byte within face
+CAKText1	0x38	eight	344	00e051f6b8ea6848	7d4bc5d63272009b=21 c2e70be7f8acfb7b=21 cd75bcfb57232f26=234			earlier only	U+0038	Limon S1	6f55a24740bdfb08	0.998698		same PDF byte within face
+CAKText1	0x39	nine	310	879969ce41945e1f	7d4bc5d63272009b=45 c2e70be7f8acfb7b=45 cd75bcfb57232f26=266			earlier only	U+0039	Limon S1	6f55a24740bdfb08	0.995582		same PDF byte within face
+CAKText1	0x3A	colon	2	e5975fcea12f4031	7d4bc5d63272009b=18 8b6f6b4fcfd246f2=2 c2e70be7f8acfb7b=18 cd75bcfb57232f26=239			earlier only	U+003A	Limon S1	6f55a24740bdfb08	0.993703		same PDF byte within face
+CAKText1	0x3B	semicolon	2	0d3fd7799a202163	7d4bc5d63272009b=53 8b6f6b4fcfd246f2=15 c2e70be7f8acfb7b=53 cd75bcfb57232f26=3251	bc3b87c0c2b19a4f	2	exact earlier match	U+003B	Limon S1	6f55a24740bdfb08	0.992333		same PDF byte within face
+CAKText1	0x3C	less	2	0fe4462f5a4fcb9e	7d4bc5d63272009b=28 8b6f6b4fcfd246f2=1 c2e70be7f8acfb7b=28 cd75bcfb57232f26=157			earlier only	U+003C	Limon S1	6f55a24740bdfb08	0.995894		same PDF byte within face
+CAKText1	0x3E	greater	135	3d77dd59c6054bc5	7d4bc5d63272009b=71 c2e70be7f8acfb7b=71 cd75bcfb57232f26=4690			earlier only	U+003E	Limon S1	6f55a24740bdfb08	0.993220		same PDF byte within face
+CAKText1	0x3F	question	292	33d7ac655cc23a2b	cd75bcfb57232f26=3			earlier only	U+003F	Limon S1	6f55a24740bdfb08	0.994193		same PDF byte within face
+CAKText1	0x41	A	184	76add0ef7c026da7	7d4bc5d63272009b=30 8b6f6b4fcfd246f2=1 c2e70be7f8acfb7b=30 cd75bcfb57232f26=744			earlier only	U+0041	Limon S1	6f55a24740bdfb08	0.996734		same PDF byte within face
+CAKText1	0x42	B	317	325d9a0526ba382a	7d4bc5d63272009b=105 8b6f6b4fcfd246f2=31 c2e70be7f8acfb7b=105 cd75bcfb57232f26=3606			earlier only	U+0042	Limon S1	6f55a24740bdfb08	0.997033		same PDF byte within face
+CAKText1	0x43	C	315	7cee2ea3c904c11e	7d4bc5d63272009b=111 8b6f6b4fcfd246f2=7 c2e70be7f8acfb7b=111 cd75bcfb57232f26=2182			earlier only	U+0043	Limon S1	6f55a24740bdfb08	0.996316		same PDF byte within face
+CAKText1	0x44	D	291	32f2e37494b85aa2	7d4bc5d63272009b=13 c2e70be7f8acfb7b=13 cd75bcfb57232f26=84			earlier only	U+0044	Limon S1	6f55a24740bdfb08	0.995784		same PDF byte within face
+CAKText1	0x45	E	189	be7194b4b3bf7716	7d4bc5d63272009b=43 8b6f6b4fcfd246f2=5 c2e70be7f8acfb7b=43 cd75bcfb57232f26=1667			earlier only	U+0045	Limon S1	6f55a24740bdfb08	0.995459		same PDF byte within face
+CAKText1	0x46	F	337	1501573b16194c67	7d4bc5d63272009b=29 8b6f6b4fcfd246f2=18 c2e70be7f8acfb7b=29 cd75bcfb57232f26=667			earlier only	U+0046	Limon S1	6f55a24740bdfb08	0.995285		same PDF byte within face
+CAKText1	0x47	G	370	9825954d22357f98	7d4bc5d63272009b=47 8b6f6b4fcfd246f2=8 c2e70be7f8acfb7b=47 cd75bcfb57232f26=2052	bc3b87c0c2b19a4f	2	exact earlier match	U+0047	Limon S1	6f55a24740bdfb08	0.996990		same PDF byte within face
+CAKText1	0x48	H	216	5b83dc7ca3b83457	7d4bc5d63272009b=8 c2e70be7f8acfb7b=8 cd75bcfb57232f26=1257			earlier only	U+0048	Limon S1	6f55a24740bdfb08	0.996420		same PDF byte within face
+CAKText1	0x49	I	2	ad050a7664a68d25	7d4bc5d63272009b=96 8b6f6b4fcfd246f2=44 c2e70be7f8acfb7b=96 cd75bcfb57232f26=3968			earlier only	U+0049	Limon S1	6f55a24740bdfb08	0.996096		same PDF byte within face
+CAKText1	0x4A	J	2	082ff3b51269c1cf	7d4bc5d63272009b=2 c2e70be7f8acfb7b=2 cd75bcfb57232f26=51			earlier only	U+004A	Limon S1	6f55a24740bdfb08	0.994757		same PDF byte within face
+CAKText1	0x4B	K	315	2fca3bbe8a2f35c6	7d4bc5d63272009b=43 8b6f6b4fcfd246f2=5 c2e70be7f8acfb7b=43 cd75bcfb57232f26=1485	bc3b87c0c2b19a4f	1	exact earlier match	U+004B	Limon S1	6f55a24740bdfb08	0.995924		same PDF byte within face
+CAKText1	0x4C	L	490	5b6885a4e943715e	7d4bc5d63272009b=5 c2e70be7f8acfb7b=5 cd75bcfb57232f26=173			earlier only	U+004C	Limon S1	6f55a24740bdfb08	0.995163		same PDF byte within face
+CAKText1	0x4D	M	2	b38d786ef93b2f7d	7d4bc5d63272009b=69 8b6f6b4fcfd246f2=13 c2e70be7f8acfb7b=69 cd75bcfb57232f26=2234			earlier only	U+004D	Limon S1	6f55a24740bdfb08	0.994044		same PDF byte within face
+CAKText1	0x4E	N	548	787fec0a295d67bc	7d4bc5d63272009b=31 8b6f6b4fcfd246f2=10 c2e70be7f8acfb7b=31 cd75bcfb57232f26=1862			earlier only	U+004E	Limon S1	6f55a24740bdfb08	0.997984		same PDF byte within face
+CAKText1	0x4F	O	207	20631ad9409aedef	7d4bc5d63272009b=1 c2e70be7f8acfb7b=1 cd75bcfb57232f26=10			earlier only	U+004F	Limon S1	6f55a24740bdfb08	0.995939		same PDF byte within face
+CAKText1	0x50	P	344	c34e80e3ded456ef	7d4bc5d63272009b=102 8b6f6b4fcfd246f2=21 c2e70be7f8acfb7b=102 cd75bcfb57232f26=973			earlier only	U+0050	Limon S1	6f55a24740bdfb08	0.995887		same PDF byte within face
+CAKText1	0x51	Q	604	1bc9eb0ddbf9130c	7d4bc5d63272009b=4 c2e70be7f8acfb7b=4 cd75bcfb57232f26=42			earlier only	U+0051	Limon S1	6f55a24740bdfb08	0.996650		same PDF byte within face
+CAKText1	0x52	R	189	7afb1443f08539c9	7d4bc5d63272009b=53 8b6f6b4fcfd246f2=9 c2e70be7f8acfb7b=53 cd75bcfb57232f26=4306	bc3b87c0c2b19a4f	2	exact earlier match	U+0052	Limon S1	6f55a24740bdfb08	0.996256		same PDF byte within face
+CAKText1	0x53	S	180	4990219d1e1964e7	7d4bc5d63272009b=48 8b6f6b4fcfd246f2=7 c2e70be7f8acfb7b=48 cd75bcfb57232f26=291			earlier only	U+0053	Limon S1	6f55a24740bdfb08	0.996901		same PDF byte within face
+CAKText1	0x54	T	319	e7300ee142d77e55	7d4bc5d63272009b=73 8b6f6b4fcfd246f2=10 c2e70be7f8acfb7b=73 cd75bcfb57232f26=2314			earlier only	U+0054	Limon S1	6f55a24740bdfb08	0.993191		same PDF byte within face
+CAKText1	0x55	U	2	0c7dd608d2614f1d	7d4bc5d63272009b=45 8b6f6b4fcfd246f2=9 c2e70be7f8acfb7b=45 cd75bcfb57232f26=1794	bc3b87c0c2b19a4f	1	exact earlier match	U+0055	Limon S1	6f55a24740bdfb08	0.997972		same PDF byte within face
+CAKText1	0x56	V	2	22e44f8b25658363	7d4bc5d63272009b=3 c2e70be7f8acfb7b=3 cd75bcfb57232f26=275			earlier only	U+0056	Limon S1	6f55a24740bdfb08	0.991074		same PDF byte within face
+CAKText1	0x57	W	2	efdbad1e15e453aa	7d4bc5d63272009b=1 8b6f6b4fcfd246f2=1 c2e70be7f8acfb7b=1 cd75bcfb57232f26=97			earlier only	U+0057	Limon S1	6f55a24740bdfb08	0.996474		same PDF byte within face
+CAKText1	0x58	X	490	f1abaad85999564d	7d4bc5d63272009b=3 c2e70be7f8acfb7b=3 cd75bcfb57232f26=46			earlier only	U+0058	Limon S1	6f55a24740bdfb08	0.996374		same PDF byte within face
+CAKText1	0x59	Y	2	2879693e91d5eeba	7d4bc5d63272009b=19 8b6f6b4fcfd246f2=9 c2e70be7f8acfb7b=19 cd75bcfb57232f26=867			earlier only	U+0059	Limon S1	6f55a24740bdfb08	0.996160		same PDF byte within face
+CAKText1	0x5C	backslash	304	6553290899b71cd6	8b6f6b4fcfd246f2=1 cd75bcfb57232f26=14			earlier only	U+005C	Limon S1	6f55a24740bdfb08	0.997082		same PDF byte within face
+CAKText1	0x5D	bracketright	307	eec01bc4a5ecdd3c	7d4bc5d63272009b=3 8b6f6b4fcfd246f2=18 c2e70be7f8acfb7b=3 cd75bcfb57232f26=85			earlier only	U+005D	Limon S1	6f55a24740bdfb08	0.994753		same PDF byte within face
+CAKText1	0x5F	underscore	2	f9b1ce109e71648e	7d4bc5d63272009b=20 8b6f6b4fcfd246f2=9 c2e70be7f8acfb7b=20 cd75bcfb57232f26=241			earlier only	U+005F	Limon S1	6f55a24740bdfb08	0.995547		same PDF byte within face
+CAKText1	0x61	a	166	9bb9e630491ec939	7d4bc5d63272009b=544 8b6f6b4fcfd246f2=247 c2e70be7f8acfb7b=544 cd75bcfb57232f26=14993	bc3b87c0c2b19a4f	4	exact earlier match	U+0061	Limon S1	6f55a24740bdfb08	0.997172		same PDF byte within face
+CAKText1	0x62	b	337	c3663db476b8d2b7	7d4bc5d63272009b=84 8b6f6b4fcfd246f2=11 c2e70be7f8acfb7b=84 cd75bcfb57232f26=5687	bc3b87c0c2b19a4f	3	exact earlier match	U+0062	Limon S1	6f55a24740bdfb08	0.995871		same PDF byte within face
+CAKText1	0x63	c	307	f2b9a241b1dcb3fd	7d4bc5d63272009b=48 8b6f6b4fcfd246f2=24 c2e70be7f8acfb7b=48 cd75bcfb57232f26=2673			earlier only	U+0063	Limon S1	6f55a24740bdfb08	0.996127		same PDF byte within face
+CAKText1	0x64	d	297	7eeb025432a47703	7d4bc5d63272009b=62 8b6f6b4fcfd246f2=26 c2e70be7f8acfb7b=62 cd75bcfb57232f26=1934			earlier only	U+0064	Limon S1	6f55a24740bdfb08	0.997023		same PDF byte within face
+CAKText1	0x65	e	181	e5e497e8162956d7	7d4bc5d63272009b=209 8b6f6b4fcfd246f2=39 c2e70be7f8acfb7b=209 cd75bcfb57232f26=5926	bc3b87c0c2b19a4f	1	exact earlier match	U+0065	Limon S1	6f55a24740bdfb08	0.995382		same PDF byte within face
+CAKText1	0x66	f	324	bcc3835ea891dd7b	7d4bc5d63272009b=14 8b6f6b4fcfd246f2=27 c2e70be7f8acfb7b=14 cd75bcfb57232f26=429			earlier only	U+0066	Limon S1	6f55a24740bdfb08	0.996793		same PDF byte within face
+CAKText1	0x67	g	323	aa20d830dca19666	7d4bc5d63272009b=122 8b6f6b4fcfd246f2=22 c2e70be7f8acfb7b=122 cd75bcfb57232f26=3395	bc3b87c0c2b19a4f	1	exact earlier match	U+0067	Limon S1	6f55a24740bdfb08	0.997667		same PDF byte within face
+CAKText1	0x68	h	463	cb76ee759fbfd749	7d4bc5d63272009b=17 8b6f6b4fcfd246f2=16 c2e70be7f8acfb7b=17 cd75bcfb57232f26=1606			earlier only	U+0068	Limon S1	6f55a24740bdfb08	0.997436		same PDF byte within face
+CAKText1	0x69	i	2	624121bb0895a732	7d4bc5d63272009b=204 8b6f6b4fcfd246f2=65 c2e70be7f8acfb7b=204 cd75bcfb57232f26=4144			earlier only	U+0069	Limon S1	6f55a24740bdfb08	0.997269		same PDF byte within face
+CAKText1	0x6A	j	447	5dfec52381dcc514	7d4bc5d63272009b=7 8b6f6b4fcfd246f2=4 c2e70be7f8acfb7b=7 cd75bcfb57232f26=387			earlier only	U+006A	Limon S1	6f55a24740bdfb08	0.997503		same PDF byte within face
+CAKText1	0x6B	k	329	836d3649227b11b5	7d4bc5d63272009b=257 8b6f6b4fcfd246f2=139 c2e70be7f8acfb7b=257 cd75bcfb57232f26=7561	bc3b87c0c2b19a4f	2	exact earlier match	U+006B	Limon S1	6f55a24740bdfb08	0.996040		same PDF byte within face
+CAKText1	0x6C	l	443	450292090a25e540	7d4bc5d63272009b=171 8b6f6b4fcfd246f2=43 c2e70be7f8acfb7b=171 cd75bcfb57232f26=3426	bc3b87c0c2b19a4f	2	exact earlier match	U+006C	Limon S1	6f55a24740bdfb08	0.996065		same PDF byte within face
+CAKText1	0x6D	m	359	3416cb33b93ec2f1	7d4bc5d63272009b=112 8b6f6b4fcfd246f2=104 c2e70be7f8acfb7b=112 cd75bcfb57232f26=6165			earlier only	U+006D	Limon S1	6f55a24740bdfb08	0.996063		same PDF byte within face
+CAKText1	0x6E	n	296	c4d5d9f42bf76583	7d4bc5d63272009b=215 8b6f6b4fcfd246f2=72 c2e70be7f8acfb7b=215 cd75bcfb57232f26=7650	bc3b87c0c2b19a4f	1	exact earlier match	U+006E	Limon S1	6f55a24740bdfb08	0.995449		same PDF byte within face
+CAKText1	0x6F	o	189	a55cc5d345cbdfbd	7d4bc5d63272009b=33 8b6f6b4fcfd246f2=1 c2e70be7f8acfb7b=33 cd75bcfb57232f26=455	bc3b87c0c2b19a4f	1	exact earlier match	U+006F	Limon S1	6f55a24740bdfb08	0.996659		same PDF byte within face
+CAKText1	0x70	p	328	c31afca606d8ccd9	7d4bc5d63272009b=22 8b6f6b4fcfd246f2=3 c2e70be7f8acfb7b=22 cd75bcfb57232f26=647			earlier only	U+0070	Limon S1	6f55a24740bdfb08	0.997096		same PDF byte within face
+CAKText1	0x71	q	337	31ea99a53a317075	7d4bc5d63272009b=3 c2e70be7f8acfb7b=3 cd75bcfb57232f26=248			earlier only	U+0071	Limon S1	6f55a24740bdfb08	0.995587		same PDF byte within face
+CAKText1	0x72	r	193	41dfd91e7aec19f4	7d4bc5d63272009b=249 8b6f6b4fcfd246f2=40 c2e70be7f8acfb7b=249 cd75bcfb57232f26=4390	bc3b87c0c2b19a4f	2	exact earlier match	U+0072	Limon S1	6f55a24740bdfb08	0.995249		same PDF byte within face
+CAKText1	0x73	s	436	519e2d71e2fed4bc	7d4bc5d63272009b=250 8b6f6b4fcfd246f2=84 c2e70be7f8acfb7b=250 cd75bcfb57232f26=5030	bc3b87c0c2b19a4f	4	exact earlier match	U+0073	Limon S1	6f55a24740bdfb08	0.997111		same PDF byte within face
+CAKText1	0x74	t	325	0d1ea307f7c00c80	7d4bc5d63272009b=83 8b6f6b4fcfd246f2=36 c2e70be7f8acfb7b=83 cd75bcfb57232f26=3558			earlier only	U+0074	Limon S1	6f55a24740bdfb08	0.997065		same PDF byte within face
+CAKText1	0x75	u	2	35c1da26868c39bb	7d4bc5d63272009b=102 8b6f6b4fcfd246f2=53 c2e70be7f8acfb7b=102 cd75bcfb57232f26=3328			earlier only	U+0075	Limon S1	6f55a24740bdfb08	0.996590		same PDF byte within face
+CAKText1	0x76	v	214	8f51aaf7f210f3b2	7d4bc5d63272009b=60 8b6f6b4fcfd246f2=21 c2e70be7f8acfb7b=60 cd75bcfb57232f26=2142			earlier only	U+0076	Limon S1	6f55a24740bdfb08	0.995119		same PDF byte within face
+CAKText1	0x77	w	2	889f652e00262796	7d4bc5d63272009b=24 c2e70be7f8acfb7b=24 cd75bcfb57232f26=376			earlier only	U+0077	Limon S1	6f55a24740bdfb08	0.996835		same PDF byte within face
+CAKText1	0x78	x	304	f7bab2c0ebdbcdf5	7d4bc5d63272009b=73 8b6f6b4fcfd246f2=9 c2e70be7f8acfb7b=73 cd75bcfb57232f26=1184			earlier only	U+0078	Limon S1	6f55a24740bdfb08	0.995055		same PDF byte within face
+CAKText1	0x79	y	478	f771884b2749ebcf	7d4bc5d63272009b=30 8b6f6b4fcfd246f2=7 c2e70be7f8acfb7b=30 cd75bcfb57232f26=1959			earlier only	U+0079	Limon S1	6f55a24740bdfb08	0.995924		same PDF byte within face
+CAKText1	0x7A	z	346	88b82ffec9c8240a	cd75bcfb57232f26=3			earlier only	U+007A	Limon S1	6f55a24740bdfb08	0.995811		same PDF byte within face
+CAKText1	0x7B	braceleft	202	8ab9643e35720485	7d4bc5d63272009b=2 c2e70be7f8acfb7b=2 cd75bcfb57232f26=57			earlier only	U+007B	Limon S1	6f55a24740bdfb08	0.993692		same PDF byte within face
+CAKText1	0x7D	braceright	202	e0fbbc109cfde4e4	cd75bcfb57232f26=56			earlier only	U+007D	Limon S1	6f55a24740bdfb08	0.995356		same PDF byte within face
+CAKText1	0x8F	quoteleft	2	2b06894a2ccf1052	7d4bc5d63272009b=7 c2e70be7f8acfb7b=7 cd75bcfb57232f26=823			earlier only	U+2018	Limon S1	6f55a24740bdfb08	0.995810		by glyph name
+CAKText1	0x90	quoteright	2	178943b5bec0bdcf	cd75bcfb57232f26=56			earlier only	U+2019	Limon S1	6f55a24740bdfb08	0.993801		by glyph name
+CAKText1	0x91	quoteleft	2	2b06894a2ccf1052	7d4bc5d63272009b=0 cd75bcfb57232f26=0			encoded only	U+2018	Limon S1	6f55a24740bdfb08	0.995810		by glyph name
+CAKText1	0x92	quoteright	2	178943b5bec0bdcf	cd75bcfb57232f26=0			encoded only	U+2019	Limon S1	6f55a24740bdfb08	0.993801		by glyph name
+CAKText1	0xA1	exclamdown	202	5779c49178658923	cd75bcfb57232f26=1			earlier only	U+00A1	Limon S1	6f55a24740bdfb08	0.998426		same PDF byte within face
+CAKText1	0xA2	cent	2	d6be05fd09ad18ca	7d4bc5d63272009b=4 8b6f6b4fcfd246f2=1 c2e70be7f8acfb7b=4 cd75bcfb57232f26=1192			earlier only	U+00A2	Limon S1	6f55a24740bdfb08	0.993326		same PDF byte within face
+CAKText1	0xA4	currency	2	539c1272503870a5	cd75bcfb57232f26=354			earlier only	U+00A4	Limon S1	6f55a24740bdfb08	0.995510		same PDF byte within face
+CAKText1	0xA5	yen	2	240207c945d7fd24	7d4bc5d63272009b=1 c2e70be7f8acfb7b=1 cd75bcfb57232f26=34			earlier only	U+00A5	Limon S1	6f55a24740bdfb08	0.998058		same PDF byte within face
+CAKText1	0xA6	brokenbar	270	6f73ce9714e0f031	7d4bc5d63272009b=77 8b6f6b4fcfd246f2=6 c2e70be7f8acfb7b=77 cd75bcfb57232f26=305			earlier only	U+00A6	Limon S1	6f55a24740bdfb08	0.964435		same PDF byte within face
+CAKText1	0xA7	section	2	dfdbcb7f7cb6b485	7d4bc5d63272009b=18 c2e70be7f8acfb7b=18 cd75bcfb57232f26=559			earlier only	U+00A7	Limon S1	6f55a24740bdfb08	0.991123		same PDF byte within face
+CAKText1	0xA9	copyright	4	c7f516115f11e5e2	7d4bc5d63272009b=14 c2e70be7f8acfb7b=14 cd75bcfb57232f26=394			earlier only	U+00A9	Limon S1	6f55a24740bdfb08	0.996746		same PDF byte within face
+CAKText1	0xAC	logicalnot	270	025414191459822a	7d4bc5d63272009b=77 8b6f6b4fcfd246f2=6 c2e70be7f8acfb7b=77 cd75bcfb57232f26=298			earlier only	U+00AC	Limon S1	6f55a24740bdfb08	0.986332		same PDF byte within face
+CAKText1	0xAE	registered	175	02575fc66587e59a	7d4bc5d63272009b=3 c2e70be7f8acfb7b=3 cd75bcfb57232f26=21			earlier only	U+00AE	Limon S1	6f55a24740bdfb08	0.995328		same PDF byte within face
+CAKText1	0xB0	degree	405	04fda5c371586b92	cd75bcfb57232f26=27			earlier only	U+00B0	Limon S1	6f55a24740bdfb08	0.995382		same PDF byte within face
+CAKText1	0xB2	twosuperior	315	2b3b55cc396019bd	7d4bc5d63272009b=2 8b6f6b4fcfd246f2=2 c2e70be7f8acfb7b=2 cd75bcfb57232f26=118			earlier only	U+00B2	Limon S1	6f55a24740bdfb08	0.995631		same PDF byte within face
+CAKText1	0xB3	threesuperior	202	85a21461e76e92dd	7d4bc5d63272009b=27 8b6f6b4fcfd246f2=15 c2e70be7f8acfb7b=27 cd75bcfb57232f26=638			earlier only	U+00B3	Limon S1	6f55a24740bdfb08	0.994017		same PDF byte within face
+CAKText1	0xB4	acute	309	a8e99b439e18b8cb	cd75bcfb57232f26=2			earlier only	U+00B4	Limon S1	6f55a24740bdfb08	0.994831		same PDF byte within face
+CAKText1	0xB5	mu	2	c4bfc60b755711a4	8b6f6b4fcfd246f2=2			earlier only	U+00B5	Limon S1	6f55a24740bdfb08	0.996128		subset-specific variant, used
+CAKText1	0xB5	mu1	2	dcf4ab4654ed9012	7d4bc5d63272009b=0 cd75bcfb57232f26=0			encoded only	U+00B5	Limon S1	6f55a24740bdfb08	0.996235		subset-specific variant, unused at this byte
+CAKText1	0xB6	paragraph	2	22aa59b873f08f3f	cd75bcfb57232f26=148			earlier only	U+00B6	Limon S1	6f55a24740bdfb08	0.994751		same PDF byte within face
+CAKText1	0xB9	onesuperior	225	2b01a7cd5b76db30	7d4bc5d63272009b=2 c2e70be7f8acfb7b=2			earlier only	U+00B9	Limon S1	6f55a24740bdfb08	0.996548		same PDF byte within face
+CAKText1	0xBB	guillemotright	314	d572950a37dcf8e1	7d4bc5d63272009b=1 c2e70be7f8acfb7b=1 cd75bcfb57232f26=1			earlier only	U+00BB	Limon S1	6f55a24740bdfb08	0.994018		same PDF byte within face
+CAKText1	0xBC	onequarter	270	b3a12a89540119c3	cd75bcfb57232f26=32			earlier only	U+00BC	Limon S1	6f55a24740bdfb08	0.999920		same PDF byte within face
+CAKText1	0xBD	onehalf	2	e789318fd7526bd4	7d4bc5d63272009b=21 8b6f6b4fcfd246f2=6 c2e70be7f8acfb7b=21 cd75bcfb57232f26=679			earlier only	U+00BD	Limon S1	6f55a24740bdfb08	0.985806		same PDF byte within face
+CAKText1	0xBE	threequarters	2	3e0eaf8b7b3347af	cd75bcfb57232f26=77			earlier only	U+00BE	Limon S1	6f55a24740bdfb08	0.994980		same PDF byte within face
+CAKText1	0xC1	Aacute	2	5abf7b36f69c5d38	7d4bc5d63272009b=4 c2e70be7f8acfb7b=4 cd75bcfb57232f26=205			earlier only	U+00C1	Limon S1	6f55a24740bdfb08	0.996416		same PDF byte within face
+CAKText1	0xC4	Adieresis	180	2f5ec1aeebe781e2	7d4bc5d63272009b=1 c2e70be7f8acfb7b=1 cd75bcfb57232f26=10			earlier only	U+00C4	Limon S1	6f55a24740bdfb08	0.996546		same PDF byte within face
+CAKText1	0xC6	AE	180	ae80084a549f0692	7d4bc5d63272009b=9 c2e70be7f8acfb7b=9 cd75bcfb57232f26=30			earlier only	U+00C6	Limon S1	6f55a24740bdfb08	0.996267		same PDF byte within face
+CAKText1	0xC7	Ccedilla	180	d6ff3666683c0055	cd75bcfb57232f26=1			earlier only	U+00C7	Limon S1	6f55a24740bdfb08	0.997374		same PDF byte within face
+CAKText1	0xC9	Eacute	322	c2e83a62bfdf4487	7d4bc5d63272009b=36 8b6f6b4fcfd246f2=1 c2e70be7f8acfb7b=36 cd75bcfb57232f26=193			earlier only	U+00C9	Limon S1	6f55a24740bdfb08	0.998125		same PDF byte within face
+CAKText1	0xCD	Iacute	2	6ac029c8cc960b46	7d4bc5d63272009b=1 c2e70be7f8acfb7b=1 cd75bcfb57232f26=2			earlier only	U+00CD	Limon S1	6f55a24740bdfb08	0.996096		same PDF byte within face
+CAKText1	0xD0	Eth	2	21af7769e5d41c96	cd75bcfb57232f26=69			earlier only	U+00D0	Limon S1	6f55a24740bdfb08	0.993434		same PDF byte within face
+CAKText1	0xD1	Ntilde	2	6e98d1d99e500d0b	7d4bc5d63272009b=10 8b6f6b4fcfd246f2=1 c2e70be7f8acfb7b=10 cd75bcfb57232f26=127			earlier only	U+00D1	Limon S1	6f55a24740bdfb08	0.998060		same PDF byte within face
+CAKText1	0xD6	Odieresis	2	afa60c50a56d1406	8b6f6b4fcfd246f2=12 cd75bcfb57232f26=23			earlier only	U+00D6	Limon S1	6f55a24740bdfb08	0.995770		same PDF byte within face
+CAKText1	0xD7	multiply	2	5abccf50843498bf	cd75bcfb57232f26=1			earlier only	U+00D7	Limon S1	6f55a24740bdfb08	0.995583		same PDF byte within face
+CAKText1	0xD8	Oslash	2	8f736d3c52616145	7d4bc5d63272009b=5 8b6f6b4fcfd246f2=26 c2e70be7f8acfb7b=5 cd75bcfb57232f26=270			earlier only	U+00D8	Limon S1	6f55a24740bdfb08	0.995581		same PDF byte within face
+CAKText1	0xDA	Uacute	2	c08eb93f43aa61a0	7d4bc5d63272009b=13 8b6f6b4fcfd246f2=15 c2e70be7f8acfb7b=13 cd75bcfb57232f26=188			earlier only	U+00DA	Limon S1	6f55a24740bdfb08	0.996375		same PDF byte within face
+CAKText1	0xDC	Udieresis	2	01af18177227f10c	7d4bc5d63272009b=2 c2e70be7f8acfb7b=2 cd75bcfb57232f26=113			earlier only	U+00DC	Limon S1	6f55a24740bdfb08	0.996408		same PDF byte within face
+CAKText1	0xDE	Thorn	2	1459e94bc2e1f881	7d4bc5d63272009b=15 8b6f6b4fcfd246f2=7 c2e70be7f8acfb7b=15 cd75bcfb57232f26=279			earlier only	U+00DE	Limon S1	6f55a24740bdfb08	0.994143		same PDF byte within face
+CAKText1	0xDF	germandbls	2	263100e52c001e7b	7d4bc5d63272009b=6 8b6f6b4fcfd246f2=1 c2e70be7f8acfb7b=6 cd75bcfb57232f26=290			earlier only	U+00DF	Limon S1	6f55a24740bdfb08	0.993476		same PDF byte within face
+CAKText1	0xE1	aacute	2	1968efd662ba6789	7d4bc5d63272009b=6 8b6f6b4fcfd246f2=25 c2e70be7f8acfb7b=6 cd75bcfb57232f26=155			earlier only	U+00E1	Limon S1	6f55a24740bdfb08	0.995856		same PDF byte within face
+CAKText1	0xE4	adieresis	2	d3ff29f1ec1b9cd6	7d4bc5d63272009b=3 8b6f6b4fcfd246f2=17 c2e70be7f8acfb7b=3 cd75bcfb57232f26=21			earlier only	U+00E4	Limon S1	6f55a24740bdfb08	0.997349		same PDF byte within face
+CAKText1	0xE6	ae	2	c7fffc2b34986b10	7d4bc5d63272009b=12 8b6f6b4fcfd246f2=1 c2e70be7f8acfb7b=12 cd75bcfb57232f26=207			earlier only	U+00E6	Limon S1	6f55a24740bdfb08	0.998275		same PDF byte within face
+CAKText1	0xE7	ccedilla	2	b79166446b081db5	cd75bcfb57232f26=168			earlier only	U+00E7	Limon S1	6f55a24740bdfb08	0.996558		same PDF byte within face
+CAKText1	0xE9	eacute	225	b36745ce45871226	7d4bc5d63272009b=38 8b6f6b4fcfd246f2=10 c2e70be7f8acfb7b=38 cd75bcfb57232f26=613			earlier only	U+00E9	Limon S1	6f55a24740bdfb08	0.995026		same PDF byte within face
+CAKText1	0xF0	eth	2	3ac06a738c4865f9	7d4bc5d63272009b=4 8b6f6b4fcfd246f2=1 c2e70be7f8acfb7b=4 cd75bcfb57232f26=63			earlier only	U+00F0	Limon S1	6f55a24740bdfb08	0.997258		same PDF byte within face
+CAKText1	0xF1	ntilde	2	b45cf1c430a8fbbb	7d4bc5d63272009b=31 8b6f6b4fcfd246f2=21 c2e70be7f8acfb7b=31 cd75bcfb57232f26=1264	bc3b87c0c2b19a4f	2	exact earlier match	U+00F1	Limon S1	6f55a24740bdfb08	0.996984		same PDF byte within face
+CAKText1	0xF3	oacute	189	241d4561fb3e96b7	7d4bc5d63272009b=2 c2e70be7f8acfb7b=2 cd75bcfb57232f26=2			earlier only	U+00F3	Limon S1	6f55a24740bdfb08	0.996898		same PDF byte within face
+CAKText1	0xF7	divide	270	ea1cb10852bd9524	cd75bcfb57232f26=1			earlier only	U+00F7	Limon S1	6f55a24740bdfb08	1.000000		same PDF byte within face
+CAKText1	0xF8	oslash	2	c59cb041e5cf170e	7d4bc5d63272009b=54 8b6f6b4fcfd246f2=9 c2e70be7f8acfb7b=54 cd75bcfb57232f26=493			earlier only	U+00F8	Limon S1	6f55a24740bdfb08	0.996537		same PDF byte within face
+CAKText1	0xFA	uacute	2	e55a1e354b15f4d2	7d4bc5d63272009b=42 8b6f6b4fcfd246f2=9 c2e70be7f8acfb7b=42 cd75bcfb57232f26=692			earlier only	U+00FA	Limon S1	6f55a24740bdfb08	0.997868		same PDF byte within face
+CAKText1	0xFC	udieresis	216	fdb82a5c757aaa1b	7d4bc5d63272009b=5 c2e70be7f8acfb7b=5 cd75bcfb57232f26=339			earlier only	U+00FC	Limon S1	6f55a24740bdfb08	0.997082		same PDF byte within face
+CAKText1	0xFE	thorn	2	67f75aa851e961b8	7d4bc5d63272009b=16 c2e70be7f8acfb7b=16 cd75bcfb57232f26=976			earlier only	U+00FE	Limon S1	6f55a24740bdfb08	0.995612		same PDF byte within face
+CAKText2	0x29	parenright	296	6e6c6a8333f02f16	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	144	exact earlier match	U+0029	CAKText2	2a8d58ffabd483d9	0.999016	0.998724	same PDF byte within face
+CAKText2	0x2B	plus	5	b4dea6dc211797ae		dcf5f8bb9dc0a85a	1	current only	U+002B	CAKText2	2a8d58ffabd483d9	1.000000	1.000000	same PDF byte within face
+CAKText2	0x2C	comma	167	53d3649f5005dc3b	25c4f8b0606c676d=1 71d927566553a604=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	54	exact earlier match	U+002C	CAKText2	2a8d58ffabd483d9	0.998575	0.998280	same PDF byte within face
+CAKText2	0x2D	hyphen	205	cc36aa9fc02a1289	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	14	exact earlier match	U+002D	CAKText2	2a8d58ffabd483d9	1.000000	1.000000	same PDF byte within face
+CAKText2	0x2E	period	337	891bce18d080819c		dcf5f8bb9dc0a85a	58	current only	U+002E	CAKText2	2a8d58ffabd483d9	0.998206	0.997670	same PDF byte within face
+CAKText2	0x2F	slash	164	783bfdb9e08cc7fa	25c4f8b0606c676d=0			encoded only	U+002F	CAKText2	2a8d58ffabd483d9	0.994462	0.995662	no placement found
+CAKText2	0x30	zero	323	489c8fbe7205c36a	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	32	exact earlier match	U+0030	CAKText2	2a8d58ffabd483d9	0.997958	0.997038	same PDF byte within face
+CAKText2	0x31	one	353	2acc0ebe8ba5299b	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	138	exact earlier match	U+0031	CAKText2	2a8d58ffabd483d9	0.993875	0.991251	same PDF byte within face
+CAKText2	0x32	two	419	6f37a8db69411da7	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	131	exact earlier match	U+0032	CAKText2	2a8d58ffabd483d9	0.998720	0.998540	same PDF byte within face
+CAKText2	0x33	three	402	7d12de1be829b2a1	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	129	exact earlier match	U+0033	CAKText2	2a8d58ffabd483d9	0.998072	0.998163	same PDF byte within face
+CAKText2	0x34	four	349	6e91efdcf4f1b921	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	105	exact earlier match	U+0034	CAKText2	2a8d58ffabd483d9	0.997306	0.996754	same PDF byte within face
+CAKText2	0x35	five	349	6b56c9aaa087b676	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	87	exact earlier match	U+0035	CAKText2	2a8d58ffabd483d9	0.997867	0.997540	same PDF byte within face
+CAKText2	0x36	six	323	9cf3626b17aaa1b8	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	60	exact earlier match	U+0036	CAKText2	2a8d58ffabd483d9	0.996674	0.996347	same PDF byte within face
+CAKText2	0x37	seven	393	f3324a05b1a6b574	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	48	exact earlier match	U+0037	CAKText2	2a8d58ffabd483d9	0.999213	0.998805	same PDF byte within face
+CAKText2	0x38	eight	346	90ff005a766ac88b	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	35	exact earlier match	U+0038	CAKText2	2a8d58ffabd483d9	0.997655	0.997620	same PDF byte within face
+CAKText2	0x39	nine	325	e118966e7c55493f	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	32	exact earlier match	U+0039	CAKText2	2a8d58ffabd483d9	0.996498	0.996422	same PDF byte within face
+CAKText2	0x3A	colon	5	bed6234f0db8a036		dcf5f8bb9dc0a85a	20	current only	U+003A	CAKText2	2a8d58ffabd483d9	0.995130	0.994091	same PDF byte within face
+CAKText2	0x3B	semicolon	5	9492c714091742e5	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	1365	exact earlier match	U+003B	CAKText2	2a8d58ffabd483d9	0.995703	0.994208	same PDF byte within face
+CAKText2	0x3C	less	5	633d42ee9e92044a	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	14	exact earlier match	U+003C	CAKText2	2a8d58ffabd483d9	0.996792	0.997308	same PDF byte within face
+CAKText2	0x3E	greater	190	7078af0328faf867		dcf5f8bb9dc0a85a	420	current only	U+003E	CAKText2	2a8d58ffabd483d9	0.999204	0.996022	same PDF byte within face
+CAKText2	0x3F	question	307	cf700d1cb0d76356		dcf5f8bb9dc0a85a	78	current only	U+003F	CAKText2	2a8d58ffabd483d9	0.994494	0.994420	same PDF byte within face
+CAKText2	0x41	A	199	c191058df24c4e6d		dcf5f8bb9dc0a85a	280	current only	U+0041	CAKText2	2a8d58ffabd483d9	0.999187	0.998781	same PDF byte within face
+CAKText2	0x42	B	342	fe155683e02532fe	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	1180	exact earlier match	U+0042	CAKText2	2a8d58ffabd483d9	0.999257	0.999030	same PDF byte within face
+CAKText2	0x43	C	355	233c13c677fa146f	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	282	exact earlier match	U+0043	CAKText2	2a8d58ffabd483d9	0.998323	0.998760	same PDF byte within face
+CAKText2	0x44	D	337	d1360230f80287da	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	15	exact earlier match	U+0044	CAKText2	2a8d58ffabd483d9	0.995968	0.995860	same PDF byte within face
+CAKText2	0x45	E	197	48528c205ec29972	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	327	exact earlier match	U+0045	CAKText2	2a8d58ffabd483d9	0.997259	0.997487	same PDF byte within face
+CAKText2	0x46	F	353	ff8984b782c8e5ca	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	203	exact earlier match	U+0046	CAKText2	2a8d58ffabd483d9	0.999665	0.999479	same PDF byte within face
+CAKText2	0x47	G	355	fd8f5824022a75d5	25c4f8b0606c676d=2 71d927566553a604=1 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	476	exact earlier match	U+0047	CAKText2	2a8d58ffabd483d9	0.998887	0.998689	same PDF byte within face
+CAKText2	0x48	H	237	fef7b45061e440db	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	161	exact earlier match	U+0048	CAKText2	2a8d58ffabd483d9	0.994606	0.992104	same PDF byte within face
+CAKText2	0x49	I	5	219019d5c4f993ef	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	1285	exact earlier match	U+0049	CAKText2	2a8d58ffabd483d9	0.997276	0.997722	same PDF byte within face
+CAKText2	0x4A	J	5	c331a7133d5a97f0	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	4	exact earlier match	U+004A	CAKText2	2a8d58ffabd483d9	0.995521	0.995038	same PDF byte within face
+CAKText2	0x4B	K	342	aa83a7781a1f7413	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	1201	exact earlier match	U+004B	CAKText2	2a8d58ffabd483d9	0.998896	0.998836	same PDF byte within face
+CAKText2	0x4C	L	475	24e771bd9e049a21		dcf5f8bb9dc0a85a	11	current only	U+004C	CAKText2	2a8d58ffabd483d9	0.997398	0.997298	same PDF byte within face
+CAKText2	0x4D	M	10	3c4c80bd552ca099	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	510	exact earlier match	U+004D	CAKText2	2a8d58ffabd483d9	0.994626	0.994280	same PDF byte within face
+CAKText2	0x4E	N	669	4b5a26f71591d9fc	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	197	exact earlier match	U+004E	CAKText2	2a8d58ffabd483d9	0.998797	0.998929	same PDF byte within face
+CAKText2	0x4F	O	161	1f472197b7a9a7e5		dcf5f8bb9dc0a85a	8	current only	U+004F	CAKText2	2a8d58ffabd483d9	0.998507	0.998234	same PDF byte within face
+CAKText2	0x50	P	342	df0e88ccbc14cdbc	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	742	exact earlier match	U+0050	CAKText2	2a8d58ffabd483d9	0.998750	0.998453	same PDF byte within face
+CAKText2	0x51	Q	669	d102fdf50371a779		dcf5f8bb9dc0a85a	5	current only	U+0051	CAKText2	2a8d58ffabd483d9	0.998285	0.998195	same PDF byte within face
+CAKText2	0x52	R	196	5da72665b5edea22	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	1591	exact earlier match	U+0052	CAKText2	2a8d58ffabd483d9	0.998451	0.998047	same PDF byte within face
+CAKText2	0x53	S	175	f2de859ede997db9	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	163	exact earlier match	U+0053	CAKText2	2a8d58ffabd483d9	0.998780	0.998170	same PDF byte within face
+CAKText2	0x54	T	333	a6eafadc4fdf66ec	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	419	exact earlier match	U+0054	CAKText2	2a8d58ffabd483d9	0.996149	0.995627	same PDF byte within face
+CAKText2	0x55	U	10	e2bb402b0d6805f6		dcf5f8bb9dc0a85a	306	current only	U+0055	CAKText2	2a8d58ffabd483d9	0.994894	0.995356	same PDF byte within face
+CAKText2	0x56	V	5	eba1ce0766af7ea4		dcf5f8bb9dc0a85a	142	current only	U+0056	CAKText2	2a8d58ffabd483d9	0.994704	0.994444	same PDF byte within face
+CAKText2	0x57	W	5	703e87dcfeb07b55		dcf5f8bb9dc0a85a	25	current only	U+0057	CAKText2	2a8d58ffabd483d9	0.997514	0.997469	same PDF byte within face
+CAKText2	0x58	X	534	2b659d627acdf175		dcf5f8bb9dc0a85a	11	current only	U+0058	CAKText2	2a8d58ffabd483d9	0.998596	0.997837	same PDF byte within face
+CAKText2	0x59	Y	10	26e955863bda52ea	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	183	exact earlier match	U+0059	CAKText2	2a8d58ffabd483d9	0.994241	0.995165	same PDF byte within face
+CAKText2	0x5B	bracketleft	491	689418f3f650ee78		dcf5f8bb9dc0a85a	36	current only	U+005B	CAKText2	2a8d58ffabd483d9	0.997663	0.997162	same PDF byte within face
+CAKText2	0x5C	backslash	339	4270e2d941050a27		dcf5f8bb9dc0a85a	14	current only	U+005C	CAKText2	2a8d58ffabd483d9	0.997102	0.996630	same PDF byte within face
+CAKText2	0x5D	bracketright	333	a7823708967fbdd6		dcf5f8bb9dc0a85a	26	current only	U+005D	CAKText2	2a8d58ffabd483d9	0.996713	0.996072	same PDF byte within face
+CAKText2	0x5F	underscore	5	6fc02ae85f90eaee	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	120	exact earlier match	U+005F	CAKText2	2a8d58ffabd483d9	0.995999	0.995672	same PDF byte within face
+CAKText2	0x61	a	192	592d6fe167549f20	25c4f8b0606c676d=12 71d927566553a604=2 e4f17b87a51a79b6=12	dcf5f8bb9dc0a85a	5756	exact earlier match	U+0061	CAKText2	2a8d58ffabd483d9	0.999619	0.999661	same PDF byte within face
+CAKText2	0x62	b	367	6acdb621538a8ed5	25c4f8b0606c676d=4 e4f17b87a51a79b6=4	dcf5f8bb9dc0a85a	1997	exact earlier match	U+0062	CAKText2	2a8d58ffabd483d9	0.998784	0.999135	same PDF byte within face
+CAKText2	0x63	c	349	0e0e4f0ba5440190		dcf5f8bb9dc0a85a	362	current only	U+0063	CAKText2	2a8d58ffabd483d9	0.998907	0.998927	same PDF byte within face
+CAKText2	0x64	d	329	53c62a1cd5f7e776	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	991	exact earlier match	U+0064	CAKText2	2a8d58ffabd483d9	0.998616	0.998293	same PDF byte within face
+CAKText2	0x65	e	215	643c7e7c16e5f33c	25c4f8b0606c676d=2 71d927566553a604=1 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	2895	exact earlier match	U+0065	CAKText2	2a8d58ffabd483d9	0.998365	0.998093	same PDF byte within face
+CAKText2	0x66	f	355	0e50718a88906d06		dcf5f8bb9dc0a85a	189	current only	U+0066	CAKText2	2a8d58ffabd483d9	0.997094	0.996924	same PDF byte within face
+CAKText2	0x67	g	368	2abc4717497e5e2e	25c4f8b0606c676d=1 71d927566553a604=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	1349	exact earlier match	U+0067	CAKText2	2a8d58ffabd483d9	0.998792	0.998445	same PDF byte within face
+CAKText2	0x68	h	543	efe7d4d342f8cf2f	71d927566553a604=1	dcf5f8bb9dc0a85a	176	exact earlier match	U+0068	CAKText2	2a8d58ffabd483d9	0.998577	0.998816	same PDF byte within face
+CAKText2	0x69	i	5	4057df2e7bd44b70	25c4f8b0606c676d=4 e4f17b87a51a79b6=4	dcf5f8bb9dc0a85a	982	exact earlier match	U+0069	CAKText2	2a8d58ffabd483d9	0.996939	0.996149	same PDF byte within face
+CAKText2	0x6A	j	493	6613787c6c9f4962	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	79	exact earlier match	U+006A	CAKText2	2a8d58ffabd483d9	0.998199	0.998155	same PDF byte within face
+CAKText2	0x6B	k	342	9a2cf35352204f57	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	2486	exact earlier match	U+006B	CAKText2	2a8d58ffabd483d9	0.998944	0.998902	same PDF byte within face
+CAKText2	0x6C	l	495	6bf7eab90e42d074	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	1069	exact earlier match	U+006C	CAKText2	2a8d58ffabd483d9	0.998509	0.998604	same PDF byte within face
+CAKText2	0x6D	m	369	c48eff72defa4db9	25c4f8b0606c676d=3 e4f17b87a51a79b6=3	dcf5f8bb9dc0a85a	2074	exact earlier match	U+006D	CAKText2	2a8d58ffabd483d9	0.998729	0.998355	same PDF byte within face
+CAKText2	0x6E	n	337	950861c0454b232b	25c4f8b0606c676d=4 e4f17b87a51a79b6=4	dcf5f8bb9dc0a85a	1757	exact earlier match	U+006E	CAKText2	2a8d58ffabd483d9	0.995779	0.995323	same PDF byte within face
+CAKText2	0x6F	o	161	5bf0505a1c281f61	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	754	exact earlier match	U+006F	CAKText2	2a8d58ffabd483d9	0.998459	0.998289	same PDF byte within face
+CAKText2	0x70	p	355	eda8ae7885176988	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	133	exact earlier match	U+0070	CAKText2	2a8d58ffabd483d9	0.998007	0.998128	same PDF byte within face
+CAKText2	0x71	q	353	728ebf919ee9914c	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	23	exact earlier match	U+0071	CAKText2	2a8d58ffabd483d9	0.998616	0.998821	same PDF byte within face
+CAKText2	0x72	r	211	5981f1301303ee26	25c4f8b0606c676d=2 71d927566553a604=1 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	1928	exact earlier match	U+0072	CAKText2	2a8d58ffabd483d9	0.998489	0.998224	same PDF byte within face
+CAKText2	0x73	s	497	1dfb3a57f10039ca	25c4f8b0606c676d=5 71d927566553a604=1 e4f17b87a51a79b6=5	dcf5f8bb9dc0a85a	2257	exact earlier match	U+0073	CAKText2	2a8d58ffabd483d9	0.998419	0.998204	same PDF byte within face
+CAKText2	0x74	t	339	1f50432d5e99e5d5	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	1245	exact earlier match	U+0074	CAKText2	2a8d58ffabd483d9	0.998260	0.997646	same PDF byte within face
+CAKText2	0x75	u	10	f49e328ed871486e	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	498	exact earlier match	U+0075	CAKText2	2a8d58ffabd483d9	0.998425	0.997246	same PDF byte within face
+CAKText2	0x76	v	211	5da96699d22b67cd	25c4f8b0606c676d=6 e4f17b87a51a79b6=6	dcf5f8bb9dc0a85a	545	exact earlier match	U+0076	CAKText2	2a8d58ffabd483d9	0.998353	0.997244	same PDF byte within face
+CAKText2	0x77	w	5	13223a6b05208fa1		dcf5f8bb9dc0a85a	79	current only	U+0077	CAKText2	2a8d58ffabd483d9	0.997129	0.995853	same PDF byte within face
+CAKText2	0x78	x	337	b38fd570796c2163	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	169	exact earlier match	U+0078	CAKText2	2a8d58ffabd483d9	0.996052	0.994161	same PDF byte within face
+CAKText2	0x79	y	493	ad28416526fbb3e5	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	1040	exact earlier match	U+0079	CAKText2	2a8d58ffabd483d9	0.998225	0.998212	same PDF byte within face
+CAKText2	0x7A	z	368	edc7fd8a2bfe8600		dcf5f8bb9dc0a85a	5	current only	U+007A	CAKText2	2a8d58ffabd483d9	0.998083	0.997629	same PDF byte within face
+CAKText2	0x7B	braceleft	259	e818d52b234a881b		dcf5f8bb9dc0a85a	12	current only	U+007B	CAKText2	2a8d58ffabd483d9	0.995392	0.997349	same PDF byte within face
+CAKText2	0x7D	braceright	259	d5935699cb183d50		dcf5f8bb9dc0a85a	11	current only	U+007D	CAKText2	2a8d58ffabd483d9	0.997807	0.998207	same PDF byte within face
+CAKText2	0x8F	quoteleft	5	1fcc0d63b00e0ded		dcf5f8bb9dc0a85a	9	current only	U+2018	CAKText2	2a8d58ffabd483d9	0.995914	0.994646	by glyph name
+CAKText2	0x90	quoteright	5	34ff19a4cfedc999		dcf5f8bb9dc0a85a	27	current only	U+2019	CAKText2	2a8d58ffabd483d9	0.992484	0.992727	by glyph name
+CAKText2	0xA1	exclamdown	186	4d588929df3fa69f		dcf5f8bb9dc0a85a	2	current only	U+00A1	CAKText2	2a8d58ffabd483d9	0.999272	0.998588	same PDF byte within face
+CAKText2	0xA2	cent	7	5cd9fec22857d7da		dcf5f8bb9dc0a85a	31	current only	U+00A2	CAKText2	2a8d58ffabd483d9	0.996491	0.995937	same PDF byte within face
+CAKText2	0xA4	currency	3	599f8395f8e08f38		dcf5f8bb9dc0a85a	34	current only	U+00A4	CAKText2	2a8d58ffabd483d9	0.997024	0.996828	same PDF byte within face
+CAKText2	0xA5	yen	5	38ef23d267a12f5f		dcf5f8bb9dc0a85a	15	current only	U+00A5	CAKText2	2a8d58ffabd483d9	0.998579	0.998517	same PDF byte within face
+CAKText2	0xA6	brokenbar	166	d7f4e44a4d9f548d	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	22	exact earlier match	U+00A6	CAKText2	2a8d58ffabd483d9	0.991289	0.992365	same PDF byte within face
+CAKText2	0xA7	section	5	464cf408f6a779c9		dcf5f8bb9dc0a85a	18	current only	U+00A7	CAKText2	2a8d58ffabd483d9	0.994527	0.993992	same PDF byte within face
+CAKText2	0xA9	copyright	5	de334324429ca558		dcf5f8bb9dc0a85a	359	current only	U+00A9	CAKText2	2a8d58ffabd483d9	0.996662	0.995913	same PDF byte within face
+CAKText2	0xAB	guillemotleft	339	66feb6e6a9395e27		dcf5f8bb9dc0a85a	4	current only	U+00AB	CAKText2	2a8d58ffabd483d9	0.996506	0.996100	same PDF byte within face
+CAKText2	0xAC	logicalnot	166	617b66f547143360	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	21	exact earlier match	U+00AC	CAKText2	2a8d58ffabd483d9	0.988905	0.993119	same PDF byte within face
+CAKText2	0xAE	registered	196	7442612279b847a4		dcf5f8bb9dc0a85a	5	current only	U+00AE	CAKText2	2a8d58ffabd483d9	0.998616	0.998360	same PDF byte within face
+CAKText2	0xB2	twosuperior	337	a80cab8170e65d2e		dcf5f8bb9dc0a85a	30	current only	U+00B2	CAKText2	2a8d58ffabd483d9	0.995768	0.993914	same PDF byte within face
+CAKText2	0xB3	threesuperior	190	8a418df317aea048		dcf5f8bb9dc0a85a	241	current only	U+00B3	CAKText2	2a8d58ffabd483d9	0.999282	0.996338	same PDF byte within face
+CAKText2	0xB4	acute	337	1a9e1b7caaa143d4		dcf5f8bb9dc0a85a	19	current only	U+00B4	CAKText2	2a8d58ffabd483d9	0.996121	0.995030	same PDF byte within face
+CAKText2	0xB5	mu	5	262f51409a8a0381		dcf5f8bb9dc0a85a	132	current only	U+00B5	CAKText2	2a8d58ffabd483d9	0.996928	0.996480	same PDF byte within face
+CAKText2	0xB6	paragraph	5	a75f892718eec51d		dcf5f8bb9dc0a85a	11	current only	U+00B6	CAKText2	2a8d58ffabd483d9	0.991959	0.993218	same PDF byte within face
+CAKText2	0xBB	guillemotright	333	c34bd02627d78211		dcf5f8bb9dc0a85a	97	current only	U+00BB	CAKText2	2a8d58ffabd483d9	0.996892	0.996348	same PDF byte within face
+CAKText2	0xBC	onequarter	139	371f0a37774dfefd	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	14	exact earlier match	U+00BC	CAKText2	2a8d58ffabd483d9	1.000000	1.000000	same PDF byte within face
+CAKText2	0xBD	onehalf	5	33c95080b5ffe416		dcf5f8bb9dc0a85a	84	current only	U+00BD	CAKText2	2a8d58ffabd483d9	0.995208	0.994845	same PDF byte within face
+CAKText2	0xBE	threequarters	5	121c615b5b4060bb		dcf5f8bb9dc0a85a	2	current only	U+00BE	CAKText2	2a8d58ffabd483d9	0.995243	0.994285	same PDF byte within face
+CAKText2	0xC1	Aacute	5	a07ee51f2a592b40		dcf5f8bb9dc0a85a	43	current only	U+00C1	CAKText2	2a8d58ffabd483d9	0.997367	0.996746	same PDF byte within face
+CAKText2	0xC4	Adieresis	195	0be63b2b6ce5bf71		dcf5f8bb9dc0a85a	1	current only	U+00C4	CAKText2	2a8d58ffabd483d9	0.998332	0.997911	same PDF byte within face
+CAKText2	0xC6	AE	195	c3834dbb7b0398d6	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	4	exact earlier match	U+00C6	CAKText2	2a8d58ffabd483d9	0.998310	0.998254	same PDF byte within face
+CAKText2	0xC7	Ccedilla	195	ed178b6bdbfc1167		dcf5f8bb9dc0a85a	1	current only	U+00C7	CAKText2	2a8d58ffabd483d9	0.998564	0.998274	same PDF byte within face
+CAKText2	0xC9	Eacute	368	aa48832d11707961		dcf5f8bb9dc0a85a	39	current only	U+00C9	CAKText2	2a8d58ffabd483d9	0.998994	0.999027	same PDF byte within face
+CAKText2	0xD0	Eth	5	ccd14a3f734fa6ed		dcf5f8bb9dc0a85a	3	current only	U+00D0	CAKText2	2a8d58ffabd483d9	0.995659	0.994871	same PDF byte within face
+CAKText2	0xD1	Ntilde	5	d69ceb24d05a79f2		dcf5f8bb9dc0a85a	2	current only	U+00D1	CAKText2	2a8d58ffabd483d9	0.998627	0.997847	same PDF byte within face
+CAKText2	0xD6	Odieresis	10	ae676c56d5848a2b		dcf5f8bb9dc0a85a	18	current only	U+00D6	CAKText2	2a8d58ffabd483d9	0.998066	0.997932	same PDF byte within face
+CAKText2	0xD8	Oslash	5	2c0248aa5c06e36d		dcf5f8bb9dc0a85a	15	current only	U+00D8	CAKText2	2a8d58ffabd483d9	0.997861	0.997459	same PDF byte within face
+CAKText2	0xDA	Uacute	5	4b1396b08a33e82d	25c4f8b0606c676d=1 e4f17b87a51a79b6=1	dcf5f8bb9dc0a85a	345	exact earlier match	U+00DA	CAKText2	2a8d58ffabd483d9	0.994685	0.993865	same PDF byte within face
+CAKText2	0xDC	Udieresis	5	33b3a49cbf7fbd8c		dcf5f8bb9dc0a85a	26	current only	U+00DC	CAKText2	2a8d58ffabd483d9	0.993734	0.994306	same PDF byte within face
+CAKText2	0xDE	Thorn	5	9ad2636098082f51	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	41	exact earlier match	U+00DE	CAKText2	2a8d58ffabd483d9	0.995250	0.994254	same PDF byte within face
+CAKText2	0xDF	germandbls	5	7f633c6cb6616962	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	60	exact earlier match	U+00DF	CAKText2	2a8d58ffabd483d9	0.996006	0.995208	same PDF byte within face
+CAKText2	0xE1	aacute	10	52e0c74244c74e05		dcf5f8bb9dc0a85a	244	current only	U+00E1	CAKText2	2a8d58ffabd483d9	0.997362	0.997567	same PDF byte within face
+CAKText2	0xE4	adieresis	6	ef994acded4fbc9c		dcf5f8bb9dc0a85a	2	current only	U+00E4	CAKText2	2a8d58ffabd483d9	0.998555	0.997299	same PDF byte within face
+CAKText2	0xE6	ae	5	e31aaa1af966ee81		dcf5f8bb9dc0a85a	8	current only	U+00E6	CAKText2	2a8d58ffabd483d9	0.998717	0.998004	same PDF byte within face
+CAKText2	0xE7	ccedilla	12	cce75375d553fd6e		dcf5f8bb9dc0a85a	19	current only	U+00E7	CAKText2	2a8d58ffabd483d9	0.995522	0.994367	same PDF byte within face
+CAKText2	0xE9	eacute	197	f273d362c104bbf2	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	81	exact earlier match	U+00E9	CAKText2	2a8d58ffabd483d9	0.997460	0.996745	same PDF byte within face
+CAKText2	0xED	iacute	5	13ba4f3176e3911e		dcf5f8bb9dc0a85a	1	current only	U+00ED	CAKText2	2a8d58ffabd483d9	0.996992	0.996149	same PDF byte within face
+CAKText2	0xF0	eth	5	d644ad14f16dfff3		dcf5f8bb9dc0a85a	27	current only	U+00F0	CAKText2	2a8d58ffabd483d9	0.997071	0.996186	same PDF byte within face
+CAKText2	0xF1	ntilde	5	5ee31a8cbd2a6d1d	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	718	exact earlier match	U+00F1	CAKText2	2a8d58ffabd483d9	0.998436	0.997736	same PDF byte within face
+CAKText2	0xF3	oacute	161	fca80eb29d5ef1b1	71d927566553a604=1	dcf5f8bb9dc0a85a	2	exact earlier match	U+00F3	CAKText2	2a8d58ffabd483d9	0.998646	0.998498	same PDF byte within face
+CAKText2	0xF8	oslash	5	c346deac79ca7bf0	25c4f8b0606c676d=0	dcf5f8bb9dc0a85a	227	exact earlier match	U+00F8	CAKText2	2a8d58ffabd483d9	0.995195	0.995520	same PDF byte within face
+CAKText2	0xFA	uacute	10	37d717344d41c672	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	149	exact earlier match	U+00FA	CAKText2	2a8d58ffabd483d9	0.998122	0.997610	same PDF byte within face
+CAKText2	0xFC	udieresis	167	8880b6fbb6248f0e	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	145	exact earlier match	U+00FC	CAKText2	2a8d58ffabd483d9	0.998665	0.998131	same PDF byte within face
+CAKText2	0xFE	thorn	5	6d91c779bef90451	25c4f8b0606c676d=2 e4f17b87a51a79b6=2	dcf5f8bb9dc0a85a	234	exact earlier match	U+00FE	CAKText2	2a8d58ffabd483d9	0.996471	0.994947	same PDF byte within face
+CAKText8	0x29	parenright	277	e63c342a7a293625	7ef650a53c3a8748=1	fa881bd7acb499da	2512	exact earlier match						same PDF byte within face
+CAKText8	0x2B	plus	4	f1e879a9da13e198		fa881bd7acb499da	1	current only						same PDF byte within face
+CAKText8	0x2C	comma	132	c009e67454476578		fa881bd7acb499da	1442	current only						same PDF byte within face
+CAKText8	0x2D	hyphen	269	e4114812b44fd2de	7ef650a53c3a8748=0	fa881bd7acb499da	33	exact earlier match						same PDF byte within face
+CAKText8	0x2E	period	256	c45c92ecb16b1a50		fa881bd7acb499da	3725	current only						same PDF byte within face
+CAKText8	0x2F	slash	129	06cf8177a91cc53e		fa881bd7acb499da	4	current only						same PDF byte within face
+CAKText8	0x30	zero	351	9a4838fdbc5a42f0	7ef650a53c3a8748=1	fa881bd7acb499da	97	exact earlier match						same PDF byte within face
+CAKText8	0x31	one	310	11fbc3a6c43e70d4	7ef650a53c3a8748=6	fa881bd7acb499da	198	exact earlier match						same PDF byte within face
+CAKText8	0x32	two	377	2524a9e0fa450245	7ef650a53c3a8748=8	fa881bd7acb499da	158	exact earlier match						same PDF byte within face
+CAKText8	0x33	three	380	8ff122a467ce791a	7ef650a53c3a8748=4	fa881bd7acb499da	139	exact earlier match						same PDF byte within face
+CAKText8	0x34	four	334	0c3e62c0ac8c074b	7ef650a53c3a8748=2	fa881bd7acb499da	85	exact earlier match						same PDF byte within face
+CAKText8	0x35	five	324	a136e6d07edeb05d	7ef650a53c3a8748=6	fa881bd7acb499da	118	exact earlier match						same PDF byte within face
+CAKText8	0x36	six	313	ca84abb81c7017c1	7ef650a53c3a8748=3	fa881bd7acb499da	54	exact earlier match						same PDF byte within face
+CAKText8	0x37	seven	339	5402fc1063dc4ad8	7ef650a53c3a8748=6	fa881bd7acb499da	28	exact earlier match						same PDF byte within face
+CAKText8	0x38	eight	350	8243ac68294d85b7	7ef650a53c3a8748=3	fa881bd7acb499da	27	exact earlier match						same PDF byte within face
+CAKText8	0x39	nine	333	73fecc9a8dece245		fa881bd7acb499da	28	current only						same PDF byte within face
+CAKText8	0x3A	colon	4	e125ddc71e4f980b	7ef650a53c3a8748=1	fa881bd7acb499da	510	exact earlier match						same PDF byte within face
+CAKText8	0x3B	semicolon	4	97a8ae51d8e88a39	7ef650a53c3a8748=2	fa881bd7acb499da	9933	exact earlier match						same PDF byte within face
+CAKText8	0x3C	less	4	9ac3f54ca3b2ce2b	7ef650a53c3a8748=1	fa881bd7acb499da	109	exact earlier match						same PDF byte within face
+CAKText8	0x3E	greater	136	6bb66752e56a7dab		fa881bd7acb499da	2233	current only						same PDF byte within face
+CAKText8	0x3F	question	223	a9c046c16e077df2		fa881bd7acb499da	582	current only						same PDF byte within face
+CAKText8	0x41	A	167	b87938911eaaafb4		fa881bd7acb499da	2310	current only						same PDF byte within face
+CAKText8	0x42	B	324	d11f7ed3fa18def2	7ef650a53c3a8748=3	fa881bd7acb499da	8389	exact earlier match						same PDF byte within face
+CAKText8	0x43	C	311	694700f8c249a9cb	7ef650a53c3a8748=3	fa881bd7acb499da	5314	exact earlier match						same PDF byte within face
+CAKText8	0x44	D	264	2865b4723c5017a1		fa881bd7acb499da	168	current only						same PDF byte within face
+CAKText8	0x45	E	195	c34d7bc5f64c6e44		fa881bd7acb499da	5105	current only						same PDF byte within face
+CAKText8	0x46	F	328	b3d0425375b3a91b	7ef650a53c3a8748=1	fa881bd7acb499da	2377	exact earlier match						same PDF byte within face
+CAKText8	0x47	G	340	91eeb9e9b58f0e8f	7ef650a53c3a8748=1	fa881bd7acb499da	6718	exact earlier match						same PDF byte within face
+CAKText8	0x48	H	176	92e6f5d6c491be1e	7ef650a53c3a8748=2	fa881bd7acb499da	3213	exact earlier match						same PDF byte within face
+CAKText8	0x49	I	4	b09a6faaf00f2128	7ef650a53c3a8748=1	fa881bd7acb499da	13033	exact earlier match						same PDF byte within face
+CAKText8	0x4A	J	4	138617367865090f		fa881bd7acb499da	72	current only						same PDF byte within face
+CAKText8	0x4B	K	340	8b9e4d3384df1bc2		fa881bd7acb499da	5989	current only						same PDF byte within face
+CAKText8	0x4C	L	430	ddb3e70749226c25		fa881bd7acb499da	342	current only						same PDF byte within face
+CAKText8	0x4D	M	4	f6926728dc457be7	7ef650a53c3a8748=2	fa881bd7acb499da	7436	exact earlier match						same PDF byte within face
+CAKText8	0x4E	N	503	dcecd3082dacd84f	7ef650a53c3a8748=1	fa881bd7acb499da	2837	exact earlier match						same PDF byte within face
+CAKText8	0x4F	O	75	16bee9fb823df156		fa881bd7acb499da	248	current only						same PDF byte within face
+CAKText8	0x50	P	368	2ab9ff8203156531	7ef650a53c3a8748=1	fa881bd7acb499da	2936	exact earlier match						same PDF byte within face
+CAKText8	0x51	Q	551	c7688084b3707a5a		fa881bd7acb499da	181	current only						same PDF byte within face
+CAKText8	0x52	R	157	8de7c94c54f5d109	7ef650a53c3a8748=4	fa881bd7acb499da	10602	exact earlier match						same PDF byte within face
+CAKText8	0x53	S	161	b77d33b82c73f365		fa881bd7acb499da	2343	current only						same PDF byte within face
+CAKText8	0x54	T	265	3b0e9f14cdb67455	7ef650a53c3a8748=2	fa881bd7acb499da	6878	exact earlier match						same PDF byte within face
+CAKText8	0x55	U	4	1574f27fdaddd68d	7ef650a53c3a8748=2	fa881bd7acb499da	5008	exact earlier match						same PDF byte within face
+CAKText8	0x56	V	4	85eaa26b07cc664e		fa881bd7acb499da	1718	current only						same PDF byte within face
+CAKText8	0x57	W	4	3dfe00b801a2e880		fa881bd7acb499da	481	current only						same PDF byte within face
+CAKText8	0x58	X	518	5429f7f20cf6f8a5		fa881bd7acb499da	243	current only						same PDF byte within face
+CAKText8	0x59	Y	4	e76610f2f13ddf6b		fa881bd7acb499da	4529	current only						same PDF byte within face
+CAKText8	0x5B	bracketleft	426	353a55caf59e0be9		fa881bd7acb499da	313	current only						same PDF byte within face
+CAKText8	0x5C	backslash	301	d53e6ad50b2baed0		fa881bd7acb499da	107	current only						same PDF byte within face
+CAKText8	0x5D	bracketright	251	a0002a24116cfa76		fa881bd7acb499da	299	current only						same PDF byte within face
+CAKText8	0x5F	underscore	4	9f319c63b6b6c144		fa881bd7acb499da	1376	current only						same PDF byte within face
+CAKText8	0x61	a	176	8c687428e68ab861	7ef650a53c3a8748=9	fa881bd7acb499da	46092	exact earlier match						same PDF byte within face
+CAKText8	0x62	b	363	d9335a639c86186f	7ef650a53c3a8748=7	fa881bd7acb499da	14057	exact earlier match						same PDF byte within face
+CAKText8	0x63	c	363	839d5a186d0240e2	7ef650a53c3a8748=1	fa881bd7acb499da	6897	exact earlier match						same PDF byte within face
+CAKText8	0x64	d	319	64eda2be133e5083		fa881bd7acb499da	7855	current only						same PDF byte within face
+CAKText8	0x65	e	184	3da32bf523c85373	7ef650a53c3a8748=4	fa881bd7acb499da	23872	exact earlier match						same PDF byte within face
+CAKText8	0x66	f	336	3856a5b3915f9630		fa881bd7acb499da	1713	current only						same PDF byte within face
+CAKText8	0x67	g	297	0356f713d2ff2a56	7ef650a53c3a8748=4	fa881bd7acb499da	14100	exact earlier match						same PDF byte within face
+CAKText8	0x68	h	478	1a001cc802325f63		fa881bd7acb499da	2343	current only						same PDF byte within face
+CAKText8	0x69	i	4	aaa71df4050be1c1		fa881bd7acb499da	10656	current only						same PDF byte within face
+CAKText8	0x6A	j	449	055248ccb2960842	7ef650a53c3a8748=1	fa881bd7acb499da	1403	exact earlier match						same PDF byte within face
+CAKText8	0x6B	k	327	e20cbc8a10b34fd2	7ef650a53c3a8748=4	fa881bd7acb499da	21685	exact earlier match						same PDF byte within face
+CAKText8	0x6C	l	455	bd4759ffa9a0c32b	7ef650a53c3a8748=2	fa881bd7acb499da	10138	exact earlier match						same PDF byte within face
+CAKText8	0x6D	m	398	8695aaf87299ea34	7ef650a53c3a8748=1	fa881bd7acb499da	18156	exact earlier match						same PDF byte within face
+CAKText8	0x6E	n	303	00aaf455ae984570	7ef650a53c3a8748=1	fa881bd7acb499da	22556	exact earlier match						same PDF byte within face
+CAKText8	0x6F	o	73	723c16e210dc9bac		fa881bd7acb499da	3984	current only						same PDF byte within face
+CAKText8	0x70	p	324	54be6fae780df48d	7ef650a53c3a8748=2	fa881bd7acb499da	2298	exact earlier match						same PDF byte within face
+CAKText8	0x71	q	345	519b8b3f3ce063e0		fa881bd7acb499da	320	current only						same PDF byte within face
+CAKText8	0x72	r	194	77b5088670a1c07b	7ef650a53c3a8748=6	fa881bd7acb499da	18032	exact earlier match						same PDF byte within face
+CAKText8	0x73	s	472	fcee5d4c2719bcc8	7ef650a53c3a8748=5	fa881bd7acb499da	16637	exact earlier match						same PDF byte within face
+CAKText8	0x74	t	349	eaddce29e6952487	7ef650a53c3a8748=2	fa881bd7acb499da	10003	exact earlier match						same PDF byte within face
+CAKText8	0x75	u	4	0a9db5c8f861d8c6	7ef650a53c3a8748=1	fa881bd7acb499da	6194	exact earlier match						same PDF byte within face
+CAKText8	0x76	v	241	c512ff7e03933cb8	7ef650a53c3a8748=1	fa881bd7acb499da	4797	exact earlier match						same PDF byte within face
+CAKText8	0x77	w	4	f47e5093e5b44c75	7ef650a53c3a8748=1	fa881bd7acb499da	1545	exact earlier match						same PDF byte within face
+CAKText8	0x78	x	254	601cb478eb654ca2	7ef650a53c3a8748=2	fa881bd7acb499da	2443	exact earlier match						same PDF byte within face
+CAKText8	0x79	y	436	46ee2b4cb8ff273a		fa881bd7acb499da	8520	current only						same PDF byte within face
+CAKText8	0x7A	z	340	b7750276e372b4c3		fa881bd7acb499da	48	current only						same PDF byte within face
+CAKText8	0x7B	braceleft	222	453d3d85c26f7d91		fa881bd7acb499da	280	current only						same PDF byte within face
+CAKText8	0x7D	braceright	218	aed27da00094b0d6		fa881bd7acb499da	330	current only						same PDF byte within face
+CAKText8	0x8F	quoteleft	4	b7eabf9349542ba7		fa881bd7acb499da	38	current only						by glyph name
+CAKText8	0x90	quoteright	4	d96576e3b29804cd		fa881bd7acb499da	345	current only						by glyph name
+CAKText8	0xA1	exclamdown	168	83786e44a6f42c62		fa881bd7acb499da	4	current only						same PDF byte within face
+CAKText8	0xA2	cent	4	9997b47bd93a2d36		fa881bd7acb499da	331	current only						same PDF byte within face
+CAKText8	0xA3	sterling	4	904028e5d4959f26		fa881bd7acb499da	1	current only						same PDF byte within face
+CAKText8	0xA4	currency	4	95a4f7d6da63fe49	7ef650a53c3a8748=3	fa881bd7acb499da	1065	exact earlier match						same PDF byte within face
+CAKText8	0xA5	yen	4	3f05898b5f3e2763		fa881bd7acb499da	377	current only						same PDF byte within face
+CAKText8	0xA6	brokenbar	264	d91c7c56c6dabb29	7ef650a53c3a8748=2	fa881bd7acb499da	386	exact earlier match						same PDF byte within face
+CAKText8	0xA7	section	4	db93a64a425321d7		fa881bd7acb499da	358	current only						same PDF byte within face
+CAKText8	0xA9	copyright	4	9e6496a49f9c8c24		fa881bd7acb499da	686	current only						same PDF byte within face
+CAKText8	0xAB	guillemotleft	285	557e6e86967f6239		fa881bd7acb499da	100	current only						same PDF byte within face
+CAKText8	0xAC	logicalnot	236	73d78ee8dbe79801	7ef650a53c3a8748=2	fa881bd7acb499da	406	exact earlier match						same PDF byte within face
+CAKText8	0xAE	registered	165	1cea3e62137ab5f5		fa881bd7acb499da	59	current only						same PDF byte within face
+CAKText8	0xB0	degree	348	ea7d4de412910e3f		fa881bd7acb499da	3	current only						same PDF byte within face
+CAKText8	0xB2	twosuperior	318	65238d403a741155		fa881bd7acb499da	930	current only						same PDF byte within face
+CAKText8	0xB3	threesuperior	134	ca51a8946593bc98	7ef650a53c3a8748=2	fa881bd7acb499da	679	exact earlier match						same PDF byte within face
+CAKText8	0xB4	acute	341	9b42bd7caaed2acb		fa881bd7acb499da	176	current only						same PDF byte within face
+CAKText8	0xB5	mu	4	c64dabba2fb44221		fa881bd7acb499da	1503	current only						same PDF byte within face
+CAKText8	0xB6	paragraph	4	ae3d50477c6d748f		fa881bd7acb499da	223	current only						same PDF byte within face
+CAKText8	0xBB	guillemotright	288	71dfb42232a8bd72		fa881bd7acb499da	1382	current only						same PDF byte within face
+CAKText8	0xBC	onequarter	218	948095ea8ceee61a		fa881bd7acb499da	115	current only						same PDF byte within face
+CAKText8	0xBD	onehalf	4	2edc7815a9be1b75	7ef650a53c3a8748=2	fa881bd7acb499da	878	exact earlier match						same PDF byte within face
+CAKText8	0xBE	threequarters	4	15205cb39831353b		fa881bd7acb499da	361	current only						same PDF byte within face
+CAKText8	0xC1	Aacute	4	e5632675789f136c		fa881bd7acb499da	557	current only						same PDF byte within face
+CAKText8	0xC4	Adieresis	130	2d133b65270eb680		fa881bd7acb499da	31	current only						same PDF byte within face
+CAKText8	0xC6	AE	130	5bf2960bb703f09a		fa881bd7acb499da	106	current only						same PDF byte within face
+CAKText8	0xC7	Ccedilla	151	c934afca124f9bae		fa881bd7acb499da	10	current only						same PDF byte within face
+CAKText8	0xC9	Eacute	288	94ed8e079981abc8		fa881bd7acb499da	225	current only						same PDF byte within face
+CAKText8	0xCD	Iacute	4	4012fa7e35e4665b		fa881bd7acb499da	3	current only						same PDF byte within face
+CAKText8	0xD0	Eth	4	f626b5e89516fb9b		fa881bd7acb499da	52	current only						same PDF byte within face
+CAKText8	0xD1	Ntilde	4	30ef628b22962365		fa881bd7acb499da	58	current only						same PDF byte within face
+CAKText8	0xD6	Odieresis	4	fdc58995d942902d		fa881bd7acb499da	192	current only						same PDF byte within face
+CAKText8	0xD8	Oslash	4	533c409867691900		fa881bd7acb499da	111	current only						same PDF byte within face
+CAKText8	0xDA	Uacute	4	d4da62c0b6432f3c	7ef650a53c3a8748=1	fa881bd7acb499da	674	exact earlier match						same PDF byte within face
+CAKText8	0xDC	Udieresis	4	6103f483c45d9864		fa881bd7acb499da	426	current only						same PDF byte within face
+CAKText8	0xDE	Thorn	4	f6bdccb72e2467fc	7ef650a53c3a8748=3	fa881bd7acb499da	627	exact earlier match						same PDF byte within face
+CAKText8	0xDF	germandbls	4	6d9ed852b899bfd8		fa881bd7acb499da	656	current only						same PDF byte within face
+CAKText8	0xE1	aacute	4	c3077bb243fa9cdb	7ef650a53c3a8748=1	fa881bd7acb499da	468	exact earlier match						same PDF byte within face
+CAKText8	0xE4	adieresis	4	69938f1235d795bd		fa881bd7acb499da	10	current only						same PDF byte within face
+CAKText8	0xE5	aring	4	c71d02df0a40a529		fa881bd7acb499da	1	current only						same PDF byte within face
+CAKText8	0xE6	ae	4	121878c5d9566f11		fa881bd7acb499da	159	current only						same PDF byte within face
+CAKText8	0xE7	ccedilla	4	3fb6b66ed83a958c		fa881bd7acb499da	240	current only						same PDF byte within face
+CAKText8	0xE9	eacute	160	194f88bae8ab34c9		fa881bd7acb499da	1111	current only						same PDF byte within face
+CAKText8	0xED	iacute	4	7993cdbf47b140db		fa881bd7acb499da	1	current only						same PDF byte within face
+CAKText8	0xF0	eth	4	1e12bc2189ca900f		fa881bd7acb499da	515	current only						same PDF byte within face
+CAKText8	0xF1	ntilde	4	8184f4f4e265e774	7ef650a53c3a8748=1	fa881bd7acb499da	5498	exact earlier match						same PDF byte within face
+CAKText8	0xF3	oacute	73	3240473139bfd5b2		fa881bd7acb499da	42	current only						same PDF byte within face
+CAKText8	0xF8	oslash	4	eed5075192d0a282	7ef650a53c3a8748=1	fa881bd7acb499da	2124	exact earlier match						same PDF byte within face
+CAKText8	0xFA	uacute	4	ead79e5a513b93ea	7ef650a53c3a8748=1	fa881bd7acb499da	2187	exact earlier match						same PDF byte within face
+CAKText8	0xFC	udieresis	149	ff29bb18d4706e51		fa881bd7acb499da	2021	current only						same PDF byte within face
+CAKText8	0xFE	thorn	4	c714f6f672a1b12a		fa881bd7acb499da	2859	current only						same PDF byte within face

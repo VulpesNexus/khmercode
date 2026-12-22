@@ -1,0 +1,181 @@
+gid	cmap_codepoints	sign	confidence	placements	outline_variants	basis
+0			missing	14	0	Missing glyph marker. No text assignment.
+3	0020	 	high	5412	0	Word space with positive advance in the PDF.
+4	0021	!	high	2	1	Latin exclamation.
+5	0022	៉	high	293	1	Double shifter drawn above. Also used after រ.
+6	0027	់	high	3908	1	Single above-base mark in final consonants.
+7	0028	(	high	170	1	Left parenthesis.
+8	0029	)	high	157	1	Right parenthesis.
+9	002B		unseen	0	0	No drawing in the review sheet.
+10	002C	,	high	54	1	Latin comma.
+11	002D 00AD	-	medium	28	1	Hyphen. U+00AD is also listed. Preserve source distinctions where possible.
+12	002E	។	high	905	1	Khmer sentence stop.
+13	002F	អ	high	3096	1	Shape and អ្នក. Slash is the letter, see 121 for a literal slash.
+14	0030	០	high	1	1	Round Khmer digit. Seen in ៣០.
+15	0031		unseen	0	0	No drawing in the review sheet.
+16	0032		unseen	0	0	No drawing in the review sheet.
+17	0033	៣	high	1	1	Distinct Khmer digit. Seen in ៣០.
+18	0034		unseen	0	0	No drawing in the review sheet.
+19	0035		unseen	0	0	No drawing in the review sheet.
+20	0036		unseen	0	0	No drawing in the review sheet.
+21	0037	៧	medium	3	1	Khmer seven shape and numeric position. Rare occurrences appear anomalous.
+22	0038		unseen	0	0	No drawing in the review sheet.
+23	0039		unseen	0	0	No drawing in the review sheet.
+24	003A	ៈ	high	118	1	Full colon dots. Appears in រយៈពេល.
+25	003B 037E	;	high	2	1	Semicolon, also exported as U+037E.
+26	003D		unseen	0	0	No drawing in the review sheet.
+27	003F	?	high	76	1	Question mark.
+28	0040	ៗ	high	90	1	Khmer repetition sign.
+29	0041	ៅ	high	860	1	Right part of split vowel. Source e + base + A, as in ទៅ.
+30	0042	ព	high	3185	1	Base consonant.
+31	0043	ជ	high	1602	1	Base consonant.
+32	0044	ឌ	high	9	1	Context អភិវឌ្ឍ.
+33	0045	ែ	high	2312	1	Doubled preposed vowel.
+34	0046		unseen	0	0	No drawing in the review sheet.
+35	0047	ឯ	high	124	1	ឯកសារ and ឯង. G differs from the common ABC family.
+36	0048	ះ	high	942	1	Hollow pair in នេះ.
+37	0049	ី	high	3051	1	Above-base vowel.
+38	004A	ញ	context	206	1	Usually shortened ញ in បញ្ចូល and អនុញ្ញាត. Can resemble ពា in ការពារ. The following រ alone cannot disambiguate because បង្ហាញរូប also has J + r.
+39	004B	គ	high	1206	1	Base consonant.
+40	004C	ឡ	high	184	1	Context ទាំងឡាយ.
+41	004D	ំ	high	2592	1	Nasal mark.
+42	004E	ណ	high	1301	1	Base consonant.
+43	004F	ឱ	high	96	1	ឱ្យ and ឱសថ. Compare 138.
+44	0050	ភ	high	1101	1	Context សុខភាព.
+45	0051	ឈ	high	213	1	Context ឈ្មោះ.
+46	0053	ស៊	high	13	1	Shifter fused with ស in តស៊ូ.
+47	0054	ទ	high	3140	1	Base consonant.
+48	0055	ូ	high	1357	1	Lower vowel. Compare 130.
+49	0056		unseen	0	0	No drawing in the review sheet.
+50	0057	ឺ	high	233	1	Distinct above-base vowel in គឺ.
+51	0058	ឃ	high	9	1	Context ឃើញ.
+52	0059	ួ	high	1564	1	Lower vowel. Compare 122.
+53	005A	ធ	high	742	1	Contexts ធនធាន and អាជ្ញាធរ.
+54	005B	អ៊	medium	1	1	Single case consistent with អ៊ុលត្រា. Fused shifter visible.
+55	005C	ៀ	high	184	1	Right part of split vowel in សៀវភៅ. Also 85, 111, and 120.
+56	005D	ឿ	high	21	1	Right part of split vowel in រឿង and គ្រឿង.
+57	0060		unseen	0	0	No drawing in the review sheet.
+58	0061	ា	high	13372	1	Right vowel stroke. Combines with preposed e.
+59	0062	ប	high	4739	1	Base consonant.
+60	0063	ច	high	1806	1	Base consonant.
+61	0064	ដ	high	1784	1	Base consonant.
+62	0065	េ	high	6501	1	Preposed vowel or first component of a split vowel.
+63	0066	ឋ	high	28	1	Context បឋម. See 83.
+64	0067	ង	high	3056	1	Base consonant.
+65	0068	ហ	high	393	1	Base consonant.
+66	0069	ិ	high	2974	1	Upper vowel.
+67	006A	ញ	high	424	1	Full ញ.
+68	006B	ក	high	7508	1	Base consonant.
+69	006C	ល	high	3598	1	Base consonant.
+70	006D	ម	high	4339	1	Base consonant.
+71	006E	ន	high	7073	1	Base consonant.
+72	006F	ឧ	high	17	1	Contexts ឧបករណ៍ and ឧទាហរណ៍.
+73	0070	ផ	high	1220	1	Base consonant.
+74	0071	ឆ	high	217	1	Base consonant.
+75	0072	រ	high	5401	1	Base consonant.
+76	0073	ស	high	5928	1	Base consonant.
+77	0074	ត	high	2710	1	Base consonant.
+78	0075	ុ	high	2116	1	Lower vowel. Compare 109.
+79	0076	វ	high	1811	1	Base consonant.
+80	0077	ឹ	high	459	1	Upper vowel.
+81	0078	ខ	high	1428	1	Base consonant.
+82	0079	យ	high	1866	1	Base consonant.
+83	007A	ថ	high	883	1	Contexts ថា and ថែទាំ. See 63.
+84	007B		unseen	0	0	No drawing in the review sheet.
+85	007C	ៀ	high	24	1	Deeper right part in ភ្ញៀវ and ផ្ទៀង.
+86	007D		unseen	0	0	No drawing in the review sheet.
+87	007E	ប៉	high	81	1	Fused shifter in ប៉ុណ្ណោះ.
+88	0192	្ឋ	high	30	1	Context រដ្ឋបាល. Not a subscript ថ.
+89	201E		unseen	0	0	No drawing in the review sheet.
+90	2026	ឬ	high	506	1	Repeated alternatives in running text.
+91	2020	្ត	high	151	1	Common short subscript in ផ្តល់. The chart does not distinguish orthographic ដ vs ត in all contexts.
+92	2021	័	high	22	1	Context និយមន័យ.
+93	02C6	្ណ	high	215	1	Context ប៉ុណ្ណោះ.
+94	2030		unseen	0	0	No drawing in the review sheet.
+95	2039	្ទុ	high	3	1	Composite ending in ពិន្ទុ.
+96	0152	្ឈ	high	3	1	Context មជ្ឈមណ្ឌល. Compare 139.
+97	2019		unseen	0	0	No drawing in the review sheet.
+98	201C	៍	low	1	1	High counterpart of 101 by outline. One occurrence at an apparent opening quotation mark. Preserve quote in that context.
+99	201D		unseen	0	0	No drawing in the review sheet.
+100	2013	៖	high	326	1	Khmer two-dot separator with central bar.
+101	2014	៍	high	206	1	Context ឧបករណ៍.
+102	02DC	ំ	high	5	1	Laterally displaced nasal sign, sometimes precedes ា in source order.
+103	203A		unseen	0	0	No drawing in the review sheet.
+104	0153	្ឆ	high	40	1	Context បរិច្ឆេទ.
+105	0178		unseen	0	0	No drawing in the review sheet.
+106	00A0		unseen	0	0	No drawing in the review sheet.
+107	00A4	័	high	688	1	Context ព័ត៌មាន and ទូរស័ព្ទ.
+108	00A5	្យ	high	545	1	Contexts ពាក្យ and ឲ្យ.
+109	00A8	ុ	high	426	1	Second-depth lower vowel in ក្នុង.
+110	00A9	្ង	high	100	1	Context ជម្ងឺ.
+111	00AB	ៀ	high	77	1	Right vowel component in ទៀត and រៀង.
+112	00AC	្ល	high	466	1	Context ថ្លៃ.
+113	00AE	្រ	high	2818	1	Left-side subscript រ before the base in visual order.
+114	00AF 02C9		unseen	0	0	No drawing in the review sheet.
+115	00B0	៏	high	50	1	Context ក៏.
+116	00B1		unseen	0	0	No drawing in the review sheet.
+117	00B4	ៃ	high	446	1	Single preposed vowel.
+118	00B5 03BC	្ម	high	505	1	Context ឈ្មោះ. U+00B5 and U+03BC reported.
+119	00B7	៌	high	201	1	Context ព័ត៌មាន.
+120	00BB	ៀ	medium	1	1	Single deep right vowel component in ផ្ទៀងផ្ទាត់. HCA application stream 180.
+121	00BF	/	high	213	1	Literal slash between alternatives. Compare 13.
+122	00C1	ួ	high	80	1	Second-depth lower vowel in ខ្លួន.
+123	00C2	្រ	high	265	1	Long preposed រ around a stacked consonant in ស្ត្រី.
+124	00C3	ញ	context	9	1	Shortened ញ before lower signs in ញ្ច and ញ្ហ. Also ពា in e + Ã + H for ពោះ in ពោះវៀន. Distinct in width from 38.
+125	00C5	ឪ	high	2	1	Context ឪពុក. Compare 160.
+126	00C6		unseen	0	0	No drawing in the review sheet.
+127	00C7	្ជ	high	188	1	Context ភ្ជាប់.
+128	00C8		unseen	0	0	No drawing in the review sheet.
+129	00CA	្ទ	high	366	1	Context ផ្ទាល់.
+130	00CB	ូ	high	245	1	Second-depth vowel in បញ្ចូល.
+131	00CC		unseen	0	0	No drawing in the review sheet.
+132	00CD		unseen	0	0	No drawing in the review sheet.
+133	00CE	្ឌ	high	101	1	Context បណ្ឌិត.
+134	00CF	្ឍ	high	1	1	Context អភិវឌ្ឍ. Compare 141.
+135	00D2	្ប	high	17	1	Context ដើម្បី and ច្បាប់. Compare 169.
+136	00D3	ហ៊	high	11	1	Shifter fused with ហ in ក្រុមហ៊ុន. HCA application streams 156 and 165.
+137	00D4	្ញ	high	39	1	Full subscript under shortened ញ in អនុញ្ញាត.
+138	00D8	ឲ	high	56	1	Simple independent vowel before ្យ. Compare 43.
+139	00D9	្ឈ	high	1	1	Context មជ្ឈមណ្ឌល. Compare 96.
+140	00DA		unseen	0	0	No drawing in the review sheet.
+141	00DB	្ធ	high	337	1	Context សិទ្ធិ and លទ្ធផល. Compare 134.
+142	00DF	្ស	high	285	1	Context មនុស្ស.
+143	00E0		unseen	0	0	No drawing in the review sheet.
+144	00E1	ខ្ញុំ	high	56	1	Whole syllable in first person statements.
+145	00E2	ដ្ឋ	high	93	1	Fused pair in រដ្ឋ and អាសយដ្ឋាន.
+146	00E3	ញ	medium	2	1	Full final consonant in ញឹកញាប់. Compare 67.
+147	00E4		unseen	0	0	No drawing in the review sheet.
+148	00E5		unseen	0	0	No drawing in the review sheet.
+149	00E6	ឮ	high	4	1	Context ស្តាប់ឮ.
+150	00E7	្ច	high	184	1	Context កិច្ច.
+151	00E8		unseen	0	0	No drawing in the review sheet.
+152	00EB		unseen	0	0	No drawing in the review sheet.
+153	00EC	ម៉	high	16	1	Fused shifter in ម៉ោង.
+154	00EE		unseen	0	0	No drawing in the review sheet.
+155	00EF		unseen	0	0	No drawing in the review sheet.
+156	00F1	្ន	high	2748	1	Context ក្នុង and អ្នក.
+157	00F2	រ៉	high	113	1	Fused shifter in រ៉ាប់រង.
+158	00F6		unseen	0	0	No drawing in the review sheet.
+159	00F7	្អ	high	56	1	Contexts ល្អ and លម្អិត.
+160	00F8	ឪ	high	4	1	Context ឪពុក. Compare 125.
+161	00F9	វ៉	high	21	1	Fused shifter in transliterated Washington.
+162	00FF		unseen	0	0	No drawing in the review sheet.
+163	2264	ឥ	high	103	1	Context ឥរិយាបថ.
+164	2265		unseen	0	0	No drawing in the review sheet.
+165	2202	្ត	high	1154	1	Context ផ្តល់. Also expect the same ambiguity as 91.
+166	2211		unseen	0	0	No drawing in the review sheet.
+167	220F	្ភ	high	3	1	Context សម្ភាសន៍.
+168	03C0		unseen	0	0	No drawing in the review sheet.
+169	222B	្ប	high	511	1	Context ច្បាប់.
+170	2126	្ថ	high	221	1	Contexts បន្ថែម and ហត្ថលេខា.
+171	221A	្វ	high	300	1	Context ធ្វើ.
+172	2248	្ខ	high	74	1	Context លក្ខខណ្ឌ.
+173	2206	្ញ	high	74	1	Reduced subscript in អាជ្ញាធរ. Compare 137.
+174	25CA	បា	high	1394	1	Common ligature in បាន.
+175	2044	ៈ	high	6	1	Context រយៈពេល. Same function as 24.
+176	FB02	៊	high	5	1	Shifter in តស៊ូ.
+177	FFFD	្គ	gid-only	6	1	Contexts អង្គការ and ផ្គត់ផ្គង់. The reported replacement character is not a safe general text key.
+178	0131	្ព	high	55	1	Context ខ្ពស់.
+179	02D8		unseen	0	0	No drawing in the review sheet.
+180	02D9	្ហ	high	54	1	Contexts បង្ហាញ and បញ្ហា.
+181	02DA	្ក	high	87	1	Context បង្ការ.

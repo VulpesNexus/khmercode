@@ -96,7 +96,7 @@ test("plain text, and what is not read", async () => {
   assert.equal(doc.format, "text");
   assert.equal(doc.outputName, "notes-unicode.txt");
   assert.equal(new TextDecoder("utf-8", { ignoreBOM: true }).decode(await doc.write()), "\uFEFF" + KH.river);
-  for (const [bytes, name, kind] of [[Uint8Array.from([0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1]), "old.doc", "unsupported"], [new TextEncoder().encode("%PDF-1.4"), "a.pdf", "unsupported"],
+  for (const [bytes, name, kind] of [[Uint8Array.from([0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1]), "old.doc", "corrupt"], [new TextEncoder().encode("%PDF-1.4"), "a.pdf", "corrupt"],
     [Uint8Array.from([0x50, 0x4B, 0x03, 0x04, 1, 2, 3]), "broken.docx", "corrupt"], [new TextEncoder().encode("{\\rtf1 x"), "x.rtf", null]]) {
     if (!kind) continue;
     await assert.rejects(open(bytes, name), e => e.kind === kind, name);
@@ -247,4 +247,25 @@ test("a short text in a font named for one layout, alone in a header, is convert
 test("the OpenDocument fixture lists every file in its manifest, as LibreOffice requires", async () => {
   const z = Zip.read(await odt()), manifest = new TextDecoder().decode(await z.get("META-INF/manifest.xml").data());
   for (const e of z.entries) if (!["mimetype", "META-INF/manifest.xml"].includes(e.name)) assert.ok(manifest.includes(`full-path="${e.name}"`), e.name);
+});
+
+test("A small Khmer passage comes first and ordinary or Unicode faces stay untouched", async () => {
+  const names = ["PalatinoLinotype,Italic", "ABCDEF+TimesNewRomanPSMT", "AngsanaNew", "SktPaliPalatino", "EngraversMT-Bold", "PalatinoVietItalic-Italic", "ThaiitalicSiksacakr"];
+  const body = names.map(n => '<p style="font-family:' + n + '">' + "PROCEEDINGS OF THE MEETING. ".repeat(120) + '</p>').join("");
+  const doc = await open(Buffer.from('<html><body>' + body +
+    '<p style="font-family:Khmer OS">English</p><p style="font-family:Unknown">' + KH.temple + '</p>' +
+    '<p style="font-family:Another">ภาษาไทย</p><p style="font-family:Limon S1">' +
+    legacy("language", "limon").replace(/&/g,"&amp;").replace(/</g,"&lt;") + '</p></body></html>'), "test.html");
+  assert.deepEqual(doc.fonts.map(f=>f.category).sort(), ["legacy", "modern-khmer", ...names.map(()=>"ordinary"), "other-script", "unicode-khmer"]);
+  assert.equal(doc.fonts[0].layout, "limon");
+  assert.ok(doc.fonts.slice(1).every(f=>!f.layout));
+  assert.ok(doc.convert().endsWith(KH.language));
+});
+
+test("a shared or substituted face keeps separate Unicode runs and converts strong legacy runs", async () => {
+  for (const name of ["Limon S1", "Times New Roman"]) {
+    const html = "<html><body style=\"font-family:" + name + "\"><p>" + KH.temple + "</p><p>" + lim("language").replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</p></body></html>";
+    const doc = await open(Buffer.from(html), "mixed.html");
+    assert.equal(doc.convert(), KH.temple + "\n" + KH.language, name);
+  }
 });

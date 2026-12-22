@@ -1,0 +1,28 @@
+gid	cmap_codepoints	sign	confidence	stable_tt	shifted_tt	cff	added_placements	outline_sha256	basis
+15	0031	១	high	28	4	0	32	d4fa44ce14b9f58447830f4aa8a30150aea0ca64700d4cbff3661faf92d5e22c	Digit 1 in ១០ (d5 p. 2).
+16	0032	២	high	17	5	0	22	c88a7e6bf807b4d19fbb398d60448649cd73e9f14fe2178a314d1e82c6153073	Digit 2 in ៧២ (d21 p. 140).
+18	0034	៤	high	10	2	0	12	1c108bb27fd52cd8d4437a376da31a3b9f62f92254a80b1f436c3a90824be196	Digit 4 in ៤២១ (d21 p. 149).
+19	0035	៥	high	12	2	0	14	0437a5f5777918fee5c47a49121399cb1387cc235fcc003fa3b96897b8c25240	Digit 5 in ៧៥ (d21 p. 13).
+20	0036	៦	high	2	1	0	3	f84e2faa2054b2fcf8575e3145661426f5021b8fb83203428f535ebeca5c36e9	Digit 6 in ៦៥ (d21 p. 160).
+22	0038	៨	high	3	1	0	4	982efe4f93dc4554dc3625cf711b871abf8c0dc84cd7c35a69236e66c0c9f826	Digit 8 in ៦–៨ (d21 p. 217).
+23	0039	៩	high	8	1	0	9	10bc0176959a025354d57ab67d4a69f06ea4f88c312c630b6d7376f01e0f7a9e	Digit 9 in ៣៩,០០០ (d21 p. 73).
+26	003D	=	high	5	2	0	7	11aa5591283441f3bde9b822a3d00a3e98d70e492efb8cd13d5845a8ce6701e2	Two parallel bars match U+003D.
+34	0046		open	8	0	0	8	096d9902cfcc4522404e0a76cf33a09c7f1321291f4ae2c65e5124d847623b48	F in a temperature (d21 p. 354). Other contexts do not establish a Khmer reading.
+49	0056	បៅ	context	100	2	0	102	0d6a9c3409b33ca4428f85a0f78334646c2f5e06692578667614971092b7c652	After preposed េ the full result is បៅ in ដំបៅ (d21 pp. 123 and 136, d22). The same key appears as Latin V in VR (d19 p. 2). Do not emit an extra េ.
+57	0060	យ៉	high	300	16	6	322	17e41d738ab7960706eba174307589189c8cabcc5d253a52598490302220176e	Fused យ and double shifter in យ៉ាង (a2 p. 1).
+84	007B	ប៊	high	399	3	0	402	8a47d78de10f989d2d7ac58289b2fcb60ce9a28da3b12ac6bd7e80f43bfe902d	Fused ប and treisap in សាប៊ូ (d4 p. 2, d21 p. 122).
+86	007D	ឿ	high	50	0	0	50	bf3427470f3726dd240961f6f3965a1b615fad097213187f2cc187ca8f59593b	Right component after preposed េ in ល្បឿន and គ្រឿង (d21 pp. 47 and 102).
+97	2019	’	context	6	0	0	6	4a0b5677c58227f4fd5afa108edb1c088677e4f5b9ff90c815d5dc95ebd5a1a5	Drawn like ]. Preserve U+2019 in punctuation. Also stands where ់ would be expected in ទំនាក់ទំនង (d21 p. 49).
+99	201D	”	context	6	1	0	7	46783c8586c858900378c185135feee461902eef9d635686ca2ef7ad7ea21671	Drawn like [. U+201D closes a quotation paired with GID 98 (d21 pp. 138 and 252).
+116	00B1	៎	context	7	0	0	7	eb3d32fd01be689640229df7ea7669334f536e1d7c3e01c4d0c610b102bd9bb3	Raised plus with zero advance. Consistent with kakabat in ចា៎ះ (d17 p. 1). Unexpected in place of ់ elsewhere (d21 p. 328).
+128	00C8	ី	high	3	0	0	3	02703e1709657559707a787cfd2f21d7d0d6bb013657d83c0683115f841de747	Translated outline of 37. Used in អ្វី and ដើម្បី (d21 p. 48).
+131	00CC		open	5	0	0	5	eb8468d701bfee7f845fd0244241c0f8332745a6a79b85abecdd4772ee9d7f60	A crossed consonant-like form in a likely mistyping of ឧបសគ្គ (d21 p. 49). Following subscript and spelling disagree.
+132	00CD		open	1	0	0	1	ffa062b995a92c57faf77ecb16fa8ef329307333201f664dc4839b9e2da5a815	A crossed ប-like form where the missing component in បង្កើត would normally be ី (d24 p. 56). One use.
+140	00DA		open	17	0	0	17	0cb65d2d4490c84c7f3341fa55df57dbeadee41083a6f46f53e1a9aa187d9cff	Often separates alternatives like a slash (d21 pp. 43–44). The visible form resembles ប with a low curl.
+147	00E4	ិ	high	3	0	0	3	3e09761a9d5f385071a90bd94a54b81dfa1106e04c14a1b4f91bde2f1b99e167	Translated outline of 66 in ប៊ិច (d21 pp. 79 and 99).
+152	00EB	ី	high	9	0	0	9	a7f19e48cb29d9f4fdbd559a71304906ed16c2b4e5b2dbd7ad2c502cd06a2759	Translated outline of 37 in អ្វី and ធ្វើ (d21 pp. 47–48).
+158	00F6	ឺ	high	4	0	0	4	27ef021bb26d2b36f30f8b1ac874379d1d27a93661276dbc79c35975db2e0084	Translated outline of 50 in ប៊ឺ (d21 p. 358). Some loanwords suggest inconsistent typing.
+162	00FF	្យ	high	20	0	0	20	ccb6d682ae86360efb4bd4a7886d102f656e8d6551689c5acbd1aba1108d58a6	Deep subscript យ in ពាក្យ and ឲ្យ (d21 pp. 36–38).
+166	2211	ឹ	medium	3	0	0	3	a7d239ce77d068ea4ebe0056e2a0e828d486144f45613d5f9c97677a7e0180cb	Translated outline of 80. The few occurrences are irregular, including a doubled vowel in d21 p. 62.
+168	03C0	្ជ	high	7	0	0	7	ba6ea248f5b7f92649efa21b39a4e5f2675453516eaedca3b3b5a4fe913b170a	Subscript ជ in ភ្ជាប់ and បញ្ជី (d21 pp. 44 and 49).
+179	02D8	.	medium	74	0	0	74	88450ada9cf14a22a80e166246bfcfd2bc359845b3241f4cddd06b3ba3a1b9f1	Solid dot used in groups of three and after list labels (d21 pp. 94 and 144).

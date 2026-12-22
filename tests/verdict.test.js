@@ -2,6 +2,23 @@ const test = require("node:test"), assert = require("node:assert/strict");
 const K = require("../js/khmercode.js");
 for (const f of ["layouts", "model", "spelling", "words"]) require("../data/" + f + ".js");
 const family = id => K.layouts.get(id).family;
+
+test("a reversible encoding mistake gets a preview without selecting a layout", () => {
+  const bytes = "Ð£Ñ‚Ð¾Ñ€Ð°Ðº, 2000, ÐžÐºÑ‚Ð¾Ð±Ð°Ñ€";
+  const v = K.verdict(bytes);
+  assert.equal(v.kind, "not-khmer");
+  assert.equal(v.layout, null);
+  assert.equal(v.utf8Preview, "Уторак, 2000, Октобар");
+  for (const s of ["Уторак", "ខ្មែរ", "សួស្តី\u200bខ្មែរ"]) {
+    const high = "€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008DŽ\u008F\u0090‘’“”•–—˜™š›œ\u009DžŸ";
+    const wrong = Array.from(Buffer.from(s), b => high[b - 128] || String.fromCharCode(b)).join("");
+    assert.equal(K.verdict(wrong).layout, null);
+    assert.equal(K.verdict(wrong).utf8Preview, s.replace("\u200b", " "));
+  }
+  for (const text of [bytes + "Ã", bytes + "í €", "café", "ordinary text", "ភាសាខ្មែរ", bytes + "\0"])
+    assert.equal(K.verdict(text).utf8Preview, undefined);
+  assert.equal(K.verdict(bytes.repeat(5)).utf8Preview.length, 65);
+});
 // Khmer composed for these tests, typed into legacy layouts with the converter: no text of a harvested document.
 const RIVER = "ទន្លេមេគង្គហូរកាត់ប្រទេសកម្ពុជាពីខាងជើងទៅខាងត្បូង ហើយផ្ដល់ត្រីដល់អ្នកភូមិ។";
 const FIELDS = "ទន្លេមេគង្គហូរកាត់ប្រទេសកម្ពុជាពីខាងជើងទៅខាងត្បូង ហើយផ្ដល់ត្រីដល់អ្នកភូមិ។ កសិករភាគច្រើនដាំស្រូវនៅរដូវវស្សា ហើយលក់អង្ករនៅផ្សារក្នុងក្រុង។";

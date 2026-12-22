@@ -1,0 +1,5 @@
+sample	object	font_sha256	encoding	pdf_code	compact_gid	glyph_name	reported_key	chart_gid	contour_sha256	distance_per_1000	matched_with_key	uses
+wa1173	527	fc797f3875c5de68e8a46c80b12cc05507bd0cd6ebf65f8d83ee1ed0b8f37c25	single-byte	172	90	apple	F8FF	177	cb0c6fe42ddb3e4558e23eacb60450d0e674f082796d5114637906179f1e1b21	0.98		6
+wa1757	369	547f0e3c060e50fc55a200ce4ac7fc342fed54dd0ccb81e2caad33db7cbefa35	single-byte	158	109	apple	F8FF	177	cb0c6fe42ddb3e4558e23eacb60450d0e674f082796d5114637906179f1e1b21	0.98		24
+wa1757	369	547f0e3c060e50fc55a200ce4ac7fc342fed54dd0ccb81e2caad33db7cbefa35	single-byte	178	25	F	0046	34	fd32b3b7c0adeae8fa28e7524d8457dd6a5ce1479b85e60269e0d076179d729d	1.14		1
+wa1757	369	547f0e3c060e50fc55a200ce4ac7fc342fed54dd0ccb81e2caad33db7cbefa35	single-byte	208	6	plus	002B	9	a85f424c244b59fc22372546491333786e92bdaa0423b02032031ee74fee1371	0		4

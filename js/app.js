@@ -2,6 +2,10 @@
   "use strict";
   const K = window.Khmercode, Docs = window.KhmercodeDocuments, Latin = window.KhmercodeLatin;
   const $ = id => document.getElementById(id);
+  // A directory link on disk opens a file listing. Open the neighboring page itself.
+  if (location.protocol === "file:") {
+    for (const link of document.querySelectorAll('a[href="../khmeroman/"]')) link.setAttribute("href", "../khmeroman/index.html");
+  }
   const el = (tag, props = {}, ...kids) => {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) k in n ? n[k] = v : n.setAttribute(k, v);
@@ -17,7 +21,6 @@
   const ICONS = {
     done: () => icon(16, 2.25, '<polyline points="20 6 9 17 4 12"/>'),
     copy: () => icon(16, 1.75, '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
-    save: () => icon(16, 1.75, '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>'),
     shield: () => icon(15, 1.75, '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>'),
     sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
     moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
@@ -28,6 +31,12 @@
   };
   const count = (n, one, many) => n.toLocaleString("en") + " " + (n === 1 ? one : many);
   const input = $("legacyInput"), pick = $("layoutPick"), output = $("output");
+  // Reserve room for the footer even after a user resizes the field, then wraps a notice.
+  const frame = input.closest(".input-resize");
+  if (window.ResizeObserver) new ResizeObserver(([entry]) => {
+    const size = entry.borderBoxSize?.[0]?.blockSize ?? entry.target.offsetHeight;
+    frame.style.setProperty("--tail", size + "px");
+  }).observe(frame.lastElementChild);
   const NAME = id => K.layouts.get(id).name;
 
   // ---- Theme, as in Khmeroman ----
@@ -69,7 +78,13 @@
     const rest = ALL.filter(L => !top.includes(L.id)).map(L => option(L.id));
     const kids = first ? [first] : [];
     if (!top.length) kids.push(...rest);
-    else if (SEPARATOR) kids.push(...top.map(option), document.createElement("hr"), ...rest);
+    else if (SEPARATOR) {
+      // Let the closed picker ellipsize a long name without covering its arrow.
+      if ("HTMLSelectedContentElement" in window) {
+        kids.unshift(el("button", { type: "button" }, document.createElement("selectedcontent")));
+      }
+      kids.push(...top.map(option), document.createElement("hr"), ...rest);
+    }
     else {
       kids.push(option(top[0]));
       if (top.length > 1) kids.push(el("optgroup", { label: "Other candidates" }, ...top.slice(1).map(option)));
@@ -97,12 +112,12 @@
     const n = v.rivals.length;
     const start = v.from > 0 ? [`The legacy text starts after the first ${count(v.from, "character", "characters")}. `] : [];
     switch (v.kind) {
-      case "likely": return [...start, "The font is very likely ", b(v.layout), " or one of its derivatives."];
-      case "close": return [...start, "The font appears to be ", b(v.layout), " or one of its derivatives. If the result looks only partly right, ",
-        ...(n === 0 ? ["try the candidates in the menu below."] : n === 1 ? ["choose ", b(v.rivals[0]), " in the menu below; its layout is closely related."]
-          : n === 2 ? ["choose ", b(v.rivals[0]), " or ", b(v.rivals[1]), " in the menu below; their layouts are closely related."]
+      case "likely": return [...start, "The text was very likely typed in ", b(v.layout), " or one of its derivatives."];
+      case "close": return [...start, "The text appears to have been typed in ", b(v.layout), " or one of its derivatives. If the result looks only partly right, ",
+        ...(n === 0 ? ["try the candidates in the menu below."] : n === 1 ? ["try ", b(v.rivals[0]), " in the menu below."]
+          : n === 2 ? ["try ", b(v.rivals[0]), " or ", b(v.rivals[1]), " in the menu below."]
           : [`try one of the ${n} other candidate layouts in the menu below.`])];
-      case "draft": return [...start, "The font may be ", b(v.layout), ", but its table is too weak to be sure."];
+      case "draft": return [...start, "The text may have been typed in ", b(v.layout), ", but its table is too weak to be sure."];
       case "short": return [...start, v.reason === "short" ? "This text is too short to tell which layout it uses." : "Several layouts fit this text about equally well.",
         " Add more text from the same source, typed with one legacy font."];
       case "mixed": return [...start, "Parts of this text read as ", b(v.layouts[0]), " and others as ", b(v.layouts[1], true),
@@ -110,8 +125,10 @@
       case "unicode": return ["This text is already in Khmer Unicode: there is nothing to convert."];
       case "unknown": return [...start, "This looks like Khmer typed with a legacy font, but no layout known here reads it. If you know the font, please ",
         el("a", { href: ISSUES, target: "_blank", rel: "noopener", textContent: "open an issue" }), " with a sample of the text and the font’s name."];
-      case "not-khmer": return ["This does not look like Khmer typed with a legacy font. Such text shows as Latin letters mixed with signs, such as ",
-        italic("GkSrbBa©Úl", true), "."];
+      case "not-khmer":
+        if (v.utf8Preview) return ["This text may have been opened with the wrong encoding. Read as UTF-8, it looks like “",
+          el("bdi", { textContent: v.utf8Preview }), "”."];
+        return ["No legacy Khmer could be identified in this text."];
       case "sampled": return ["The sampled text does not appear to contain legacy text. Extend the analysis to the whole document? It may take some time on a large document. ",
         Object.assign(el("button", { type: "button", className: "btn btn-sm", id: "extendBtn", textContent: "Extend the analysis" }), { onclick: () => extend() })];
       default: return [];
@@ -161,7 +178,7 @@
   }
   // While a conversion or a document is in hand, nothing can be copied or saved: what would be is not ready.
   function busy(on, what) {
-    $("copyBtn").disabled = $("saveBtn").disabled = on;
+    $("copyBtn").disabled = $("saveBtn").disabled = $("saveTextBtn").disabled = on;
     if (on) $("outputPanel").setAttribute("aria-busy", "true"); else $("outputPanel").removeAttribute("aria-busy");
     if (on && what) { $("leftNote").hidden = false; $("leftNote").textContent = what; }
   }
@@ -228,7 +245,7 @@
   };
   function showNotes(left, latin, report, cut = 0) {
     const lines = [];
-    if (cut) lines.push(el("span", { textContent: `The first ${SHOWN.toLocaleString("en-US")} characters are shown; Copy and Save give all ${cut.toLocaleString("en-US")}.` }));
+    if (cut) lines.push(el("span", { textContent: `The first ${SHOWN.toLocaleString("en-US")} characters are shown. You can copy all ${cut.toLocaleString("en-US")}.` }));
     if (report) {
       for (const [k, say] of Object.entries(REPORT)) if (report[k]) lines.push(el("span", { textContent: say(report[k]) }));
       for (const id of report.twins) lines.push(el("span", {}, "The text holds characters only a Macintosh gives: it was read with ", italic(NAME(id)), "."));
@@ -254,10 +271,12 @@
         el("div", { className: "example-row" },
           ...EXAMPLES.map(([id, name, khmer]) => {
             const b = el("button", { type: "button", className: "btn btn-sm btn-ghost", textContent: name });
-            b.addEventListener("click", () => { closeDocument(false); input.value = K.toLegacy(khmer, id); replaced = true; update(); input.focus(); });
+            b.addEventListener("click", () => { if (!closeDocument(false)) return; input.value = K.toLegacy(khmer, id); replaced = true; update(); input.focus(); });
             return b;
           })));
-    } else box.replaceChildren(el("p", { textContent: kind === "unicode" ? "Nothing to convert." : "Nothing converted. Choose a layout to convert the text anyway." }));
+    } else box.replaceChildren(el("p", { textContent: kind === "unicode" ? "Nothing to convert." :
+      kind === "encoding" ? "Try reopening the original file as UTF-8, then paste the text again." :
+      "Nothing converted. Choose a layout to convert the text anyway." }));
   }
 
   // ---- The page follows the text ----
@@ -269,7 +288,7 @@
     if (/^insertFrom|^insertReplacement/.test(e.inputType) && input.selectionStart === 0 && input.selectionEnd === input.value.length) replaced = true;
   });
   input.addEventListener("input", () => {
-    $("clearBtn").hidden = !input.value;
+    $("clearBtn").hidden = !!doc || !input.value;
     clearTimeout(timer);
     // A long text waits a little longer for the typing to stop.
     timer = setTimeout(update, input.value.length > 50000 ? 400 : 150);
@@ -294,7 +313,7 @@
   function update() {
     clearTimeout(timer);
     const text = input.value;
-    $("clearBtn").hidden = !text;
+    $("clearBtn").hidden = !!doc || !text;
     // A new text is judged anew: by its sample, its Latin passages kept, its layout not chosen.
     if (replaced || !text.trim()) { chosen = ""; whole = false; keepLatin = true; }
     replaced = false;
@@ -305,7 +324,9 @@
   }
   function render() {
     if (docMode()) return renderDocument();
-    $("docSummary").hidden = true;
+    $("importText").hidden = true;
+    output.hidden = false;
+    $("docSummary").hidden = $("docReview").hidden = $("retryPassage").hidden = true;
     const v = verdict, words = sentence(v);
     $("verdict").hidden = !words.length;
     $("verdict").replaceChildren(...words);
@@ -315,36 +336,61 @@
     $("outputRow").hidden = !value;
     $("outputEmpty").hidden = !!value;
     if (value) convert(input.value, value);
-    else { job++; converted = ""; output.replaceChildren(); $("leftNote").hidden = true; showEmpty(v.kind); }
+    else { job++; busy(false); converted = ""; output.replaceChildren(); $("leftNote").hidden = true; showEmpty(v.utf8Preview ? "encoding" : v.kind); }
     // Spoken once the typing stops, and only when what is said changes.
     clearTimeout(speakTimer);
     const say = plain(words);
     speakTimer = setTimeout(() => { if (say !== spoken) $("verdictLive").textContent = spoken = say; }, 900);
   }
   pick.addEventListener("change", () => { chosen = pick.value; render(); });
-  $("clearBtn").addEventListener("click", () => { closeDocument(false); input.value = ""; update(); input.focus(); });
-  // Typing in the text frame leaves a document that was open: the frame then holds text of its own.
-  input.addEventListener("input", () => { if (docMode()) closeDocument(false); }, true);
+  $("clearBtn").addEventListener("click", () => { if (!closeDocument(false)) return; input.value = ""; update(); input.focus(); });
+  // Never offer a stale download during the debounce between input and conversion.
+  input.addEventListener("input", e => {
+    ++opening;
+    if (doc && !docMode()) doc.inputEdited = true;
+    if (docMode() && !closeDocument(false)) {
+      input.value = "";
+      e.stopImmediatePropagation();
+      $("importText").focus();
+    } else { ++job; busy(true); message(""); }
+  }, true);
+  $("importText").addEventListener("input", () => {
+    if (!docMode() || !doc.structured.importOnly) return;
+    ++opening;
+    busy(false);
+    message("");
+    converted = $("importText").value;
+    doc.edited = true;
+  });
 
   // ---- Copy and save ----
+  let copyTimer;
+  function copyLabel(copied = false) {
+    const button = $("copyBtn");
+    button.classList.toggle("copied", copied);
+    button.replaceChildren(doc ? (copied ? "Copied" : "Copy to clipboard") : copied ? ICONS.done() : ICONS.copy());
+    button.title = copied ? "Copied" : "Copy";
+    button.setAttribute("aria-label", copied ? "Copied" : "Copy to clipboard");
+  }
   async function copyText(button) {
+    const owner = doc, text = converted;
     let ok = true;
-    try { await navigator.clipboard.writeText(converted); }
+    try { await navigator.clipboard.writeText(text); }
     catch {
-      const t = el("textarea", { value: converted });
+      const t = el("textarea", { value: text });
       document.body.append(t); t.select();
       ok = document.execCommand("copy");
       t.remove();
     }
-    button.replaceChildren(ok ? ICONS.done() : ICONS.copy());
-    button.classList.toggle("copied", ok);
+    if (doc !== owner || text !== converted) return;
+    clearTimeout(copyTimer);
+    copyLabel(ok);
     button.title = ok ? "Copied" : "The browser refused to copy";
     $("status").textContent = ok ? "Khmer text copied." : "The browser refused to copy. Select the text and copy it by hand.";
-    setTimeout(() => { button.classList.remove("copied"); button.replaceChildren(ICONS.copy()); button.title = "Copy"; }, 1400);
+    copyTimer = setTimeout(copyLabel, 1400);
   }
-  $("copyBtn").append(ICONS.copy());
   $("copyBtn").addEventListener("click", () => copyText($("copyBtn")));
-  $("saveBtn").append(ICONS.save());
+  $("saveTextBtn").addEventListener("click", saveText);
   const MIME = { docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", odt: "application/vnd.oasis.opendocument.text", rtf: "application/rtf" };
   function download(data, name, type) {
     const a = el("a", { href: URL.createObjectURL(new Blob([data], { type })), download: name });
@@ -352,15 +398,35 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     $("status").textContent = `Saved as ${name}.`;
   }
+  function saveText() {
+    if (!doc || $("saveBtn").disabled) return;
+    download("\uFEFF" + converted, doc.name.replace(/(\.[^.]+)?$/, "-unicode.txt"), "text/plain;charset=utf-8");
+    doc.edited = false;
+  }
   $("saveBtn").addEventListener("click", async () => {
     if (!doc) return;
-    if (docMode()) {
-      try { download(await doc.structured.write(), doc.structured.outputName, MIME[doc.structured.format]); }
-      catch { $("status").textContent = "The document could not be written."; message(`${doc.name} could not be written back. Nothing was saved.`); }
+    if (!docMode()) return saveText();
+    const owner = doc, d = owner.structured, text = converted;
+    const kind = d.format, exporter = window.KhmercodeExport;
+    if (kind === "pdf") {
+      try { exporter.printPDF(text); }
+      catch { message("Printing is unavailable. Save the text instead."); }
       return;
     }
-    // A text document: the Khmer, with a byte order mark, so that older Windows programs read it as UTF-8.
-    download("\uFEFF" + converted, doc.name.replace(/(\.[^.]+)?$/, "-unicode.txt"), "text/plain;charset=utf-8");
+    const button = $("saveBtn");
+    button.disabled = $("saveTextBtn").disabled = true;
+    try {
+      const ext = kind === "doc" ? "docx" : kind;
+      const bytes = !d.importOnly ? await d.write() : kind === "doc" ? await exporter.word(text) : exporter.web(text, kind === "xhtml");
+      if (doc !== owner || converted !== text) return;
+      const name = d.importOnly ? d.outputName.replace(/\.txt$/, "." + ext) : d.outputName;
+      download(bytes, name, MIME[ext] || (kind === "html" ? "text/html;charset=utf-8" : "application/xhtml+xml;charset=utf-8"));
+      doc.edited = false;
+    } catch {
+      if (doc === owner) message("The document could not be saved. Copy the text instead.");
+    } finally {
+      if (doc === owner) button.disabled = $("saveTextBtn").disabled = false;
+    }
   });
 
   // ---- Documents ----
@@ -368,14 +434,23 @@
   const LIMIT = 10 * 1024 * 1024, DOC_LIMIT = 50 * 1024 * 1024;
   const docMode = () => !!(doc && doc.structured);
   const zone = $("dropZone"), files = $("fileInput");
-  let doc = null;
+  let doc = null, opening = 0;
   // A message about a document, its name and the file names in it set in italics, as the page sets file names.
   let naming = "";
+  // Only link the instruction, never a file name or any part of a document.
+  function withOCR(text) {
+    return text.split(/(\bOCR\b)/).map(s => {
+      if (s !== "OCR") return s;
+      const link = $("ocrLink").cloneNode(true);
+      link.removeAttribute("id");
+      return link;
+    });
+  }
   function message(text) {
     const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const re = new RegExp(`(${naming ? esc(naming) + "|" : ""}\\.(?:docx|doc|odt|txt)\\b)`, "g");
     const parts = text ? text.split(re) : [];
-    $("documentMessage").replaceChildren(...parts.map((t, i) => i % 2 ? italic(t, /^[:)!?”’"']/.test(parts[i + 1] || "")) : t).filter(t => t !== ""));
+    $("documentMessage").replaceChildren(...parts.flatMap((t, i) => i % 2 ? italic(t, /^[:)!?”’"']/.test(parts[i + 1] || "")) : withOCR(t)).filter(t => t !== ""));
   }
   const size = n => n >= 1024 * 1024 ? (n / 1024 / 1024).toLocaleString("en", { maximumFractionDigits: 1 }) + " MB" : Math.ceil(n / 1024).toLocaleString("en") + " KB";
   // Formats that are not plain text, by their first bytes, or by their name where the bytes say nothing.
@@ -413,81 +488,137 @@
     const controls = (text.match(/[\x00-\x08\x0B\x0E-\x1F\x7F]/g) || []).length;
     return controls > Math.max(2, text.length * 0.005) ? null : { text, encoding };
   }
-  const FORMAT = { docx: "A Word document", odt: "An OpenDocument text", rtf: "An RTF document" };
+  const FORMAT = { pdf: "PDF", html: "HTML", xhtml: "XHTML", doc: "Word 97–2003", docx: "A Word document", odt: "An OpenDocument text", rtf: "An RTF document" };
   function formats() {
-    return [el("span", { className: "long" }, "Word (", italic(".docx", true), "), OpenDocument (", italic(".odt", true), "), RTF, or plain text (", italic(".txt", true), ")."),
-      el("span", { className: "short" }, italic(".docx"), ", ", italic(".odt"), ", RTF, or ", italic(".txt"), ".")];
+    return ["PDF, HTML, XHTML, Word (.doc or .docx), ODT, RTF, or plain text."];
   }
   function showDocument() {
+    // Release the previous font menus and the document held by their callbacks.
+    if (summaryFor && summaryFor !== doc?.structured) {
+      summaryFor = null;
+      $("docFonts").replaceChildren();
+      $("docLine").textContent = "";
+      $("importText").value = "";
+      output.replaceChildren();
+    }
+    $("textCard").classList.toggle("has-document", docMode());
+    $("documentTitle").hidden = !docMode();
+    input.labels[0].hidden = docMode();
+    $("outputRow").classList.toggle("direct", !doc);
+    clearTimeout(copyTimer);
+    copyLabel();
+    zone.classList.toggle("has-file", !!doc);
     if (doc) $("dropLead").replaceChildren(italic(doc.name));
-    else $("dropLead").replaceChildren(el("span", { className: "drop-point", textContent: "Drop a document here, or click to choose one." }), el("span", { className: "drop-tap", textContent: "Tap to choose a document." }));
-    const what = !doc ? null : docMode() ? `${FORMAT[doc.structured.format]}, ${count(doc.structured.fonts.length, "font", "fonts")}. ` : `${count(doc.characters, "character", "characters")}, read as ${doc.encoding}. `;
-    if (doc) $("dropFormats").replaceChildren(what, el("span", { className: "drop-point", textContent: "Drop or click to open another." }), el("span", { className: "drop-tap", textContent: "Tap to open another." }));
+    else $("dropLead").replaceChildren(el("span", { className: "drop-point", textContent: "You can also drop a document or click to browse:" }), el("span", { className: "drop-tap", textContent: "Open a document:" }));
+    const what = !doc ? null : docMode() ? FORMAT[doc.structured.format] + (doc.structured.pages ?
+      ` (${count(doc.structured.pages, "page", "pages")}).` : ` (${count(doc.structured.fonts.length, "font", "fonts")}).`) : `${count(doc.characters, "character", "characters")} (read as ${doc.encoding}).`;
+    $("dropMeta").hidden = !doc;
+    $("dropMeta").textContent = what || "";
+    if (doc) $("dropFormats").replaceChildren(el("span", { className: "drop-point", textContent: "Drop or click to open another document." }), el("span", { className: "drop-tap", textContent: "Tap to open another document." }));
     else $("dropFormats").replaceChildren(...formats());
-    $("closeDocument").hidden = $("saveBtn").hidden = !doc;
+    $("closeDocument").hidden = !doc;
+    $("saveBtn").hidden = !doc;
+    $("saveTextBtn").hidden = !docMode();
+    $("saveBtn").textContent = "Save as text";
+    $("saveBtn").removeAttribute("title");
+  }
+  function discardEdits() {
+    return !doc?.edited || confirm("Discard your edits to the extracted text?");
   }
   function closeDocument(clear = true) {
-    if (!doc) return;
+    if (!discardEdits()) return false;
+    ++opening;
+    busy(false);
+    $("importText").value = "";
+    if (!doc) return true;
     const was = docMode();
     doc = null; showDocument(); message("");
     if (clear || was) { if (clear) input.value = ""; update(); }
+    return true;
+  }
+  // A failed replacement must not leave the previous file ready to download.
+  // Preserve drafts and explain why the previous file is still visible.
+  function failedImport(text) {
+    if (doc?.edited || doc?.inputEdited) {
+      $("leftNote").hidden = true;
+      return message(text + " Your edits to the previous document are still open.");
+    }
+    if (doc) closeDocument();
+    message(text);
+  }
+  // A folder or batch never selects a replacement document.
+  function rejectedDrop(text) {
+    ++opening;
+    busy(false);
+    message(text + (doc ? " The current document is still open." : ""));
   }
   async function open(list) {
-    message("");
     if (!list || !list.length) return;
-    if (list.length > 1) return message("Drop one document at a time.");
+    if (list.length > 1) { naming = ""; return rejectedDrop("Drop one document at a time."); }
+    const ticket = ++opening;
+    message(""); busy(false);
     const file = list[0], name = file.name || "The file";
     naming = file.name || "";
-    if (file.size > DOC_LIMIT) return message(`${name} is too large (${size(file.size)}). The page reads documents of up to 50 MB, and text files of up to 10 MB.`);
+    if (file.size > DOC_LIMIT) return failedImport(`${name} is too large (${size(file.size)}). The page reads documents of up to 50 MB, and text files of up to 10 MB.`);
     let bytes;
     try { bytes = new Uint8Array(await file.arrayBuffer()); }
-    catch { return message(`${name} could not be read. It may have been moved or deleted, or another program may be holding it.`); }
-    if (!bytes.length) return message(`${name} is empty.`);
+    catch { if (ticket === opening) failedImport(`${name} could not be read. It may have been moved or deleted, or another program may be holding it.`); return; }
+    if (ticket !== opening) return;
+    if (!bytes.length) return failedImport(`${name} is empty.`);
     const kind = Docs.kindOf(bytes, name);
-    if (kind === "doc") return message(`${name}: .doc files are not read yet; save it as .docx and open that.`);
-    if (kind === "password") return message(`${name} is protected by a password. Remove the password in the program that made it, save it, and open the copy here.`);
-    if (kind === "docx" || kind === "odt" || kind === "rtf") return openDocument(bytes, name);
-    const other = kind === "pdf" ? "a PDF" : kind === "zip" ? "a ZIP archive" : format(bytes, name);
-    if (other) return message(`${name} is ${other}, which this page does not read. It reads Word (.docx), OpenDocument (.odt), RTF, and plain text (.txt) files.`);
-    if (file.size > LIMIT) return message(`${name} is too large (${size(file.size)}). The page reads text files of up to 10 MB.`);
+    if (kind === "password") return failedImport(`${name} is protected by a password. Remove the password in the program that made it, save it, and open the copy here.`);
+    if (Docs.imports.has(kind) || kind === "docx" || kind === "odt" || kind === "rtf") return openDocument(bytes, name, ticket);
+    const other = format(bytes, name) || (kind !== "text" ? "an unsupported file" : "");
+    if (other) return failedImport(`${name} is ${other}. Open a PDF, HTML, XHTML, Word document, ODT, RTF, or plain text file.`);
+    if (file.size > LIMIT) return failedImport(`${name} is too large (${size(file.size)}). The page reads text files of up to 10 MB.`);
     const read = decode(bytes);
-    if (!read) return message(`${name} does not look like a text file. Open a plain text (.txt) file.`);
-    if (!read.text.trim()) return message(`${name} holds only spaces and line breaks.`);
+    if (!read) return failedImport(`${name} does not look like a text file. Open a plain text (.txt) file.`);
+    if (!read.text.trim()) return failedImport(`${name} holds only spaces and line breaks.`);
+    if (!discardEdits()) return;
     doc = { name, encoding: read.encoding, characters: read.text.length };
     input.value = read.text; replaced = true;
     showDocument();
     update();
     $("status").textContent = `${name} opened.`;
   }
-  // A Word, OpenDocument, or RTF document: its fonts, each with the layout chosen for it, then the Khmer of the whole.
-  async function openDocument(bytes, name) {
+  // A structured document replaces the writing area until closed.
+  async function openDocument(bytes, name, ticket) {
     let d;
     busy(true); message("Reading the document…");
     try { d = await Docs.open(K, bytes, name, decode); }
     catch (e) {
+      if (ticket !== opening) return;
       const kind = e && e.kind;
       busy(false);
-      return message(kind === "password" ? `${name} is protected by a password. Remove the password in the program that made it, save it, and open the copy here.`
+      if (kind === "scan") return failedImport(`No text could be extracted from ${name}. For a scan, run OCR first.`);
+      if (kind === "nottext") return failedImport(`No readable text was found in ${name}.`);
+      if (kind === "limit") return failedImport(`${name} is too complex to read here. Try a smaller section.`);
+      if (kind === "library") return failedImport("The local document reader is missing. Restore the page files and try again.");
+      if (kind === "unsupported") return failedImport(e.format === "doc" ? `This Word file cannot be read. Save a copy of ${name} as .docx.` : `This version of ${name} is unsupported. Try a UTF-8 text copy.`);
+      return failedImport(kind === "password" ? `${name} is protected by a password. Remove the password in the program that made it, save it, and open the copy here.`
         : `${name} could not be read: the file is damaged, or is not what its name says.`);
     }
+    if (ticket !== opening) return;
     busy(false); message("");
-    if (!d.fonts.some(f => f.layout)) {
-      const seen = d.fonts.map(f => f.name).filter(Boolean);
-      return message(`No legacy text was found in ${name}.` + (seen.length ? ` ${seen.length === 1 ? "Font" : "Fonts"} seen: ${seen.length === 1 ? seen[0] : seen.slice(0, -1).join(", ") + (seen.length > 2 ? "," : "") + " and " + seen.at(-1)}.` : ""));
-    }
+    if (!discardEdits()) return;
+    clearTimeout(timer);
     doc = { name, structured: d };
     input.value = ""; $("clearBtn").hidden = true; chosen = "";
     showDocument();
-    summaryFor = null;
-    render();
+    await renderDocument();
+    if (ticket === opening && doc?.structured === d) {
+      const panel = $("outputPanel");
+      if ($("outputRow").getBoundingClientRect().top > innerHeight - 100) panel.scrollIntoView({ block: "start" });
+    }
   }
   // How sure the layout of a font is, in a few words.
   function sureness(f) {
-    if (f.byHand) return f.layout ? "Chosen by hand." : "Left as it is, by hand.";
+    if (f.byHand) return f.layout ? "Chosen by hand." : "Left as it is (by hand).";
     const d = f.decision;
     return {
-      named: "Named by the font.", candidates: "Its name stands for several layouts; its text chose this one.", likely: "Very likely, by its text.",
-      close: "Likely, by its text; look-alikes are in the menu.", draft: "A draft’s table: unsure.", mixed: "Several layouts in this font: unsure.",
+      named: "Named by the font.", candidates: "Its name stands for several layouts; its text chose this one.", likely: "Very likely (by its text).",
+      close: "Likely (by its text). Look-alikes are in the menu.", draft: "A draft’s table: unsure.", mixed: "Several layouts in this font: unsure.",
+      unconfirmed: "Uncertain font. Left as it is.",
       short: d.reason === "short" ? "Too little text to be sure." : "Several layouts fit about equally well.",
       unicode: "Already Unicode: left as it is.", "not-khmer": "Not legacy text: left as it is.", empty: "No text.", unknown: "No known layout: left as it is."
     }[d.kind] || "Left as it is.";
@@ -496,40 +627,62 @@
   async function renderDocument() {
     const d = doc.structured, used = d.fonts.filter(f => f.layout).length;
     $("verdict").hidden = $("layoutBar").hidden = true;
-    $("docSummary").hidden = false;
     if (summaryFor !== d) {
       summaryFor = d;
-      $("docFonts").replaceChildren(...d.fonts.map(f => {
+      $("docReview").open = false;
+      const relevant = d.fonts.filter(f => f.layout || f.category === "possible-legacy");
+      $("docFonts").replaceChildren(...relevant.map(f => {
         const menu = el("select", { className: "legacy-select layout-select", "aria-label": `Layout of ${f.name || "the text with no font named"}` });
         menu.replaceChildren(...options(f.decision.candidates || [], el("option", { value: "", textContent: "Leave as it is" })));
         menu.value = f.layout || "";
         const sure = el("td", { className: "font-sure", textContent: sureness(f) });
-        menu.addEventListener("change", () => { f.layout = menu.value || null; f.byHand = true; sure.textContent = sureness(f); renderDocument(); });
+        menu.addEventListener("change", () => {
+          if (doc.edited && !confirm("Changing the layout replaces your edits with a fresh conversion. Continue?")) { menu.value = f.layout || ""; return; }
+          doc.edited = false;
+          f.layout = menu.value || null; f.byHand = true; sure.textContent = sureness(f); renderDocument();
+        });
         return el("tr", {}, el("td", { className: "font-name" }, f.name ? f.name : el("i", { textContent: "No font named" })), el("td", { className: "num", textContent: count(f.chars, "character", "characters") }), el("td", {}, menu), sure);
       }));
     }
-    $("docLine").replaceChildren(`${count(d.fonts.length, "font", "fonts")}, ${count(used, "converted", "converted")}. Converted text is set in `, italic("Khmer OS Battambang", true),
-      ": a computer without that font shows the text in another Khmer font, or as boxes where it has none.");
+    const info = $("docLine"), review = $("docReview");
+    review.hidden = !$("docFonts").childElementCount;
+    const format = d.format === "doc" ? "DOCX" : d.format.toUpperCase();
+    const label = "Save as " + format;
+    $("saveBtn").textContent = label;
+    $("saveBtn").title = format === "PDF" ? "Choose Save as PDF in the print dialog. Only the edited text is included."
+      : d.importOnly ? "Save only the edited text" : "Keep formatting and set converted text in Khmer OS Battambang";
+    const messages = d.importOnly ? [...d.warnings] : [];
+    if (!used && !d.pieces.some(p => p.fixed && p.mode)) messages.unshift("No legacy text was converted.");
+    info.replaceChildren(...withOCR(messages.join(" ")));
+    $("docSummary").hidden = !messages.length;
     // The Khmer of the whole document, a few hundred runs at a time; nothing can be copied or saved before it is ready,
     // and what is saved is this document's.
     const mine = ++job;
+    $("importText").readOnly = true;
     busy(true, d.pieces.length > 2000 ? "Converting the document…" : "");
     const text = await d.convertAsync();
     if (mine !== job || !doc || doc.structured !== d) return;
     busy(false);
     converted = text;
+    $("retryPassage").hidden = false;
     $("outputRow").hidden = false; $("outputEmpty").hidden = true;
-    output.textContent = text.length > 200000 ? text.slice(0, 200000) + "…" : text;
+    output.hidden = !!d.importOnly;
+    $("importText").hidden = !d.importOnly;
+    if (d.importOnly) {
+      $("importText").value = text;
+      $("importText").readOnly = false;
+      $("importText").scrollTop = 0;
+    } else output.textContent = text.length > 200000 ? text.slice(0, 200000) + "…" : text;
     output.scrollTop = 0;
     $("leftNote").hidden = !d.moved;
     $("leftNote").textContent = d.moved ? `${count(d.moved, "cluster was", "clusters were")} typed across two runs of the document, and ${d.moved === 1 ? "was" : "were"} put whole into one of them.` : "";
     clearTimeout(speakTimer);
-    const say = plain([...$("docLine").childNodes]);
+    const say = plain([...$("docLine").childNodes]) || "Document converted.";
     speakTimer = setTimeout(() => { if (say !== spoken) $("verdictLive").textContent = spoken = say; }, 900);
   }
   zone.addEventListener("click", () => files.click());
   files.addEventListener("change", () => { open(files.files); files.value = ""; });
-  $("closeDocument").addEventListener("click", () => { closeDocument(); zone.focus(); });
+  $("closeDocument").addEventListener("click", () => { if (closeDocument()) zone.focus(); });
   // A file dropped anywhere on the page is opened as a document, never by the browser in place of the page.
   const hasFiles = e => [...(e.dataTransfer?.types || [])].includes("Files");
   addEventListener("dragover", e => { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } });
@@ -538,7 +691,7 @@
     e.preventDefault(); zone.classList.remove("is-over");
     // A folder comes as a file that cannot be read: the item says what it is.
     const items = [...(e.dataTransfer.items || [])], folder = items.find(i => i.webkitGetAsEntry && i.webkitGetAsEntry()?.isDirectory);
-    if (folder) { naming = folder.getAsFile()?.name || ""; return message(`${naming || "This"} is a folder: open the documents in it one at a time.`); }
+    if (folder) { naming = folder.getAsFile()?.name || ""; return rejectedDrop(`${naming || "This"} is a folder: open the documents in it one at a time.`); }
     open(e.dataTransfer.files);
   });
   // The frame lights up as soon as a file is brought over the page, to show where it goes.
@@ -559,9 +712,9 @@
     if (L.draft) return `A draft: ${DRAFTS[L.id] || "one kind of evidence"}`;
     let what = all("pictures only") ? (fonts.length === 1 ? "Pictures of its font" : "Pictures of its fonts")
       : all("known from a PDF") ? "Fonts embedded in PDFs"
-      : some("pictures only") || some("known from a PDF") ? "Its fonts, some known only from PDFs or pictures"
+      : some("pictures only") || some("known from a PDF") ? "Its fonts (some known only from PDFs or pictures)"
       : fonts.length === 1 ? "The drawings of its font" : "The drawings of its fonts";
-    if (REKEYED[L.id]) return `The table of ${NAME(REKEYED[L.id])}, keyed by the characters such a PDF gives`;
+    if (REKEYED[L.id]) return `The table of ${NAME(REKEYED[L.id])} (keyed by the characters such a PDF gives)`;
     if (L.parent) what += `; a variant of ${NAME(L.parent)}`;
     else if (L.family !== L.id && K.layouts.has(L.family)) what += `; in the family of ${NAME(L.family)}`;
     return what;
@@ -571,5 +724,21 @@
   $("layoutList").append(...ALL.map(L => el("tr", {}, el("td", { textContent: L.name }), el("td", { className: "num", textContent: L.fonts.length.toLocaleString("en") }), el("td", { textContent: restsOn(L) + "." }))));
 
   showDocument();
+  // Accept only an explicit text fragment on initial navigation. Never replace
+  // a restored draft or treat a URL as a document, markup, or a layout choice.
+  if (location.hash.startsWith("#text=")) {
+    const payload = location.hash.slice(6);
+    try { history.replaceState(history.state, "", location.pathname + location.search); }
+    catch { /* Some local-file browsers disallow editing history. */ }
+    if (!input.value && payload) {
+      try {
+        if (payload.length > 65536) throw new RangeError();
+        input.value = decodeURIComponent(payload);
+        replaced = true;
+      } catch {
+        message("The link could not be read. Paste the original text instead.");
+      }
+    }
+  }
   update();
 })();

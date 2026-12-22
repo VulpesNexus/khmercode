@@ -3,3 +3,6 @@ file:webfonts/OFL-cambo.txt :: carolina.giovagnoli@htfonts.com
 file:webfonts/OFL-cambo.txt :: andres.torresi@htfonts.com
 file:webfonts/cambo.ttf :: caro@huertatipografica.com.ar
 file:webfonts/cambo.ttf :: andres@huertatipografica.com.ar
+
+# PDF.js 6.5.438 worker, byte sequence in the upstream packed Brotli dictionary.
+file:vendor/pdf.js :: jm@kbswfq.pkbgltMlwbaof

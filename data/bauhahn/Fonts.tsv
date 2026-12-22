@@ -1,0 +1,4 @@
+archive	member	SHA256	family	version	glyphs	Unicode_keys	Khmer_block	Krung_range	tables
+KhmerGraphite.zip	SIL/Graphite/Tutorial/font/PhnomPOT_Krung.ttf	de6595e2e09456c5c9d0d85571d38a6db04bbea4e3e7a5d28e05632873816e1e	PhnomPenh OT	Version 2.00	570	371	103	0	GPOS GSUB
+KhmerGraphite.zip	SIL/Graphite/Tutorial/PhnomPOT_Krung_gr.ttf	d57c481d348fc22c49dbca5b2903acac376f7d41ad83eecec807d58a36d3e148	PhnomPenh OT	Version 2.00	570	371	103	0	Feat GPOS GSUB Glat Gloc Silf
+KhmerOS.ttf	KhmerOS.ttf	e27895e97c1c9c5b2b21fa0f1fee3baf1dcbbbcfbe7491ccd88119d8f1a6dcc5	Khmer OS	Version 1.50 2004	727	546	114	0	GPOS GSUB

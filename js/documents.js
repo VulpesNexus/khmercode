@@ -1,6 +1,6 @@
 /*
- * Documents typed with legacy Khmer fonts, read and written back in their own format: Word (.docx), OpenDocument (.odt),
- * RTF, and plain text. A document names the font of every run of its text, so each font is converted by its own
+ * Read and write Word (.docx), OpenDocument Text (.odt), RTF, and plain text.
+ * Extract text from PDF, HTML, XHTML, and binary Word (.doc). Convert each font with its own
  * layout: the layout its name stands for (Khmercode.layoutOfFont), else the one its text reads best in. A name that
  * stands for several layouts restricts the choice to them, and never forces a conversion: text that is not legacy text
  * (English set in a font named Battambang, say) is left as it is, as is text already in Unicode.
@@ -69,12 +69,12 @@
   function convertPieces(K, pieces, layoutOf, from = 0, until = pieces.length, state = { moved: 0 }) {
     let moved = 0, i = from;
     for (; i < until;) {
-      const layout = pieces[i].fixed ? null : layoutOf(pieces[i].font);
+      const layout = pieces[i].fixed || pieces[i].preserve ? null : layoutOf(pieces[i].font);
       if (!layout) { pieces[i].out = null; i++; continue; }
       let j = i + 1;
-      while (j < pieces.length && pieces[j].soft && !pieces[j].fixed && pieces[j].para === pieces[i].para && pieces[j].font === pieces[i].font) j++;
+      while (j < pieces.length && pieces[j].soft && !pieces[j].fixed && !pieces[j].preserve && pieces[j].para === pieces[i].para && pieces[j].font === pieces[i].font) j++;
       const seg = pieces.slice(i, j), texts = seg.map(p => legacyText(p.text)), joined = texts.join("");
-      const conv = s => s ? K.toUnicode(s, layout) : "";
+      const conv = s => s ? K.toUnicode(s, layout, null, pieces[i].font) : "";
       const wordAround = q => { let s = q, e = q; while (s > 0 && !/\s/.test(joined[s - 1])) s--; while (e < joined.length && !/\s/.test(joined[e])) e++; return [s, e]; };
       const clean = q => { const [s, e] = wordAround(q); return s === q || e === q || conv(joined.slice(s, q)) + conv(joined.slice(q, e)) === conv(joined.slice(s, e)); };
       const cuts = [0];
@@ -121,7 +121,7 @@
     if (!CONVERTS.has(v.kind)) {
       // A font whose name gives one layout, and whose text is too short for the verdict (a header, a caption), is converted
       // when nearly all of what its layout reads is known Khmer: English typed in it reads as broken words (Word 2013, 2026-12-21).
-      if (named && v.kind !== "unicode" && K.knownShare(K.toUnicode(legacy, named), 2) >= NAMED_SHORT)
+      if (named && v.kind !== "unicode" && K.knownShare(K.toUnicode(legacy, named, null, name), 2) >= NAMED_SHORT)
         return { layout: named, kind: "named", rivals: [], candidates: [named] };
       return { layout: null, kind: v.kind, reason: v.reason, rivals: v.rivals, candidates: v.candidates };
     }
@@ -132,6 +132,55 @@
       if (found.length) return { layout: found[0].id, kind: "candidates", rivals: found.slice(1, 3).map(d => d.id), candidates: found.map(d => d.id), ambiguous: info.ambiguous };
     }
     return { layout: v.layout, kind: v.kind, reason: v.reason, rivals: v.rivals, candidates: v.candidates };
+  }
+
+  // A family name is a hint, never evidence of the actual glyph coverage of
+  // an embedded subset. Prefer the script in the text and registered layouts.
+  const ordinary = /^(?:times(?:newroman)?|palatino(?:linotype|viet)?|thai(?:italic|chhor)siksacakr|skt(?:pali(?:palatino)?|palitalic)|arial(?:unicode|narrow)?|helvetica(?:neue)?|courier(?:new)?|calibri|cambria|aptos|georgia|garamond|verdana|tahoma|angsana(?:new)?|engravers|symbol|(?:web|wing)dings|segoeui|noto(?:sans|serif)[a-z]*)(?:ps|mt|ms|regular|light|medium|bold|italic|oblique|roman|book|black|\d)*$/;
+  const khmerScript = /[\u1780-\u17ff\u19e0-\u19ff]/;
+  const otherScript = /[^\p{Script=Latin}\p{Script=Inherited}\p{Script=Common}\s\u0080-\u009f\uF020-\uF0FF]/u;
+  function classify(K, font) {
+    const { name, text, protectedScript } = font;
+    const family = (name || "").replace(/^[A-Z]{6}\+/, "").replace(/[^a-z0-9]/gi, "").toLowerCase();
+    const known = name && K.fontInfo(name);
+    const modern = /^(?:khmeros|khmerui|notosanskhmer|notoserifkhmer|daunpenh|leelawadeeui|khmerunicode)/.test(family);
+    const expected = modern ? "modern-khmer" : ordinary.test(family) ? "ordinary" : null;
+    const skip = (category, kind) => {
+      font.category = category;
+      return { layout: null, kind, rivals: [], candidates: [] };
+    };
+    if (protectedScript && !text.trim()) return skip(protectedScript, protectedScript === "unicode-khmer" ? "unicode" : "not-khmer");
+    // A default face can also be a substitute for a missing legacy font.
+    // Require both legacy patterns and a strong dictionary reading in that case.
+    if (!known && expected && !K.suggestsLegacy(legacyText(text))) return skip(expected, "not-khmer");
+    let choice = decide(K, name, text);
+    if (choice.layout && !known) choice = checkReading(K, font, choice);
+    if (!choice.layout && !known && expected) return skip(expected, "not-khmer");
+    const possible = !choice.layout && (choice.kind === "unknown" || choice.kind === "unconfirmed") &&
+      (known || K.suggestsLegacy(legacyText(text)));
+    font.category = choice.layout ? "legacy" : possible ? "possible-legacy" : protectedScript || "other";
+    return choice;
+  }
+
+  // An unknown face on a page can carry English headings, strings of bullets,
+  // music, or another script. A few repeated signs can have a high score.
+  // For an ambiguous short run, also compare the actual candidate readings.
+  function checkReading(K, font, decision) {
+    const probe = legacyText(font.text.slice(0, 1500));
+    const uncertain = { ...decision, layout: null, kind: "unconfirmed" };
+    if (/[^\p{Script=Latin}\p{Script=Inherited}\p{Script=Common}\u0080-\u009f\uF020-\uF0FF]/u.test(probe)) return uncertain;
+    const readings = new Map();
+    const candidates = decision.kind === "short" ? decision.candidates : [decision.layout];
+    for (const layout of candidates) {
+      const text = K.toUnicode(probe, layout, null, font.name);
+      const bases = text.match(/[\u1780-\u17b3]/g) || [];
+      if (bases.length < 10 || new Set(bases).size < 6 || readings.has(text)) continue;
+      const share = K.knownShare(text, 2);
+      if (share >= 0.9) readings.set(text, { layout, share });
+    }
+    const [best, second] = [...readings.values()].sort((a, b) => b.share - a.share);
+    if (!best || second && best.share - second.share < 0.04) return uncertain;
+    return { ...decision, layout: best.layout };
   }
 
   // ---- Word (.docx) ----
@@ -216,9 +265,11 @@
       } else if ((n === "w:t" || n === "w:delText") && run) {
         if (!t.close && !t.empty) inT = { start: t.start, end: t.end, attrs: t.attrs }; else inT = null;
       }
+      if (run && !t.close && !inRPr && (n === "w:tab" || n === "w:br" || n === "w:cr"))
+        pieces.push({ part, text: n === "w:tab" ? "\t" : "\n", para: paras.at(-1)?.id ?? -1, fixed: true });
       if (HARD_W.has(n)) hard = true;
     }
-    for (const p of pieces) p.font = docxFont(ctx, p.run.pStyle, p.run.style, p.run.fonts, p.run.flags, p.text);
+    for (const p of pieces) if (!p.fixed) p.font = docxFont(ctx, p.run.pStyle, p.run.style, p.run.fonts, p.run.flags, p.text);
     return pieces;
   }
   // The replacement font set on a run whose text was converted: in its rFonts (the slots that held the legacy font, and
@@ -304,7 +355,7 @@
     "text:change-end", "text:change", "text:bookmark", "text:bookmark-start", "text:bookmark-end", "text:soft-page-break", "text:s"]);
   function odtPieces(xml, part, ctx) {
     const pieces = [], stack = [];
-    let para = 0, hard = true, skip = 0;
+    let para = 0, hard = true, skip = 0, spaces = 0;
     const look = key => {
       for (let k = stack.length - 1; k >= 0; k--) {
         for (let s = ctx.styles.get(stack[k].style), seen = 0; s && seen < 20; s = ctx.styles.get(s.parent), seen++) {
@@ -329,6 +380,17 @@
       }
       const n = t.name;
       if (n === "text:note-citation") { if (!t.empty) skip += t.close ? -1 : 1; hard = true; continue; }
+      if (!skip && !t.close && stack.length && (n === "text:s" || n === "text:tab" || n === "text:line-break")) {
+        // Keep explicit spacing in the text preview. The source elements are
+        // already correct in the package and must never be rewritten as runs.
+        const count = n === "text:s" ? Number(attrsOf(t.attrs)["text:c"] ?? 1) : 1;
+        if (!Number.isSafeInteger(count) || count < 1) throw new DocError("corrupt", "Invalid space count");
+        if ((spaces += count) > 1000000) throw new DocError("limit", "Too many spacing characters");
+        const text = n === "text:s" ? " ".repeat(count) : n === "text:tab" ? "\t" : "\n";
+        pieces.push({ part, text, fixed: true, soft: false, para: part + ":" + stack.filter(s => s.para).at(-1)?.id });
+        hard = true;
+        continue;
+      }
       if (TEXT_O.test(n)) {
         if (!t.close && !t.empty) stack.push({ name: n, style: attrsOf(t.attrs)["text:style-name"], para: n === "text:p" || n === "text:h", id: ++para });
         else if (t.close) stack.pop();
@@ -337,12 +399,35 @@
     }
     return pieces;
   }
+  // Presentations, spreadsheets, and templates also have content.xml. ODF stores its media type uncompressed.
+  const ODT_TYPE = "application/vnd.oasis.opendocument.text";
+  function isOdt(zip) {
+    const type = zip.get("mimetype");
+    return !!zip.get("content.xml") && type?.method === 0 && type.usize === ODT_TYPE.length &&
+      type.csize === ODT_TYPE.length && type.raw().every((byte, i) => byte === ODT_TYPE.charCodeAt(i));
+  }
+  function hasTextBody(xml) {
+    let depth = 0, body = false, text = false;
+    for (const t of scan(xml)) {
+      if (t.text) continue;
+      if (t.close) { if (--depth === 1) body = false; continue; }
+      if (depth === 0 && t.name !== "office:document-content") return false;
+      if (depth === 1) body = t.name === "office:body" && !t.empty;
+      if (depth === 2 && body) {
+        if (t.name !== "office:text" || text) return false;
+        text = true;
+      }
+      if (!t.empty) depth++;
+    }
+    return text;
+  }
   // The converted text of a text node is wrapped in a span of an automatic style that sets the replacement font, for
   // Western and complex script alike, with the size, weight, and slant the text had: nothing else changes.
   async function readOdt(zip) {
     const text = async name => { const e = zip.get(name); return e ? new TextDecoder().decode(await e.data()) : null; };
     const content = await text("content.xml");
     if (content === null) throw new DocError("corrupt", "no content.xml");
+    if (!hasTextBody(content)) throw new DocError("unsupported", "no OpenDocument text body", { format: "odf" });
     const stylesXml = await text("styles.xml");
     const ctx = { faces: new Map([...odtFaces(stylesXml), ...odtFaces(content)]), styles: new Map() };
     odtStyles(stylesXml, ctx.styles); odtStyles(content, ctx.styles);
@@ -397,31 +482,66 @@
   const HARD_RTF = new Set(["par", "sect", "page", "line", "cell", "row", "tab", "column", "lbr", "nestcell", "nestrow", "chftn", "chatn", "field", "fldrslt", "-", "_", "~", "bkmkstart", "bkmkend"]);
   const SYMBOL_RTF = { lquote: "\u2018", rquote: "\u2019", ldblquote: "\u201C", rdblquote: "\u201D", bullet: "\u2022", endash: "\u2013", emdash: "\u2014",
     enspace: "\u2002", emspace: "\u2003", qmspace: "\u2005", zwj: "\u200D", zwnj: "\u200C", ltrmark: "\u200E", rtlmark: "\u200F" };
-  function readRtf(bytes) {
+  // The document supplies a default code page. A font can select another one by charset or explicitly by \cpg.
+  const RTF_CHARSET = { 0: 1252, 2: 1252, 77: 10000, 128: 932, 129: 949, 130: 1361, 134: 936, 136: 950,
+    161: 1253, 162: 1254, 163: 1258, 177: 1255, 178: 1256, 186: 1257, 204: 1251, 222: 874, 238: 1250, 254: 437 };
+  const RTF_CODEPAGE = { 932: "shift_jis", 936: "gbk", 949: "euc-kr", 950: "big5", 10000: "macintosh",
+    10007: "x-mac-cyrillic", 65001: "utf-8" };
+  function readRtf(bytes, K) {
     let src = "";
     for (let i = 0; i < bytes.length; i += 8192) src += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
     if (!/^\s*\{\\rtf/.test(src)) throw new DocError("corrupt", "not RTF");
     const fonts = new Map(), pieces = [];
-    let state = { font: null, uc: 1, skip: false, table: null, story: 0, deleted: false }, stack = [], deff = null, para = 0, stories = 0;
+    let state = { font: null, page: 1252, uc: 1, skip: false, table: null, story: 0, deleted: false }, stack = [], deff = null, para = 0, stories = 0;
     let hard = true, pending = null, skipChars = 0, fontEntry = null, firstInGroup = false, tableEnd = -1, depth = 0, tableDepth = -1;
     const uprs = [];
-    const flush = () => { if (pending) { pieces.push(pending); pending = null; } };
+    const decoders = new Map();
+    const pageOf = font => font?.cpg ?? RTF_CHARSET[font?.charset] ?? state.page;
+    const decode = (raw, page) => {
+      if (page === 1252) return raw.replace(/[\x80-\x9f]/g, ch => CP1252[ch.charCodeAt(0)]);
+      if (!/[^\x00-\x7f]/.test(raw)) return raw;
+      if (!decoders.has(page)) {
+        try { decoders.set(page, new TextDecoder(RTF_CODEPAGE[page] || "windows-" + page, { fatal: true, ignoreBOM: true })); }
+        catch { throw new DocError("unsupported", "RTF code page " + page, { format: "rtf" }); }
+      }
+      try { return decoders.get(page).decode(Uint8Array.from(raw, c => c.charCodeAt(0))); }
+      catch { throw new DocError("corrupt", "invalid RTF bytes for code page " + page); }
+    };
+    // Literal bytes and \'hh escapes can form a single multibyte character. Keep the source offsets in RTF units.
+    let raw = "", page = 1252;
+    const flushBytes = () => { if (raw) { pending.text += decode(raw, page); raw = ""; } };
+    const flush = () => { if (pending) { flushBytes(); pieces.push(pending); pending = null; } };
     const where = () => state.story + ":" + para;
-    const add = (ch, start, end) => {
+    // A fallback unit may also be one complete control word or symbol, including the payload of \bin.
+    const fallback = (start, end) => {
+      if (!skipChars) return false;
+      skipChars--;
+      if (pending && (pending.end === start || /^[\r\n]*$/.test(src.slice(pending.end, start)))) pending.end = end;
+      return true;
+    };
+    const add = (ch, start, end, byte = false) => {
       if (state.skip || state.table) return;
-      if (skipChars > 0) { skipChars--; if (pending && pending.end === start) pending.end = end; return; }
-      if (pending && pending.font === state.font && pending.end === start && pending.deleted === state.deleted && pending.para === where()) { pending.text += ch; pending.end = end; return; }
-      if (pending && (pending.deleted !== state.deleted || pending.para !== where())) hard = true;
-      flush();
-      pending = { text: ch, font: state.font, para: where(), soft: !hard, start, end, deleted: state.deleted, upr: state.upr, ud: state.ud };
-      hard = false;
+      if (fallback(start, end)) return;
+      if (!pending || pending.font !== state.font || pending.end !== start || pending.deleted !== state.deleted || pending.para !== where()) {
+        if (pending && (pending.deleted !== state.deleted || pending.para !== where())) hard = true;
+        flush();
+        const font = fonts.get(state.font ?? deff);
+        // Khmer layout keys and symbol fonts preserve each byte, even in a document with a different language.
+        page = font?.legacy || font?.charset === 2 ? 1252 : pageOf(font);
+        pending = { text: "", font: state.font, para: where(), soft: !hard, start, end, deleted: state.deleted, upr: state.upr, ud: state.ud };
+        hard = false;
+      }
+      if (byte) raw += ch;
+      else { flushBytes(); pending.text += ch; }
+      pending.end = end;
     };
     const n = src.length;
     let i = 0;
     while (i < n) {
       const c = src[i], start = i;
-      if (c === "{") { stack.push(state); state = { ...state, open: i, owns: false }; firstInGroup = true; depth++; i++; continue; }
+      if (c === "{") { skipChars = 0; stack.push(state); state = { ...state, open: i, owns: false }; firstInGroup = true; depth++; i++; continue; }
       if (c === "}") {
+        skipChars = 0;
         if (depth === tableDepth) { tableEnd = i; tableDepth = -1; }
         const was = state;
         if (was.owns && was.upr) was.upr.end = i + 1;
@@ -438,19 +558,33 @@
         if (state.table === "entry" && fontEntry && !state.skip) {
           const semi = run.indexOf(";");
           if (fontEntry.nameStart < 0) fontEntry.nameStart = i;
-          if (semi >= 0) { fontEntry.name += run.slice(0, semi); fontEntry.nameEnd = i + semi; fonts.set(fontEntry.id, { ...fontEntry, name: fontEntry.name.trim() }); state.table = "table"; }
+          if (semi >= 0) {
+            const name = decode(fontEntry.name + run.slice(0, semi), pageOf(fontEntry)).trim();
+            fontEntry.nameEnd = i + semi;
+            fonts.set(fontEntry.id, { ...fontEntry, name, legacy: !!K.layoutOfFont(name) });
+            state.table = "table";
+          }
           else fontEntry.name += run;
-        } else for (let k = 0; k < run.length; k++) add(CP1252[run.charCodeAt(k) & 0xFF], i + k, i + k + 1);
+        } else if (!state.skip && !state.table) for (let k = 0; k < run.length; k++) add(run[k], i + k, i + k + 1, true);
         i = j; continue;
       }
       // A backslash: a control word, \'hh, or a control symbol.
       const d = src[i + 1];
-      if (d === "'") { const h = parseInt(src.substr(i + 2, 2), 16); i += 4; firstInGroup = false; if (!isNaN(h)) add(CP1252[h], start, i); continue; }
+      if (d === "'") {
+        const h = parseInt(src.substr(i + 2, 2), 16); i += 4; firstInGroup = false;
+        if (!isNaN(h)) {
+          const ch = String.fromCharCode(h);
+          if (state.table === "entry" && fontEntry && !state.skip) fontEntry.name += ch;
+          else add(ch, start, i, true);
+        }
+        continue;
+      }
       if (!/[a-zA-Z]/.test(d || "")) {
         i += 2; const sym = d;
+        if (fallback(start, i)) { firstInGroup = false; continue; }
         if (sym === "*") { state.skip = true; state.starred = true; continue; }
         firstInGroup = false;
-        if (sym === "~") add("\u00A0", start, i); else if (sym === "\\" || sym === "{" || sym === "}") add(sym, start, i);
+        if (sym === "~") add("\u00A0", start, i); else if (sym === "\\" || sym === "{" || sym === "}") add(sym, start, i, true);
         else if (HARD_RTF.has(sym)) { flush(); hard = true; }
         continue;
       }
@@ -462,7 +596,8 @@
       if (num) { v = +num[0]; j += num[0].length; }
       if (src[j] === " ") j++;
       i = j;
-      if (w === "bin") { i += Math.max(0, v || 0); firstInGroup = false; continue; }      // raw bytes: data, not text
+      if (w === "bin") i += Math.max(0, v || 0);
+      if (fallback(start, i) || w === "bin") { firstInGroup = false; continue; }
       const first = firstInGroup;
       firstInGroup = false;
       if (first && STORY_RTF.has(w) && (!state.starred || READ_STARRED.has(w))) {
@@ -474,18 +609,29 @@
       if (w === "fonttbl") { state.table = "table"; state.skip = false; tableDepth = depth; continue; }
       if (state.table && w === "f") { state.table = "entry"; fontEntry = { id: v, name: "", nameStart: -1, nameEnd: -1, at: start }; continue; }
       if (state.table === "entry" && w === "fcharset" && fontEntry) { fontEntry.charset = v; continue; }
+      if (state.table === "entry" && w === "cpg" && fontEntry) { fontEntry.cpg = v; continue; }
       if (state.table) continue;
       if (w === "f") state.font = v;
+      else if (w === "ansicpg" && v > 0) state.page = v;
+      else if (w === "mac") state.page = 10000;
+      else if (w === "pc" || w === "pca") state.page = w === "pc" ? 437 : 850;
       else if (w === "deff") deff = v;
       else if (w === "plain") { state.font = deff; state.deleted = false; }
-      else if (w === "uc") state.uc = v;
+      else if (w === "uc" && v >= 0) state.uc = v;
       else if (w === "deleted") { state.deleted = v !== 0; }
       else if (w === "u") { const code = v < 0 ? v + 65536 : v; add(String.fromCharCode(code), start, i); if (!state.skip && !state.table) skipChars = state.uc; }
       else if (SYMBOL_RTF[w]) add(SYMBOL_RTF[w], start, i);
       else if (HARD_RTF.has(w)) { flush(); hard = true; if (w === "par" || w === "sect" || w === "row" || w === "cell" || w === "nestcell") para++; }
     }
     flush();
-    for (const p of pieces) { p.fontId = p.font ?? deff; p.font = fonts.get(p.fontId)?.name || ""; }
+    // Preserve both branches for write-back. Show only the Unicode branch
+    // when present, including for an unconverted file in the romanizer.
+    const paired = new Set(pieces.filter(p => p.upr && p.ud).map(p => p.upr));
+    for (const p of pieces) {
+      p.fontId = p.font ?? deff;
+      p.font = fonts.get(p.fontId)?.name || "";
+      if (paired.has(p.upr) && !p.ud) p.fallback = true;
+    }
     return {
       pieces,
       // The converted text of each piece in a group of its own that sets a new font entry for the replacement font, so
@@ -493,7 +639,7 @@
       async save() {
         const edits = [], used = pieces.some(p => p.out != null && p.out.trim());
         const id = Math.max(-1, ...fonts.keys()) + 1;
-        const escape = t => [...t].map(c => c === "\\" || c === "{" || c === "}" ? "\\" + c : c.charCodeAt(0) < 0x80 ? c : `\\u${c.charCodeAt(0) > 32767 ? c.charCodeAt(0) - 65536 : c.charCodeAt(0)}?`).join("");
+        const escape = t => t.split("").map(c => c === "\\" || c === "{" || c === "}" ? "\\" + c : c.charCodeAt(0) < 0x80 ? c : `\\u${c.charCodeAt(0) > 32767 ? c.charCodeAt(0) - 65536 : c.charCodeAt(0)}?`).join("");
         // The complex-script font is set as Word writes it (\rtlch\fcs1 \afN \ltrch\fcs0): a bare \afN inside a tracked
         // change makes Word 2013 drop the change and keep its text as ordinary text (Word 2013, 2026-12-21).
         const wrap = t => t ? `{\\rtlch\\fcs1 \\af${id} \\ltrch\\fcs0 \\f${id}\\uc1 ${escape(t)}}` : "";
@@ -533,23 +679,52 @@
     return false;
   }
   // What a file is, by its first bytes and, for a package, by the parts it holds; its name only where the bytes say
-  // nothing: docx, odt, rtf, text, or the kind of a file that is not read (doc, password, pdf, zip).
+  // nothing. Distinguish editable formats, text-only imports, and unsupported containers.
   function kindOf(bytes, name) {
     const e = ext(name);
     if (starts(bytes, 0x50, 0x4B, 0x03, 0x04) || starts(bytes, 0x50, 0x4B, 0x05, 0x06)) {
       try {
         const zip = Zip.read(bytes);
         if (zip.get("word/document.xml")) return "docx";
-        if (zip.get("content.xml") && zip.get("mimetype")) return "odt";
+        if (isOdt(zip)) return "odt";
       } catch { return e === "odt" ? "odt" : e === "docx" || e === "docm" || e === "dotx" ? "docx" : "zip"; }
       return "zip";
     }
     if (starts(bytes, 0xD0, 0xCF, 0x11, 0xE0)) return holds(bytes, "EncryptedPackage") || holds(bytes, "EncryptionInfo") ? "password" : "doc";
     if (starts(bytes, 0x7B, 0x5C, 0x72, 0x74, 0x66)) return "rtf";
-    if (starts(bytes, 0x25, 0x50, 0x44, 0x46)) return "pdf";
-    return e === "doc" ? "doc" : e === "pdf" ? "pdf" : "text";
+    const probe = bytes.subarray(0, 4096);
+    const encoding = starts(bytes, 0xff, 0xfe) ? "utf-16le" : starts(bytes, 0xfe, 0xff) ? "utf-16be" : "utf-8";
+    const head = new TextDecoder(encoding).decode(probe).trimStart();
+    if (/^%PDF/.test(head) || e === "pdf" || /%PDF-\d\.\d/.test(head.slice(0, 1024))) return "pdf";
+    if (/^(?:mht|mhtml|epub)$/.test(e) || /^MIME-Version:[\s\S]*?\bmultipart\/related/im.test(head)) return "unsupported";
+    const markup = head.replace(/^(?:(?:<\?xml[^>]*>|<!--[\s\S]*?-->)\s*)*/i, "");
+    if (/^(?:html?|xhtml|xht)$/.test(e) || /^<(?:!doctype\s+html\b|html\b|head\b|body\b)/i.test(markup))
+      return /^(?:xhtml|xht)$/.test(e) || /^<\?xml\b/i.test(head) ? "xhtml" : "html";
+    if (/^(?:xml|svg|xsl|xsd|od[sp]|ot[pt]|xlsx|pptx)$/.test(e) || /^<\?xml\b/i.test(head)) return "unsupported";
+    return e === "doc" || e === "dot" ? "doc" : "text";
+  }
+  function decodePlain(bytes) {
+    const encoding = starts(bytes, 0xff, 0xfe) ? "utf-16le" : starts(bytes, 0xfe, 0xff) ? "utf-16be" : "utf-8";
+    let text, used = encoding;
+    try { text = new TextDecoder(encoding, { fatal: true }).decode(bytes); }
+    catch { text = new TextDecoder(used = "windows-1252").decode(bytes); }
+    return text.includes("\0") ? null : { text, encoding: used };
+  }
+  const imports = new Set(["pdf", "html", "xhtml", "doc"]);
+  async function imported(K, bytes, name, kind) {
+    const node = typeof module !== "undefined" && module.exports;
+    const reader = kind === "pdf" ? (node ? require("./pdf.js") : root.KhmercodePDF)
+      : kind === "doc" ? (node ? require("./doc.js") : root.KhmercodeDOC)
+      : (node ? require("./html.js") : root.KhmercodeHTML);
+    if (!reader) throw new DocError("library", "Missing document reader");
+    const doc = await reader.read(bytes, name, DocError, K);
+    if (!doc.pieces.some(p => p.text.trim())) throw new DocError("nottext", "No visible text");
+    doc.importOnly = true;
+    doc.warnings ||= [];
+    return doc;
   }
   async function open(K, bytes, name, decodeText) {
+    if (bytes.length > 50 * 1024 * 1024) throw new DocError("limit", "Document exceeds 50 MB");
     const kind = kindOf(bytes, name);
     let doc;
     if (kind === "docx" || kind === "odt") {
@@ -562,9 +737,10 @@
       }
       try { doc = kind === "docx" ? await readDocx(zip, K) : await readOdt(zip); }
       catch (e) { throw e instanceof DocError ? e : new DocError(e.kind === "password" ? "password" : "corrupt", e.message); }
-    } else if (kind === "rtf") doc = readRtf(bytes);
+    } else if (kind === "rtf") doc = readRtf(bytes, K);
+    else if (imports.has(kind)) doc = await imported(K, bytes, name, kind);
     else if (kind === "text") {
-      const read = decodeText(bytes);
+      const read = (decodeText || decodePlain)(bytes);
       if (!read) throw new DocError("nottext", "no text");
       doc = readText(read.text); doc.encoding = read.encoding;
     } else throw new DocError(kind === "password" ? "password" : "unsupported", kind, { format: kind });
@@ -573,32 +749,57 @@
     for (const p of doc.pieces) {
       if (p.fixed) continue;
       const f = fonts.get(p.font) || fonts.set(p.font, { name: p.font, chars: 0, parts: [] }).get(p.font);
+      if (fonts.size > 512) throw new DocError("limit", "Too many different fonts");
+      // Some documents use one default family for several scripts. Keep
+      // Unicode runs out of both the evidence and the subsequent rewrite.
+      if (kind !== "text" && (khmerScript.test(p.text) || otherScript.test(p.text) && !K.fontInfo(p.font))) {
+        p.preserve = true;
+        if (khmerScript.test(p.text)) f.protectedScript = "unicode-khmer";
+        else f.protectedScript ||= "other-script";
+        continue;
+      }
+      if (f.chars < 400000) f.parts.push(p.text.slice(0, 400000 - f.chars));
       f.chars += p.text.length;
-      if (f.chars < 400000) f.parts.push(p.text);
     }
-    for (const f of fonts.values()) { f.text = f.parts.join("\n"); delete f.parts; f.decision = decide(K, f.name, f.text); f.layout = f.decision.layout; await new Promise(r => setTimeout(r)); }
-    doc.fonts = [...fonts.values()].sort((a, b) => b.chars - a.chars);
+    for (const f of fonts.values()) {
+      f.text = f.parts.join("\n");
+      delete f.parts;
+      f.decision = kind === "text" ? decide(K, f.name, f.text) : classify(K, f);
+      f.layout = f.decision.layout;
+      await new Promise(r => setTimeout(r));
+    }
+    const rank = f => f.layout ? 0 : f.category === "possible-legacy" ? 1 : 2;
+    doc.fonts = [...fonts.values()].sort((a, b) => rank(a) - rank(b) || b.chars - a.chars);
     // Converts with the layout now chosen for each font (null leaves a font as it is); gives the text for a preview.
+    function preview() {
+      let out = "", para = null;
+      for (const p of doc.pieces) {
+        if (p.fallback) continue;
+        if (para !== null && p.para !== para) out += "\n";
+        para = p.para;
+        out += p.out ?? p.text;
+      }
+      return out;
+    }
     doc.convert = () => {
       const lay = new Map(doc.fonts.map(f => [f.name, f.layout || null]));
       doc.moved = convertPieces(K, doc.pieces, f => lay.get(f) || null);
-      let out = "", para = null;
-      for (const p of doc.pieces) { if (para !== null && p.para !== para) out += "\n"; para = p.para; out += p.out ?? p.text; }
-      return out;
+      return preview();
     };
     doc.convertAsync = async () => {
       const lay = new Map(doc.fonts.map(f => [f.name, f.layout || null]));
       doc.moved = await convertPiecesAsync(K, doc.pieces, f => lay.get(f) || null);
-      let out = "", para = null;
-      for (const p of doc.pieces) { if (para !== null && p.para !== para) out += "\n"; para = p.para; out += p.out ?? p.text; }
-      return out;
+      return preview();
     };
-    doc.write = async () => { await doc.convertAsync(); return doc.save(); };
-    doc.outputName = name.replace(/(\.[^.]+)?$/, m => "-unicode" + (kind === "text" ? ".txt" : m || "." + kind));
+    doc.write = async () => {
+      const text = await doc.convertAsync();
+      return doc.importOnly ? new TextEncoder().encode("\uFEFF" + text) : doc.save();
+    };
+    doc.outputName = name.replace(/(\.[^.]+)?$/, m => "-unicode" + (doc.importOnly || kind === "text" ? ".txt" : m?.toLowerCase() === "." + kind ? m : "." + kind));
     return doc;
   }
 
-  const api = { open, kindOf, decide, convertPieces, legacyText, scan, REPLACEMENT, DocError };
+  const api = { open, kindOf, decide, convertPieces, legacyText, scan, REPLACEMENT, DocError, imports };
   root.KhmercodeDocuments = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

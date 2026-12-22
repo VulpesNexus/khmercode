@@ -127,6 +127,9 @@
   function draw(text, layout) {
     const L = typeof layout === "string" ? layouts.get(layout) : layout;
     let out = "";
+    // The four UniType symbol maps put their byte keys in the private use area.
+    // Documents normalize these on import, but pasted text may still have them.
+    if (L.id === "unitype") text = symbolText(text);
     // A PDF may give the micro sign as the Greek letter it looks like.
     text = text.replace(/\u03BC/g, "\u00B5");
     for (let i = 0; i < text.length;) {
@@ -217,12 +220,25 @@
   //   invalidClusters   two vowels on one letter, or three subscripts: kept as typed;
   //   doubledKeys       a vowel, sign, or subscript typed twice and read once;
   //   macTwin           the Macintosh twin used where the text holds characters only a Macintosh gives.
-  function toUnicode(text, layout, report) {
+  // A named run can distinguish alternate keys that would conflict in the family table.
+  // Keep these substitutions local to the matching face, including PDF subset names.
+  const namedKeys = new Map([
+    // The Moolkhom titles in Antelme (2005) include តិ where Kampot has ។.
+    ["kampot/moolkhom", { "÷": "តិ", "î": "ក", "∂": "ភ", "\uF8FF": "ឥ" }],
+    ["limon-b/utnormala", { "ž": "2", "Ÿ": "5" }],
+    ["apsara/apsara", { "/": ",", "+": "+" }],
+    ["apsara/apsara2", { "/": "," }],
+    ["thom-toch-thoukmeas/angkorkhmer", { "ÿ": "្ប", "‚": "្ញ" }],
+    ["limon/thoeuna1", { "Â": "ឩ", "ë": "្ភ", "‰": "្ហ", "Ã": "ុ", "È": "្យ", "à": "៌", "ô": "ំ", "õ": "ូ" }]
+  ]);
+  function toUnicode(text, layout, report, fontName) {
     const rep = report && typeof report === "object" ? report : null;
     if (isKhmerUnicode(text)) { if (rep) { rep.unicode = true; rep.wordFinalVisarga = 0; } return text; }
     let L = typeof layout === "string" ? layouts.get(layout) : layout;
     const twin = macTwin(text, L);
     if (twin) L = twin;
+    const keys = fontName && namedKeys.get(L.id + "/" + fontKey(fontName));
+    if (keys) L = { ...L, table: { ...L.table, ...keys } };
     const counts = rep ? { loneSigns: 0, invalidClusters: 0, doubledKeys: 0 } : null;
     const out = after(reorder(draw(text, L), counts));
     if (rep) {
@@ -305,74 +321,169 @@
     return count ? sum / count : -99;
   }
 
-  // Whether a text may be Khmer typed with a legacy font: Latin letters with signs inside the words and capitals
-  // after small letters. Its beginning is enough to tell, and it keeps the check quick on any length of text.
-  const SIGN = "\\u00A2-\\u00AA\\u00AC-\\u00BA\\u00BC-\\u00BE\\u00D7\\u00F7\\u201A\\u201E-\\u203A\\u03BC<>{}\\[\\]|\\\\^~`@#$%&*=+";
-  // Letters, the accented ones of Windows-1252 among them: the CFC Kh- fonts draw Khmer on Ú Ý Ô Á (since 2026-12-21).
-  const LATIN = "A-Za-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u00FF";
-  const BESIDE = new RegExp(`[${LATIN}][${SIGN}]|[${SIGN}][${LATIN}]`, "g");
-  const CP1252_HIGH = "€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008DŽ\u008F\u0090‘’“”•–—˜™š›œ\u009DžŸ";
-  // Whether a text is UTF-8 read as Windows-1252 (Ã© for é): its characters, taken back to bytes, decode as UTF-8 with
-  // two characters of more than one byte at least.
-  function utf8Misread(s) {
-    const bytes = [];
-    for (const c of s) {
-      const u = c.codePointAt(0), k = CP1252_HIGH.indexOf(c);
-      if (u < 0x80 || u >= 0xA0 && u <= 0xFF) bytes.push(u); else if (k >= 0) bytes.push(0x80 + k); else return false;
+  // tools/pack.js copies this self-contained function to the romanizer.
+  function makeLegacyProbe(upperKeys) {
+    // Whether a text may be Khmer typed with a legacy font: Latin letters with signs inside the words and capitals
+    // after small letters. Its beginning is enough to tell, and it keeps the check quick on any length of text.
+    const SIGN = "\\u00A2-\\u00AA\\u00AC-\\u00BA\\u00BC-\\u00BE\\u00D7\\u00F7\\u201A\\u201E-\\u203A\\u03BC<>{}\\[\\]|\\\\^~`@#$%&*=+";
+    // Letters, the accented ones of Windows-1252 among them: the CFC Kh- fonts draw Khmer on Ú Ý Ô Á (since 2026-12-21).
+    const LATIN = "A-Za-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u00FF";
+    const BESIDE = new RegExp(`[${LATIN}][${SIGN}]|[${SIGN}][${LATIN}]`, "g");
+    const CP1252_HIGH = "€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008DŽ\u008F\u0090‘’“”•–—˜™š›œ\u009DžŸ";
+    function westernBytes(s) {
+      const bytes = [];
+      for (const c of s) {
+        const u = c.codePointAt(0), k = CP1252_HIGH.indexOf(c);
+        if (u < 0x80 || u >= 0xA0 && u <= 0xFF) bytes.push(u); else if (k >= 0) bytes.push(0x80 + k); else return null;
+      }
+      return bytes;
     }
-    let multi = 0, bad = 0;
-    for (let i = 0; i < bytes.length;) {
-      const b = bytes[i], n = b < 0x80 ? 0 : b >= 0xC2 && b <= 0xDF ? 1 : b >= 0xE0 && b <= 0xEF ? 2 : b >= 0xF0 && b <= 0xF4 ? 3 : -1;
-      let ok = n >= 0;
-      for (let j = 1; ok && j <= n; j++) ok = bytes[i + j] >= 0x80 && bytes[i + j] <= 0xBF;
-      if (!ok) { bad++; i++; continue; }
-      if (n) multi++;
-      i += n + 1;
+
+    // Keep the tolerant detector for partial samples. Only preview an intact,
+    // strictly valid UTF-8 sequence, and never feed the preview to a layout.
+    function utf8Misread(s, preview = false) {
+      const bytes = westernBytes(s);
+      if (!bytes) return false;
+      let multi = 0, bad = 0;
+      for (let i = 0; i < bytes.length;) {
+        const b = bytes[i], n = b < 0x80 ? 0 : b >= 0xC2 && b <= 0xDF ? 1 : b >= 0xE0 && b <= 0xEF ? 2 : b >= 0xF0 && b <= 0xF4 ? 3 : -1;
+        let ok = n >= 0;
+        for (let j = 1; ok && j <= n; j++) ok = bytes[i + j] >= 0x80 && bytes[i + j] <= 0xBF;
+        if (!ok) { bad++; i++; continue; }
+        if (n) multi++;
+        i += n + 1;
+      }
+      if (!preview) return multi >= 3 && multi >= 3 * bad;
+      if (multi < 3 || bad) return false;
+      try {
+        const decoded = decodeURIComponent(bytes.map(b => "%" + b.toString(16).padStart(2, "0")).join("")).replaceAll("\u200b", " ");
+        if (/[\p{Cc}\p{Cf}]/u.test(decoded.replace(/[\n\r\t]/g, "")) || !/\p{L}/u.test(decoded)) return false;
+        const sample = Array.from(decoded.trim().replace(/\s+/g, " "));
+        return sample.slice(0, 64).join("") + (sample.length > 64 ? "…" : "");
+      } catch { return false; }
     }
-    return multi >= 3 && multi >= 3 * bad;
+    // Tokens that are no writing: hexadecimal hashes and numbers (with a digit and a letter, 7 or more), base64 (ending in =,
+    // or 16 or more of its alphabet whose kind of character changes at nearly every step), groups of hexadecimal digits
+    // (MAC and IPv6 addresses), serials and identifiers of letters and digits by turns (A1b2C3, K2a9-B7c3-D1e5).
+    const kinds = w => { let n = 0; for (let i = 1; i < w.length; i++) { const k = c => /[a-z]/.test(c) ? 0 : /[A-Z]/.test(c) ? 1 : /[0-9]/.test(c) ? 2 : 3; n += k(w[i]) !== k(w[i - 1]); } return n / Math.max(1, w.length - 1); };
+    function noWriting(w0) {
+      const w = w0.replace(/^[(#[{"'«“]+|[)\]}.,;:!?"'»”]+$/g, "").replace(/^0x/i, "");
+      if (/^[0-9a-f]{7,}$/i.test(w) && /[0-9]/.test(w) && /[a-f]/i.test(w)) return true;
+      if (/^[A-Za-z0-9+/]{4,}={1,2}$/.test(w)) return true;
+      if (w.length >= 16 && /^[A-Za-z0-9+/=_-]+$/.test(w) && /[a-z]/.test(w) && /[A-Z]/.test(w) && /[0-9]/.test(w) && (w.length >= 40 || kinds(w) >= 0.45)) return true;
+      if (/^[0-9a-f]{0,4}(:[0-9a-f]{0,4}){2,}$/i.test(w) && /[0-9a-f]/i.test(w)) return true;
+      if (/^([A-Za-z][0-9]){3,}[A-Za-z]?$|^([0-9][A-Za-z]){3,}[0-9]?$/.test(w)) return true;
+      if (/^[A-Za-z0-9]{2,8}(-[A-Za-z0-9]{2,8}){1,}$/.test(w) && w.split("-").every(g => /[0-9]/.test(g) && /[A-Za-z]/.test(g))) return true;
+      return false;
+    }
+    function symbolText(text) {
+      return text.replace(/[\uF020-\uF0FF]/g, c => {
+        const b = c.charCodeAt(0) - 0xF000;
+        return b >= 0x80 && b < 0xA0 ? CP1252_HIGH[b - 0x80] : String.fromCharCode(b);
+      });
+    }
+    function looksLegacy(text) {
+      const head = text.slice(0, 4000);
+      if (/[\u1780-\u17FF]/.test(head)) return false;
+      // UTF-8 read as Windows-1252 is no legacy text, though it is full of signs among letters (since 2026-12-21).
+      if (utf8Misread(head)) return false;
+      // Addresses are full of symbols and are not text, and neither are abbreviations joined by an ampersand (R&D, M&E),
+      // nor the entities of HTML (&eacute;, &#8220;), nor units (µm, °C, m²).
+      let plain = head.replace(/\b(?:https?:\/\/|www\.)\S+/g, " ").replace(/\b[A-Z]{1,4}&[A-Z]{1,4}\b/g, " ").replace(/&(?:[a-z]+|#[0-9]+);/gi, " ")
+        .replace(/(?:[0-9]\s?)(?:µ[a-zA-Z]{0,2}|°[CFK]?|[kcdm]?m[²³])(?![A-Za-z])/g, " ");
+      if (plain.includes("@")) plain = plain.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, " ");
+      // Leaders (a sign three times or more, spaced or not: the dots of a table of contents, which Limon types as > > >)
+      // are no writing either, and would thin out the signs that are. Added on 2026-12-21.
+      plain = plain.replace(/([^\sA-Za-z0-9])(?:\s*\1){2,}/g, " ");
+      plain = plain.replace(/\S+/g, w => noWriting(w) ? " " : w);
+      // Numbers are neither letters nor signs: a table of figures among the words does not thin out the signs.
+      const t = plain.replace(/\s+/g, "").replace(/[0-9]+(?:[.,/:][0-9]+)*/g, "");
+      if (t.length < 8) return false;
+      if ((t.match(/[A-Za-z]/g) || []).length < 3) {
+        if (/^[\uF020-\uF0FF]+$/.test(t)) {
+          // A row of consecutive symbol codes is likely a character palette.
+          if ([...t].every((c, i) => !i || c.charCodeAt(0) === t.charCodeAt(i - 1) + 1)) return false;
+          return upperKeys ? upperKeys(t, "unitype") : new Set(t).size >= 5;
+        }
+        // SraiKhmer uses literal Unicode keys outside Windows-1252. Ordinary
+        // punctuation, mathematical notation and a lone symbol are insufficient.
+        if (/[\u00A1-\u00BF]/.test(t) && /[\u00C0-\u00FF]/.test(t) &&
+            new Set(t.match(/[˛˘˙ˉ√∑∏∂∆π⁄◊≤≥\uF000\uF002]/g)).size >= 2 &&
+            (upperKeys ? upperKeys(t, "srai") : new Set(t).size >= 7)) return true;
+        return [...t].filter(c => c >= "\u00A1" && c <= "\u00FF" || CP1252_HIGH.includes(c)).length >= 0.85 * t.length &&
+          /[\u00A1-\u00BF\u2010-\u203A\u0152\u0153\u0160\u0161\u0178\u0192]/.test(t) &&
+        (upperKeys ? upperKeys(t, "anlongvill-khek") : /[\u00C0-\u00FF]/.test(t) && new Set(t).size >= 5);
+      }
+      // What ordinary writing has does not count: accented letters, quotation marks and apostrophes, a colon or a comma
+      // at the end of a word, a sign of money or of arithmetic standing by itself.
+      const beside = (plain.match(BESIDE) || []).length;
+      const inside = (plain.match(/[A-Za-z][;:,](?=[A-Za-z\u00A2-\u00FF])/g) || []).length;
+      // A capital after a small letter, accented ones included, which no Latin writing has inside a word.
+      const mixed = (plain.match(/[a-z\u00DF-\u00F6\u00F8-\u00FF][A-Z\u00C0-\u00D6\u00D8-\u00DE]|[A-Z]{2}[a-z]/g) || []).length;
+      // A digit between a letter and a small letter, as FK and Khmer1 type signs on the digit keys (tpg9pgosf); formulas and
+      // model numbers put capitals after their digits (H2O, B2B). Since 2026-12-21: the FK texts were all missed before.
+      const digit = (plain.match(/[A-Za-z][0-9](?=[a-z])/g) || []).length;
+      const n = beside + inside + mixed + digit;
+      return n >= 2 && n / t.length > 0.12;
+    }
+
+    // The romanizer has no dictionary to reject a poor reading. Reject code,
+    // formulas, product names, and short accented Latin words before suggesting a link.
+    function convincing(s) {
+      if (!looksLegacy(s)) return false;
+      const words = s.replace(/(?:https?:\/\/|www\.)\S+|[^\s@]+@[^\s@]+\.[^\s@]+/gi, " ").trim();
+      if (/\\[a-z]+[{_^]|(?:function|def)\s+\w+\(|=>|&&|\|\||<\/?[a-z]+(?:\s+\w+=|>)/i.test(words)) return false;
+      if (/^[a-zA-Z\s]+$/.test(words) && !/[a-z][A-Z]{2}[a-z]|[A-Z]{2}[a-z][A-Z]|[a-z][A-Z][a-z][A-Z]/.test(words)) return false;
+      const parts = words.split(/\s+/);
+      if (parts.length >= 4 && /^[a-zA-Z\s]+$/.test(words) && parts.filter(w => /^[a-zA-Z][a-z]*(?:[A-Z][a-z]+)*$/.test(w)).length >= parts.length * 0.8) return false;
+      if (parts.length >= 4 && /[!#$%&@_]/.test(words) && parts.filter(w => /[0-9]/.test(w) && /[A-Za-z]/.test(w)).length > parts.length * 0.6) return false;
+      if (parts.length > 5 && parts.every(w => w.length <= 8) && !/[a-z][A-Z][a-z]|[;<>:][a-z]/.test(words)) return false;
+      if (/[^\x00-\x7F]/.test(words) && /^[\p{L}\s]+$/u.test(words) && (/[\u00C0-\u00FF]{8}/.test(words) || !/[a-z][A-Z][a-z]/.test(words))) return false;
+      return true;
+    }
+
+    // A short legacy line can sit between a Latin heading and Unicode Khmer.
+    // Keep offsets in the original string. Bound the work on long pastes.
+    function passage(text) {
+      const size = 4000, step = 3800, last = Math.max(0, text.length - size);
+      const count = Math.min(16, Math.ceil(last / step) + 1);
+      for (let i = 0; i < count; i++) {
+        const start = count < 16 ? Math.min(i * step, last) : Math.floor(last * i / (count - 1));
+        const sample = text.slice(start, start + size);
+        for (const m of sample.matchAll(/[^\r\n\u1780-\u17FF\u200B-\u200D]+/g)) {
+          const part = m[0].trim();
+          if (part.length < 18 || !convincing(part)) continue;
+          const at = start + m.index + m[0].indexOf(part);
+          return { at, end: at + part.length };
+        }
+      }
+      return null;
+    }
+    // No layout or dictionary is needed to suggest a visit to Khmercode.
+    function suggestsLegacy(text) {
+      if (text.length < 18) return false;
+      const head = text.slice(0, 4000).trim();
+      if (head.length >= 18 && convincing(head) || passage(text)) return true;
+      // A long heading or a table on the same line can mask a legacy passage.
+      // Test whole words, without splitting an address, a hash or a code token.
+      if (head.length < 300 || utf8Misread(head)) return false;
+      for (let i = 0; i < head.length; i += 180) {
+        const segment = head.slice(i, i + 300).replace(/^\S*\s|\s\S*$/g, "").trim();
+        if (segment.length >= 90 && convincing(segment)) return true;
+      }
+      return false;
+    }
+    return { looksLegacy, suggestsLegacy, passage, utf8Misread, symbolText, BESIDE };
   }
-  // Tokens that are no writing: hexadecimal hashes and numbers (with a digit and a letter, 7 or more), base64 (ending in =,
-  // or 16 or more of its alphabet whose kind of character changes at nearly every step), groups of hexadecimal digits
-  // (MAC and IPv6 addresses), serials and identifiers of letters and digits by turns (A1b2C3, K2a9-B7c3-D1e5).
-  const kinds = w => { let n = 0; for (let i = 1; i < w.length; i++) { const k = c => /[a-z]/.test(c) ? 0 : /[A-Z]/.test(c) ? 1 : /[0-9]/.test(c) ? 2 : 3; n += k(w[i]) !== k(w[i - 1]); } return n / Math.max(1, w.length - 1); };
-  function noWriting(w0) {
-    const w = w0.replace(/^[(#[{"'«“]+|[)\]}.,;:!?"'»”]+$/g, "").replace(/^0x/i, "");
-    if (/^[0-9a-f]{7,}$/i.test(w) && /[0-9]/.test(w) && /[a-f]/i.test(w)) return true;
-    if (/^[A-Za-z0-9+/]{4,}={1,2}$/.test(w)) return true;
-    if (w.length >= 16 && /^[A-Za-z0-9+/=_-]+$/.test(w) && /[a-z]/.test(w) && /[A-Z]/.test(w) && /[0-9]/.test(w) && (w.length >= 40 || kinds(w) >= 0.45)) return true;
-    if (/^[0-9a-f]{0,4}(:[0-9a-f]{0,4}){2,}$/i.test(w) && /[0-9a-f]/i.test(w)) return true;
-    if (/^([A-Za-z][0-9]){3,}[A-Za-z]?$|^([0-9][A-Za-z]){3,}[0-9]?$/.test(w)) return true;
-    if (/^[A-Za-z0-9]{2,8}(-[A-Za-z0-9]{2,8}){1,}$/.test(w) && w.split("-").every(g => /[0-9]/.test(g) && /[A-Za-z]/.test(g))) return true;
-    return false;
-  }
-  function looksLegacy(text) {
-    const head = text.slice(0, 4000);
-    if (/[\u1780-\u17FF]/.test(head)) return false;
-    // UTF-8 read as Windows-1252 is no legacy text, though it is full of signs among letters (since 2026-12-21).
-    if (utf8Misread(head)) return false;
-    // Addresses are full of symbols and are not text, and neither are abbreviations joined by an ampersand (R&D, M&E),
-    // nor the entities of HTML (&eacute;, &#8220;), nor units (µm, °C, m²).
-    let plain = head.replace(/\b(?:https?:\/\/|www\.)\S+/g, " ").replace(/\b[A-Z]{1,4}&[A-Z]{1,4}\b/g, " ").replace(/&(?:[a-z]+|#[0-9]+);/gi, " ")
-      .replace(/(?:[0-9]\s?)(?:µ[a-zA-Z]{0,2}|°[CFK]?|[kcdm]?m[²³])(?![A-Za-z])/g, " ");
-    if (plain.includes("@")) plain = plain.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, " ");
-    // Leaders (a sign three times or more, spaced or not: the dots of a table of contents, which Limon types as > > >)
-    // are no writing either, and would thin out the signs that are. Added on 2026-12-21.
-    plain = plain.replace(/([^\sA-Za-z0-9])(?:\s*\1){2,}/g, " ");
-    plain = plain.replace(/\S+/g, w => noWriting(w) ? " " : w);
-    // Numbers are neither letters nor signs: a table of figures among the words does not thin out the signs.
-    const t = plain.replace(/\s+/g, "").replace(/[0-9]+(?:[.,/:][0-9]+)*/g, "");
-    if (t.length < 8 || (t.match(/[A-Za-z]/g) || []).length < 3) return false;
-    // What ordinary writing has does not count: accented letters, quotation marks and apostrophes, a colon or a comma
-    // at the end of a word, a sign of money or of arithmetic standing by itself.
-    const beside = (plain.match(BESIDE) || []).length;
-    const inside = (plain.match(/[A-Za-z][;:,](?=[A-Za-z\u00A2-\u00FF])/g) || []).length;
-    // A capital after a small letter, accented ones included, which no Latin writing has inside a word.
-    const mixed = (plain.match(/[a-z\u00DF-\u00F6\u00F8-\u00FF][A-Z\u00C0-\u00D6\u00D8-\u00DE]|[A-Z]{2}[a-z]/g) || []).length;
-    // A digit between a letter and a small letter, as FK and Khmer1 type signs on the digit keys (tpg9pgosf); formulas and
-    // model numbers put capitals after their digits (H2O, B2B). Since 2026-12-21: the FK texts were all missed before.
-    const digit = (plain.match(/[A-Za-z][0-9](?=[a-z])/g) || []).length;
-    const n = beside + inside + mixed + digit;
-    return n >= 2 && n / t.length > 0.12;
+  const { looksLegacy, suggestsLegacy, passage, utf8Misread, symbolText, BESIDE } = makeLegacyProbe(upperKeys);
+
+  // Anlongvill Khek leaves A to Z in Latin. A run of its high bytes should give
+  // both consonants and dependent signs, not just a string of accented letters.
+  function upperKeys(t, id) {
+    if (!layouts.has(id)) return false;
+    const s = draw(t, id);
+    return (s.match(/[\u1780-\u17A2]/g) || []).length >= 3 &&
+      (s.match(/[\u17B6-\u17C8]/g) || []).length >= 2 && soundness(reorder(s)).score >= 0.75;
   }
 
   // The layouts a text may be in, the likeliest first: [{ id, name, score, text }]. "judge" may rate the converted text
@@ -383,6 +494,7 @@
   // The characters of a text that no key of a table reads, inside a word (a character other than a space on each side):
   // a key the table has nothing for is evidence against that table for this text.
   function unread(text, L) {
+    if (L.id === "unitype") text = symbolText(text);
     let n = 0;
     for (let i = 0; i < text.length;) {
       let m = Math.min(L.max, text.length - i);
@@ -394,6 +506,8 @@
   }
   function detect(text, judge) {
     const out = [], family = new Map(), unicode = isKhmerUnicode(text);
+    const mac = layouts.get("khek-mac");
+    const macKeys = mac ? (text.slice(0, 4000).match(MAC_ONLY) || []).filter(c => mac.table[c]) : [];
     // A font listed under two tables of one family (the Khek fonts of the Macintosh, keyed by bytes and by characters)
     // counts once.
     const named = new Map();
@@ -416,9 +530,15 @@
       // sign at all, and must still be ranked and offered.
       const vowels = (khmer.match(/[\u17B6-\u17C5]/g) || []).length, bare = s.bases >= 12 ? Math.max(0.3, Math.min(1, vowels / s.bases / 0.15)) : 1;
       // Text already in Khmer Unicode is in no legacy layout.
-      const judged = judge ? judge(khmer) : null;
-      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs && !unicode ? s.score * usual * prior * bare * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? judged : 1) : 0,
-        text: khmer, unread: unread(text, L), judged });
+      const judged = judge ? judge(khmer) : null, missing = unread(text, L);
+      // A spelling model can reward a reading that skips hard-to-read keys
+      // in the middle of words. A dictionary already rates the resulting words.
+      const coverage = judge ? 1 : 1 - Math.min(0.25, 5 * missing / Math.max(1, s.signs));
+      // A complete reading of repeated Mac Roman keys is positive evidence
+      // for the Macintosh PDF table, even on short lines.
+      const platform = L === mac && macKeys.length >= 2 && !missing ? 1.1 : 1;
+      out.push({ id: L.id, name: L.name, draft: L.draft, fonts: L.fonts.length, score: s.signs && !unicode ? s.score * usual * prior * bare * coverage * platform * (1 - Math.min(0.3, 3 * dots / s.signs)) * (judge ? judged : 1) : 0,
+        text: khmer, unread: missing, judged });
     }
     // Layouts that read a text alike, within 1.5 % of the best reading, are told apart by being settled rather than
     // drafts, then by how many fonts follow each: a layout of one font that reads a Limon text a hair better is
@@ -602,7 +722,9 @@
       while (end < n && looksLegacy(text.slice(end - V.step, end - V.step + V.window))) end += V.step;
       return { at: line, end, sampled };
     }
-    return { at: -1, sampled };
+    // A caption or a heading can hide a whole line from the wider windows.
+    const line = passage(text);
+    return line ? { ...line, sampled } : { at: -1, sampled };
   }
   function verdict(text, judge, options) {
     text = String(text == null ? "" : text);
@@ -614,6 +736,10 @@
     if (!length) return result("empty");
     if (found0.at < 0 && isKhmerUnicode(text)) return result("unicode");
     const legacy = found0.at >= 0 || looksLegacy(text);
+    if (!legacy && !from && text.length <= 4000) {
+      const preview = utf8Misread(text, true);
+      if (preview) return result("not-khmer", { utf8Preview: preview });
+    }
     // A long text sampled and found with no legacy text: the reader is asked before the whole of it is read.
     if (!legacy && found0.sampled && length >= V.short) return result("sampled");
     if (!legacy && !(length < V.short && hint(head))) {
@@ -645,7 +771,7 @@
     return result("short", { reason: "ambiguous", layout: top.id, rivals: rivals.slice(0, 2).map(d => d.id), candidates });
   }
 
-  const api = { addLayout, setModel, setSpelling, setNames, setWords, layouts, units, reorder, draw, pieces, joinLineEnds, toUnicode, toLegacy, soundness, likelihood, knownShare, looksLegacy, isKhmerUnicode, detect, verdict, fontInfo, layoutOfFont };
+  const api = { addLayout, setModel, setSpelling, setNames, setWords, layouts, units, reorder, draw, pieces, joinLineEnds, toUnicode, toLegacy, soundness, likelihood, knownShare, looksLegacy, suggestsLegacy, isKhmerUnicode, detect, verdict, fontInfo, layoutOfFont };
   root.Khmercode = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -1,0 +1,104 @@
+page	label	character	base_sequence	KSCII_base	COENG_form	KSCII_COENG	other_components
+1	U+1780	ក	41	same	C1	same	80 80 9A DB 9A DB 9A
+1	U+1781	ខ	42	same	C2	same	42 9E 42 CD DB 9A
+1	U+1782	គ	43	same	C3	same	81 9A 81 9A DB DB 9A
+1	U+1783	ឃ	44	same	C4	same	82 82 9A DB 83 83 9A DB DB 9A
+1	U+1784	ង	45	same	C5	same	45 9E 45 CD DB 9A
+1	U+1785	ច	46	same	C6	same	84 9A 84 9A DB DB 9A
+1	U+1786	ឆ	47	same	C7	same	85 9A 84 9A DB DB 9A
+2	U+1787	ជ	48	same	C8	same	48 9E 48 9E DB DB 9A x4D x4C
+2	U+1788	ឈ	49	same	C9	same	86 86 9A DB 87 87 9A DB
+2	U+1789	ញ	4A	same	FE	same	4B 4B 7A 4B CD DB 9A CB
+2	U+178A	ដ	4C	same	CC	same	4C 9E 4C CD DB 9A
+2	U+178B	ឋ	4E	same	CE	same	4E 9E 4E CD DB 9A
+2	U+178C	ឌ	4F	same	CF	same	4F 9E 4F CD DB 9A
+2	U+178D	ឍ	50	same	D0	same	88 88 9A DB 89 AD 9A DB 9A 89 9A DB
+2	U+178E	ណ	51	same	D1	same	51 7A 51 CD DB 9A
+2	U+178F	ត	52	same	CC	U+17D2 U+178A	8A 8A 9A DB DB 9A
+2	U+1790	ថ	53	same	D3	same	53 9E 53 CD DB 9A
+3	U+1791	ទ	54	same	D4	same	54 7A 54 CD DB 9A
+3	U+1792	ធ	55	same	D5	same	8B 8B 9A DB DB 9A
+3	U+1793	ន	56	same	D6	same	56 7A 56 CD DB 9A
+3	U+1794	ប	57	same	D7	same	58 58 9A DB 8C 8C 9A DB
+3	U+1795	ផ	59	same	D9	same	59 9E 59 CD
+3	U+1796	ព	5A	same	DA	same	5A 7A 5A CD
+3	U+1797	ភ	61	same	E1	same	8D 8D 9A DB
+3	U+1798	ម	62	same	E2	same	8E 8E 9A DB
+3	U+1799	យ	63	same	E3	same	8F 8F 9A DB B1 B2 B2 9A DB 90 90 9A DB
+3	U+179A	រ	64	same	E4	same	91 E5
+3	U+179B	ល	67	same	E7	same	92 92 9A DB
+3	U+179C	វ	6A	same	B4	same	6A 9E 6A CD
+3	U+179D	ឝ	98	same	x42		x65
+4	U+179E	ឞ	99	same	x43		x66
+4	U+179F	ស	6B	same	EB	same	93 93 9A DB BF 94 94 9A DB
+4	U+17A0	ហ	6C	same	EC	same	6C 7A 6C CD
+4	U+17A1	ឡ	6D	same			95 95 9A DB
+4	U+17A2	អ	6E	same	EE	same	96 96 9A DB
+4	U+17A3	ឣ	6E	U+17A2			EE 77 78 E3
+4	U+17A4	ឤ	96	U+17A2 U+17B6			96
+4	U+17A5	ឥ	6F	same			6F
+4	U+17A6	ឦ	70	same			
+4	U+17A7	ឧ	71	same			x45
+5	U+17A8	ឨ	72	same			72
+5	U+17A9	ឩ	74	same			74
+5	U+17AA	ឪ	73	same			73
+5	U+17AB	ឫ	65	same			x47
+5	U+17AC	ឬ	66	same			66
+5	U+17AD	ឭ	68	same			68
+5	U+17AE	ឮ	69	same			69
+5	U+17AF	ឯ	75	same			x46
+5	U+17B0	ឰ	76	same			76
+5	U+17B1	ឱ	78	same			78
+6	U+17B2	ឲ					
+6	U+17B3	ឳ	79	same			79
+6	U+17B4	឴	x48				
+6	U+17B5	឵	x49				
+6	U+17B6	ា	7A	same			7A 9E
+6	U+17B7	ិ	7E	same			F7
+6	U+17B8	ី	A1	same			
+6	U+17B9	ឹ	A3	same			
+6	U+17BA	ឺ	A5	same			
+7	U+17BB	ុ	A7	same			
+7	U+17BC	ូ	A9	same			
+7	U+17BD	ួ	AB	same			
+7	U+17BE	ើ	BC A1				BC A1
+7	U+17BF	ឿ	BC AE				BC AE AF
+7	U+17C0	ៀ	BC BA				BC BA BB
+7	U+17C1	េ	BC	same			
+7	U+17C2	ែ	BD	same			
+7	U+17C3	ៃ	BE	same			
+7	U+17C4	ោ	BC 7A				BC 7A
+7	U+17C5	ៅ	BC CD				BC CD DB
+7	U+17C6	ំ	DC	same			
+7	U+17C7	ះ	E0	same			
+8	U+17C8	ៈ	E9	same			
+8	U+17C9	៉	F0	same			F0 A7
+8	U+17CA	៊	FA	same			FA A7
+8	U+17CB	់	B8	same			
+8	U+17CC	៌	B9	same			
+8	U+17CD	៍	B6	same			F7
+8	U+17CE	៎	F4	same			
+8	U+17CF	៏	F3	same			
+8	U+17D0	័	F5	same			
+8	U+17D1	៑	DF	U+17CA			
+8	U+17D2	្	x60				
+8	U+17D3	៓	x4B				
+9	U+17D4	។	C0	same			x4E x4F
+9	U+17D5	៕	D8	same			
+9	U+17D6	៖	9B	same			
+9	U+17D7	ៗ	DD	same			
+9	U+17D8	៘	x61				C0 BC 57 C0 2D 67 2D
+9	U+17D9	៙	FB	same			
+9	U+17DA	៚	9D	same			
+9	U+17DB	៛	FD	same			FD FC FD
+9	U+17DC	ៜ	x63				
+9	U+17E0	០	30	same			x30 x3A x5A x50
+9	U+17E1	១	31	same			x31 x3B x5B x51
+9	U+17E2	២	32	same			x32 x3C x5C x52
+9	U+17E3	៣	33	same			x33 x3D x5D x53
+9	U+17E4	៤	34	same			x34 x3E x5E x54
+10	U+17E5	៥	35	same			x35 x3F x5F x5F
+10	U+17E6	៦	36	same			x36 x56
+10	U+17E7	៧	37	same			x37 x57
+10	U+17E8	៨	38	same			x38 x58
+10	U+17E9	៩	39	same			x39 x59

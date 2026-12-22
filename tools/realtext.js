@@ -38,6 +38,18 @@ function score(khmer) {
 const knownShare = khmer => { const s = score(khmer.slice(0, 600)); return s.all ? s.known / s.all : 0; };
 const family = id => K.layouts.get(id).family;
 const result = { texts: [], families: {}, unknown: {} };
+// Library lists contain many repeated short words. Only reuse a score under
+// the same layout and only for whole chunks, including their original marks.
+const cached = new Map();
+function chunkScore(chunk, id) {
+  if (chunk.length > 80) return score(K.toUnicode(chunk, id));
+  const key = id + "\0" + chunk;
+  if (!cached.has(key)) {
+    if (cached.size >= 100000) cached.clear();
+    cached.set(key, score(K.toUnicode(chunk, id)));
+  }
+  return cached.get(key);
+}
 for (const list of lists) {
   const rows = fs.readFileSync(list, "utf8").split(/\r?\n/).filter(l => l && !l.startsWith("#")).map(l => l.split("\t"));
   for (const [file, id, group] of rows) {
@@ -50,7 +62,7 @@ for (const list of lists) {
     // 2026-12-21; before, the measure never saw those keys (hunt/oddities13 in the work folder).
     for (const chunk of (K.pieces ? K.pieces(text, id) : text.split(/\s+/))) {
       if (!chunk) continue;
-      const khmer = K.toUnicode(chunk, id), s = score(khmer);
+      const s = chunkScore(chunk, id);
       known += s.known; all += s.all;
       for (const u of s.unknown) { const w = words[u] = words[u] || { n: 0, typed: {} }; w.n++; w.typed[chunk] = (w.typed[chunk] || 0) + 1; }
     }

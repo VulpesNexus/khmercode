@@ -1,0 +1,323 @@
+source	line	expression	target	Khmer_letters
+Khmer.kmn	18	"+ ""`"""	U+200C	
+Khmer.kmn	19	"+ ""1"""	U+17E1	១
+Khmer.kmn	20	"+ ""2"""	U+17E2	២
+Khmer.kmn	21	"+ ""3"""	U+17E3	៣
+Khmer.kmn	22	"+ ""4"""	U+17E4	៤
+Khmer.kmn	23	"+ ""5"""	U+17E5	៥
+Khmer.kmn	24	"+ ""6"""	U+17E6	៦
+Khmer.kmn	25	"+ ""7"""	U+17E7	៧
+Khmer.kmn	26	"+ ""8"""	U+17E8	៨
+Khmer.kmn	27	"+ ""9"""	U+17E9	៩
+Khmer.kmn	28	"+ ""0"""	U+17E0	០
+Khmer.kmn	29	"+ ""-"""	U+17C9	៉
+Khmer.kmn	30	"+ ""="""	U+17CA	៊
+Khmer.kmn	32	"+ "";"""	deadkey(1)	
+Khmer.kmn	33	"deadkey(1) + ""1"""	U+17A5	ឥ
+Khmer.kmn	34	"deadkey(1) + ""2"""	U+17A6	ឦ
+Khmer.kmn	35	"deadkey(1) + ""3"""	U+17A7	ឧ
+Khmer.kmn	36	"deadkey(1) + ""4"""	U+17A9	ឩ
+Khmer.kmn	37	"deadkey(1) + ""5"""	U+17AA	ឪ
+Khmer.kmn	38	"deadkey(1) + ""6"""	U+17AF	ឯ
+Khmer.kmn	39	"deadkey(1) + ""7"""	U+17B0	ឰ
+Khmer.kmn	40	"deadkey(1) + ""8"""	U+17B1	ឱ
+Khmer.kmn	41	"deadkey(1) + ""9"""	U+17B2	ឲ
+Khmer.kmn	42	"deadkey(1) + ""0"""	U+17B3	ឳ
+Khmer.kmn	43	"deadkey(1) + ""="""	U+17D0	័
+Khmer.kmn	46	+ [LCTRL K_1]	U+20AD	
+Khmer.kmn	47	+ [LCTRL K_2]	U+17D7	ៗ
+Khmer.kmn	48	+ [LCTRL K_3]	U+20AC	
+Khmer.kmn	49	+ [LCTRL K_4]	U+20A3	
+Khmer.kmn	50	+ [LCTRL K_5]	U+0E3F	
+Khmer.kmn	51	+ [LCTRL K_6]	U+20AB	
+Khmer.kmn	53	+ [LCTRL K_8]	U+17CF	៏
+Khmer.kmn	54	+ [LCTRL K_9]	U+201C	
+Khmer.kmn	55	+ [LCTRL K_0]	U+2014	
+Khmer.kmn	56	+ [LCTRL K_HYPHEN]	U+2022	
+Khmer.kmn	57	+ [LCTRL K_EQUAL]	U+17CE	៎
+Khmer.kmn	63	+ [RCTRL K_3]	U+17A8	ឨ
+Khmer.kmn	65	+ [RCTRL K_5]	U+0025	
+Khmer.kmn	66	+ [RCTRL K_6]	U+005E	
+Khmer.kmn	67	+ [RCTRL K_7]	U+17A3	ឣ
+Khmer.kmn	68	+ [RCTRL K_8]	U+17A4	ឤ
+Khmer.kmn	69	+ [RCTRL K_9]	U+201D	
+Khmer.kmn	70	+ [RCTRL K_0]	U+00AD	
+Khmer.kmn	71	+ [RCTRL K_HYPHEN]	U+17D1	៑
+Khmer.kmn	72	+ [RCTRL K_EQUAL]	"""+"""	
+Khmer.kmn	78	+ [CTRL ALT K_3]	U+17A8	ឨ
+Khmer.kmn	80	+ [CTRL ALT  K_5]	U+0025	
+Khmer.kmn	81	+ [CTRL ALT  K_6]	U+005E	
+Khmer.kmn	82	+ [CTRL ALT  K_7]	U+17A3	ឣ
+Khmer.kmn	83	+ [CTRL ALT  K_8]	U+17A4	ឤ
+Khmer.kmn	84	+ [CTRL ALT  K_9]	U+201D	
+Khmer.kmn	85	+ [CTRL ALT  K_0]	U+00AD	
+Khmer.kmn	86	+ [CTRL ALT  K_HYPHEN]	U+17D1	៑
+Khmer.kmn	87	+ [CTRL ALT  K_EQUAL]	"""+"""	
+Khmer.kmn	88	+ [SHIFT K_SPACE]	U+00A0	
+Khmer.kmn	91	"+ ""q"""	U+1786	ឆ
+Khmer.kmn	92	"+ ""w"""	U+1789	ញ
+Khmer.kmn	93	"+ ""e"""	U+17C1	េ
+Khmer.kmn	94	"+ ""r"""	U+179A	រ
+Khmer.kmn	95	"+ ""t"""	U+178F	ត
+Khmer.kmn	96	"+ ""y"""	U+1799	យ
+Khmer.kmn	97	"+ ""u"""	U+17BB	ុ
+Khmer.kmn	98	"+ ""i"""	U+17BE	ើ
+Khmer.kmn	99	"+ ""o"""	U+17B9	ឹ
+Khmer.kmn	100	"+ ""p"""	U+1795	ផ
+Khmer.kmn	101	"+ ""["""	U+17C6	ំ
+Khmer.kmn	102	"+ ""]"""	U+17BF	ឿ
+Khmer.kmn	103	"+ ""\"""	U+005C	
+Khmer.kmn	105	"deadkey(1) + ""q"""	U+1788	ឈ
+Khmer.kmn	106	"deadkey(1) + ""w"""	U+17C3	ៃ
+Khmer.kmn	107	"deadkey(1) + ""e"""	U+17C2	ែ
+Khmer.kmn	108	"deadkey(1) + ""r"""	U+17AC	ឬ
+Khmer.kmn	109	"deadkey(1) + ""t"""	U+1791	ទ
+Khmer.kmn	111	"deadkey(1) + ""u"""	U+17BC	ូ
+Khmer.kmn	112	"deadkey(1) + ""i"""	U+17B8	ី
+Khmer.kmn	113	"deadkey(1) + ""o"""	U+17BA	ឺ
+Khmer.kmn	114	"deadkey(1) + ""p"""	U+1797	ភ
+Khmer.kmn	115	"deadkey(1) + ""["""	U+17C0	ៀ
+Khmer.kmn	116	"deadkey(1) + ""]"""	U+17BD	ួ
+Khmer.kmn	120	+ [CTRL K_LBRKT]	U+00AB	
+Khmer.kmn	121	+ [CTRL K_RBRKT]	U+00BB	
+Khmer.kmn	124	+ [CTRL ALT K_R]	U+179A U+17D2	រ្
+Khmer.kmn	125	+ [CTRL ALT K_LBRKT]	U+2018	
+Khmer.kmn	126	+ [CTRL ALT K_RBRKT]	U+2019	
+Khmer.kmn	129	+ [RALT  K_R]	U+179A U+17D2	រ្
+Khmer.kmn	130	+ [RALT K_LBRKT]	U+2018	
+Khmer.kmn	131	+ [RALT K_RBRKT]	U+2019	
+Khmer.kmn	133	"+ ""a"""	U+17B6	ា
+Khmer.kmn	134	"+ ""s"""	U+179F	ស
+Khmer.kmn	135	"+ ""d"""	U+178A	ដ
+Khmer.kmn	136	"+ ""f"""	U+1784	ង
+Khmer.kmn	137	"+ ""g"""	U+1782	គ
+Khmer.kmn	138	"+ ""h"""	U+17A0	ហ
+Khmer.kmn	139	"+ ""j"""	U+17D2	្
+Khmer.kmn	140	"+ ""k"""	U+1780	ក
+Khmer.kmn	141	"+ ""l"""	U+179B	ល
+Khmer.kmn	142	"+ ""'"""	U+17CB	់
+Khmer.kmn	145	"deadkey(1) + ""a"""	U+17A2	អ
+Khmer.kmn	146	"deadkey(1) + ""s"""	U+1787	ជ
+Khmer.kmn	147	"deadkey(1) + ""d"""	U+17A1	ឡ
+Khmer.kmn	149	"deadkey(1) + ""h"""	U+17C7	ះ
+Khmer.kmn	150	"deadkey(1) + ""j"""	U+1785	ច
+Khmer.kmn	151	"deadkey(1) + ""l"""	U+1796	ព
+Khmer.kmn	152	"deadkey(1) + "";"""	U+003B	
+Khmer.kmn	153	"deadkey(1) + ""'"""	U+0022	
+Khmer.kmn	154	"deadkey(1) + "" """	U+0020	
+Khmer.kmn	156	+ [RALT K_A]	U+17DC	ៜ
+Khmer.kmn	157	+ [RALT K_S]	U+179E	ឞ
+Khmer.kmn	158	+ [CTRL ALT K_A]	U+17DC	ៜ
+Khmer.kmn	159	+ [CTRL ALT K_S]	U+179E	ឞ
+Khmer.kmn	160	+ [CTRL K_QUOTE]	U+17B5	឵
+Khmer.kmn	161	+ [CTRL ALT K_QUOTE]	U+17B4	឴
+Khmer.kmn	162	+ [RALT K_QUOTE]	U+17B4	឴
+Khmer.kmn	164	"+ ""z"""	U+17C4	ោ
+Khmer.kmn	165	"+ ""x"""	U+1792	ធ
+Khmer.kmn	166	"+ ""c"""	U+1781	ខ
+Khmer.kmn	167	"+ ""v"""	U+179C	វ
+Khmer.kmn	168	"+ ""b"""	U+1794	ប
+Khmer.kmn	169	"+ ""n"""	U+1793	ន
+Khmer.kmn	170	"+ ""m"""	U+1798	ម
+Khmer.kmn	171	"+ "","""	U+17D6	៖
+Khmer.kmn	172	"+ ""."""	U+17AD	ឭ
+Khmer.kmn	173	"+ ""/"""	U+17D4	។
+Khmer.kmn	176	"deadkey(1) + ""z"""	U+1790	ថ
+Khmer.kmn	177	"deadkey(1) + ""x"""	U+178D	ឍ
+Khmer.kmn	178	"deadkey(1) + ""c"""	U+1783	ឃ
+Khmer.kmn	179	"deadkey(1) + ""v"""	U+17DB	៛
+Khmer.kmn	181	"deadkey(1) + ""n"""	U+178E	ណ
+Khmer.kmn	182	"deadkey(1) + ""m"""	U+17D8	៘
+Khmer.kmn	183	"deadkey(1) + "","""	U+17D9	៙
+Khmer.kmn	184	"deadkey(1) + ""."""	U+17AE	ឮ
+Khmer.kmn	185	"deadkey(1) + ""/"""	U+17D5	៕
+Khmer.kmn	189	+ [CTRL ALT K_B]	U+17D3	៓
+Khmer.kmn	190	+ [RALT K_B]	U+17D3	៓
+Khmer.kmn	191	+ [RALT K_COMMA]	U+2039	
+Khmer.kmn	192	+ [RALT K_PERIOD]	U+203A	
+Khmer.kmn	193	+ [CTRL ALT K_COMMA]	U+2039	
+Khmer.kmn	194	+ [CTRL ALT K_PERIOD]	U+203A	
+Khmer.kmn	195	+ [CTRL K_COMMA]	U+003C	
+Khmer.kmn	196	+ [CTRL K_PERIOD]	U+003E	
+Khmer.kmn	198	+ [CTRL K_SLASH]	U+002F	
+Khmer.kmn	200	+ [CTRL ALT K_SPACE]	U+2009	
+Khmer.kmn	204	+ '~'	U+007E	
+Khmer.kmn	205	+ '!'	U+0021	
+Khmer.kmn	206	+ '@'	U+0040	
+Khmer.kmn	207	+ '#'	U+0023	
+Khmer.kmn	208	+ '$'	U+0024	
+Khmer.kmn	209	+ '%'	U+0026	
+Khmer.kmn	210	+ '^'	U+00A5	
+Khmer.kmn	211	+ '&'	U+00A3	
+Khmer.kmn	212	+ '*'	U+002A	
+Khmer.kmn	213	+ '('	U+0028	
+Khmer.kmn	214	+ ')'	U+0029	
+Khmer.kmn	215	+ '_'	U+002D	
+Khmer.kmn	216	+ '+'	U+002B	
+Khmer.kmn	217	+ 'R'	U+17AB	ឫ
+Khmer.kmn	218	+ 'U'	U+17B7	ិ
+Khmer.kmn	219	+ '{'	U+005B	
+Khmer.kmn	220	+ '}'	U+005D	
+Khmer.kmn	221	+ '|'	U+007C	
+Khmer.kmn	222	+ 'A'	U+17C5	ៅ
+Khmer.kmn	223	+ 'S'	U+179D	ឝ
+Khmer.kmn	224	+ 'D'	U+178C	ឌ
+Khmer.kmn	225	+ 'H'	U+17C8	ៈ
+Khmer.kmn	226	"+ '""'"	U+0027	
+Khmer.kmn	227	+ 'Z'	U+178B	ឋ
+Khmer.kmn	228	+ 'X'	U+17CD	៍
+Khmer.kmn	229	+ '<'	U+003C	
+Khmer.kmn	230	+ '	U+003E	
+Khmer.kmn	231	+ '?'	U+002F	
+Khmer.kmn	232	+ ' '	U+200B	
+KhmerDV.kmn	17	"+ ""`"""	U+200C	
+KhmerDV.kmn	18	"+ ""1"""	U+17E1	១
+KhmerDV.kmn	19	"+ ""2"""	U+17E2	២
+KhmerDV.kmn	20	"+ ""3"""	U+17E3	៣
+KhmerDV.kmn	21	"+ ""4"""	U+17E4	៤
+KhmerDV.kmn	22	"+ ""5"""	U+17E5	៥
+KhmerDV.kmn	23	"+ ""6"""	U+17E6	៦
+KhmerDV.kmn	24	"+ ""7"""	U+17E7	៧
+KhmerDV.kmn	25	"+ ""8"""	U+17E8	៨
+KhmerDV.kmn	26	"+ ""9"""	U+17E9	៩
+KhmerDV.kmn	27	"+ ""0"""	U+17E0	០
+KhmerDV.kmn	28	"+ ""-"""	U+17C9	៉
+KhmerDV.kmn	29	"+ ""="""	U+17CA	៊
+KhmerDV.kmn	32	"+ ""f"""	deadkey(1)	
+KhmerDV.kmn	33	"+ ""u"""	deadkey(2)	
+KhmerDV.kmn	34	"deadkey(1) + ""1"""	U+17A5	ឥ
+KhmerDV.kmn	35	"deadkey(1) + ""2"""	U+17A6	ឦ
+KhmerDV.kmn	36	"deadkey(1) + ""3"""	U+17A7	ឧ
+KhmerDV.kmn	37	"deadkey(1) + ""4"""	U+17A8	ឨ
+KhmerDV.kmn	38	"deadkey(1) + ""5"""	U+17A9	ឩ
+KhmerDV.kmn	39	"deadkey(1) + ""6"""	U+17AA	ឪ
+KhmerDV.kmn	40	"deadkey(1) + ""7"""	U+17AF	ឯ
+KhmerDV.kmn	41	"deadkey(1) + ""8"""	U+17B0	ឰ
+KhmerDV.kmn	42	"deadkey(1) + ""9"""	U+17B1	ឱ
+KhmerDV.kmn	43	"deadkey(1) + ""0"""	U+17B2	ឲ
+KhmerDV.kmn	44	"deadkey(1) + ""-"""	U+17B3	ឳ
+KhmerDV.kmn	45	"deadkey(1) + ""\"""	U+17D5	៕
+KhmerDV.kmn	48	"deadkey(2) + ""1"""	U+17AD	ឭ
+KhmerDV.kmn	50	"deadkey(2) + ""3"""	U+179D	ឝ
+KhmerDV.kmn	51	"deadkey(2) + ""4"""	U+179E	ឞ
+KhmerDV.kmn	52	"deadkey(2) + ""5"""	U+17D8	៘
+KhmerDV.kmn	55	"deadkey(2) + ""8"""	U+17CF	៏
+KhmerDV.kmn	56	"deadkey(2) + ""9"""	U+17DB	៛
+KhmerDV.kmn	65	+ [LCTRL K_1]	U+20AD	
+KhmerDV.kmn	66	+ [LCTRL K_2]	U+20AC	
+KhmerDV.kmn	67	+ [LCTRL K_3]	U+20AB	
+KhmerDV.kmn	68	+ [LCTRL K_4]	U+20A3	
+KhmerDV.kmn	74	+ [LCTRL K_0]	U+2014	
+KhmerDV.kmn	75	+ [LCTRL K_HYPHEN]	U+2022	
+KhmerDV.kmn	76	+ [LCTRL K_EQUAL]	"""-"""	
+KhmerDV.kmn	82	+ [RCTRL K_1]	U+17AE	ឮ
+KhmerDV.kmn	83	+ [RCTRL K_2]	U+17D7	ៗ
+KhmerDV.kmn	85	+ [RCTRL K_4]	U+20AC	
+KhmerDV.kmn	86	+ [RCTRL K_5]	U+17A3	ឣ
+KhmerDV.kmn	87	+ [RCTRL K_6]	U+17A4	ឤ
+KhmerDV.kmn	88	+ [RCTRL K_7]	U+17B4	឴
+KhmerDV.kmn	89	+ [RCTRL K_8]	U+17B5	឵
+KhmerDV.kmn	90	+ [RCTRL K_9]	U+179A U+17D2	រ្
+KhmerDV.kmn	91	+ [RCTRL K_0]	U+17D1	៑
+KhmerDV.kmn	93	+ [RCTRL K_EQUAL]	"""="""	
+KhmerDV.kmn	94	+ [RCTRL K_BKSLASH]	"""|"""	
+KhmerDV.kmn	98	+ [CTRL ALT  K_1]	U+17AE	ឮ
+KhmerDV.kmn	99	+ [CTRL ALT  K_2]	U+17D7	ៗ
+KhmerDV.kmn	101	+ [CTRL ALT  K_4]	U+20AC	
+KhmerDV.kmn	102	+ [CTRL ALT  K_5]	U+17A3	ឣ
+KhmerDV.kmn	103	+ [CTRL ALT  K_6]	U+17A4	ឤ
+KhmerDV.kmn	104	+ [CTRL ALT  K_7]	U+17B4	឴
+KhmerDV.kmn	105	+ [CTRL ALT  K_8]	U+17B5	឵
+KhmerDV.kmn	106	+ [CTRL ALT  K_9]	U+179A U+17D2	រ្
+KhmerDV.kmn	107	+ [CTRL ALT  K_0]	U+17D1	៑
+KhmerDV.kmn	109	+ [CTRL ALT  K_EQUAL]	"""="""	
+KhmerDV.kmn	110	+ [CTRL ALT K_BKSLASH]	"""|"""	
+KhmerDV.kmn	114	"+ ""q"""	U+179B	ល
+KhmerDV.kmn	115	"+ ""w"""	U+17B8	ី
+KhmerDV.kmn	116	"+ ""e"""	U+17B7	ិ
+KhmerDV.kmn	117	"+ ""r"""	U+1785	ច
+KhmerDV.kmn	118	"+ ""t"""	U+17BE	ើ
+KhmerDV.kmn	119	"+ ""y"""	U+178F	ត
+KhmerDV.kmn	121	"+ ""i"""	U+1799	យ
+KhmerDV.kmn	122	"+ ""o"""	U+1791	ទ
+KhmerDV.kmn	123	"+ ""p"""	U+1787	ជ
+KhmerDV.kmn	124	"+ ""["""	U+178A	ដ
+KhmerDV.kmn	125	"+ ""]"""	U+17D6	៖
+KhmerDV.kmn	128	"deadkey(1) + ""q"""	U+17A1	ឡ
+KhmerDV.kmn	129	"deadkey(1) + ""w"""	U+17BA	ឺ
+KhmerDV.kmn	130	"deadkey(1) + ""e"""	U+17B9	ឹ
+KhmerDV.kmn	131	"deadkey(1) + ""r"""	U+1786	ឆ
+KhmerDV.kmn	132	"deadkey(1) + ""t"""	U+17C4	ោ
+KhmerDV.kmn	133	"deadkey(1) + ""y"""	U+1790	ថ
+KhmerDV.kmn	135	"deadkey(1) + ""i"""	U+178C	ឌ
+KhmerDV.kmn	136	"deadkey(1) + ""o"""	U+1792	ធ
+KhmerDV.kmn	137	"deadkey(1) + ""p"""	U+1788	ឈ
+KhmerDV.kmn	138	"deadkey(1) + ""["""	U+178B	ឋ
+KhmerDV.kmn	139	"deadkey(1) + ""]"""	""":"""	
+KhmerDV.kmn	147	+ [CTRL ALT K_LBRKT]	U+2018	
+KhmerDV.kmn	148	+ [CTRL ALT K_RBRKT]	U+2019	
+KhmerDV.kmn	151	+ [RCTRL K_LBRKT]	U+2018	
+KhmerDV.kmn	152	+ [RALT K_RBRKT]	U+2019	
+KhmerDV.kmn	154	"+ ""a"""	U+1794	ប
+KhmerDV.kmn	155	"+ ""s"""	U+1784	ង
+KhmerDV.kmn	156	"+ ""d"""	U+17C1	េ
+KhmerDV.kmn	158	"+ ""g"""	U+17AB	ឫ
+KhmerDV.kmn	159	"+ ""h"""	U+1798	ម
+KhmerDV.kmn	160	"+ ""j"""	U+17D2	្
+KhmerDV.kmn	161	"+ ""k"""	U+1780	ក
+KhmerDV.kmn	162	"+ ""l"""	U+179F	ស
+KhmerDV.kmn	163	"+ "";"""	U+179A	រ
+KhmerDV.kmn	164	"+ ""'"""	U+1793	ន
+KhmerDV.kmn	167	"deadkey(1) + ""a"""	U+1795	ផ
+KhmerDV.kmn	168	"deadkey(1) + ""s"""	U+1789	ញ
+KhmerDV.kmn	169	"deadkey(1) + ""d"""	U+17C0	ៀ
+KhmerDV.kmn	171	"deadkey(1) + ""g"""	U+17AC	ឬ
+KhmerDV.kmn	174	"deadkey(1) + ""k"""	U+1781	ខ
+KhmerDV.kmn	175	"deadkey(1) + ""l"""	U+17A0	ហ
+KhmerDV.kmn	176	"deadkey(1) + "";"""	U+17C7	ះ
+KhmerDV.kmn	177	"deadkey(1) + ""'"""	U+17D0	័
+KhmerDV.kmn	180	+ [RCTRL K_COLON]	""":"""	
+KhmerDV.kmn	181	+ [CTRL ALT K_COLON]	""":"""	
+KhmerDV.kmn	183	"+ ""z"""	U+17BB	ុ
+KhmerDV.kmn	184	"+ ""x"""	U+1796	ព
+KhmerDV.kmn	185	"+ ""c"""	U+17C2	ែ
+KhmerDV.kmn	186	"+ ""v"""	U+17B6	ា
+KhmerDV.kmn	187	"+ ""b"""	U+17CB	់
+KhmerDV.kmn	188	"+ ""n"""	U+17C6	ំ
+KhmerDV.kmn	189	"+ ""m"""	U+1782	គ
+KhmerDV.kmn	190	"+ "","""	U+179C	វ
+KhmerDV.kmn	191	"+ ""."""	U+178E	ណ
+KhmerDV.kmn	192	"+ ""/"""	U+17BC	ូ
+KhmerDV.kmn	196	"deadkey(1) + ""x"""	U+1797	ភ
+KhmerDV.kmn	197	"deadkey(1) + ""c"""	U+17C3	ៃ
+KhmerDV.kmn	198	"deadkey(1) + ""v"""	U+17A2	អ
+KhmerDV.kmn	199	"deadkey(1) + ""b"""	U+17CD	៍
+KhmerDV.kmn	200	"deadkey(1) + ""n"""	U+17CE	៎
+KhmerDV.kmn	201	"deadkey(1) + ""m"""	U+1783	ឃ
+KhmerDV.kmn	202	"deadkey(1) + "","""	U+17BF	ឿ
+KhmerDV.kmn	203	"deadkey(1) + ""."""	U+178D	ឍ
+KhmerDV.kmn	204	"deadkey(1) + ""/"""	U+17BD	ួ
+KhmerDV.kmn	206	"deadkey(2) + ""v"""	U+17C5	ៅ
+KhmerDV.kmn	207	"deadkey(2) + ""m"""	U+17DA	៚
+KhmerDV.kmn	208	"deadkey(2) + ""."""	U+17D9	៙
+KhmerDV.kmn	214	+ '~'	U+007E	
+KhmerDV.kmn	215	+ '!'	U+0021	
+KhmerDV.kmn	216	+ '@'	U+0040	
+KhmerDV.kmn	217	+ '#'	U+0023	
+KhmerDV.kmn	218	+ '$'	U+0024	
+KhmerDV.kmn	219	+ '%'	U+0026	
+KhmerDV.kmn	220	+ '^'	U+00A5	
+KhmerDV.kmn	221	+ '&'	U+00A3	
+KhmerDV.kmn	222	+ '*'	U+002A	
+KhmerDV.kmn	223	+ '('	U+0028	
+KhmerDV.kmn	224	+ ')'	U+0029	
+KhmerDV.kmn	225	+ '_'	U+002D	
+KhmerDV.kmn	226	+ '+'	U+002B	
+KhmerDV.kmn	227	+ 'X'	U+17DC	ៜ
+KhmerDV.kmn	228	+ '<'	""","""	
+KhmerDV.kmn	229	+ '	"' > ""."""	
+KhmerDV.kmn	230	+ '?'	U+002F	
+KhmerDV.kmn	232	+ [K_SPACE]	U+200B	
+KhmerDV.kmn	233	+ [SHIFT K_SPACE]	U+00A0	
+KhmerDV.kmn	234	"deadkey(1) + "" """	U+0020	
+KhmerDV.kmn	237	+ [CTRL ALT K_SPACE]	U+2009	

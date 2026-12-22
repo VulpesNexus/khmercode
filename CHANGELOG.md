@@ -2,6 +2,20 @@
 
 The website is *index.html* and what it loads. A version number moves when the page changes for its readers; changes to the tables alone move it only when the page says something new of them.
 
+## 0.3 — Unreleased
+
+- Open PDFs, HTML pages, XHTML pages, and Word 97–2003 documents. Edit the extracted text and save a UTF-8 copy. The command line reads documents too.
+- Read RTF bytes using the document and font code pages. Check the media type and body before treating an OpenDocument package as text.
+- Open text and documents in the same frame. Keep a copy icon for pasted text and labeled actions for documents. Clear stale output after a failed import and protect unsaved edits.
+- Read the two Thai Siksacakr faces in six verified PDFs and distinguish Thai in Khom script from Khmer.
+- The text frame and its hint line up with *Khmeroman* even when centering leaves an odd pixel to spare. Links to a neighboring copy on disk open the page directly.
+- In dark mode the line between candidate layouts and the rest is lighter in browsers that let the page style the menu.
+- Recovered missing Windows and Macintosh keys, corrected four ABC Macintosh readings, and distinguished the Kaoh Kong ornament from a Khmer mark.
+- Accept text offered by *Khmeroman* and share the small detector. File conversion and layout selection stay in *Khmercode*.
+- Add a draft SraiKhmer layout and separate the two ABC-FANCY-11 builds. Check 459 single-source readings and correct five extraction errors in ten identified PDFs.
+- Added Anlongvill Khek (upper half) and New Vanthear. The initial review placed 978 legacy font files. A second reading of JAYAVARMANHead took it out of draft.
+- Recovered combining keys in CKS Moul, checked alternate character maps, and separated the extra keys of UT Normal A and ThoeunA1 by font name. The Khmeroman export can now be checked against a neighboring copy.
+
 ## 0.2 — 2026-12-21
 
 - Documents in Word (*.docx*), OpenDocument (*.odt*), and RTF are read and written back in their format: each font gets its own layout, from its name or its text, with a menu to change it, and *Save* writes the converted document under a name ending in *-unicode*. Each run keeps its own text and takes the new font itself; styles, the legacy fonts' entries, tables, notes, headers, and pictures stay as they were, tracked changes stay tracked, and no text crosses a link, a field, a note, a comment, a text box, a cell, or a header. Every document written back was opened in Word 2013 and compared with the original. A plain text document is saved under such a name too.

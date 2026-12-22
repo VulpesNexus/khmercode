@@ -1,0 +1,7 @@
+Reference	Glyph ID	PDF mapping or source byte	Supported sequence	Alternative sequence	Qualification
+Kh-Preynokor 157	298	U+E78B	U+17D2 U+1789		Substitution through glyph 299
+Kh-Preynokor 157	328	U+0041	U+1782 U+17B6	U+1782 U+17C4	Check the surrounding vowel signs
+Kh-Preynokor 157	337	WinAnsi byte 41	U+1793 U+17B6	U+1793 U+17C4	No ToUnicode table. Check the surrounding vowel signs
+Kh-Preynokor 157	340	MacRoman byte 41	U+1798 U+17B6	U+1798 U+17C4	No ToUnicode table. Check the surrounding vowel signs
+Kh-Preynokor 157	373	U+0041	U+17D2 U+1799 U+17B6	U+17D2 U+1799 U+17C4	Check the surrounding vowel signs
+Kh-Preynokor 157	393	U+17C9	U+17C9	U+17CA	The PDF reading is possible

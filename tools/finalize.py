@@ -31,6 +31,7 @@ Inputs:
 - the tables of khmerfonts.info, one for each font, from where they are (--catalog): they stay outside the repository,
   and only whether they confirm each code is recorded;
 - data/rulings.tsv: every code where the witnesses disagree and a decision was made, with how.
+- data/read-only.tsv: alternate character map entries to accept on input only, even without another key.
 
 A witness is a family of evidence: the drawings (machine), the readings by eye, the readings of fonts known from
 pictures (charts), real text typed in the layout's fonts (realtext), fonts read through a twin of another layout
@@ -53,6 +54,8 @@ known from PDF subsets, marked "(known from a PDF)".
 --propose writes the codes still disputed, with each family's reading, for a decision to be added to the rulings.
 """
 import sys, os, io, re, json, collections, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fontkeys import text_labels, windows
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf8")
 
 # ឲ alone is how the drawings label the glyph of ឲ្យ, the only word it is written in. Signs that Unicode fonts draw
@@ -60,8 +63,15 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf8")
 CANON = {"ឣ": "អ", "ឤ": "អា", "ោ": "ា", "ើ": "ី", "\u17D2ដ": "\u17D2ត", "ឲ្យ": "ឱ្យ", "ឲ": "ឱ្យ", "\u17D2ឣ": "\u17D2អ", "឵": "ា", "៓": "ំ"}
 OUT = {"ឣ": "អ", "ឤ": "អា", "ឲ": "ឲ្យ", "\u17D2ឣ": "\u17D2អ", "឵": "ា", "៓": "ំ"}   # forms the converter writes in place of these
 isK = lambda s: bool(s) and any("\u1780" <= c <= "\u17FF" for c in s)
+
+
+def unassigned(sign):
+    # Some reference fonts draw glyphs on unused positions in the Khmer block.
+    return [f"U+{ord(c):04X}" for c in sign if unicodedata.category(c) == "Cn"]
+
+
 # The characters a legacy text is made of: the bytes 20 to FF read in Windows-1252, the five it leaves undefined as such.
-CP1252 = {bytes([b]).decode("cp1252", errors="ignore") or chr(b) for b in range(0x20, 0x100)}
+CP1252 = {windows(b) for b in range(0x20, 0x100)}
 LETTER = lambda s: bool(s) and len(s) == 1 and "\u1780" <= s <= "\u17B3"
 
 def norm(s):
@@ -76,12 +86,6 @@ def norm(s):
     s = unicodedata.normalize("NFC", s.replace("\u200b", "").replace("\u17ea", ""))
     if not s: return None
     return CANON.get(s, s)
-
-def mac(c):
-    """A code of a font converted from the Macintosh, which shows its glyphs at the characters its Mac bytes are in
-    Mac Roman, as the character those bytes are in Windows-1252: the key a text typed with it holds."""
-    try: return bytes([c.encode("mac_roman")[0]]).decode("cp1252")
-    except (UnicodeEncodeError, UnicodeDecodeError): return None
 
 def macroman(c):
     """A character of a legacy text as the character its byte is in Mac Roman: the key a PDF typeset on the Macintosh
@@ -160,10 +164,7 @@ def main():
         return t.get(k) or (lo.get(k) or ("",))[0]
     def codes(h):
         """The labels of a font, tight and loose, by the key a text holds."""
-        f = labels[h]; m = mac if ismac(h) else (lambda c: c)
-        t = {m(chr(int(c, 16))): l for c, l in f["tight"].items() if m(chr(int(c, 16)))}
-        lo = {m(chr(int(c, 16))): (l, w) for c, (l, w) in f["loose"].items() if m(chr(int(c, 16)))}
-        return t, lo
+        return text_labels(labels[h], ismac(h))
 
     # ---- witnesses ----
     S = tsv(os.path.join(WD, "sources.tsv"))
@@ -285,7 +286,7 @@ def main():
           counts, or with the sign of the layout a variant extends (the anchor)."""
           fam, weak = {}, {}                         # family -> sign (counted); family -> sign (agrees only)
           m = machine.get(k)
-          if m and m[0] is not None:
+          if m and m[0] is not None and not unassigned(m[0]):
               (fam if m[3] and isK(m[0]) else weak)["machine"] = m[0]
           e = eye[lid].get(k)
           if e and e[0] and not (e[2] == "catalog" and catv.get(k) == e[0]):
@@ -349,6 +350,7 @@ def main():
                       continue
               elif not signs:
                   if parent and k in parent["open"]: opened.append((k, f"open in {parent['id']}: {parent['open'][k]}"))
+                  elif m and m[0] and unassigned(m[0]): opened.append((k, "drawing matched an unassigned character: " + ", ".join(unassigned(m[0]))))
                   elif m and m[0] and isK(m[0]) and not m[3]: opened.append((k, f"weak reading of the drawings only: {m[0]} ({m[1]:.0%} of {m[2]})"))
                   continue
               elif len(signs) == 1:
@@ -449,6 +451,15 @@ def main():
         ff = e.pop("_fit", {})
         for h in members.get(e["id"], []): fit[h] = (e["id"], *ff.get(h, (0, 0, [])))
     for h, (l, a, tot, real) in unplaced.items(): fit.setdefault(h, (l, a, tot, real))
+    # Additional positions in a font's other character maps may be missing on the usual keyboard.
+    # Reject stale exceptions instead of silently allowing the converter to start using a new key.
+    input_only = collections.defaultdict(set)
+    by_id = {e["id"]: e for e in out}
+    for r in tsv(os.path.join(D, "read-only.tsv")):
+        lid, k = r["layout"], key(r["code"])
+        if k not in by_id[lid]["table"] or k in input_only[lid] or not r["reason"].strip():
+            raise ValueError(f"Invalid input-only key: {lid} {r['code']}")
+        input_only[lid].add(k)
     # A sign that several keys give is written back (Khmercode.toLegacy) with a key most of the layout's fonts draw it on:
     # a key a ruling added for a few fonts (Truth's Ò, ThoeunA1's Ê) or one that holds whitespace (Khek's byte A0) is
     # read, never written, where an agreed or single key gives the same sign. Since 2026-12-21.
@@ -456,7 +467,8 @@ def main():
         keys_of = collections.defaultdict(list)
         for k, sgn in e["table"].items(): keys_of[sgn].append(k)
         weak = lambda k: e["grades"].get(k) == "ruled" or any(c.isspace() for c in k)
-        ro = sorted(k for ks in keys_of.values() if len(ks) > 1 and any(not weak(x) for x in ks) for k in ks if weak(k))
+        aliases = {k for ks in keys_of.values() if len(ks) > 1 and any(not weak(x) for x in ks) for k in ks if weak(k)}
+        ro = sorted(aliases | input_only[e["id"]])
         if ro: e["readOnly"] = ro
     slim = [{k: v for k, v in e.items() if v is not None} for e in out]
     json.dump(slim, open(os.path.join(D, "layouts.json"), "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1)

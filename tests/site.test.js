@@ -37,6 +37,9 @@ test("the figures of About are those of the data, of README, and of FINDINGS", (
   assert.ok(readme.includes(`a table for ${want.layouts} layouts`));
   assert.ok(readme.includes(`checked on ${figures("letters")[0]} letters of real text`));
   assert.ok(readme.includes(`${figures("share")[0]} of the letters fall in words the dictionaries know`));
+  assert.ok(readme.includes(`Of the ${fmt(want.codes)} codes, ${fmt(want.catalog)} still rest on that catalog alone`));
+  assert.ok(findings.includes(`the tables give readings for ${fmt(want.codes)} codes`));
+  assert.ok(findings.includes(`Another ${fmt(want.open)} codes are open`));
   for (const k of ["detected", "likely"]) assert.ok(findings.includes(figures(k)[0]), k);
   // Every figure of the page is one of these.
   assert.deepEqual([...new Set([...html.matchAll(/data-figure="([^"]+)"/g)].map(m => m[1]))].sort(), [...Object.keys(want), "letters", "share", "detected", "likely"].sort());
@@ -77,4 +80,13 @@ test("the fonts and pictures the page carries come with their licenses", () => {
   assert.ok(fs.existsSync(path.join(__dirname, "..", "docs", "licenses", "khmerlbdict-MIT.txt")));
   // Settled on 2026-12-21, word for word.
   assert.ok(read("README.md").includes("The wordmark and the icon are not covered by the MIT License. They are built from AngloAngkor, a commercial font, under its license, and remain the project's own marks: copies and forks of the page should replace them."));
+});
+
+test("the wanted fonts contact stays masked in the guide and on the site", () => {
+  const address = html.match(/class="project-address">([^<]+)</)[1];
+  assert.match(address, /^[a-z.]+☆gmail\.com$/);
+  for (const text of [html, read("docs/WANTED.md"), read("README.md")]) {
+    assert.ok(text.includes(address) && text.includes("replace ☆ with @"));
+    assert.ok(!text.includes(address.replace("☆", "@")));
+  }
 });

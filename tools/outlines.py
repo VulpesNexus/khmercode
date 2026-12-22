@@ -1,30 +1,31 @@
 """Exact outlines of the glyphs of every font, so that one drawing issued under two layouts, or in a legacy font and its
-Unicode remake, can be matched for certain. Run with python -I: outlines.py <out.json> <folder>..."""
-import sys, os, io, json, hashlib, warnings, logging
+Unicode remake, can be matched for certain. Run with python -I: outlines.py <out.json> <folder>... [--audit <audit.json>]"""
+import argparse, sys, os, io, json, hashlib, warnings, logging
 from fontTools.ttLib import TTFont
 from fontTools.pens.recordingPen import DecomposingRecordingPen
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fontkeys import CP1252, MACROMAN
 logging.disable(logging.CRITICAL); warnings.simplefilter("ignore")
 
-def shape(gs, name, upm):
+def shape(gs, name, upm, *, errors=None):
     pen = DecomposingRecordingPen(gs)
     try: gs[name].draw(pen)
-    except Exception: return None
+    except Exception as ex:
+        if errors is not None: errors.setdefault(name, type(ex).__name__)
+        return None
     pts = [p for _, args in pen.value for p in args if p is not None]
     if len(pts) < 3: return None
     x0 = min(p[0] for p in pts); y0 = min(p[1] for p in pts); s = 500 / upm   # half-units of a 1000 em: small rounding differences vanish
     body = ";".join(op[0] + ",".join(f"{round((p[0]-x0)*s)}:{round((p[1]-y0)*s)}" for p in args if p is not None) for op, args in pen.value)
     return hashlib.md5(body.encode()).hexdigest()[:16], round(y0 * 1000 / upm)
 
-# The characters a legacy text is made of: what the bytes 21 to FF become when Windows reads them (code page 1252).
-CP1252 = {}
-for _b in range(0x21, 0x100):
-    try: CP1252[ord(bytes([_b]).decode("cp1252"))] = _b
-    except UnicodeDecodeError: pass
-
 def textmap(f):
     """character of the text -> glyph, as Windows shows the font. Returns the map and whether the font is a symbol font.
-    A Unicode table is read as it is. A symbol table holds bytes, and a Macintosh table bytes of Mac Roman; both are
-    turned into the characters those bytes are on Windows, since that is how such text is stored."""
+    A Unicode table is read as it is, for the characters of code page 1252 and of Mac Roman. Fonts made before 1998 hold
+    the bytes 80, 8E, and 9E (€, Ž, and ž since) at the control characters of the same number, and so do some for others
+    of 80 to 9F: such a glyph is the key's where the font has none at the key's own character. A symbol table holds
+    bytes, and a Macintosh table bytes of Mac Roman; both are turned into the characters those bytes are on Windows,
+    since that is how such text is stored."""
     uni, sym, mac = {}, {}, {}
     for t in f["cmap"].tables:
         if t.platformID == 3 and t.platEncID == 0:
@@ -42,7 +43,11 @@ def textmap(f):
         for c, g in uni.items():
             if 0xF021 <= c <= 0xF0FF: sym.setdefault(c - 0xF000, g)
         uni = {}
-    if uni: return {c: g for c, g in uni.items() if c in CP1252}, False, uni
+    if uni:
+        out = {c: g for c, g in uni.items() if c in CP1252 or c in MACROMAN}
+        for c, b in CP1252.items():
+            if 0x80 <= b <= 0x9F and c not in out and b in uni: out[c] = uni[b]
+        return out, False, uni
     by = sym or mac
     return {c: by[b] for c, b in CP1252.items() if b in by}, bool(sym), {}
 
@@ -67,10 +72,68 @@ def labels(f):
                         if a in lab: lab.setdefault(b, lab[a])
     return lab
 
+def audit_drawings(f, gs, upm, cm, codes, errors=None):
+    """Inventory by glyph ID, apart from the text keys that vote. Each map position gives platform, encoding, and
+    raw code, plus the selector for a non-default Unicode variation. An alias adds a position to a retained glyph.
+    For other mapped glyphs, sameAs names a retained glyph with the same shape AND height. For unencoded drawings
+    it may also name any mapped glyph or an earlier unencoded one, so a new drawing is counted just once."""
+    if errors is None: errors = {}
+    positions = {}
+    for t in f["cmap"].tables:
+        for cp, g in t.cmap.items():
+            positions.setdefault(g, []).append((t.platformID, t.platEncID, cp))
+        for selector, variants in getattr(t, "uvsDict", {}).items():
+            for cp, g in variants:
+                if g is not None:
+                    positions.setdefault(g, []).append((t.platformID, t.platEncID, cp, selector))
+
+    keys, known = {}, {}
+    for cp, sig in codes.items():
+        g = cm[cp]
+        keys.setdefault(g, []).append(cp)
+        known.setdefault(tuple(sig), f.getGlyphID(g))
+    result = {"aliases": [], "mapped": [], "unencoded": []}
+    for gid, g in enumerate(f.getGlyphOrder()):
+        if not gid: continue
+        maps = positions.get(g, [])
+        if g in keys:
+            if len({pos[2:] for pos in maps}) > 1:
+                result["aliases"].append({"gid": gid, "keys": sorted(keys[g]), "maps": maps})
+            continue
+        if not maps and g in (".null", "nonmarkingreturn"): continue
+        # A malformed glyph can be partially decoded after a failed read. Keep the first error.
+        sig = None if g in errors else shape(gs, g, upm, errors=errors)
+        if g in errors:
+            result.setdefault("errors", []).append({"gid": gid, "maps": maps, "err": errors[g]})
+            continue
+        if not sig: continue
+        row = {"gid": gid, "shape": sig}
+        if maps:
+            row.update(maps=maps, sameAs=known.get(sig))
+            result["mapped"].append(row)
+        else:
+            result["unencoded"].append(row)
+    # A mapped copy can follow its unencoded twin in glyph order.
+    for row in result["mapped"]:
+        known.setdefault(row["shape"], row["gid"])
+    for row in result["unencoded"]:
+        row["sameAs"] = known.get(row["shape"])
+        known.setdefault(row["shape"], row["gid"])
+    return result
+
 def main():
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf8")
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("output")
+    parser.add_argument("folders", nargs="+")
+    parser.add_argument("--audit", metavar="FILE", help="write extra cmap positions and unencoded drawings separately by font hash")
+    args = parser.parse_args()
+    if args.audit and (os.path.normcase(os.path.realpath(args.output)) == os.path.normcase(os.path.realpath(args.audit))
+                       or os.path.exists(args.output) and os.path.exists(args.audit) and os.path.samefile(args.output, args.audit)):
+        parser.error("--audit must use a different file from the outline inventory")
     out = {}
-    for root in sys.argv[2:]:
+    audit = {}
+    for root in args.folders:
         for d, _, fs in os.walk(root):
             for fn in sorted(fs):
                 if not fn.lower().endswith(".ttf"): continue
@@ -85,7 +148,8 @@ def main():
                     name = next((n.toUnicode() for n in f["name"].names if n.nameID == 4), "") or next((n.toUnicode() for n in f["name"].names if n.nameID == 1), "")
                     khmer = sum(1 for c in uni if 0x1780 <= c <= 0x17FF)
                     e = {"paths": [os.path.relpath(p, root).replace("\\", "/")], "name": name, "khmer": khmer, "sym": sym}
-                    e["codes"] = {c: shape(gs, g, upm) for c, g in cm.items()}
+                    errors = {} if args.audit else None
+                    e["codes"] = {c: shape(gs, g, upm, errors=errors) for c, g in cm.items()}
                     e["codes"] = {c: v for c, v in e["codes"].items() if v}
                     if khmer > 40:
                         lab = labels(f)
@@ -94,8 +158,15 @@ def main():
                             s = shape(gs, g, upm)
                             if s: e["uni"].setdefault(s[0], l)
                     out[h] = e
-                except Exception as ex: out[h] = {"paths": [p], "err": repr(ex)[:100]}
-    json.dump(out, open(sys.argv[1], "w", encoding="utf8"), ensure_ascii=False)
+                    if args.audit:
+                        try: audit[h] = audit_drawings(f, gs, upm, cm, e["codes"], errors)
+                        except Exception as ex: audit[h] = {"err": type(ex).__name__}
+                except Exception as ex:
+                    out[h] = {"paths": [p], "err": repr(ex)[:100]}
+                    if args.audit: audit[h] = {"err": type(ex).__name__}
+    with open(args.output, "w", encoding="utf8") as dest: json.dump(out, dest, ensure_ascii=False)
+    if args.audit:
+        with open(args.audit, "w", encoding="utf8") as dest: json.dump(audit, dest)
     ok = [e for e in out.values() if "codes" in e]
     print(len(out), "distinct fonts;", sum(1 for e in ok if e["khmer"] > 40), "with Unicode Khmer;", sum(1 for e in out.values() if "err" in e), "errors")
 

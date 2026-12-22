@@ -146,18 +146,19 @@ test("layouts of their own: the Center for Khmer Studies fonts, Sekmeas of 2006,
   // The CKS fonts draw consonants of a plain top stroke, for ា and the subscripts, on î Ô Ë Ï È Ì Î.
   assert.equal(K.toUnicode("îar.Ôasa", "abc-zwsp-cks"), "ការ ភាសា");
   assert.deepEqual([..."îÔËÏÈÌÎ"].map(k => K.layouts.get("abc-zwsp-cks").table[k]), [..."កភគចតឆធ"]);
-  assert.ok([..."îÔËÏÈÌÎ"].every(k => !K.layouts.get("abc-zwsp").table[k]));
+  // Ordinary ABC Zero Space has raised vowels on î and Ì, and a second subscript NYO on Ô.
+  assert.deepEqual([..."îÔËÏÈÌÎ"].map(k => K.layouts.get("abc-zwsp").table[k]),
+    ["ិ", "្ញ", undefined, "្ធ", "ៃ", "ិ", undefined]);
   // Sekmeas A, B, and C of 2006: ៗ ៛ on @ #, ប៉ៅ បៅ បា on & ( ), ៖ on ², where Limon has digits and ៗ
   assert.equal(K.toUnicode("@#&()²", "sekmeas-2006"), "ៗ៛ប៉ៅបៅបា៖");
   assert.equal(K.toUnicode("@#&()²", "limon"), "2379បៗ");
-  // Kuhear keeps ្ង សា ហ ឪ on / S â ‚; Vihear, Pnomthom, and Sampeuv draw FTC's ្ថ and ឱ there, and Pnomthom and Sampeuv
-  // ហ្នឹ on â, where Vihear Regular draws another sign under ហ្ន (the confirmation sheet of 2026-12-21, row 66): open in Vihear
-  for (const [k, kuhear, vihear] of [["/", "្ង", "្ថ"], ["â", "ហ", undefined], ["‚", "ឪ", "ឱ"]]) {
+  // Vihear Regular's â is an exact contour match to ហ, ្ន, and ឹ on separate keys.
+  for (const [k, kuhear, vihear] of [["/", "្ង", "្ថ"], ["â", "ហ", "ហ្នឹ"], ["‚", "ឪ", "ឱ"]]) {
     assert.equal(K.layouts.get("kuhear").table[k], kuhear, k);
     assert.equal(K.layouts.get("vihear").table[k], vihear, k);
   }
   assert.equal(K.layouts.get("vihear-pnomthom").table["â"], "ហ្នឹ");
-  assert.ok(JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "data", "layouts.json"), "utf8")).find(l => l.id === "vihear").open["â"]);
+  assert.equal(JSON.parse(require("node:fs").readFileSync(require("node:path").join(__dirname, "..", "data", "layouts.json"), "utf8")).find(l => l.id === "vihear").grades["â"], "ruled");
   assert.equal(K.layouts.get("kuhear").table.S, "សា");
 });
 test("the tables carry a grade for every code, and the rulings say how each dispute was settled", () => {
@@ -166,6 +167,30 @@ test("the tables carry a grade for every code, and the rulings say how each disp
   for (const l of L) for (const k of Object.keys(l.table)) assert.ok(/^(agreed|single:|ruled)/.test(l.grades[k]), `${l.id} ${k}`);
   const rulings = fs.readFileSync(path.join(__dirname, "..", "data", "rulings.tsv"), "utf8").trim().split("\n").slice(1).map(r => r.split("\t"));
   for (const r of rulings) assert.ok(r.length === 6 && r[2] && r[5], r.join(" | "));
+});
+test("restored bytes keep the readings of the font and its variants separate", () => {
+  assert.equal(K.toUnicode("\u0081³ù\u00AD", "abc-mac"), "ឪ.៕+");
+  assert.equal(K.toUnicode("\u0081³ù\u00AD", "abc-mac-abc"), "\u0081៕.≠");
+  for (const id of ["kaohkong", "kaohkong-quotes"]) assert.equal(K.toUnicode("\u009D", id), "\u009D");
+  assert.equal(K.toUnicode("\u009DiŽiži", "cjt"), "វៅកៅសៅ");
+  assert.equal(K.toUnicode("€", "ftc"), "័");
+  assert.equal(K.toLegacy("័", "ftc"), ">");
+  assert.equal(K.toUnicode("\u0081", "khek"), "ឳ");
+  assert.equal(K.toUnicode("Å", "khek-mac"), "ឳ");
+  assert.equal(K.toLegacy("ឳ", "khek"), "þ");
+  assert.equal(K.toLegacy("ឳ", "khek-mac"), "˛");
+});
+test("the CKS readings supported by embedded faces keep the counted uses of each sign", () => {
+  const fs = require("node:fs"), path = require("node:path");
+  const rows = fs.readFileSync(path.join(__dirname, "../data/witnesses/realtext.tsv"), "utf8").trim().split("\n").map(r => r.split("\t"));
+  const expected = { "À": [";", 124], "ý": ["៑", 32], "‡": ["៌", 15], "Œ": ["្ឫ", 11], "Ò": ["ឝ", 3],
+    "Ù": ["្ឝ", 2], "ÿ": ["្ឞ", 1], "ô": ["្ស", 1], "ù": ["ឩ", 1], "œ": ["ឳ", 1] };
+  for (const [k, [sign, count]] of Object.entries(expected)) {
+    const code = k.charCodeAt(0).toString(16).padStart(4, "0").toUpperCase();
+    const matches = rows.filter(r => r[0] === "pdf-subsets-cks" && r[1] === code);
+    assert.deepEqual(matches.map(r => [r[2], Number(r[3])]), [[sign, count]], code);
+    assert.equal(K.layouts.get("abc-zwsp-cks").table[k], sign, code);
+  }
 });
 test("text a PDF of the Macintosh editions of Khek gives, as Mac Roman characters, is found as Khek and read", () => {
   // The Mac editions of Khek keep the bytes of the Windows fonts; a PDF typeset on the Macintosh gives each byte as the
@@ -349,6 +374,7 @@ test("hashes, addresses, identifiers, entities, units, misread UTF-8, Catalan, a
   };
   // Not taken for legacy text at all.
   for (const k of ["x_gitshort", "x_hexlist", "x_mac", "x_tsvIds", "x_htmlEnt", "x_cp1252Mojibake", "b64short", "b39", "hex", "x_sciUnits", "x_catalan", "x_viLong", "x_cyrLatinMojibake", "id"]) assert.equal(K.looksLegacy(N[k]), false, k);
+  for (const [kind, text] of Object.entries(N)) assert.equal(K.suggestsLegacy(text), false, kind);
   // Still taken for it by looksLegacy (Vietnamese in the TCVN3 encoding draws accented letters among Latin ones as the
   // legacy fonts do; passwords, LaTeX, code, and identifiers in camel case mix signs and capitals), but no layout reads
   // them well enough for a page to offer a conversion, which takes 0.12.
@@ -454,6 +480,30 @@ test("a word cut by a hyphen at a line end is joined only with a judge, and only
   assert.equal(K.joinLineEnds("kar-\nRbCuM", "limon", () => 1), "kar-\nRbCuM");
   assert.equal(K.joinLineEnds("abc-\nde", "fk", () => 1), "abc-\nde");   // FK's - is ្ច
 });
+test("a reference font's glyph at an unassigned character cannot supply a reading", () => {
+  const data = require("../data/layouts.json");
+  for (const l of data) {
+    for (const s of Object.values(l.table)) assert.doesNotMatch(s, /\p{Cn}/u, l.id);
+    if (l.id === "abc") {
+      assert.match(l.open["\u0081"], /unassigned character: U\+17FE/);
+      assert.equal(K.toUnicode("\u0081", l.id), "\u0081");
+    }
+  }
+  // Only the 1996 layout repeats its own settled drawings on both keys in all three builds.
+  const abc = K.layouts.get("abc-zwsp-1996");
+  assert.equal(abc.table["\u0081"], "្ផ");
+  assert.equal(abc.table["€"], "្ភ");
+  assert.equal(abc.back.get("្ផ"), "ö");
+  assert.equal(abc.back.get("្ភ"), "Ö");
+  for (const id of ["limon-b", "limon-b-sample"]) {
+    const l = K.layouts.get(id);
+    assert.equal(l.table["\u009D"], "ី");
+    assert.equal(l.table["ž"], "ំ");
+    assert.equal(l.back.get("ំ"), "M");
+    assert.equal(l.back.get("ី"), "I");
+  }
+});
+
 test("codes settled by the fonts embedded in PDFs and by real text (2026-12-21)", () => {
   const t = (id, c) => K.layouts.get(id).table[c];
   assert.equal(t("abc-zwsp-cks", "\u2020"), "តិ");
@@ -467,9 +517,14 @@ test("codes settled by the fonts embedded in PDFs and by real text (2026-12-21)"
 });
 test("the command line says on standard error what the converter did not mend, and joins words cut at line ends (2026-12-21)", () => {
   const { spawnSync } = require("node:child_process"), path = require("node:path");
-  const run = input => spawnSync(process.execPath, [path.join(__dirname, "..", "bin", "khmercode.js"), "--layout", "limon"], { input, encoding: "utf8" });
+  const run = input => {
+    const result = spawnSync(process.execPath, [path.join(__dirname, "..", "bin", "khmercode.js"), "--layout", "limon"],
+      { input, encoding: "utf8", shell: false, windowsHide: true });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+    return result;
+  };
   const r = run("liixit \uFFFD \u0001 sMx-\nan;");
-  assert.equal(r.status, 0);
   assert.equal(r.stdout, "លិខិត \uFFFD \u0001 សំខាន់\n");
   assert.match(r.stderr, /1 character was lost in copying/);
   assert.match(r.stderr, /1 control character/);

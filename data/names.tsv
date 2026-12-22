@@ -1,4 +1,5 @@
 name	other spellings	layout	layouts	known by	evidence	ambiguous
+16Khmer		khek-mac	khek-mac	held	khek-mac: known from the subsets PDFs embed	
 @Anlongvill Khek		khek	khek	held	khek: 1 font held	
 @Battambang Khek		khek	khek	held	khek: 1 font held	
 @Mool Khek		khek	khek	held	khek: 2 fonts held	
@@ -34,12 +35,12 @@ ABC-FANCY-08A		abc-zwsp	abc-zwsp	PAN,held	abc-zwsp: 1 font held, PAN's ABC zero-
 ABC-FANCY-09			abc abc-mac-abc	PAN,held	abc: 1 font held, PAN's ABC table; abc-mac-abc: 1 font held	fonts of this name are in several forms of one family: abc, abc-mac-abc
 ABC-FANCY-09A		abc-zwsp	abc-zwsp	PAN,held	abc-zwsp: 1 font held, PAN's ABC zero-space table	
 ABC-FANCY-1		abc2	abc2	PAN,held	abc2: 1 font held, PAN's ABC table	
-ABC-FANCY-10			abc-mac-abc abc2	PAN,held	abc-mac-abc: 1 font held; abc2: 1 font held, PAN's ABC table	fonts of this name are in several forms of one family: abc-mac-abc, abc2
-ABC-FANCY-10A		abc-zwsp	abc-zwsp	PAN	abc-zwsp: PAN's ABC zero-space table	
-ABC-FANCY-11		abc	abc	PAN,held	abc: 1 font held, PAN's ABC table	
+ABC-FANCY-10			abc abc-mac-abc abc2	PAN,held	abc: 1 font held, PAN's ABC table; abc-mac-abc: 1 font held; abc2: 1 font held	fonts of this name are in several forms of one family: abc, abc-mac-abc, abc2
+ABC-FANCY-10A		abc-zwsp	abc-zwsp	PAN,held	abc-zwsp: 1 font held, PAN's ABC zero-space table	
+ABC-FANCY-11			abc abc2	PAN,held	abc: 1 font held, PAN's ABC table; abc2: 1 font held	fonts of this name are in several forms of one family: abc, abc2
 ABC-FANCY-12		abc	abc	PAN,held	abc: 2 fonts held, PAN's ABC table	
-ABC-FANCY-13		abc	abc	PAN,held	abc: 1 font held, PAN's ABC table	
-ABC-FANCY-14		abc	abc	PAN,held	abc: 1 font held, PAN's ABC table	
+ABC-FANCY-13		abc	abc	PAN,held	abc: 2 fonts held, PAN's ABC table	
+ABC-FANCY-14		abc	abc	PAN,held	abc: 2 fonts held, PAN's ABC table	
 ABC-FANCY-2		abc2	abc2	PAN,held	abc2: 1 font held, PAN's ABC table	
 ABC-FANCY-3		abc2	abc2	PAN,held	abc2: 1 font held, PAN's ABC table	
 ABC-FANCY-4		abc2	abc2	PAN,held	abc2: 1 font held, PAN's ABC table	
@@ -120,6 +121,7 @@ ABC-TEXT-15A		abc-zwsp	abc-zwsp	PAN,held	abc-zwsp: 1 font held, PAN's ABC zero-s
 ABC-TEXT-16			abc abc-mac-abc abc2	PAN,held	abc: 1 font held, PAN's ABC table; abc-mac-abc: 1 font held; abc2: 1 font held	fonts of this name are in several forms of one family: abc, abc-mac-abc, abc2
 ABC-TEXT-17			abc abc-mac-abc abc2	PAN,held	abc: 1 font held, PAN's ABC table; abc-mac-abc: 1 font held; abc2: 1 font held	fonts of this name are in several forms of one family: abc, abc-mac-abc, abc2
 ABC-TEXT-18			abc abc-mac-abc	PAN,held	abc: 2 fonts held, PAN's ABC table; abc-mac-abc: 1 font held	fonts of this name are in several forms of one family: abc, abc-mac-abc
+ABC-TEXT-18A			abc-zwsp-1996	document	abc-zwsp-1996: SEROSPAC.DOC (1997), five runs totaling 1,409 characters	Only the 1997 Word sample is verified. Check the text before choosing this layout.
 ABC-TEXT-19			abc abc-mac-abc	PAN,held	abc: 2 fonts held, PAN's ABC table; abc-mac-abc: 1 font held	fonts of this name are in several forms of one family: abc, abc-mac-abc
 ABC-TEXT-20			abc abc-mac-abc	held	abc: 1 font held; abc-mac-abc: 1 font held	fonts of this name are in several forms of one family: abc, abc-mac-abc
 ABC-TEXT-21			abc abc-mac-abc	PAN,held	abc: 1 font held, PAN's ABC table; abc-mac-abc: 1 font held	fonts of this name are in several forms of one family: abc, abc-mac-abc
@@ -167,7 +169,10 @@ AngkorVat-Normal		banteaymeanchey	banteaymeanchey	held,text	banteaymeanchey: kno
 AnieRoman		aphnom	aphnom	held	aphnom: 1 font held	
 AnieMool		aphnom	aphnom	held	aphnom: 1 font held	
 Anlongvill		anlongvill	anlongvill	held,text	anlongvill: 1 font held, 1 text of 329 letters read at 94.5 %	
-AnlongvillKhek			khek khek-mac	text	khek: 2 texts of 495,017 letters read at 97.8 %; khek-mac: 2 texts of 493,881 letters read at 97.5 %	a Khek font of the Macintosh editions: a PDF of them gives its text keyed as the characters of Mac Roman, read with khek-mac; a file, or a text read by its bytes, is read with khek
+AnlongvillKhek	Anlongvill Khek		anlongvill-khek khek khek-mac	held,text	anlongvill-khek: 1 font held; khek: 2 texts of 495,017 letters read at 97.8 %; khek-mac: 2 texts of 493,881 letters read at 97.5 %	fonts or texts of this name are in layouts of several families: anlongvill-khek, khek, khek-mac
+Anlongvill Khek1		anlongvill-khek	anlongvill-khek	held	anlongvill-khek: 1 font held	
+Anlongvill Khek 1 Fixed		anlongvill-khek	anlongvill-khek	held	anlongvill-khek: 1 font held	
+Anlongvill Khek Fixed		anlongvill-khek	anlongvill-khek	held	anlongvill-khek: 1 font held	
 APSARA	Apsara | ApsaraBold | ApsaraRegular		limon apsara	PAN,held,text	limon: known from pictures, 1 text of 75,496 letters read at 79.9 %, PAN's Apsara table; apsara: 1 font held, 2 texts of 128,930 letters read at 98.5 %	fonts of this name are in several forms of one family: limon, apsara
 APSARA_1		apsara	apsara	held	apsara: 2 fonts held	
 APSARA_2		apsara	apsara	held	apsara: 1 font held	
@@ -388,6 +393,7 @@ KhmerJava		khmer1	khmer1	text	khmer1: 1 text of 1,465 letters read at 96.7 %
 Khmer Kampongtrach			unicode	unicode	unicode: a Unicode font	a Unicode font of Top Rithy (2003) or of the Ministry of Economy and Finance (2006), not a legacy one: a PDF that embeds it gives its text as Latin Extended and Cyrillic glyph codes, which no table reads; the PAN converter of 2006 puts it in place of legacy fonts
 Khmer Kampot			unicode	unicode	unicode: a Unicode font	a Unicode font of Top Rithy (2003) or of the Ministry of Economy and Finance (2006), not a legacy one: a PDF that embeds it gives its text as Latin Extended and Cyrillic glyph codes, which no table reads; the PAN converter of 2006 puts it in place of legacy fonts
 Khmer Kasskeo	Khmer Kasskeo Italic	khek	khek	held	khek: 4 fonts held	
+Khmer Kasskeo Pro		khek	khek	held	khek: known from the subsets PDFs embed	
 Khmer Kep			unicode	unicode	unicode: a Unicode font	a Unicode font of Top Rithy (2003) or of the Ministry of Economy and Finance (2006), not a legacy one: a PDF that embeds it gives its text as Latin Extended and Cyrillic glyph codes, which no table reads; the PAN converter of 2006 puts it in place of legacy fonts
 Khmer Kolab			unicode	unicode	unicode: a Unicode font	a Unicode font of Top Rithy (2003) or of the Ministry of Economy and Finance (2006), not a legacy one: a PDF that embeds it gives its text as Latin Extended and Cyrillic glyph codes, which no table reads; the PAN converter of 2006 puts it in place of legacy fonts
 Khmer Light Kaoh Kong		letter	letter	held	letter: 1 font held	
@@ -414,6 +420,7 @@ Khmer Normal Kveak		letter	letter	held	letter: 1 font held
 Khmer Normal Letter		letter	letter	held	letter: 1 font held	
 Khmer Normal Moul		letter	letter	held	letter: 1 font held	
 Khmer Old Style			unicode	unicode	unicode: a Unicode font	a Unicode font of Top Rithy (2003) or of the Ministry of Economy and Finance (2006), not a legacy one: a PDF that embeds it gives its text as Latin Extended and Cyrillic glyph codes, which no table reads; the PAN converter of 2006 puts it in place of legacy fonts
+Khmer Piseth Pro		khek	khek	held	khek: known from the subsets PDFs embed	
 Khmer R1		limon	limon	text	limon: 1 text of 437 letters read at 97.7 %	
 KhmerR CJT Italic	KhmerR CJT Normal	cjt	cjt	held	cjt: 2 fonts held	
 KhmerR CJT X	KhmerR CJT XItalic	cjt	cjt	held	cjt: 2 fonts held	
@@ -546,6 +553,7 @@ Mrt Round B		limon-b	limon-b	held	limon-b: 1 font held
 Mrt Round C		limon-b	limon-b	held	limon-b: 1 font held	
 Mundul New		new	new	held	new: 1 font held	
 Neakpoan Regular		abc-mac	abc-mac	held	abc-mac: 1 font held	
+New Vanthear		vanthear	vanthear	held	vanthear: 1 font held	
 nis_ws1		limon	limon	text	limon: 1 text of 694 letters read at 100.0 %	
 Norkor New		new	new	held	new: 1 font held	
 NORLEAK		apsara	apsara	PAN,held	apsara: 1 font held, PAN's Apsara table	
@@ -627,6 +635,7 @@ Sophat-B		new	new	held	new: 1 font held
 Sophat-C		new	new	held	new: 1 font held	
 Sophat-D		new	new	held	new: 1 font held	
 SovanMA		ftc	ftc	held	ftc: 1 font held	
+SraiKhmer Normal		srai	srai	held	srai: 1 font held	
 SSMoul		ts	ts	held	ts: 1 font held	
 Stung Treng		kaohkong	kaohkong	held	kaohkong: 2 fonts held	
 Svay Rieng	Svay_Rieng		kaohkong	held,text	kaohkong: 2 fonts held, 1 text of 4,548 letters read at 95.8 %	also the name of a Unicode font (a held Unicode font): a text in a font of this name may be Unicode

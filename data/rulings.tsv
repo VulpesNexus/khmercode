@@ -53,7 +53,7 @@ apsara	007B	“	catalog, machine	pan ß	Latin signs only: the reading most famil
 apsara	007D	”	catalog, machine	pan à	Latin signs only: the reading most families give (2 of 3)
 apsara	00B4	ខ្ញុំ	catalog, machine	pan ្ម	majority: 2 families against one (pan)
 apsara	00BC	/	catalog, machine	pan ò	Latin signs only: the reading most families give (2 of 3)
-baidok	0027	open	-	catalog ×; khmeros x	no held font draws it; × and x are both Latin
+baidok	0027	open	-	catalog ×; khmeros x	five fonts draw the same mark. The Latin readings × and x differ
 baidok	003B	ៈ	catalog, machine	khmeros :	majority: 2 families against one (khmeros)
 baidok	003D	+	catalog, khmeros	machine ្	majority: 2 families against one (machine)
 baidok	004A	ពា	khmeros	catalog ញ; machine ញ	as in the New fonts, whose layout it shares there
@@ -91,7 +91,7 @@ ftc	00EB	“	catalog, pan	teuktrey «	Latin signs only: the reading most familie
 ftc	00ED	”	catalog, pan	machine ៉; teuktrey »	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 ftc	0192	=	catalog, machine	pan  	Latin signs only: the reading most families give (2 of 3)
 ftc	2020	អ្វី	eye	catalog !; machine !; pan  	by the readers of sheet 03 (FTC111, ICS01): អ្វី; the other FTC faces draw a Latin ! there, which no one types as †
-ftc	20AC	open	-	catalog ័; pan  	no held font draws it
+ftc	20AC	័	drawings, catalog	pan	byte 80 in 22 fonts, 18 drawing their own agreed > (័) point for point at the same height (hunt/rebuild13). The old character map missed all 22
 ftc333	0038	open	-	catalog ្ទ; machine ្ន	the glyph is too small at the sheet's size to tell ្ន from ្ទ
 ftc333	006D	ម	catalog	machine ឞ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: ម with a serif, as in the other FTC faces; ឞ is the labels' usual confusion
 ftc333	007E	open	-	catalog ្ន; machine ្ឆ	not settled by the drawing
@@ -124,14 +124,14 @@ khek	00C0	៉	khmeros, machine, pan	catalog "	majority: 3 families against one (
 khek	00C1	1	catalog, khmeros, teuktrey	pan ៅ	majority: 3 families against one (pan)
 khek	00C7	«	catalog, khmeros, machine, teuktrey	pan ‹	Latin signs only: the reading most families give (4 of 5)
 khek	00C8	»	catalog, khmeros, machine, teuktrey	pan ›	Latin signs only: the reading most families give (4 of 5)
-khek	00CA	open	-		no held font draws it
+khek	00CA	open	-		one held font draws this key, too little to assign it to the layout
 khek	00D6	none	-	catalog ▯; machine ០; pan *	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: the fonts draw an empty box there
 khek	00D8	្ជ	catalog, machine, pan	khmeros ្ផ	by eye (this ruling): the open bowl of ្ជ (hunt/rulings/khek-b9-d8-82-refs.png)
 khek	00DC	*	khmeros, pan, teuktrey	catalog ★	Latin signs only: the reading most families give (3 of 4)
 khek	00E0	open	-	catalog ♦; pan *	no held font draws it but as a mark the labels cannot name; the catalog gives an ornament, PAN *
 khek	00E2	×	catalog, machine, teuktrey	khmeros x; pan *	Latin signs only: the reading most families give (3 of 5)
-khek	02C6	open	-		no held font draws it
-khek	02DC	open	-		no held font draws it
+khek	02C6	open	-		one held font draws this key, too little to assign it to the layout
+khek	02DC	open	-		one held font draws this key, too little to assign it to the layout
 khek	201A	្ជ	catalog, machine, pan, teuktrey	khmeros ្ផ	by eye (this ruling): as Ø
 kscii	0022	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 kscii	0027	’	catalog	machine ់	the drawing is a Latin sign that looks like ់: the tables, which name it, are followed (rule of look-alikes)
@@ -356,7 +356,6 @@ thom-toch-thoukmeas	0178	ឯ	eye	thom-toch ។	by eye (this ruling): drawn alike
 thom-toch-thoukmeas	2013	ខ្ញុំ	eye	thom-toch ៎	by eye (this ruling): drawn alike in the three fonts (recheck9-run/sheets/s12-tboukmeas.png)
 thom-toch-thoukmeas	201D	ឧ	eye	thom-toch ៀ	by eye (this ruling): drawn alike in the three fonts (recheck9-run/sheets/s12-tboukmeas.png)
 thom-toch-thoukmeas	2122	ឥ	eye	thom-toch ៗ	by eye (this ruling): drawn alike in the three fonts (recheck9-run/sheets/s12-tboukmeas.png)
-thom-toch-thoukmeas	00A2	open	eye	thom-toch ិ៍	the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)
 thom-toch-thoukmeas	00AF	open	eye	thom-toch ្ជ	the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)
 thom-toch-thoukmeas	00B8	open	eye	thom-toch ិ	the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)
 thom-toch-thoukmeas	00C8	open	eye	thom-toch (	the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)
@@ -371,7 +370,6 @@ sekmeas-2006	0062 00A3	ឫ	eye		by eye (this ruling): the six fonts draw J, £, 
 sekmeas-2006	0062 00A4	ឬ	eye		by eye (this ruling): the six fonts draw J, £, and ¤ as Limon R1 draws them, the tails that b takes to make ឫ and ឬ, as in Limon, where the sequence is agreed (recheck9-run/sheets/s22-sekmeas2006.png); without it, Limon text typed b¤ was read ប្ញុ
 abc2	002A	none			Latin signs only: the ABC fonts draw an asterisk; the catalog's ★, which the tables of the display faces placed on 2026-12-21 give, names their starred glyph
 sekmeas08	0053	្ស	machine, catalog, eye	sekmeas08 ្យ	the sixteen fonts draw ្ស, as the labels of the eleven that vote and the catalog read it; the readers of sheet 17 read ្យ in Sekmeas08 alone (recheck9-run/sheets/s23-sek-comma.png, s29-sekmeas08-review.png)
-abc-zwsp-1996	0153	open	machine		a mark only some builds draw, which their labels read ៰ and the eye has not read (recheck9-run/sheets/s24-zwsp-oe.png); weak before 2026-12-21, when ABC-HEAD-01A, which draws another sign there, left the layout
 cfc	0022	៉	machine	cfc ៉	by eye (this ruling): the text faces that vote draw two strokes above the line, the shifter; the display faces placed on 2026-12-21 draw a dot, which their catalog tables read · (recheck9-run/sheets/s18-letter-cfc-upp.png)
 khmer1	0040	្ឃ	catalog, twin		majority: 2 families against one (the labels read the letter ឃ; FK1 Medium, whose drawings these are, has the subscript there)
 sekmeas08	00A4	្ញុ	eye		by eye (this ruling): drawn in the four fonts of the sheet as the tail with ុ that Limon S1 draws there (recheck9-run/sheets/s25-sekmeas08.png)
@@ -633,7 +631,7 @@ abc-mac-abc	00D5	open		catalog ”	by eye (sheet15, row 51): the fonts differ at
 ftc333	00AB	~	eye	catalog _	by eye (sheet15, row 56): the held fonts draw ~
 limon-b	0028	9	eye	catalog បៅ	by eye (sheet15, row 58): the held fonts draw 9
 limon-b	002A	8	eye	catalog ប៉ៅ	by eye (sheet15, row 59): the held fonts draw 8
-vihear	00E2	open		catalog ហ្នឹ	by eye (sheet15, row 66): the fonts differ: 0 of the 1 that draw the key draw the catalog's ហ្នឹ, 1 something else (Vihear Regular)
+vihear	00E2	ហ្នឹ	drawings, catalog		Vihear Regular (a028913bf2ad8201) has the seven contours of 0068 ហ, 007E ្ន, and 0077 ឹ, including every control point, translated by (0, 0), (528, −4), and (508, −24) font units.
 cks	0073 002B	none		catalog ឞ	by eye (sheet15, row 156): the keys draw two glyphs side by side (a letter, and ×, +, or ១), not one sign
 limon	00EC	open		catalog ឞ	by eye (sheet15, row 172): the fonts differ: 2 of the 5 that draw the key draw the catalog's ឞ, 2 something else (Lemon S2D)
 aphnom	00ED	open		catalog ឪ	by eye (sheet15, row 176): the fonts differ: 0 of the 8 that draw the key draw the catalog's ឪ, 2 something else (3f66f6c147a73a64, AMondulkiri)
@@ -662,8 +660,8 @@ letter	0153	៕	eye	catalog ៗ	by eye (sheet15, row 295): the held fonts draw �
 ts	00FE	ពា	eye	catalog ញ	by eye (sheet15, row 297): the held fonts draw ពា
 apsara	0054 004C	none		catalog ឡ	by eye (sheet15, row 299): T draws ទ and L draws ឡ whole, so the two keys show ទឡ, not one ឡ
 aphnom	0064	ដ	eye		by eye (sheet15, row 309): 2 of the 8 fonts that draw the key draw ដ; 1 draw something else (ABaphnom); 5 not judged
-vihear	00D0	open		catalog រ៉	by eye (sheet15, row 391): the fonts differ: 0 of the 1 that draw the key draw the catalog's រ៉, 1 something else (Vihear Regular)
-vihear	00D1	open		catalog រំ	by eye (sheet15, row 392): the fonts differ: 0 of the 1 that draw the key draw the catalog's រំ, 1 something else (Vihear Regular)
+vihear	00D0	រំ	drawings	catalog រ៉	Vihear Regular (a028913bf2ad8201) has the same 48 lower points as 00D1 for រ. Only 00D0 has a ring with a counter above it, like 004D ំ. The variant reverses the pair.
+vihear	00D1	រ៉	drawings, OCR	catalog រំ	Vihear Regular (a028913bf2ad8201) has two disjoint strokes above រ, like 0022 ៉. Both recognizers also read រ៉. The variant reverses the pair.
 cks	002C 0030	none		catalog ូ	by eye (sheet15, row 595): the keys draw two unrelated glyphs, not ូ: no code of its own, the keys are read one by one
 cks	002C 0031	none		catalog ិ	by eye (sheet15, row 596): the keys draw two unrelated glyphs, not ិ: no code of its own, the keys are read one by one
 cks	002C 0032	none		catalog ី	by eye (sheet15, row 597): the keys draw two unrelated glyphs, not ី: no code of its own, the keys are read one by one
@@ -762,3 +760,337 @@ angkorian	2022	open		catalog ៀ	by eye (sheet15, row 862): the glyph is a subsc
 kaohkong-quotes	017D	open		catalog 🕛	by eye (sheet16, row 15): a glyph between parentheses, not the clock face
 angkor	00C0	open		catalog ្ជ	by eye (sheet16, row 30): not ្ជ; the reader named ្ង as a guess ("it MIGHT be this one, but unsure")
 angkorian	007A	open		catalog ឋ	by eye (sheet16, row 34): not ឋ; the reader named ឞ as a guess ("if I had to choose")
+abc-mac-abc	00B3	៕	drawings	catalog .	all 41 fonts draw ៕ there, not the full stop the variant takes from abc-mac (hunt/confirm15/leftover18)
+abc-mac-abc	00F9	.	drawings	catalog ៕	all 41 fonts draw a full stop there, not the ៕ the variant takes from abc-mac (hunt/confirm15/leftover18)
+abc-mac-abc	00AD	≠	drawings	catalog +	26 of the 30 fonts that draw the key draw ≠, the others a double arrow, not + (hunt/confirm15/leftover18)
+abc-mac-abc	0081	open	drawings	catalog ឳ	none of the 41 fonts has a glyph there in any character map; the sign is the one of abc-mac, whose fonts draw otherwise (hunt/confirm15/leftover18)
+abc-mac	0081	ឪ	drawings	catalog ឳ	none of the 14 fonts draws ឳ: 7 draw their own agreed ឪ (key Ò) again (3 to the point, 4 within 0.06), Baktouk is nearest it, 4 draw a slash and 2 another sign (hunt/confirm15/leftover18)
+kaohkong	009D	none	drawings	catalog ័	all 20 fonts draw a cross or pinwheel ornament there, not ័ (hunt/confirm15/leftover18)
+kaohkong-quotes	009D	open	drawings	catalog ័	13 of 14 fonts draw a cross or pinwheel ornament; one build of Kaoh Kong draws ័ (hunt/confirm15/leftover18)
+khek	0081	ឳ	drawings		six of eight Windows glyphs match þ (ឳ) exactly. Mac Khmer Kasskeo and Khmer Kasskeo Italic match Ò (ឪ). Mac Khmer Lumphat and Khmer Lumphat Italic match both. Keep þ for writing (hunt/confirm15/leftover18)
+abc	0042 2021	ឭ	parts		sequence (abc), twin of BJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+abc	0062 2021	ឫ	parts		sequence (abc), twin of bJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+abc2	0042 201A	ឭ	parts		sequence (abc2), twin of BJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+abc2	0042 2022	ឭ	parts		sequence (abc2), twin of BJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+abc-zwsp-head01	0042 201A	ឭ	parts		sequence (abc-zwsp-head01), twin of BJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+abc-zwsp-head01	0042 2022	ឭ	parts		sequence (abc-zwsp-head01), twin of BJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+abc-head08	0042 2021	ឭ	parts		sequence (abc-head08), twin of BJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+abc-head08	0062 2021	ឫ	parts		sequence (abc-head08), twin of bJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+new	0062 00C2	ឫ	parts		sequence (new), twin of b\: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+cfc	0072 004A	ញ្ញ	parts		sequence (cfc), the converter reads the two keys so without the sequence (hunt/confirm15/leftover18)
+ts	00FE 00DE	ញ្ញ	parts		sequence (ts), the converter reads the two keys so without the sequence (hunt/confirm15/leftover18)
+cjt	009D 0069	វៅ	parts		sequence (cjt), a syllable ending in ា followed by i gives ៅ in all 21 previously settled pairs of that form in CJT (hunt/confirm15/leftover18)
+cjt	017D 0069	កៅ	parts		sequence (cjt), a syllable ending in ា followed by i gives ៅ in all 21 previously settled pairs of that form in CJT (hunt/confirm15/leftover18)
+cjt	017E 0069	សៅ	parts		sequence (cjt), a syllable ending in ា followed by i gives ៅ in all 21 previously settled pairs of that form in CJT (hunt/confirm15/leftover18)
+angkor	002C 008D	ញ	parts		sequence (angkor), twin of ,J ˜J: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+angkor	002C 017E	ញ	parts		sequence (angkor), twin of ,J ˜J: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+angkor	002F 008D	ឭ	parts		sequence (angkor), twin of /J –J: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+angkor	0062 008D	ឫ	parts		sequence (angkor), twin of bJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+angkor	0062 017E	ឫ	parts		sequence (angkor), twin of bJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+angkor	02DC 008D	ញ	parts		sequence (angkor), twin of ,J ˜J: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+angkor	02DC 017E	ញ	parts		sequence (angkor), twin of ,J ˜J: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+angkor	2013 008D	ឭ	parts		sequence (angkor), twin of /J –J: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+preah-vihear	20AC 004A	ឭ	parts		sequence (preah-vihear), twin of /J /Â –J –Â: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+preah-vihear	20AC 00C2	ឭ	parts		sequence (preah-vihear), twin of /J /Â –J –Â: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+preah-vihear	20AC 00C7	ឰ	parts		sequence (preah-vihear), twin of /Ç /› –Ç –›: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+preah-vihear	20AC 203A	ឰ	parts		sequence (preah-vihear), twin of /Ç /› –Ç –›: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+vri	00CC 00BD	ែ	parts		sequence (vri), twin of e½ Î½ ê½: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+vri	00D2 00BD	ែ	parts		sequence (vri), twin of e½ Î½ ê½: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
+abc-zwsp-1996	0081	្ផ	drawings	unassigned U+17FE	all three ABC-TEXT-02A builds that draw it repeat their own agreed ö (00F6) exactly at the same height. Keep ö for writing (hunt/rebuild13)
+abc-zwsp-1996	20AC	្ភ	drawings		all three ABC-TEXT-02A builds that draw it repeat their own agreed Ö (00D6) exactly at the same height. Keep Ö for writing (hunt/rebuild13)
+limon-b	017E	ំ	drawings	UT Normal A	Mrt Round A and UT Round A exactly match the ruled circle on Ÿ in Mrt Normal A and UT Normal C at the same height. UT Normal A draws a digit at the baseline here and on Ÿ. Keep M for writing (hunt/rebuild13)
+anlongvill-khek	0081	none	eye		Branding in the four builds: KHEK BROS.
+anlongvill-khek	2039	ពា	twin	text ញ	The tailless form is ពា in isolation and ញ above a subscript. Byte 8C has the tail.
+anlongvill-khek	017D	none	eye		Branding in the four builds: KK V3.
+anlongvill-khek	00DF	្ធ	eye, twin	catalog	The catalog swaps DF and E6. All four builds agree with the corresponding CFC subscript at 53.
+anlongvill-khek	00E6	្ឋ	eye, twin	catalog	The catalog swaps DF and E6. All four builds agree with the corresponding CFC subscript at 4D.
+anlongvill-khek	2219	ឱ	drawing		Mac byte B7 maps to U+2219 in all four fonts. Glyph 147 has the same shape and baseline as B6. Leave U+00B7 alone.
+jayavarman	002C	none	eye	machine ់	The display face draws punctuation here. Preserve the original sign.
+jayavarman	005C	none	eye	machine ៲	The display face draws punctuation here. Preserve the original sign.
+jayavarman	007C	none	eye	machine ៶	The display face draws punctuation here. Preserve the original sign.
+jayavarman	2013	none	eye	machine ៎	The display face draws punctuation here. Preserve the original sign.
+jayavarman	2014	none	eye	machine ៎	The display face draws punctuation here. Preserve the original sign.
+jayavarman	201A	0	eye	machine	A Latin digit in the upper half. The corresponding number key draws a Khmer digit.
+jayavarman	2039	3	eye	machine	A Latin digit in the upper half. The corresponding number key draws a Khmer digit.
+jayavarman	00A4	2	eye	machine	A Latin digit in the upper half. The corresponding number key draws a Khmer digit.
+jayavarman	00B0	8	eye	machine	A Latin digit in the upper half. The corresponding number key draws a Khmer digit.
+kscii	002C	none	eye, KSCII_Khmer 0.6	machine ់	Both Mondulkiri K builds draw the ASCII punctuation or bar. The corresponding terminal mapping of KSCII_Khmer 0.6 preserves it.
+kscii	002D	none	eye, KSCII_Khmer 0.6	machine ៑	Both Mondulkiri K builds draw the ASCII punctuation or bar. The corresponding terminal mapping of KSCII_Khmer 0.6 preserves it.
+kscii	003A	none	eye, KSCII_Khmer 0.6	machine ៈ	Both Mondulkiri K builds draw the ASCII punctuation or bar. The corresponding terminal mapping of KSCII_Khmer 0.6 preserves it.
+kscii	005C	none	eye, KSCII_Khmer 0.6	machine ៶	Both Mondulkiri K builds draw the ASCII punctuation or bar. The corresponding terminal mapping of KSCII_Khmer 0.6 preserves it.
+kscii	007C	none	eye, KSCII_Khmer 0.6	machine ា	Both Mondulkiri K builds draw the ASCII punctuation or bar. The corresponding terminal mapping of KSCII_Khmer 0.6 preserves it.
+vanthear	0042 0061 00D4	none		catalog ញ្ញ	The converter already reads ពា followed by the full subscript ញ as ញ្ញ
+vanthear	0042 007D	ឭ	catalog, eye		The keys together draw the letter on Æ (hunt/close21/vanthear/compare.png)
+vanthear	0042 00CF	ឰ	catalog, eye		The keys together draw the letter on ] (hunt/close21/vanthear/compare.png)
+vanthear	004A	ពា	eye, loose label	catalog ញ, tight label ញ	The tailless shape matches Ba. As in Khek, a following subscript makes ញ. Compare j, J}, JÔ and BaÔ in hunt/close21/vanthear/compare.png
+vanthear	004A 007D	ញ	catalog, eye		The keys together draw the letter on j (hunt/close21/vanthear/compare.png)
+vanthear	004A 00D4	none		catalog ញ្ញ	The converter already reads ពា followed by the full subscript ញ as ញ្ញ
+vanthear	0054 00BF	ឡ	catalog, eye		The keys together draw the letter on L (hunt/close21/vanthear/compare.png)
+vanthear	0062 007D	ឫ	catalog, eye		The keys together draw the letter on Ú (hunt/close21/vanthear/compare.png)
+vanthear	0065 0026	ែ	catalog, eye		The two parts of the left vowel together, as in Khek. Write E
+vanthear	00A4	ឳ	eye, catalog, loose label	twin ឪ	The same drawing on ¤ and Å has an extra loop at the join of the upper curl. New Vanthear draws ឪ separately on “. The matching Sekmeas « has an unsure reading on sheet 17
+vanthear	00BF	none	eye	loose label ្ប	Only the angular right part of ឡ after T. The actual subscript on ‹ has a rounded foot
+vanthear	00C5	ឳ	eye, catalog, loose label	twin ឪ	The same drawing on ¤ and Å has an extra loop at the join of the upper curl. New Vanthear draws ឪ separately on “. The matching Sekmeas « has an unsure reading on sheet 17
+vanthear	02C9	ឦ	same glyph as U+00AF		A second character for the same glyph in both Unicode maps, read only. Write U+00AF
+vanthear	2219	៌	same glyph as U+00B7		A second character for the same glyph in both Unicode maps, read only. Write U+00B7
+abc	00B8	្ឍ	drawings		The points and advance exactly repeat the agreed 00C6. 1 of 1 held file with a drawing matches. Keep 00C6 for writing. (hunt/close21/witness)
+abc	00C8	ៃ	drawings		The points and advance exactly repeat the agreed 00E9. 1 of 1 held file with a drawing matches. Keep 00E9 for writing. (hunt/close21/witness)
+abc	00CF	្ធ	drawings		The points and advance exactly repeat the agreed 00A7. 1 of 1 held file with a drawing matches. Keep 00A7 for writing. (hunt/close21/witness)
+abc	00EB	៊	drawings		The points and advance exactly repeat the agreed 2018. 1 of 1 held file with a drawing matches. Keep 2018 for writing. (hunt/close21/witness)
+abc	0152	្ឈ	drawings		The points and advance exactly repeat the agreed 00C4. 1 of 1 held file with a drawing matches. Keep 00C4 for writing. (hunt/close21/witness)
+abc	0153	្ឆ	drawings	machine ៰	The points and advance exactly repeat the agreed 00E4. 1 of 1 held file with a drawing matches. Keep 00E4 for writing. (hunt/close21/witness)
+abc	2013	៖	drawings		The points and advance exactly repeat the agreed 00BD. 1 of 1 held file with a drawing matches. Keep 00BD for writing. (hunt/close21/witness)
+abc	2030	្គ	drawings		The points and advance exactly repeat the agreed 003A. 1 of 1 held file with a drawing matches. Keep 003A for writing. (hunt/close21/witness)
+abc-mac-abc	00CB	្ឌ	drawings		The points exactly repeat the agreed 00EB. The slight advance difference leaves both as attached marks. 1 of 1 held file with a drawing matches. Keep 00EB for writing. (hunt/close21/witness)
+abc-mac-abc	0192	ៃ	drawings		The points and advance exactly repeat the agreed 017D. 1 of 1 held file with a drawing matches. Keep 017D for writing. (hunt/close21/witness)
+abc-mac-abc	2020	ៃ	drawings		The points and advance exactly repeat the agreed 017D. 1 of 1 held file with a drawing matches. Keep 017D for writing. (hunt/close21/witness)
+abc-zwsp	0022	៉	drawings		The points and advance exactly repeat the agreed 00A8. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 00A8 for writing. (hunt/close21/witness)
+abc-zwsp	0081	្ផ	drawings	unassigned U+17FE	The points and advance exactly repeat the agreed 00F6. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 00F6 for writing. (hunt/close21/witness)
+abc-zwsp	00B8	្ឍ	drawings		The points and advance exactly repeat the agreed 00C6. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 00C6 for writing. (hunt/close21/witness)
+abc-zwsp	00C8	ៃ	drawings		The points and advance exactly repeat the agreed 00E9. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 00E9 for writing. (hunt/close21/witness)
+abc-zwsp	00CF	្ធ	drawings		The points and advance exactly repeat the agreed 00A7. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 00A7 for writing. (hunt/close21/witness)
+abc-zwsp	00EB	៊	drawings		The points and advance exactly repeat the agreed 2018. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 2018 for writing. (hunt/close21/witness)
+abc-zwsp	0152	្ឈ	drawings		The points and advance exactly repeat the agreed 00C4. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 00C4 for writing. (hunt/close21/witness)
+abc-zwsp	0153	្ឆ	drawings	machine ៰	The points and advance exactly repeat the agreed 00E4. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 00E4 for writing. (hunt/close21/witness)
+abc-zwsp	2013	៖	drawings		The points and advance exactly repeat the agreed 00BD. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 00BD for writing. (hunt/close21/witness)
+abc-zwsp	2030	្គ	drawings		The points and advance exactly repeat the agreed 003A. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 003A for writing. (hunt/close21/witness)
+abc-zwsp	20AC	្ភ	drawings		The points and advance exactly repeat the agreed 00D6. 1 of 1 held file with a drawing matches, excluding a filler repeated on 73 keys. Keep 00D6 for writing. (hunt/close21/witness)
+abc-zwsp-1996	0022	៉	drawings		The points and advance exactly repeat the agreed 00A8. 3 of 3 held files with drawings match. Keep 00A8 for writing. (hunt/close21/witness)
+abc-zwsp-1996	00B8	្ឍ	drawings		The points and advance exactly repeat the agreed 00C6. 3 of 3 held files with drawings match. Keep 00C6 for writing. (hunt/close21/witness)
+abc-zwsp-1996	00C8	ៃ	drawings		The points and advance exactly repeat the agreed 00E9. 3 of 3 held files with drawings match. Keep 00E9 for writing. The previous encoder preferred this rare code to 00E9. (hunt/close21/witness)
+abc-zwsp-1996	00CF	្ធ	drawings		The points and advance exactly repeat the agreed 00A7. 3 of 3 held files with drawings match. Keep 00A7 for writing. (hunt/close21/witness)
+abc-zwsp-1996	00EB	៊	drawings		The points and advance exactly repeat the agreed 2018. 3 of 3 held files with drawings match. Keep 2018 for writing. The previous encoder preferred this rare code to 2018. (hunt/close21/witness)
+abc-zwsp-1996	0152	្ឈ	drawings		The points and advance exactly repeat the agreed 00C4. 3 of 3 held files with drawings match. Keep 00C4 for writing. (hunt/close21/witness)
+abc-zwsp-1996	2013	៖	drawings		The points and advance exactly repeat the agreed 00BD. 3 of 3 held files with drawings match. Keep 00BD for writing. (hunt/close21/witness)
+abc-zwsp-1996	201C	ឪ	drawings		The points and advance exactly repeat the agreed 005D. 3 of 3 held files with drawings match. Keep 005D for writing. (hunt/close21/witness)
+abc-zwsp-1996	2030	្គ	drawings		The points and advance exactly repeat the agreed 003A. 3 of 3 held files with drawings match. Keep 003A for writing. (hunt/close21/witness)
+aksor	002D	none	drawings	machine ៑ (weak)	All 2 held files draw a short horizontal bar with its own advance entirely right of the origin. Preserve the hyphen. The lists contain 1 raw occurrence. (hunt/close21/witness)
+anlongvill	002D	none	drawings	machine ៑	The held file draws a short horizontal bar with its own advance entirely right of the origin. Preserve the hyphen. (hunt/close21/witness)
+aphnom	0160	្ល	drawings		The points and advance exactly repeat the agreed 00D8. 1 of 1 held file with a drawing matches. Keep 00D8 for writing. (hunt/close21/witness)
+cfc	00F7	្ហ	drawings		Both held builds drawing this key exactly match the normalized outline and baseline of khek 00F1 (agreed). Keep 0066 for writing. (hunt/close21/witness)
+cjt	0090 0069	តៅ	parts		Agreed 0090 gives តា. Final ា followed by i becomes ៅ in all 24 settled CJT pairs of this form, 21 agreed and three ruled. (hunt/close21/witness)
+ftc	0065 20AC	ែ	parts		Both parts are settled. The same two signs on 0065 003E, 0065 00A4, 0065 2021 give the same reading in all three agreed FTC pairs. (hunt/close21/witness)
+gocambodia	003C	“	drawings		Across 1 held file, 003C and 003E form a pair of spacing double quotes above the baseline. Both curved strokes have left-weighted contours on 003C and right-weighted contours on 003E. The closing partner is already ruled. (hunt/close21/witness)
+kaohkong-quotes	008F	✰	drawings		All 14 drawings have a five-point star with ten alternating corners and a 12-point angular shadow extending to the lower right. One standalone use. No overlapping format 4 segments on this key in the quotation-mark variant. (hunt/close21/witness)
+kaohkong-quotes	0090	☪	drawings		All 14 drawings have a five-point star with ten alternating corners and a taller crescent on its left with both concave and convex arcs. One standalone use. No overlapping format 4 segments on this key in the quotation-mark variant. (hunt/close21/witness)
+kuhear	00AF	“	drawings		Across 1 held file, 00AF and 00B0 form a pair of spacing double quotes above the baseline. Both curved strokes have left-weighted contours on 00AF and right-weighted contours on 00B0. (hunt/close21/witness)
+kuhear	00B0	”	drawings		Across 1 held file, 00AF and 00B0 form a pair of spacing double quotes above the baseline. Both curved strokes have left-weighted contours on 00AF and right-weighted contours on 00B0. (hunt/close21/witness)
+letter	002D	none	drawings	machine ៑ (weak)	All 11 held files draw a short horizontal bar with its own advance entirely right of the origin. Preserve the hyphen. (hunt/close21/witness)
+limon-b	002D	none	drawings	machine ៑ (weak)	All 30 held files draw a short horizontal bar with its own advance entirely right of the origin. Preserve the hyphen. (hunt/close21/witness)
+limon-b	00DD	ុ	drawings		Both held builds drawing this key exactly match the normalized outline and baseline of limon-b 00F5 (ruled). Keep 0075 for writing. (hunt/close21/witness)
+new	00DD	្ញ	drawings		The points and advance exactly repeat the agreed 00A6. 1 of 1 held file with a drawing matches, excluding a filler repeated on 52 keys. Keep 005C for writing. (hunt/close21/witness)
+new	00F5	ំ	drawings		Every contour of the agreed 003F reappears 93 units higher. 1 of 1 held file with a drawing matches, excluding a filler repeated on 52 keys. Keep 004D for writing. (hunt/close21/witness)
+sekmeas-2006	002D	none	drawings	machine ៑ (weak)	All 6 held files draw a short horizontal bar with its own advance entirely right of the origin. Preserve the hyphen. The lists contain 199 raw occurrences. (hunt/close21/witness)
+thom-toch-thoukmeas	00C3	្យ	drawings		The points and advance exactly repeat the agreed 00A5. 3 of 3 held files with drawings match. Keep 00A5 for writing. (hunt/close21/witness)
+thom-toch-thoukmeas	00F7	ុ	drawings		The points exactly repeat the agreed 0075. The slight advance difference leaves both as attached marks. 3 of 3 held files with drawings match. Keep 0075 for writing. (hunt/close21/witness)
+ts	002D	none	drawings	machine ៑ (weak)	All 11 held files draw a short horizontal bar with its own advance entirely right of the origin. Preserve the hyphen. The lists contain 72 raw occurrences. (hunt/close21/witness)
+ts	0040	់	drawings, realtext	machine ៲ (weak)	In all 11 files this is a tall mark above the previous letter with zero advance. Five of seven uses fall in listed words with ់. The other two are outside words. The weak label gives a numeric symbol. (hunt/close21/witness)
+ts	00AC	“	drawings		Across 11 held files, 00AC and 00A6 form a pair of spacing double quotes above the baseline. Both curved strokes have left-weighted contours on 00AC and right-weighted contours on 00A6. The closing partner is already agreed. (hunt/close21/witness)
+upp	00D0	ឺ	drawings		The points and advance exactly repeat the agreed 00E4. 1 of 1 held file with a drawing matches. Keep 0045 for writing. (hunt/close21/witness)
+vihear	00AF	“	drawings		Across 1 held file, 00AF and 00B0 form a pair of spacing double quotes above the baseline. Both curved strokes have left-weighted contours on 00AF and right-weighted contours on 00B0. Both files of the Pnomthom variant also agree. (hunt/close21/witness)
+vihear	00B0	”	drawings		Across 1 held file, 00AF and 00B0 form a pair of spacing double quotes above the baseline. Both curved strokes have left-weighted contours on 00AF and right-weighted contours on 00B0. Both files of the Pnomthom variant also agree. (hunt/close21/witness)
+abc-zwsp-1996	0153	្ឆ	drawings	machine ៰	The points and advance exactly repeat the agreed 00E4. 3 of 3 held files with drawings match. Keep 00E4 for writing. Earlier eye review left this uncertain. All surviving outlines sit below the baseline. (hunt/close21/witness)
+thom-toch-thoukmeas	00A2	្ត	drawings	thom-toch ិ៍	The points exactly repeat the agreed 2020. The slight advance difference leaves both as attached marks. 3 of 3 held files with drawings match. Keep 2020 for writing. Earlier eye review left this uncertain. The parent draws another sign here. (hunt/close21/witness)
+abc2	0025	none	drawings, realtext	machine ៖ (weak)	All 34 raw uses follow a digit. The two opposing diagonal clusters of a percent sign are present in 69 of 76 files and all four files of the HEAD-01 variant. None of the 76 has this pattern at the agreed 00BD. Seven outlines remain unclassified. Preserve %. (hunt/close21/witness)
+abc-mac	0042 00C6	ឭ	parts		Both component readings are agreed. The same ordered signs yield this reading on 57 agreed pairs in 24 other layout families. This is a cross-layout inference (hunt/close21/witness).
+abc-mac	0062 00C6	ឫ	parts		Both component readings are agreed. The same ordered signs yield this reading on 49 agreed pairs in 24 other layout families. This is a cross-layout inference (hunt/close21/witness).
+angkorian	0042 002F	ឭ	parts		Both component readings are agreed. The same ordered signs yield this reading on 56 agreed pairs in 24 other layout families. This is a cross-layout inference (hunt/close21/witness).
+angkorian	0062 002F	ឫ	parts		Both component readings are agreed. The same ordered signs yield this reading on 54 agreed pairs in 24 other layout families. This is a cross-layout inference (hunt/close21/witness).
+cfc	00DA 00E5	ែ	parts		Both component readings are agreed. The same ordered signs yield this reading on 58 agreed pairs in 23 other layout families. This is a cross-layout inference (hunt/close21/witness).
+upp	004D 00DC	ែ	parts		Both component readings are agreed. The same ordered signs yield this reading on 58 agreed pairs in 23 other layout families. This is a cross-layout inference (hunt/close21/witness).
+courbevoie	0062 00D4	ឫ	parts		Both component readings are agreed. The same ordered signs yield this reading on 63 agreed pairs in 25 other layout families. This is a cross-layout inference (hunt/close21/witness).
+courbevoie	0070 005A	ឰ	parts		Both component readings are agreed. The same ordered signs yield this reading on 62 agreed pairs in 25 other layout families. This is a cross-layout inference (hunt/close21/witness).
+courbevoie	0070 00D4	ឭ	parts		Both component readings are agreed. The same ordered signs yield this reading on 67 agreed pairs in 25 other layout families. This is a cross-layout inference (hunt/close21/witness).
+courbevoie	00E9 00E8	ែ	parts		Both component readings are agreed. The same ordered signs yield this reading on 58 agreed pairs in 23 other layout families. This is a cross-layout inference (hunt/close21/witness).
+abc	F001	្ទ	eye, drawings		The angular subscript matches ABC TEXT 02 on U+00DE. See the first rows of all-001.png and nearest.tsv. (hunt/close21/extra)
+abc	F002	៊	eye, drawings		An upper zigzag shared by all five builds that also draw the subscript on U+F001. Compare the shifter on U+2018. (hunt/close21/extra)
+abc-mac	0302	្ណ	eye, catalog 335		Vimenakatt Plain draws the low subscript. The ABC builds have their own reading of this code. (hunt/close21/extra)
+abc-mac	0303	ំ	eye, catalog 335		Vimenakatt Plain draws a ring above the consonant. The ABC builds have their own reading of this code. (hunt/close21/extra)
+abc-mac	03A3	ឹ	eye, catalog		The vowel with a top ring, as on w. Twelve files have a drawing, including the same outline as w in Pixel. (hunt/close21/extra)
+abc-mac-abc	02BA	្អ	eye, Windows drawings		By eye, paired uprights joined below. The corresponding Windows glyph overlaps by at least 73% in 23 of 40 checked. See abc-windows.tsv and abc-review sheets. (hunt/close21/extra)
+abc-mac-abc	0302	ី	eye, Windows drawings		By eye, the upper arch ending in an upright. The corresponding Windows glyph overlaps by at least 73% in 30 of 40 checked. See abc-windows.tsv and abc-review sheets. (hunt/close21/extra)
+abc-mac-abc	0303	្ណ	eye, Windows drawings		By eye, the low double arch. The corresponding Windows glyph overlaps by at least 73% in 21 of 40 checked. See abc-windows.tsv and abc-review sheets. (hunt/close21/extra)
+abc-mac-abc	03A3	ឹ	eye, Windows drawings		By eye, the upper vowel with a closed ring. The corresponding Windows glyph overlaps by at least 73% in 29 of 40 checked. See abc-windows.tsv and abc-review sheets. (hunt/close21/extra)
+abc-mac-abc	2219	៌	eye, Windows drawings		By eye, the curved mark above the letter. The corresponding Windows glyph overlaps by at least 73% in 24 of 41 checked. See abc-windows.tsv and abc-review sheets. (hunt/close21/extra)
+abc-mac-abc	F000	្គ	eye, Windows drawings		By eye, the low arch with a hooked left leg. The corresponding Windows glyph overlaps by at least 73% in 25 of 41 checked. See abc-windows.tsv and abc-review sheets. (hunt/close21/extra)
+abc-mac-abc	F001	្ទ	eye, Windows drawings		By eye, the angular subscript in ABC-TEXT-02. The corresponding Windows glyph overlaps by at least 73% in 1 of 1 checked. See abc-windows.tsv and abc-review sheets. (hunt/close21/extra)
+abc-mac-abc	F002	៊	eye, Windows drawings		By eye, the upper zigzag. The corresponding Windows glyph overlaps by at least 73% in 28 of 41 checked. See abc-windows.tsv and abc-review sheets. (hunt/close21/extra)
+abc-zwsp	F001	្ទ	eye, drawings		The angular subscript matches ABC TEXT 02 on U+00DE. See the first rows of all-001.png and nearest.tsv. (hunt/close21/extra)
+abc-zwsp	F002	៊	eye, drawings		An upper zigzag shared by all five builds that also draw the subscript on U+F001. Compare the shifter on U+2018. (hunt/close21/extra)
+abc-zwsp-1996	F001	្ទ	eye, drawings		The angular subscript matches ABC TEXT 02 on U+00DE. See the first rows of all-001.png and nearest.tsv. (hunt/close21/extra)
+abc-zwsp-1996	F002	៊	eye, drawings		An upper zigzag shared by all five builds that also draw the subscript on U+F001. Compare the shifter on U+2018. (hunt/close21/extra)
+apsara	011E	ខ្ញុំ	eye, drawings		The stacked ligature with a ring above and a short vowel below in AKSARMOUL, APSARA-ROUND and VORLEAK. See mixed.png. (hunt/close21/extra)
+cks	0042 031C	ឭ	eye, catalog 767		The bare tail under ព. See eb87-combined.png. (hunt/close21/extra)
+cks	0042 0324	ឰ	eye, catalog 767		The two-loop tail under ព. See eb87-combined.png. (hunt/close21/extra)
+cks	004A 031C	ញ	eye, catalog 767		The tail completes J as on j. See eb87-combined.png. (hunt/close21/extra)
+cks	0062 031C	ឫ	eye, catalog 767		The bare tail under ប. See eb87-combined.png. (hunt/close21/extra)
+cks	0065 0300	ែ	eye, catalog 767		The upper curl and the left vowel draw the same as E. See eb87-combined.png. (hunt/close21/extra)
+cks	0300	័	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0302	៌	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0303	៊	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0304	៏	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0305	៍	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0306	ិ៍	eye, catalog 767		The mark and vowel together also match Kasskeo New U+00A5 by outline and height. (hunt/close21/extra)
+cks	0307	៎	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0308	៉	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	030A	ិ	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	030B	ី	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	030C	ឹ	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	030D	ឺ	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	030E	ុ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	030F	ូ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0310	ួ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0311	ំ	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0312	ុ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0313	ូ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0314	ួ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0315	្ក	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0316	្ខ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0317	្គ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0318	្ង	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0319	្ច	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	031A	្ឆ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	031B	្ជ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	031C	្ញ	eye, catalog 767		Bare tail under a consonant. After J it completes the letter on j. (hunt/close21/extra)
+cks	031D	្ញ	eye, catalog 767		Full small ញ below ញ. Compare J with this mark and with U+031C. (hunt/close21/extra)
+cks	031E	្ត	eye, catalog 767		The single shape shared by subscript ត and ដ, spelled by the converter in context. (hunt/close21/extra)
+cks	031F	្ឋ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0320	្ឌ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0321	្ណ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0322	្ថ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0323	្ទ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0324	្ធ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0325	្ន	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0326	្ផ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0327	្ព	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0328	្ភ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0329	្ម	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	032A	្ល	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	032B	្វ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	032C	្ហ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	032D	្ហ	eye, catalog 767		The same subscript as U+032C, placed lower. (hunt/close21/extra)
+cks	032E	្អ	eye, catalog 767		Mark below the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+cks	0333	់	eye, catalog 767		Mark above the line on the CKS Moul combining keys. Compare the same sign in Kasskeo New and Mool Khek on cks.png. (hunt/close21/extra)
+jayavarman	03A3	ឹ	eye, catalog 764		The direct character in JAYAVARMANHead. See cells 840 to 842 on all-721.png. (hunt/close21/extra)
+jayavarman	2215	1	eye, catalog 764		The direct character in JAYAVARMANHead. See cells 840 to 842 on all-721.png. (hunt/close21/extra)
+jayavarman	2219	9	eye, catalog 764		The direct character in JAYAVARMANHead. See cells 840 to 842 on all-721.png. (hunt/close21/extra)
+jayavarman	F000	្គ	eye		The display face draws the subscript with a hooked left leg and two Latin digits. See the final comparisons on mixed.png. (hunt/close21/extra)
+jayavarman	F001	5	eye		The display face draws the subscript with a hooked left leg and two Latin digits. See the final comparisons on mixed.png. (hunt/close21/extra)
+jayavarman	F002	6	eye		The display face draws the subscript with a hooked left leg and two Latin digits. See the final comparisons on mixed.png. (hunt/close21/extra)
+khek	0114	ឳ	eye, catalog 1088		AAngkor Wat Kham has a rising flag over the body, as in the Khek form on U+00FE. See mixed.png. (hunt/close21/extra)
+khek	0115	្ច	eye, twin, catalog 1088		AAngkor Wat Kham draws the same subscript as U+00A9 in ABC. See cell 610 in pairs-001.png. (hunt/close21/extra)
+khek	2219	ឹ	eye, drawings	one catalog entry ឱ	All 47 drawings show the upper vowel with the ring. Of these, 34 repeat byte B7 and seven more match a settled drawing by outline and height. (hunt/close21/extra)
+kscii	E005	គា	eye, catalog 362 and 363		Both Mondulkiri K files draw the ligature formed by Cz. See 1d0d-combined.png. (hunt/close21/extra)
+kscii	E006	គា	eye, catalog 362 and 363		Both Mondulkiri K files draw the ligature formed by Cz. See 1d0d-combined.png. (hunt/close21/extra)
+kscii	E007	ភា	eye, catalog 362 and 363		Both Mondulkiri K files draw the ligature formed by az. See 1d0d-combined.png. (hunt/close21/extra)
+kscii	E008	យា	eye, catalog 362 and 363		Both Mondulkiri K files draw the ligature formed by cz. See 1d0d-combined.png. (hunt/close21/extra)
+kscii	E009	្យា	eye, catalog 362 and 363		Both Mondulkiri K files draw the ligature formed by ãz. See 1d0d-combined.png. (hunt/close21/extra)
+kscii	E00A	៚	twin, eye, catalog 362 and 363		The final sign in both KSCII files matches Khmer Mondulkiri A space at U+00B8 by outline and height. See pairs-061.png. (hunt/close21/extra)
+limon	011E	ខ្ញុំ	eye, drawings		The stacked ligature with a ring above and a short vowel below in AKSARMOUL, APSARA-ROUND and VORLEAK. See mixed.png. (hunt/close21/extra)
+limon	013E	៊	eye, catalog 1292		The Limon S0 upper mark also found at U+F13B in another build. See cells 389 to 394 on all-289.png. (hunt/close21/extra)
+limon	013F	៌	eye, catalog 1292		The Limon S0 upper mark also found at U+F13C in another build. See cells 389 to 394 on all-289.png. (hunt/close21/extra)
+limon	F13B	៊	eye, catalog 1292		The Limon S0 upper mark also found at U+013E in another build. See cells 389 to 394 on all-289.png. (hunt/close21/extra)
+limon	F13C	៌	eye, catalog 1292		The Limon S0 upper mark also found at U+013F in another build. See cells 389 to 394 on all-289.png. (hunt/close21/extra)
+limon-b	011D	ឮ	eye, catalog 1103		UT Normal A draws the independent vowel, with a rounded tail or an extra curl below. See cells 539, 540 and 544 on all-433.png. (hunt/close21/extra)
+limon-b	011E	ឭ	eye, catalog 1103		UT Normal A draws the independent vowel, with a rounded tail or an extra curl below. See cells 539, 540 and 544 on all-433.png. (hunt/close21/extra)
+limon-b	0122	ឬ	eye, catalog 1103		UT Normal A draws the independent vowel, with a rounded tail or an extra curl below. See cells 539, 540 and 544 on all-433.png. (hunt/close21/extra)
+limon-b	F101	្ន	eye, drawings		The two drawings match the subscript on ñ in Mrt Normal A and UT Normal B. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F102	្ន	eye, drawings		A second position of the same c1096 drawing as F101 in two other files. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F103	្ជ	eye, drawings		The two lower loops and final stroke as on ¢. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F105	្ត	eye, drawings		The low arch with the left loop on þ. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F10D	្ង	eye, drawings		A short open curve turning back in from the right, as on ¶. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F110	ុ	eye, drawings		The lower vertical at the same height as U+00FA in Mrt Normal A. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F112	5	eye, drawings		A full-height Latin 5 with positive advance. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F113	៎	eye, drawings		The cross is above the line, identical to the sign on + in Anlongvill. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F115	្វ	eye, drawings		The closed curve below the line as on V. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F116	្ម	eye, drawings		The low horizontal with a loop at right, as on µ. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F119	្ផ	eye, drawings		The lower hook at the right end, as on ö. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F11D	្ឋ	eye, drawings		The outline and lower position match æ in Mrt Normal A and UT Normal B. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F11E	្ឋ	eye, drawings		A second position of the same c1124 drawing as F11D. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F11F	៊	eye, drawings		The upper zigzag as on U+2018. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F120	្ល	eye, drawings		The open arch below, as on ø. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F121	្វ	eye, drawings		A second position of the same c1128 drawing as F115. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F126	្ឆ	eye, drawings		The low pair of loops with a stem, as on ä. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F127	៖	eye, drawings		The two rings and bar on %. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F128	៖	eye, drawings		A second position of the same c1134 drawing as F127. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F129	្ឌ	eye, drawings		The low double curve with a descending right leg, as on Ð. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F12A	៛	eye, drawings		A stem with two short cross strokes and a loop at the foot, as on ¹ in UT Normal B. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F12F	ឺ	eye, drawings		The upper vowel ending in two uprights, as on W. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F135	្ឌ	eye, drawings		A second position of the same c1148 drawing as F129. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F139	ៈ	eye, drawings		All eight drawings match the two dots on ³ in UT Normal B by outline and height. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F141	ំ	eye, drawings		Six rings high above the line. Three match ¿ in Mrt Normal A by outline and height. See the lim comparison sheets. (hunt/close21/extra)
+limon-b	F143	.	eye, drawings		Eight dots on the baseline with a spacing advance. Four match the ABC full stop by outline and height. See the lim comparison sheets. (hunt/close21/extra)
+new	F18A	្ឋ	eye, catalog 442		The three lower forms in Ekreach V3. See the side-by-side subscript comparisons on mixed.png. (hunt/close21/extra)
+new	F249	្ណ	eye, catalog 442		The three lower forms in Ekreach V3. See the side-by-side subscript comparisons on mixed.png. (hunt/close21/extra)
+new	F279	្គ	eye, catalog 442		The three lower forms in Ekreach V3. See the side-by-side subscript comparisons on mixed.png. (hunt/close21/extra)
+thom-toch-thoukmeas	2219	៌	eye, drawings		Three upper curls at U+2219. The upper zigzag on U+F002 in one build repeats the known shifter in two others. See cells 836 to 839 in all-721.png. (hunt/close21/extra)
+thom-toch-thoukmeas	F002	៊	eye, drawings		Three upper curls at U+2219. The upper zigzag on U+F002 in one build repeats the known shifter in two others. See cells 836 to 839 in all-721.png. (hunt/close21/extra)
+unitype	F101	ស៊	eye, catalog 691		A full letter with an upper zigzag. Compare cells 893 and 894 in all-865.png. (hunt/close21/extra)
+unitype	F102	ហ៊	eye, catalog 691		A full letter with an upper zigzag. Compare cells 893 and 894 in all-865.png. (hunt/close21/extra)
+vri	F100	្ម	eye, catalog 1301 and 1302		Both VriKHmer symbol faces preserve these shapes. See all-865.png. (hunt/close21/extra)
+vri	F105	ឡ	eye, catalog 1301 and 1302		Both VriKHmer symbol faces preserve these shapes. See all-865.png. (hunt/close21/extra)
+vri	F10D	។	eye, catalog 1301		VriKHmer CB Bold. The drawing at F10F matches the other build on U+00B7 by outline and height. See mixed.png. (hunt/close21/extra)
+vri	F10E	ប	eye, catalog 1301		VriKHmer CB Bold. The drawing at F10F matches the other build on U+00B7 by outline and height. See mixed.png. (hunt/close21/extra)
+vri	F10F	ឥ	eye, catalog 1301		VriKHmer CB Bold. The drawing at F10F matches the other build on U+00B7 by outline and height. See mixed.png. (hunt/close21/extra)
+limon-b	0167	៛	eye, drawings		UT Normal B draws រ with a crossbar. Compare r and $ in the same file, row 549. See hunt/close21/extra/uncertain.png
+limon-b	F012	្ញ	eye, drawings		LimonSampleBig draws the bare tail of ញ below the letter. Its normalized ink overlaps U+00A3 in the same file by 97.6%, row 409. See hunt/close21/extra/uncertain.png
+limon-b	F123	្ខ	eye, drawings		The two files draw the upper and lower curves of the subscript on U+00E7 in UT Normal B. Compare the rightmost cells of rows 471 and 567. See hunt/close21/extra/uncertain.png
+limon-b	F131	្ទ	eye, drawings		Both drawings match the curved lower stroke and vertical right side of the subscript at U+00DE in UT Normal B, rows 479 and 575. See hunt/close21/extra/uncertain.png
+limon-b	0042 F012	ឭ	eye, drawings		Same bare tail below ព as in B£. See row 409. See hunt/close21/extra/uncertain.png
+limon-b	0062 F012	ឫ	eye, drawings		Same bare tail below ប as in b£. See row 409. See hunt/close21/extra/uncertain.png
+abc	00AB F002	ឨ	eye, drawings		The keys together draw the same vowel as 00AB 2018. Compare the paired drawings in hunt/close21/extra/refined/compound.png.
+abc-zwsp	00AB F002	ឨ	eye, drawings		The keys together draw the same vowel as 00AB 2018. Compare the paired drawings in hunt/close21/extra/refined/compound.png.
+limon	005D 013E	ឨ	eye, drawings		The keys together draw the same vowel as 005D 2018. Compare the paired drawings in hunt/close21/extra/refined/compound.png.
+limon	005D F13B	ឨ	eye, drawings		The keys together draw the same vowel as 005D 2018. Compare the paired drawings in hunt/close21/extra/refined/compound.png.
+vri	F10E 004A	ឫ	eye, drawings		The keys together draw the same vowel as 0062 004A. Compare the paired drawings in hunt/close21/extra/refined/compound.png.
+vri	F10E 00A3	ឫ	eye, drawings		The keys together draw the same vowel as 0062 00A3. Compare the paired drawings in hunt/close21/extra/refined/compound.png.
+vri	F10E 00A4	ឬ	eye, drawings		The keys together draw the same vowel as 0062 00A4. Compare the paired drawings in hunt/close21/extra/refined/compound.png.
+abc	00CC	ិ	drawings, OCR		ABC-TEXT-02 and 02A cuts show the plain arch above the base, like 0069. KhmerOCR and Chakkhu read the sign in context. Input only.
+abc-head08	00CC	open			The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.
+abc	00D5	ី	drawings, OCR		ABC-TEXT-02 and 02A cuts show the upper arch with a right stem, like 0049. KhmerOCR and Chakkhu read the sign in context. Input only.
+abc-head08	00D5	open			The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.
+abc	00D2	្ប	drawings, OCR		ABC-TEXT-02 and 02A cuts show the right-side subscript with the double foot of 002C, unlike the smooth foot of 00FC. KhmerOCR and Chakkhu read the sign in context. Input only.
+abc-head08	00D2	open			The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.
+abc-zwsp	00CC	ិ	drawings, OCR		ABC-TEXT-02 and 02A cuts show the plain arch above the base, like 0069. KhmerOCR and Chakkhu read the sign in context. Input only.
+abc-zwsp-head08	00CC	open			The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.
+abc-zwsp	00EE	ិ	drawings, OCR		ABC-TEXT-02 and 02A cuts show the same arch raised higher. KhmerOCR and Chakkhu read the sign in context. Input only.
+abc-zwsp-head08	00EE	open			The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.
+abc-zwsp	00D5	ី	drawings, OCR		ABC-TEXT-02 and 02A cuts show the upper arch with a right stem, like 0049. KhmerOCR and Chakkhu read the sign in context. Input only.
+abc-zwsp-head08	00D5	open			The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.
+abc-zwsp	00D2	្ប	drawings, OCR		ABC-TEXT-02 and 02A cuts show the right-side subscript with the double foot of 002C, unlike the smooth foot of 00FC. KhmerOCR and Chakkhu read the sign in context. Input only.
+abc-zwsp-head08	00D2	open			The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.
+abc-zwsp-1996	00CC	ិ	drawings, OCR		ABC-TEXT-02 and 02A cuts show the plain arch above the base, like 0069. KhmerOCR and Chakkhu read the sign in context. Input only.
+abc-zwsp-1996	00EE	ិ	drawings, OCR		ABC-TEXT-02 and 02A cuts show the same arch raised higher. KhmerOCR and Chakkhu read the sign in context. Input only.
+abc-zwsp-1996	00D2	្ប	drawings, OCR		ABC-TEXT-02 and 02A cuts show the right-side subscript with the double foot of 002C, unlike the smooth foot of 00FC. KhmerOCR and Chakkhu read the sign in context. Input only.
+vihear-pnomthom	00D0	រ៉	drawings, catalog, OCR	vihear រំ	Pnomthom and Sampeuv both show two disjoint strokes over រ at 00D0 and a ring at 00D1, the reverse of Vihear Regular.
+vihear-pnomthom	00D1	រំ	drawings, catalog	vihear រ៉	Pnomthom and Sampeuv both show a ring over រ at 00D1 and two disjoint strokes at 00D0, the reverse of Vihear Regular.
+jayavarman	0041	ៅ	drawings, eye	machine U+17B4	The right half of ៅ. In JAYAVARMANHead 1 the body fits 0061 ា, with precisely the same additional 12-point hook as 0056 above 0053. Compare the agreed 0061, 0041, 0056, and 005C series in Angkor Thom and Bayon Thom.
+jayavarman	0056	បៅ	drawings, eye		All 83 points of the joined 0053 បា remain in place. The extra 12-point hook is also on 0041 above 0061. The 0065 key supplies the left half of the vowel.
+jayavarman	00A3	ិ៍	drawings		The 30 points of 0069 ិ move up 142 units. The 36 points of 00AA ៍ move right 141 and up 263. Together they account for the complete drawing. Keep the usual keys for writing.
+jayavarman	00E5	ិ៍	drawings		The 30 points of 0069 ិ move up 20 units. The 36 points of 00AA ៍ move right 141 and up 141. This is the lower form of 00A3. Keep the usual keys for writing.
+jayavarman	00C2	្យ	drawings, eye		The long form of 00A5 has the same 196-unit advance and uncrossed stem, with the tail 128 units lower. Angkor Thom and Bayon Thom draw the same uncrossed form at 00A5.
+jayavarman	00CD	្ស	drawings, eye		The long form of 00DF has the same 202-unit advance and crossed stem, with the tail 151 units lower. Angkor Thom and Bayon Thom draw the same crossed form at 00DF.
+rasmei	00D0	none	drawings	machine ០	Glyph 210 has 20 separate dots arranged in an oval. The actual Khmer zero on 0029 has two continuous contours. Preserve the source character.
+rasmei	00D7	open	drawings	machine ំ	Glyph 204 is a spacing ring with an advance of 235 and a lower edge 234 units above the baseline. The normal ំ on 005D has zero advance, sits entirely left of the origin, and begins 397 units above the baseline. No independent example settles the spacing ring.
+abc	00D4	្ញ	drawings, eye		ABC-TEXT-02 (49c231c43233d32b) repeats all 44 upper contour points of the full subscript ញ on 00D8. The lower curl shifts left. Both forms have zero advance and sit below the baseline. Keep the usual spelling for writing.
+abc-zwsp	00D4	្ញ	drawings, eye		ABC-TEXT-02A (a3f59eb96e76ccdf) repeats all 41 upper contour points of the full subscript ញ on 00D8. The lower curl shifts left. Both forms have zero advance and sit below the baseline. Keep the usual spelling for writing.
+abc-zwsp-1996	00D4	្ញ	drawings, eye		All three ABC-TEXT-02A files with ink on 00D4 repeat all 42 upper contour points of the full subscript ញ on their own 00D8. The lower curl shifts left. Both forms have zero advance and sit below the baseline. Keep the usual spelling for writing.
+limon-b-sample	002C	្ប	drawings, eye		UT Computer Center, PowerPoint 95 record 1CF71, selects LimonSampleStand. Held build 0d3791038a1844c5 matches the lower bends and stem of the Limon S1 subscript. Both recognizers agree in three contexts. The comma is on 002F.
+limon-b-sample	0022	បៅ	drawings, eye		The joined form has the same right hook as 0041. Compare 0027, the corresponding form without the hook. The 0065 key supplies the left vowel.
+limon-b-sample	00A8	ប៉ៅ	drawings, eye		All 91 body points of 0022 are preserved, including the right hook. Two strokes like 003A add the shifter. Read with 0065 on the left.
+limon-b-sample	007B	“	drawings, eye		Opening double quote in the chart. Both strokes turn opposite to 007D.
+limon-b-sample	0060	្អ	drawings, eye		The chart names the face. Compare Limon S1 00A5. The upturn distinguishes the drawing from 0059.
+limon-b-sample	007E	ិ៍	drawings, eye		The chart and the two stacked components match Limon S1 00D7.
+limon-b-sample	00A3	្ញ	drawings, eye		The charted key matches the subscript on Limon S1 00A3.
+limon-b-sample	2021	័	drawings, eye		The raised form of 00BD matches all 49 point flags. Moving it down 250 units brings every coordinate within five units.
+abc-zwsp-1996	00B2	“	drawings, catalog, text		ABC-TEXT-01A and ABC-HEAD-03A in the early release draw two opening strokes opposite 00B3. SEROSPAC.DOC uses B2 in ABC-TEXT-01A. This does not assign a value in the later release.
+srai	00EC	ឲ	eye		SraiKhmer Normal. This single independent vowel has no following subscript. Preserve the drawing before spelling corrections.
+srai	00CB	្ញ	eye		SraiKhmer Normal. Full subscript under the short head of NYO. The catalog gives a glyph name here.
+srai	00E2	ពា	eye		SraiKhmer Normal. The head of NYO has no lower tail here. With a tail it gives ញ. Alone the drawing reads ពា.
+srai	00EB	•	eye		SraiKhmer Normal. Solid round bullet at midline.
+srai	00CC	្ត	eye		SraiKhmer Normal. One subscript for TA and DA. Spelling may require DA.
+srai	00B5 02DB	ឫ	eye		SraiKhmer Normal. Joined drawings compared with the single-key form on the same sheet.
+srai	00E2 02DB	ញ	eye		SraiKhmer Normal. Joined drawings compared with the single-key form on the same sheet.
+srai	201C 00F6	ែ	eye		SraiKhmer Normal. Joined drawings compared with the single-key form on the same sheet.
+srai	2211 02DB	ឭ	eye		SraiKhmer Normal. Joined drawings compared with the single-key form on the same sheet.
+srai	2211 F000	ឰ	eye		SraiKhmer Normal. Joined drawings compared with the single-key form on the same sheet.

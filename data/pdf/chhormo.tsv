@@ -1,0 +1,129 @@
+Observed PDF byte (hex)	Cautious reading (Unicode)	Source	Verification	Notes
+20	U+200B	CFF + TrueType	Inferred	Zero advance, blank.
+21	U+0021	CFF	Verified visually	Preserve punctuation.
+26	U+17D0	CFF	Inferred	Inherited from abc-zwsp-cks.
+28	U+0028	CFF	Verified visually	Preserve punctuation.
+29	U+0029	CFF	Verified visually	Preserve punctuation.
+2C	U+17D2 U+1794	CFF	Inferred	Inherited from abc-zwsp-cks.
+2D	U+002D	CFF	Verified visually	Preserve punctuation.
+2E	U+0020	CFF + TrueType	Inferred	Positive advance, blank.
+2F	U+002C	CFF	Inferred	Inherited from abc-zwsp-cks.
+30	U+17E0	CFF	Inferred	Inherited from abc-zwsp-cks.
+31	U+17E1	CFF	Inferred	Inherited from abc-zwsp-cks.
+32	U+17E2	CFF	Inferred	Inherited from abc-zwsp-cks.
+33	U+17E3	CFF	Inferred	Inherited from abc-zwsp-cks.
+34	U+17E4	CFF	Inferred	Inherited from abc-zwsp-cks.
+35	U+17E5	CFF	Inferred	Inherited from abc-zwsp-cks.
+36	U+17E6	CFF	Inferred	Inherited from abc-zwsp-cks.
+37	U+17E7	CFF	Inferred	Inherited from abc-zwsp-cks.
+38	U+17E8	CFF	Inferred	Inherited from abc-zwsp-cks.
+39	U+17E9	CFF	Inferred	Inherited from abc-zwsp-cks.
+3A	U+17D2 U+1782	CFF	Inferred	Inherited from abc-zwsp-cks.
+3B	U+17D2 U+1780	CFF	Inferred	Inherited from abc-zwsp-cks.
+3C	U+17D2 U+1796	CFF	Inferred	Inherited from abc-zwsp-cks.
+3E	U+17D4	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+3F	U+003F	CFF	Verified visually	Preserve punctuation.
+40	U+17D7	CFF	Inferred	Inherited from abc-zwsp-cks.
+41	U+17C5	CFF	Inferred	Inherited from abc-zwsp-cks.
+42	U+1796	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+43	U+1787	CFF	Inferred	Inherited from abc-zwsp-cks.
+44	U+178C	CFF	Inferred	Inherited from abc-zwsp-cks.
+45	U+17C2	CFF	Inferred	Inherited from abc-zwsp-cks.
+46	U+1792	CFF	Inferred	Inherited from abc-zwsp-cks.
+47	U+17A2	CFF	Inferred	Inherited from abc-zwsp-cks.
+48	U+17D2 U+17A0	CFF	Inferred	Inherited from abc-zwsp-cks.
+49	U+17B8	CFF	Inferred	Inherited from abc-zwsp-cks.
+4A	U+17D2 U+1789	CFF	Inferred	Inherited from abc-zwsp-cks.
+4B	U+1782	CFF	Inferred	Inherited from abc-zwsp-cks.
+4C	U+17A1	CFF	Inferred	Inherited from abc-zwsp-cks.
+4D	U+17C6	CFF	Inferred	Inherited from abc-zwsp-cks.
+4E	U+178E	CFF	Inferred	Inherited from abc-zwsp-cks.
+4F	U+17BF	CFF	Inferred	Inherited from abc-zwsp-cks.
+50	U+1797	CFF	Inferred	Inherited from abc-zwsp-cks.
+51	U+1788	CFF	Inferred	Inherited from abc-zwsp-cks.
+52	U+17D2 U+179A	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+53	U+17D2 U+1790	CFF	Inferred	Inherited from abc-zwsp-cks.
+54	U+1791	CFF	Inferred	Inherited from abc-zwsp-cks.
+55	U+17BC	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+56	U+17D2 U+179C	CFF	Inferred	Inherited from abc-zwsp-cks.
+57	U+17BA	CFF	Inferred	Inherited from abc-zwsp-cks.
+58	U+1783	CFF	Inferred	Inherited from abc-zwsp-cks.
+59	U+17BD	CFF	Inferred	Inherited from abc-zwsp-cks.
+5B	U+17B1 U+17D2 U+1799	CFF	Inferred	Inherited from abc-zwsp-cks.
+5F	U+17CD	CFF	Inferred	Inherited from abc-zwsp-cks.
+61	U+17B6	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+62	U+1794	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+63	U+1785	CFF	Inferred	Inherited from abc-zwsp-cks.
+64	U+178A	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+65	U+17C1	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+66	U+1790	CFF	Inferred	Inherited from abc-zwsp-cks.
+67	U+1784	CFF	Inferred	Inherited from abc-zwsp-cks.
+68	U+17A0	CFF	Inferred	Inherited from abc-zwsp-cks.
+69	U+17B7	CFF	Inferred	Inherited from abc-zwsp-cks.
+6A	U+1789	CFF	Inferred	Inherited from abc-zwsp-cks.
+6B	U+1780	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+6C	U+179B	CFF	Inferred	Inherited from abc-zwsp-cks.
+6D	U+1798	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+6E	U+1793	CFF	Inferred	Inherited from abc-zwsp-cks.
+6F	U+17C0	CFF	Inferred	Inherited from abc-zwsp-cks.
+70	U+1795	CFF	Inferred	Inherited from abc-zwsp-cks.
+71	U+1786	CFF	Inferred	Inherited from abc-zwsp-cks.
+72	U+179A	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+73	U+179F	CFF	Inferred	Inherited from abc-zwsp-cks.
+74	U+178F	CFF	Inferred	Inherited from abc-zwsp-cks.
+75	U+17BB	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+76	U+179C	CFF	Inferred	Inherited from abc-zwsp-cks.
+77	U+17B9	CFF	Inferred	Inherited from abc-zwsp-cks.
+78	U+1781	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+79	U+1799	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+7A	U+178B	CFF	Inferred	Inherited from abc-zwsp-cks.
+7C	U+17AE	CFF	Inferred	Inherited from abc-zwsp-cks.
+7D	U+17A5	CFF	Inferred	Inherited from abc-zwsp-cks.
+8F	U+17CA	CFF	Inferred	PDF Differences quoteleft to 91 only. Original keyboard unverified.
+90	U+17CC	CFF	Inferred	PDF Differences quoteright to 92 only. Original keyboard unverified.
+A2	U+17D2 U+1787	CFF	Inferred	Inherited from abc-zwsp-cks.
+A3	U+17C8	CFF	Inferred	Inherited from abc-zwsp-cks.
+A6	U+17AC	CFF	Inferred	Inherited from abc-zwsp-cks.
+A7	U+17D2 U+1792	CFF	Inferred	Inherited from abc-zwsp-cks.
+A8	U+17C9	CFF	Inferred	Inherited from abc-zwsp-cks.
+A9	U+17D2 U+1785	CFF	Inferred	Inherited from abc-zwsp-cks.
+AB	U+17A7	CFF	Inferred	Inherited from abc-zwsp-cks.
+AC	U+17AB	CFF	Inferred	Inherited from abc-zwsp-cks.
+AE	U+17D2 U+179A	CFF	Inferred	Inherited from abc-zwsp-cks.
+B2	U+00AB	CFF	Inferred	Inherited from abc-zwsp-cks.
+B3	U+00BB	CFF	Inferred	Inherited from abc-zwsp-cks.
+B4	U+17CB	CFF	Inferred	Inherited from abc-zwsp-cks.
+B5	U+17D2 U+1798	CFF	Inferred	ToUnicode U+03BC normalized to U+00B5.
+B6	U+17D2 U+1784	CFF	Inferred	Inherited from abc-zwsp-cks.
+B9	U+17D2 U+178F	CFF	Verified duplicate, inferred reading	B9 and FE have identical outlines and advances.
+BC	U+17C7	CFF	Inferred	Inherited from abc-zwsp-cks.
+BE	U+17CF	CFF	Inferred	Inherited from abc-zwsp-cks.
+BF	U+002E	CFF	Inferred	Inherited from abc-zwsp-cks.
+C0	U+003B	CFF	Inferred	Inherited from abc-zwsp-cks.
+C4	U+17D2 U+1788	CFF	Inferred	Inherited from abc-zwsp-cks.
+C6	U+17D2 U+178D	CFF	Inferred	Inherited from abc-zwsp-cks.
+C7	U+17D2 U+1783	CFF	Inferred	Inherited from abc-zwsp-cks.
+C8	U+178F	CFF	Inferred	Inherited from abc-zwsp-cks.
+C9	U+17AF	CFF	Inferred	Inherited from abc-zwsp-cks.
+CB	U+1782	CFF	Inferred	Inherited from abc-zwsp-cks.
+CC	U+1786	CFF	Inferred	Inherited from abc-zwsp-cks.
+CE	U+1792	CFF	Inferred	Inherited from abc-zwsp-cks.
+CF	U+1785	CFF	Inferred	Inherited from abc-zwsp-cks.
+D1	U+17D2 U+178E	CFF	Inferred	Inherited from abc-zwsp-cks.
+D4	U+1797	CFF + TrueType	Paired drawing, inferred reading	CFF and TrueType agree.
+D8	U+17D2 U+1789	CFF	Inferred	Inherited from abc-zwsp-cks.
+DA	U+17BC	CFF	Inferred	Inherited from abc-zwsp-cks.
+DC	U+17BD	CFF	Inferred	Inherited from abc-zwsp-cks.
+DE	U+17D2 U+1791	CFF	Inferred	Inherited from abc-zwsp-cks.
+DF	U+17D2 U+179F	CFF	Inferred	Inherited from abc-zwsp-cks.
+E1	U+1794 U+17B6	CFF	Inferred	Inherited from abc-zwsp-cks.
+E6	U+17D2 U+178B	CFF	Inferred	Inherited from abc-zwsp-cks.
+E7	U+17D2 U+1781	CFF	Inferred	Inherited from abc-zwsp-cks.
+E9	U+17C3	CFF	Inferred	Inherited from abc-zwsp-cks.
+EE	U+1780	CFF	Inferred	Inherited from abc-zwsp-cks.
+F0	U+17D2 U+17A2	CFF	Inferred	Inherited from abc-zwsp-cks.
+F1	U+17D2 U+1793	CFF	Inferred	Inherited from abc-zwsp-cks.
+F8	U+17D2 U+179B	CFF	Inferred	Inherited from abc-zwsp-cks.
+FA	U+17BB	CFF	Inferred	Inherited from abc-zwsp-cks.
+FC	U+17D2 U+1799	CFF	Inferred	Inherited from abc-zwsp-cks.
+FE	U+17D2 U+178F	CFF	Verified duplicate, inferred reading	B9 and FE have identical outlines and advances.

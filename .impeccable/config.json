@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-21T23:45:14.117Z",
+        "reason": "Codex review at 1280px and 390px found no document header border and a 12px gap to the drop zone. Summary padding is 18px with text 22px below the rule in both states."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "tests/html.test.js"
+        ],
+        "createdAt": "2026-12-22T11:42:22.437Z",
+        "reason": "Codex review found Arial only in HTML parser fixtures for CSS precedence and preservation of Latin text beside legacy Khmer."
+      }
+    ]
+  }
+}
