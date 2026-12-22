@@ -4,17 +4,31 @@ Open a local file or drop it on Khmercode. The reader works on a copy of the byt
 
 | Input | What Khmercode saves | What to check |
 | --- | --- | --- |
-| PDF | Reflowed text via *Save as PDF* in the print dialog | The reader follows the text layer. Columns, tables, raised marks, and fonts with incomplete character maps can confuse it. Pages without text are listed. Scans require [OCR](https://khmerscan.com/). The link opens KhmerScan without sending the file. |
+| PDF | The same pages, with Khmer Unicode under them | The reader follows the text layer. Columns, tables, raised marks, and fonts with incomplete character maps can confuse it. Pages without text are listed. Scans require [OCR](https://khmerscan.com/). The link opens KhmerScan without sending the file. |
 | HTML, HTM, XHTML, XHT | New HTML or XHTML page | Saved source only. The reader understands common entities, paragraph and table boundaries, font tags, inline styles, and a subset of selectors in embedded stylesheets. It ignores scripts, external stylesheets, remote fonts, and other resources. |
 | Word 97–2003 DOC | New Word document (*.docx*) | Main text, including visible field results. Check inferred fonts and unusual encodings. Headers, footnotes, text boxes, objects, macros, and page layout are omitted. For other versions, save a DOCX copy in the original program. |
 | DOCX, ODT, RTF | A new document of the same type | Converted runs use Khmer OS Battambang. Field codes stay unchanged. A field update can undo the conversion of its result. |
 | Plain text | UTF-8 | The website recognizes UTF-8, UTF-16 with a byte order mark, and Windows-1252. Use UTF-8 for plain text on the command line. |
 
-The button beside *Copy to clipboard* names the output format. For PDFs, web pages, and binary Word files, the new document contains only the edited text. The original layout, images, scripts, and links are omitted. The PDF option depends on the browser or operating system offering a PDF destination. For an exact copy of the edited characters, use *Save as text* (*-unicode.txt*, UTF-8). The command line always writes text to standard output. To transcribe the result, copy the Unicode text to Khmeroman.
+The button beside *Copy to clipboard* names the output format. For web pages and binary Word files, the new document contains only the edited text. The original layout, images, scripts, and links are omitted. PDFs are described below. For an exact copy of the edited characters, use *Save as text* (*-unicode.txt*, UTF-8). The command line always writes text to standard output. To transcribe the result, copy the Unicode text to Khmeroman.
 
 ## How the readers choose a layout
 
 Khmercode checks the text as well as the face name. It sets aside runs already in Khmer Unicode and checks unfamiliar faces against a Khmer word list. A familiar Western face can be a substitute for a missing legacy font. It needs both a legacy-looking sample and a strong reading to qualify. Font names alone cannot establish the coverage of an embedded subset. A run containing both Unicode Khmer and legacy codes is kept intact.
+
+### Corrected PDFs
+
+*Save as PDF* keeps every page as it looks, with its fonts, pictures, and layout. Under the drawing it puts the whole text of the page in Khmer Unicode, so that searching, copying, and reading aloud find Khmer instead of legacy characters. Pages with no legacy text and no edits stay as they are.
+
+- The drawing does not change. An edit made on the page goes into the hidden text, on the line it stands for, and the printed line above it still shows the original.
+- A corrected copy opens as Khmer Unicode, and its hidden text can be edited and saved again.
+- A program that edits the visible text of the PDF still finds the legacy font there.
+- The file is only added to. The original stays inside it byte for byte, so a corrected copy is not a way to remove text from a document. A digital signature no longer covers the whole file.
+- In a tagged PDF, a screen reader that follows the tags can miss the hidden text.
+- Before saving, Khmercode reads the copy back and compares every corrected page. If one differs, nothing is saved. Encrypted and damaged files are refused too, and files that name a font by its glyph numbers without holding it, since the correction would change how they look. The page then says so and offers *Print the text*, which prints the edited text alone through the browser.
+- For a PDF with no legacy text and no edits, *Save as PDF* prints the text.
+
+*Include a conversion log* is ticked until you untick it, and the page remembers the choice. The log lists the warnings shown on the page, each font with its layout, and how sure that layout is. It holds none of the document's text. *Save as text* puts it after the text, below a line of hyphens. PDF, DOCX, ODT, RTF, HTML, and XHTML files come in a ZIP file with it (*-unicode.zip*). Printed text carries it on a page of its own at the end. *Copy to clipboard* never includes it.
 
 *Review layouts* lists converted faces first, then possible legacy faces left unchanged. It omits ordinary text and Unicode runs. Changing a layout replaces the preview, so save any edits first.
 

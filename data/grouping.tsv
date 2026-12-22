@@ -15,9 +15,9 @@ layout	limon	Limon	Limon Group (Sath SokhaMony, Chhit WornNarith), 1994; the Chh
 layout	apsara	Apsara and Vorleak	the APSARA, VORLEAK, and NORLEAK fonts: Limon's letters, with ឫ ឬ ឭ ឮ ៖ on the shifted digit keys, as PAN's Apsara and Vorleak tables have them		limon
 layout	sekmeas08	Sekmeas08	Sekmeas08: Limon's letters, with signs of its own on the shifted digit keys (read by eye on sheet 17)		limon
 layout	sekmeas-2006	Sekmeas A, B, and C (2006)	Long Bolay's Sekmeas A1, A2, A3, B1, B3, and C1 of October 2006: Limon R1's drawings on every code but the shifted digit row and two more, where they draw ! ៗ ៛ $ % × ប៉ៅ (an ornament) បៅ បា on ! @ # $ % ^ & * ( ), ៖ on ², and ៕ on ¡ (read by eye on sheet 19)		limon
-layout	limon-b	Limon, UT, and Mrt fonts	the Limon faces of the UT Computer Center (UT, Mrt, LimonFant, LimonRound, LimonSample): ឪ and ឧ swapped between ] and «		limon
-layout	limon-b-sample	LimonSampleStand	the letters of the UT and Mrt fonts (ឪ on ], ឧ on «) with Latin digits on the shifted digit keys, បា on ', a comma on /, a full stop on >, ៖ on ¥	extends:limon-b	limon
-layout	truth	Truth (Wat Phnom T3, Truth-1, and Truth-5)	the layout of Wat Phnom T3, a Limon layout with signs, not digits, on # $ & ( * @, and of the Truth-1 and Truth-5 faces seen in texts, which type ្ម on ~; it rests on Wat Phnom T3, the tables, and real text. DC-Cam's Truth 11 and Truth15, though named Truth, follow Limon		limon
+layout	limon-b	UT and Mrt fonts	the Limon faces of the UT Computer Center (UT and Mrt): ឪ and ឧ swapped between ] and «		limon
+layout	limon-b-sample	LimonFant, LimonRound, and LimonSample	the letters of the UT and Mrt fonts (ឪ on ], ឧ on «) with Latin digits on the shifted digit keys, បា on ', a comma on /, a full stop on >, ៖ on ¥	extends:limon-b	limon
+layout	truth	Truth (Wat Phnom T1 to T5, Truth-1, and Truth-5)	the layout of Wat Phnom T3, a Limon layout with signs, not digits, on # $ & ( * @, and of the Truth-1 and Truth-5 faces seen in texts, which type ្ម on ~; it rests on the Wat Phnom fonts, the tables, and real text. DC-Cam's Truth 11 and Truth15, though named Truth, follow Limon		limon
 layout	limon-aksarchreang	AKSARCHREANG (Bidokk1 of 2006)	Vann Chansaren's AKSARCHREANG of 2006 (unique ID Alts:Bidokk1), known from the subsets four Khmer translations of Buddhist books of 2013 and 2016 embed (eLibrary of Cambodia): Limon's keys, with បា on ), ឬ on ¤, and ឮ on Ã, where the Limon fonts draw ប, ្ញុ, and nothing	extends:limon	limon
 layout	angkorian	Angkorian letters (Angkor1 to Angkor5)	Vong Sotheara's Angkor1 to Angkor5, the Angkorian letters of the NUNV/UNDP and UNESCO team (1998 and after): Limon's consonants, signs of their own on many keys, and Angkorian letters with no Unicode form on the shifted digit keys		limon
 layout	khek	Khek	Khek Brothers (Kantol Khek), Anlongvill Khek and the other Khek faces; the Macintosh editions keep the same bytes		khek
@@ -246,14 +246,14 @@ hash	1319ee17d0c23e5a	abc2	L draws a part of ឡ (្ឡ); build of 1994-07-18
 hash	a5e7623e357a355f	abc2	L draws a part of ឡ (្ឡ); build of 1994-07-19		
 hash	4eea307f7562ce4b	abc2	L draws a part of ឡ (្យ); build of 1994-07-02		
 hash	b73f2b3d17956b81	abc2	L draws a part of ឡ (្ប); build of 1994-07-02		
-hash	779e9869ab89f63f	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
-hash	33b03ad0d4de629f	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
-hash	a2251acdd64a4017	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
-hash	1bc19098d3b9351c	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
-hash	53f3650426cea715	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
-hash	5920bdba11ddb50b	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
-hash	0ec809518713327d	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
-hash	d8715e818e22815a	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
+hash	779e9869ab89f63f	limon-b-sample	since 2026-12-23: Latin digits on the shifted digit keys, បា on ', a comma on /, a full stop on >, ៖ on ¥, បៅ on ", and ្ប on the comma, as LimonSampleStand has them and no UT or Mrt font does		
+hash	33b03ad0d4de629f	limon-b-sample	since 2026-12-23: Latin digits on the shifted digit keys, បា on ', a comma on /, a full stop on >, ៖ on ¥, បៅ on ", and ្ប on the comma, as LimonSampleStand has them and no UT or Mrt font does		
+hash	a2251acdd64a4017	limon-b-sample	since 2026-12-23: Latin digits on the shifted digit keys, បា on ', a comma on /, a full stop on >, ៖ on ¥, បៅ on ", and ្ប on the comma, as LimonSampleStand has them and no UT or Mrt font does		
+hash	1bc19098d3b9351c	limon-b-sample	since 2026-12-23: Latin digits on the shifted digit keys, បា on ', a comma on /, a full stop on >, ៖ on ¥, បៅ on ", and ្ប on the comma, as LimonSampleStand has them and no UT or Mrt font does		
+hash	53f3650426cea715	limon-b-sample	since 2026-12-23: Latin digits on the shifted digit keys, បា on ', a comma on /, a full stop on >, ៖ on ¥, បៅ on ", and ្ប on the comma, as LimonSampleStand has them and no UT or Mrt font does		
+hash	5920bdba11ddb50b	limon-b-sample	since 2026-12-23: Latin digits on the shifted digit keys, បា on ', a comma on /, a full stop on >, ៖ on ¥, បៅ on ", and ្ប on the comma, as LimonSampleStand has them and no UT or Mrt font does		
+hash	0ec809518713327d	limon-b-sample	since 2026-12-23: Latin digits on the shifted digit keys, បា on ', a comma on /, a full stop on >, ៖ on ¥, បៅ on ", and ្ប on the comma, as LimonSampleStand has them and no UT or Mrt font does		
+hash	d8715e818e22815a	limon-b-sample	since 2026-12-23: Latin digits on the shifted digit keys, បា on ', a comma on /, a full stop on >, ៖ on ¥, បៅ on ", and ្ប on the comma, as LimonSampleStand has them and no UT or Mrt font does		
 hash	d9a9b1f38e7fb937	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
 hash	f61b5d02877020b6	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
 hash	f7012cb20ebfc77a	limon-b	a UT Computer Center face: ឪ on ] and ឧ on «		
@@ -459,7 +459,7 @@ hash	466f2991b2323fec	abc-mac-abc	ABC-FANCY-02: placed by eye, without a vote: a
 hash	840dd80e5ee709f3	abc-mac-abc	ABC-FANCY-03: placed by eye, without a vote: an ABC face converted from the Macintosh whose labels, read by its Mac bytes, agree with the table on less than 85 % of the codes or read another letter on one; read through the Windows build of its design, as most ABC fonts so converted are, it follows abc-mac but on the codes those conversions draw otherwise (ខ្ញុំ on `, ៖ on Ð, + on +, ៎ on ±: recheck9-run/sheets/s10-abc-mac.png; recheck9-run/consensus-abcmac.txt)	mac,novote	
 hash	dbc42f5d89ab0c17	abc-mac-abc	ABC-FANCY-04: placed by eye, without a vote: an ABC face converted from the Macintosh whose labels, read by its Mac bytes, agree with the table on less than 85 % of the codes or read another letter on one; read through the Windows build of its design, as most ABC fonts so converted are, it follows abc-mac but on the codes those conversions draw otherwise (ខ្ញុំ on `, ៖ on Ð, + on +, ៎ on ±: recheck9-run/sheets/s10-abc-mac.png; recheck9-run/consensus-abcmac.txt)	mac,novote	
 hash	29f5bc471b506d38	abc-mac-abc	ABC-FANCY-05: placed by eye, without a vote: an ABC face converted from the Macintosh whose labels, read by its Mac bytes, agree with the table on less than 85 % of the codes or read another letter on one; read through the Windows build of its design, as most ABC fonts so converted are, it follows abc-mac but on the codes those conversions draw otherwise (ខ្ញុំ on `, ៖ on Ð, + on +, ៎ on ±: recheck9-run/sheets/s10-abc-mac.png; recheck9-run/consensus-abcmac.txt)	mac,novote	
-hash	16aa95dae1b63772	abc-mac-abc	ABC-FANCY-06: an ABC face converted from the Macintosh whose labels, read by its Mac bytes, pass the test of fit; its labels count; read through the Windows build of its design, as most ABC fonts so converted are, it follows abc-mac but on the codes those conversions draw otherwise (ខ្ញុំ on `, ៖ on Ð, + on +, ៎ on ±: recheck9-run/sheets/s10-abc-mac.png; recheck9-run/consensus-abcmac.txt)	mac	
+hash	16aa95dae1b63772	abc-mac-abc	ABC-FANCY-06: an ABC face converted from the Macintosh whose labels, read by its Mac bytes, pass the test of fit; its labels count; read through the Windows build of its design, as most ABC fonts so converted are, it follows abc-mac but on the codes those conversions draw otherwise (ខ្ញុំ on `, ៖ on Ð, + on +, ៎ on ±: recheck9-run/sheets/s10-abc-mac.png; recheck9-run/consensus-abcmac.txt); since 2026-12-23 without a vote: its labels take the Latin 0 on ¼ for ០, which left it at 84 % of 109 codes	mac,novote	
 hash	11654b5478cdaf65	abc-mac-abc	ABC-FANCY-07: an ABC face converted from the Macintosh whose labels, read by its Mac bytes, pass the test of fit; its labels count; read through the Windows build of its design, as most ABC fonts so converted are, it follows abc-mac but on the codes those conversions draw otherwise (ខ្ញុំ on `, ៖ on Ð, + on +, ៎ on ±: recheck9-run/sheets/s10-abc-mac.png; recheck9-run/consensus-abcmac.txt)	mac	
 hash	efc0f825978706a4	abc-mac-abc	ABC-FANCY-08: an ABC face converted from the Macintosh whose labels, read by its Mac bytes, pass the test of fit; its labels count; read through the Windows build of its design, as most ABC fonts so converted are, it follows abc-mac but on the codes those conversions draw otherwise (ខ្ញុំ on `, ៖ on Ð, + on +, ៎ on ±: recheck9-run/sheets/s10-abc-mac.png; recheck9-run/consensus-abcmac.txt)	mac	
 hash	044a794cb93e3ae3	abc-mac-abc	ABC-FANCY-10: placed by eye, without a vote: an ABC face converted from the Macintosh whose labels, read by its Mac bytes, agree with the table on less than 85 % of the codes or read another letter on one; read through the Windows build of its design, as most ABC fonts so converted are, it follows abc-mac but on the codes those conversions draw otherwise (ខ្ញុំ on `, ៖ on Ð, + on +, ៎ on ±: recheck9-run/sheets/s10-abc-mac.png; recheck9-run/consensus-abcmac.txt)	mac,novote	
@@ -664,10 +664,6 @@ font	APSARA_3	apsara	placed by its own codes
 font	APSARA_4	apsara	placed by its own codes		
 font	VORLEAK	apsara	placed by its own codes		
 font	NORLEAK	apsara	placed by its own codes		
-catalog	Wat Phnom T1	truth	a Wat Phnom face of the khmerfonts.info catalog, not held here: its table speaks for the truth layout
-catalog	Wat Phnom T2	truth	a Wat Phnom face of the khmerfonts.info catalog, not held here: its table speaks for the truth layout
-catalog	Wat Phnom T4	truth	a Wat Phnom face of the khmerfonts.info catalog, not held here: its table speaks for the truth layout
-catalog	Wat Phnom T5	truth	a Wat Phnom face of the khmerfonts.info catalog, not held here: its table speaks for the truth layout
 catalog	Khmer Courier Jyf	courbevoie	Khmer Courier Jyf (catalog 1679), not held here: its table speaks for Courbevoie, and the catalog's images of it were read		
 catalog	CKS Chrieng	kampot	Chrieng Siksacakr, which the catalog files as a Macintosh font under the name CKS Chrieng (catalog 438), not held here: its chart draws Kampot's outline on every code both have, so its table, keyed by the characters of Windows as the chart shows, speaks for Kampot	macfiled	
 catalog	#433	abc-zwsp-cks	Mo.Kha.Sa.Chrieng, which the catalog names CKS Chrieng (catalog 433; its 768 is another font of that name), not held here: its table speaks for the layout of the Center for Khmer Studies fonts		
@@ -714,3 +710,7 @@ hash	45b326815e4857c1	abc	ABC-FANCY-13 (catalog 1084), by eye. The scroll face h
 hash	45b62d470cffde7a	abc	ABC-FANCY-14 (catalog 934), by eye. The scroll face has full ឡ on L, ។ on the full stop, and ខ្ញុំ on ¹. The sign on > looks like the single stop seen on other scroll cuts.	novote	
 layout	srai	SraiKhmer	Literal Windows characters in the upper half of SraiKhmer Normal. The Latin alphabet stays Latin.		srai
 hash	e9f911d8b20a632d	srai	SraiKhmer Normal (catalog 1113), by eye. The literal Windows keys give the drawings. Converting them to Mac Roman bytes would move the consonants.	novote	
+hash	267087ae00afc56a	truth	since 2026-12-23: signs, not digits, on @ $ & ( *, as Wat Phnom T3 has them; a children's book of 2011 is set in T1 to T4		
+hash	09854b4835223b51	truth	since 2026-12-23: signs, not digits, on @ $ & ( *, as Wat Phnom T3 has them; a children's book of 2011 is set in T1 to T4		
+hash	99b8610b62ce7982	truth	since 2026-12-23: signs, not digits, on @ $ & ( *, as Wat Phnom T3 has them; a children's book of 2011 is set in T1 to T4		
+hash	3f8b0b29ae51fff5	apsara	since 2026-12-23: ឫ ឬ ឭ ឮ on # $ % &, ឱ្យ on (, បា on ), and ៖ on *, as the APSARA fonts have them; the drawings and the catalog's table agree on all		

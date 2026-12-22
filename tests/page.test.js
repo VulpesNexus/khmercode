@@ -9,7 +9,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const KHMER = {
   river: "ទន្លេមេគង្គហូរកាត់ប្រទេសកម្ពុជាពីខាងជើងទៅខាងត្បូង ហើយផ្ដល់ត្រីដល់អ្នកភូមិ។",
   fields: "ទន្លេមេគង្គហូរកាត់ប្រទេសកម្ពុជាពីខាងជើងទៅខាងត្បូង ហើយផ្ដល់ត្រីដល់អ្នកភូមិ។ កសិករភាគច្រើនដាំស្រូវនៅរដូវវស្សា ហើយលក់អង្ករនៅផ្សារក្នុងក្រុង។",
-  language: "ភាសាខ្មែរជាភាសាផ្លូវការនៃព្រះរាជាណាចក្រកម្ពុជា ហើយមនុស្សជាងដប់ប្រាំលាននាក់និយាយភាសានេះ។",
+  language: "ភាសាខ្មែរជាភាសាផ្លូវការនៃព្រះរាជាណាចក្រកម្ពុជា ហើយមនុស្សជិតម្ភៃលាននាក់និយាយភាសានេះ។",
   school: "កុមារទៅសាលារៀនរៀងរាល់ថ្ងៃ ហើយរៀនអាននិងសរសេរអក្សរខ្មែរជាមួយគ្រូរបស់ពួកគេ។ ពួកគេចូលចិត្តអានសៀវភៅរឿងព្រេង។",
   country: "ប្រទេសកម្ពុជាមានខេត្តនិងរាជធានីចំនួនម្ភៃប្រាំ។ ភ្នំពេញជារាជធានីនៃប្រទេសកម្ពុជា ហើយមានប្រជាជនច្រើនជាងគេ។ ទន្លេមេគង្គហូរកាត់ប្រទេសពីខាងជើងទៅខាងត្បូង។ កសិករភាគច្រើនដាំស្រូវនៅរដូវវស្សា ហើយនេសាទត្រីនៅបឹងទន្លេសាប។ កុមារទៅសាលារៀនរៀងរាល់ថ្ងៃ ហើយរៀនអាននិងសរសេរភាសាខ្មែរ។ អង្គរវត្តគឺជាប្រាសាទដ៏ធំនៅខេត្តសៀមរាប។ ភ្ញៀវទេសចរមកពីគ្រប់ទិសទីដើម្បីទស្សនាប្រាសាទនេះ។",
   family: "នៅពេលព្រឹក ម្ដាយរបស់ខ្ញុំទៅផ្សារដើម្បីទិញបន្លែ ត្រី និងសាច់។ ឪពុករបស់ខ្ញុំធ្វើការនៅក្រសួងសុខាភិបាល។ បងស្រីរបស់ខ្ញុំជាគ្រូបង្រៀននៅសាលាបឋមសិក្សា ហើយប្អូនប្រុសរបស់ខ្ញុំកំពុងរៀននៅសាកលវិទ្យាល័យ។ ពេលល្ងាច យើងទាំងអស់គ្នាញ៉ាំបាយជាមួយគ្នា ហើយនិយាយគ្នាលេងអំពីការងារនិងការសិក្សា។ ថ្ងៃអាទិត្យ យើងតែងតែទៅលេងជីដូនជីតានៅភូមិ។"
@@ -54,7 +54,7 @@ test("the page, opened from disk: verdicts, menu, output, copy, themes", { skip,
     await b.run(put(`"GkSrbBa©Úl ¬lIm:Un¦"`));
     assert.equal(await b.run(verdict), "This text is too short to tell which layout it uses. Add more text from the same source, typed with one legacy font.");
     assert.equal(await b.run(outputText), "អក្សរបញ្ចូល (លីម៉ូន)");
-    await b.run(put(typed(KHMER.school, "limon")));
+    await b.run(put(typed("ភាសាខ្មែរជាភាសាផ្លូវការនៃព្រះរាជាណាចក្រកម្ពុជា។", "limon")));
     assert.equal(await b.run(verdict), "Several layouts fit this text about equally well. Add more text from the same source, typed with one legacy font.");
     await b.run(put(`${typed(KHMER.country, "limon")} + "\\n\\n" + ${typed(KHMER.family, "fk")}`));
     assert.match(await b.run(verdict), /^Parts of this text read as Limon and others as FK: it was likely typed with several fonts\./);
@@ -88,7 +88,7 @@ test("the page, opened from disk: verdicts, menu, output, copy, themes", { skip,
     assert.equal(names["abc-mac-abc"], "ABC for the Macintosh (ABC's own fonts)");
     assert.equal(names["abc-zwsp-head01"], "ABC Zero Space (ABC-HEAD-01A)");
     assert.equal(names["abc-head08"], "ABC, ABC-TEXT-22, and ABC-HEAD-08");
-    assert.equal(names.truth, "Truth (Wat Phnom T3, Truth-1, and Truth-5)");
+    assert.equal(names.truth, "Truth (Wat Phnom T1 to T5, Truth-1, and Truth-5)");
     const rest = await b.run(`[...document.querySelectorAll("#layoutPick > :not(button)")].slice(${line + 1}).map(o => o.textContent)`);
     assert.deepEqual(rest, [...rest].sort((x, y) => x.localeCompare(y, "en")));
     // A layout chosen by hand stays while the text goes on, and goes when the text is replaced whole.
@@ -97,6 +97,10 @@ test("the page, opened from disk: verdicts, menu, output, copy, themes", { skip,
     await b.run(put(`document.getElementById("legacyInput").value + " ehIy"`));
     assert.equal(await b.run(`document.getElementById("layoutPick").value`), "abc");
     assert.equal(await b.run(outputText), await b.run(`Khmercode.toUnicode(document.getElementById("legacyInput").value, "abc")`));
+    await b.run(`document.getElementById("clearBtn").click()`); await wait(300);
+    // The Limon example is a real line, Article 5 of the Constitution as it was typed.
+    await b.run(`document.querySelectorAll(".example-row button")[0].click()`); await wait(500);
+    assert.deepEqual([await b.run(`document.getElementById("layoutPick").value`), await b.run(outputText)], ["limon", "ភាសា និង អក្សរដែលប្រើជាផ្លូវការ គឺភាសា និងអក្សរខ្មែរ ។"]);
     await b.run(`document.getElementById("clearBtn").click()`); await wait(300);
     await b.run(`document.querySelectorAll(".example-row button")[2].click()`); await wait(500);
     assert.equal(await b.run(`document.getElementById("layoutPick").value`), "fk");
@@ -161,6 +165,7 @@ test("documents: a dropped text file, its encodings, and each error", { skip, ti
     await b.run(`window.saved = []; HTMLAnchorElement.prototype.click = function () { saved.push(this.download); }`);
     await b.run(`document.getElementById("saveBtn").click()`);
     assert.deepEqual(await b.run(`saved`), ["lesson-unicode.txt"]);
+    assert.deepEqual(await b.run("[logLine.hidden, logBox.checked, logLine.textContent.trim()]"), [false, true, "Include a conversion log"]);
     assert.deepEqual(await b.run("legacyInput.value+=' '; legacyInput.dispatchEvent(new Event('input')); [saveBtn.disabled,copyBtn.disabled]"), [true,true]);
     // UTF-8 and UTF-16, and the count of one character.
     await b.run(drop([["one.txt", "x"]]));
@@ -437,14 +442,19 @@ test("documents in Word, OpenDocument, and RTF: each font with its layout, the K
       // Save writes the document under a name ending in -unicode.
       await b.run(`window.saved = []; HTMLAnchorElement.prototype.click = function () { saved.push(this.download); }`);
       await b.run(`document.getElementById("saveBtn").click()`); await wait(400);
+      // One file a click: a browser may refuse a second one, and then every later save. The log shares a ZIP with the document.
+      assert.deepEqual(await b.run(`saved`), ["lesson-unicode.zip"]);
+      assert.ok((await b.run("logLine.title")).endsWith(` The ${name.split(".")[1].toUpperCase()} and its log come in one ZIP file.`));
+      await b.run("saved.length = 0; logBox.click(); saveBtn.click()"); await wait(400);
       assert.deepEqual(await b.run(`saved`), [name.replace(".", "-unicode.")]);
+      await b.run("logBox.click()");
     }
     // Closing a structured document restores the full writing area.
     assert.equal(await b.run("legacyInput.offsetHeight"), 0);
     await b.run("closeDocument.click()");
     assert.ok(await b.run("legacyInput.offsetHeight") > 0);
     await b.run(put(`"GkSrbBa©Úl ¬lIm:Un¦"`));
-    assert.deepEqual(await b.run(`[document.getElementById("docSummary").hidden, document.getElementById("closeDocument").hidden]`), [true, true]);
+    assert.deepEqual(await b.run(`[document.getElementById("docSummary").hidden, document.getElementById("closeDocument").hidden, logLine.hidden]`), [true, true, true]);
     // A document without legacy text still has a saveable preview, without font noise.
     const plain = `<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/></w:rPr><w:t>Only English here, nothing more to see.</w:t></w:r></w:p></w:body></w:document>`;
     const bytes = [...await require("../js/zip.js").make([["word/document.xml", plain]])];
@@ -583,4 +593,66 @@ test("a text link opens the ordinary converter once and clears the fragment", { 
     assert.deepEqual(await b.run('[legacyInput.value, location.hash]'), ["", "#other=stays"]);
     assert.deepEqual(b.errors, []);
   } finally { await b.close(); }
+});
+
+test("the log keeps the warnings of the page, and is of what is saved", { skip, timeout: 120000 }, async () => {
+  const b = await open({ width: 1280, height: 900 });
+  try {
+    await b.run("window.blobs = []; URL.createObjectURL = x => { blobs.push(x); return 'blob:x'; }; HTMLAnchorElement.prototype.click = function () {}");
+    const log = async () => { await b.run("blobs.length = 0; saveBtn.click()"); await wait(300); return (await b.run("blobs[0].text()")).split("-".repeat(72))[1] || ""; };
+    const utf8 = s => [...Buffer.from(s, "utf8")];
+    // Text of two fonts: the verdict warns, and so does the log.
+    const two = await b.run(`${typed(KHMER.country, "limon")} + "\\n" + ${typed(KHMER.family, "fk")}`);
+    await b.run(drop([["two.txt", utf8(two)]])); await wait(600);
+    assert.match(await b.run(verdict), /^Parts of this text read as/);
+    assert.match(await log(), /Warnings\n- Parts of this text read as [^\n]+ and others as [^\n]+: it was likely typed with several fonts\.\n[^]*Several layouts in this text: unsure\./);
+    // Cyrillic opened with the wrong encoding, converted by hand: the warning is kept, without the words of the text.
+    await b.run(drop([["wrong.txt", utf8(Buffer.from("Привет, как у вас дела сегодня? Это простой русский текст.", "utf8").toString("latin1"))]])); await wait(400);
+    if (await b.run("verdict.textContent.includes('wrong encoding')")) {
+      await b.run("layoutPick.value = 'limon'; layoutPick.dispatchEvent(new Event('change'))"); await wait(400);
+      const wrong = await log();
+      assert.match(wrong, /- This text may have been opened with the wrong encoding\.\n/);
+      assert.ok(!/[\u0400-\u04ff]/.test(wrong));
+    }
+    // A key typed and taken back is no edit.
+    await b.run(drop([["one.txt", utf8(await b.run(typed(KHMER.country, "limon")))]])); await wait(400);
+    await b.run("legacyInput.value += 'x'; legacyInput.dispatchEvent(new Event('input')); legacyInput.value = legacyInput.value.slice(0, -1); legacyInput.dispatchEvent(new Event('input'))"); await wait(500);
+    assert.ok(!(await log()).includes("was edited"));
+    await b.run("legacyInput.value += ' x'; legacyInput.dispatchEvent(new Event('input'))"); await wait(500);
+    assert.ok((await log()).includes("- The text was edited on the page before it was saved."));
+    // Two files dropped during a conversion are refused, and the text in hand cannot be saved before it is ready.
+    await b.run(`(() => { const i = legacyInput; i.value = Array(400).fill(${typed(KHMER.country, "limon")}).join("\\n"); i.dispatchEvent(new Event("input")); })()`);
+    assert.equal(await b.run(`(() => { const dt = new DataTransfer(); for (const n of ["a.txt", "b.txt"]) dt.items.add(new File(["x"], n)); dropZone.dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true })); return saveBtn.disabled; })()`), true);
+    // The layouts of a document hold still while it is made.
+    await b.run("window.confirm = () => true");
+    await b.run(drop([["lesson.docx", [...await fixtures.docx()]]])); await wait(500);
+    assert.deepEqual(await b.run("(async () => { saveBtn.click(); const s = [...docFonts.querySelectorAll('select')], during = s.every(m => m.disabled); await new Promise(r => setTimeout(r, 600)); return [s.length > 0, during, s.some(m => m.disabled), saveBtn.disabled]; })()"), [true, true, false, false]);
+    assert.deepEqual(b.errors, []);
+  } finally { await b.close(); }
+});
+
+test("one gap around every separator; a file's format follows its name; the log's box shares the notes' line", { skip, timeout: 120000 }, async () => {
+  const sibling = path.join(__dirname, "../../Khmeroman/index.html");
+  // By the boxes: the top separator to the first frame, frame to frame, the last frame to the separators below, the height
+  // of a title (the gap on both sides of its letters), and the last separator to the footer.
+  const gaps = `(() => { const r = e => e.getBoundingClientRect(), px = (e, k) => parseFloat(getComputedStyle(e)[k]);
+    const f = [...document.querySelectorAll(".workspace > *")].filter(e => e.offsetParent && e.offsetHeight > 5), s = document.querySelector(".folded-section"), t = s.querySelector("summary");
+    return [r(f[0]).top - r(document.querySelector(".ledger-rule")).bottom, ...f.slice(1).map((e, i) => r(e).top - r(f[i]).bottom), r(document.querySelector(".folded-stack")).top - r(f.at(-1)).bottom, t.offsetHeight, px(document.querySelector(".app-shell"), "paddingBottom")].map(Math.round); })()`;
+  const b = await open({ width: 980, height: 900 });
+  try {
+    await wait(700);
+    assert.deepEqual(await b.run(gaps), [22, 22, 22, 59, 17]);
+    const long = "0c92c25e-dc28-478d-8438-dcac1bb112b0_".repeat(4) + "en.pdf", bytes = [...require("./import-fixtures.js").pdf(fixtures.legacy("language", "limon"), { font: "ABCDEF+LimonS1" })];
+    await b.run(drop([[long, bytes]])); await wait(500);
+    const place = "(() => { const l = [...dropLead.getClientRects()], m = dropMeta.getBoundingClientRect(), c = r => (r.top + r.bottom) / 2, last = l.reduce((a, b) => c(b) > c(a) ? b : a); return [new Set(l.map(r => Math.round(r.top / 8))).size > 1, Math.abs(c(last) - c(m)) < 6 && m.left > last.right]; })()";
+    assert.deepEqual(await b.run(place), [true, true]);
+    const line = "(() => { const c = e => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2; }; return [Math.abs(c(retryPassage) - c(logLine)) < 6, logLine.getBoundingClientRect().top >= retryPassage.getBoundingClientRect().bottom - 1]; })()";
+    assert.deepEqual(await b.run(line), [true, false]);
+    await b.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 900, deviceScaleFactor: 1, mobile: false }); await wait(200);
+    assert.deepEqual(await b.run(line), [false, true]);
+    assert.deepEqual(b.errors, []);
+  } finally { await b.close(); }
+  if (!fs.existsSync(sibling)) return;
+  const r = await open({ width: 980, height: 900, file: sibling });
+  try { await wait(700); assert.deepEqual((await r.run(gaps)).filter((_, i, a) => i < 2 || i > a.length - 4), [22, 22, 22, 59, 17]); } finally { await r.close(); }
 });

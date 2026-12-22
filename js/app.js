@@ -165,7 +165,8 @@
   // Khmer Unicode among legacy text (a quotation pasted into it) is left as it is: a run of Khmer letters, with the
   // spaces between them.
   const UNICODE_RUN = /([\u1780-\u17FF\u19E0-\u19FF](?:[\u1780-\u17FF\u19E0-\u19FF\u200B-\u200D]|\s+(?=[\u1780-\u17FF\u19E0-\u19FF]))*)/;
-  let job = 0, converted = "", keepLatin = true;
+  // The notes are what the log keeps of the lines under the Khmer.
+  let job = 0, converted = "", keepLatin = true, notes = [];
   const SHOWN = 200000;
   // The text cut where it is left in Latin letters: [text, true] for a passage left so.
   function latinCuts(text, id) {
@@ -182,7 +183,12 @@
     if (on) $("outputPanel").setAttribute("aria-busy", "true"); else $("outputPanel").removeAttribute("aria-busy");
     if (on && what) { $("leftNote").hidden = false; $("leftNote").textContent = what; }
   }
+  // A file refused or closed ends its own reading. It must not release a conversion still in hand.
+  let converting = false, saving = null;
+  const release = () => { if (!converting && !(saving && saving === doc)) busy(false); };
+  const settled = () => { converting = false; busy(false); };
   async function convert(text, id) {
+    converting = true;
     const mine = ++job, signs = producedBy(id), frag = document.createDocumentFragment();
     const t0 = performance.now();
     let out = "", left = 0, marks = 0, latin = 0, shown = 0;
@@ -229,7 +235,7 @@
     output.replaceChildren(frag);
     output.scrollTop = 0;
     showNotes(left, latin, report, out.length > shown ? out.length : 0);
-    busy(false);
+    settled();
     window.khmercodeLastConversion = { characters: text.length, ms: Math.round(performance.now() - t0), parts: ps.length, left, latin };
   }
 
@@ -245,21 +251,27 @@
   };
   function showNotes(left, latin, report, cut = 0) {
     const lines = [];
-    if (cut) lines.push(el("span", { textContent: `The first ${SHOWN.toLocaleString("en-US")} characters are shown. You can copy all ${cut.toLocaleString("en-US")}.` }));
+    const shown = [];
+    if (cut) shown.push(el("span", { textContent: `The first ${SHOWN.toLocaleString("en-US")} characters are shown. You can copy all ${cut.toLocaleString("en-US")}.` }));
     if (report) {
       for (const [k, say] of Object.entries(REPORT)) if (report[k]) lines.push(el("span", { textContent: say(report[k]) }));
       for (const id of report.twins) lines.push(el("span", {}, "The text holds characters only a Macintosh gives: it was read with ", italic(NAME(id)), "."));
     }
     if (left) lines.push(el("span", { textContent: `${count(left, "character", "characters")} ${left === 1 ? "was" : "were"} left as ${left === 1 ? "it was" : "they were"}, underlined with dots: the layout has no Khmer sign for ${left === 1 ? "it" : "them"}.` }));
-    if (latin) lines.push(el("span", { textContent: `${count(latin, "passage was", "passages were")} left in Latin letters, underlined with dots: ${latin === 1 ? "it reads" : "they read"} as ordinary Latin writing and not as Khmer.` }),
-      Object.assign(el("button", { type: "button", className: "btn btn-sm", id: "convertLatin", textContent: latin === 1 ? "Convert it too" : "Convert them too" }), { onclick: () => { keepLatin = false; render(); } }));
+    if (latin) lines.push(el("span", { textContent: `${count(latin, "passage was", "passages were")} left in Latin letters, underlined with dots: ${latin === 1 ? "it reads" : "they read"} as ordinary Latin writing and not as Khmer.` }));
+    // A saved file has no underlines, and all of the text.
+    notes = lines.map(l => l.textContent.replace(", underlined with dots", ""));
+    lines.unshift(...shown);
+    if (latin) lines.push(Object.assign(el("button", { type: "button", className: "btn btn-sm", id: "convertLatin", textContent: latin === 1 ? "Convert it too" : "Convert them too" }), { onclick: () => { keepLatin = false; render(); } }));
     $("leftNote").hidden = !lines.length;
     $("leftNote").replaceChildren(...lines.flatMap((l, i) => i ? [" ", l] : [l]));
   }
 
-  // ---- Examples: one line each, typed with the converter in three layouts ----
+  // ---- Examples: one line each ----
+  // Limon: Article 5 of the Constitution of Cambodia, "The official language and script are Khmer", key for key as a
+  // document in Limon S1 types it. The other two are lines composed for the page, typed by the converter.
   const EXAMPLES = [
-    ["limon", "Limon", "ភាសាខ្មែរជាភាសាផ្លូវការនៃព្រះរាជាណាចក្រកម្ពុជា ហើយមនុស្សជាងដប់ប្រាំលាននាក់និយាយភាសានេះ។"],
+    ["limon", "Limon", null, "Pasa nig GkSrEdleRbICapøÚvkar KWPasa nigGkSrExµr ."],
     ["khek", "Khek", "ពេលព្រឹកម្ដាយរបស់ខ្ញុំទៅផ្សារដើម្បីទិញបន្លែ ត្រី និងសាច់សម្រាប់អាហារថ្ងៃត្រង់។"],
     ["fk", "FK", "ទន្លេមេគង្គហូរកាត់ប្រទេសកម្ពុជាពីខាងជើងទៅខាងត្បូង ហើយផ្ដល់ត្រីដល់អ្នកភូមិ។"]
   ];
@@ -269,9 +281,9 @@
       // Khmeroman's empty state: a sentence, then the examples on a row of their own.
       box.replaceChildren(el("p", { textContent: "Paste legacy text above or open a document to convert it, or try text typed in one of these:" }),
         el("div", { className: "example-row" },
-          ...EXAMPLES.map(([id, name, khmer]) => {
+          ...EXAMPLES.map(([id, name, khmer, typed]) => {
             const b = el("button", { type: "button", className: "btn btn-sm btn-ghost", textContent: name });
-            b.addEventListener("click", () => { if (!closeDocument(false)) return; input.value = K.toLegacy(khmer, id); replaced = true; update(); input.focus(); });
+            b.addEventListener("click", () => { if (!closeDocument(false)) return; input.value = typed || K.toLegacy(khmer, id); replaced = true; update(); input.focus(); });
             return b;
           })));
     } else box.replaceChildren(el("p", { textContent: kind === "unicode" ? "Nothing to convert." :
@@ -297,13 +309,14 @@
   // passage found is judged as the verdict judges one.
   async function extend() {
     const text = input.value, mine = ++job, W = 400, S = 200;
+    converting = true;
     busy(true, "Reading the whole text…");
     let at = -1;
     for (let p = 0; p < text.length && at < 0; p += S) {
       if (K.looksLegacy(text.slice(p, p + W))) at = p;
       if (p % (S * 2000) === 0) { await new Promise(r => setTimeout(r)); if (mine !== job) return; }
     }
-    busy(false);
+    settled();
     whole = true;
     // Nothing found: the verdict of the beginning, which says what the text is instead.
     verdict = at < 0 ? K.verdict(text.slice(0, 4000)) : K.verdict(text.slice(at));
@@ -326,7 +339,7 @@
     if (docMode()) return renderDocument();
     $("importText").hidden = true;
     output.hidden = false;
-    $("docSummary").hidden = $("docReview").hidden = $("retryPassage").hidden = true;
+    $("docSummary").hidden = $("docReview").hidden = $("retryPassage").hidden = $("logLine").hidden = true;
     const v = verdict, words = sentence(v);
     $("verdict").hidden = !words.length;
     $("verdict").replaceChildren(...words);
@@ -335,8 +348,10 @@
     fillMenu(v.candidates, value);
     $("outputRow").hidden = !value;
     $("outputEmpty").hidden = !!value;
+    $("logLine").hidden = !doc || !value;
+    sayLog("");
     if (value) convert(input.value, value);
-    else { job++; busy(false); converted = ""; output.replaceChildren(); $("leftNote").hidden = true; showEmpty(v.utf8Preview ? "encoding" : v.kind); }
+    else { job++; settled(); converted = ""; output.replaceChildren(); $("leftNote").hidden = true; showEmpty(v.utf8Preview ? "encoding" : v.kind); }
     // Spoken once the typing stops, and only when what is said changes.
     clearTimeout(speakTimer);
     const say = plain(words);
@@ -352,15 +367,16 @@
       input.value = "";
       e.stopImmediatePropagation();
       $("importText").focus();
-    } else { ++job; busy(true); message(""); }
+    } else { ++job; converting = true; busy(true); message(""); }
   }, true);
   $("importText").addEventListener("input", () => {
     if (!docMode() || !doc.structured.importOnly) return;
     ++opening;
-    busy(false);
+    release();
     message("");
     converted = $("importText").value;
     doc.edited = true;
+    sayPDF();
   });
 
   // ---- Copy and save ----
@@ -391,40 +407,122 @@
   }
   $("copyBtn").addEventListener("click", () => copyText($("copyBtn")));
   $("saveTextBtn").addEventListener("click", saveText);
-  const MIME = { docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", odt: "application/vnd.oasis.opendocument.text", rtf: "application/rtf" };
+  const MIME = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", odt: "application/vnd.oasis.opendocument.text", rtf: "application/rtf" };
   function download(data, name, type) {
     const a = el("a", { href: URL.createObjectURL(new Blob([data], { type })), download: name });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     $("status").textContent = `Saved as ${name}.`;
   }
+  // The log is on unless it was turned off, which the page remembers as it does the theme.
+  const logBox = $("logBox");
+  logBox.checked = store.get("log", true);
+  logBox.addEventListener("change", () => store.set("log", logBox.checked));
+  // What the verdict on a plain text warns of: without the advice on using the page, and without the words of the text.
+  function warned(v) {
+    const start = v.from > 0 ? [`The legacy text starts after the first ${count(v.from, "character", "characters")}.`] : [];
+    const why = {
+      draft: () => `The text may have been typed in ${NAME(v.layout)}, but its table is too weak to be sure.`,
+      short: () => v.reason === "short" ? "This text is too short to tell which layout it uses." : "Several layouts fit this text about equally well.",
+      mixed: () => `Parts of this text read as ${NAME(v.layouts[0])} and others as ${NAME(v.layouts[1])}: it was likely typed with several fonts.`,
+      unicode: () => "This text is already in Khmer Unicode.",
+      unknown: () => "This looks like Khmer typed with a legacy font, but no layout known here reads it.",
+      "not-khmer": () => v.utf8Preview ? "This text may have been opened with the wrong encoding." : "No legacy Khmer could be identified in this text.",
+      sampled: () => "The sampled text does not appear to contain legacy text."
+    }[v.kind];
+    return why ? [...start, why()] : start;
+  }
+  function logOf(saved) {
+    const d = doc.structured, fonts = [];
+    if (d) {
+      for (const f of d.fonts) fonts.push({ name: f.name || "No font named", chars: f.chars, layout: f.layout && NAME(f.layout), sure: sureness(f, true) });
+      // The reader of a PDF settles some runs itself, and the list of fonts leaves them out.
+      const own = new Map();
+      for (const p of d.pieces) if (p.fixed && p.font && !d.fonts.some(f => f.name === p.font)) {
+        const f = own.get(p.font) || own.set(p.font, { name: p.font, chars: 0, sure: p.mode ? "Read from the glyphs of the PDF." : "Already Unicode: left as it is." }).get(p.font);
+        f.chars += p.text.length;
+      }
+      fonts.push(...own.values());
+    } else {
+      const f = { decision: verdict, layout: pick.value, byHand: !!chosen };
+      fonts.push({ layout: NAME(f.layout), sure: verdict.kind === "mixed" && !chosen ? "Several layouts in this text: unsure." : sureness(f, true) });
+    }
+    return window.KhmercodeExport.log({
+      file: doc.name, encoding: doc.encoding, saved, date: new Date(), version: $("version").textContent, notes: d ? notes : [...warned(verdict), ...notes], fonts,
+      edited: d ? !!d.importOnly && converted !== doc.fresh : input.value !== doc.fresh
+    });
+  }
+  const savedName = end => doc.name.replace(/(\.[^.]+)?$/, "-unicode" + end);
   function saveText() {
     if (!doc || $("saveBtn").disabled) return;
-    download("\uFEFF" + converted, doc.name.replace(/(\.[^.]+)?$/, "-unicode.txt"), "text/plain;charset=utf-8");
+    const name = savedName(".txt");
+    download("\uFEFF" + (logBox.checked ? window.KhmercodeExport.append(converted, logOf(name)) : converted), name, "text/plain;charset=utf-8");
     doc.edited = false;
+  }
+  // A PDF with legacy text, or with edits, is saved as its own pages with Khmer Unicode under them (js/pdf-write.js).
+  // Otherwise there is nothing to correct, and its text can be printed.
+  const corrects = () => doc.structured.format === "pdf" && (doc.structured.correctable() || converted !== doc.fresh);
+  function sayPDF() {
+    if (doc.structured.format !== "pdf") return;
+    $("saveBtn").title = corrects() ? "Keep the pages as they look, with Khmer Unicode under them to search and copy"
+      : "Choose Save as PDF in the print dialog. Only the text is included.";
+    sayLog(corrects() ? "PDF" : "");
+  }
+  // The label stays short, to share a line with the notes. Its tooltip says where the log goes.
+  function sayLog(zipped) {
+    $("logLine").title = "The log lists warnings, fonts, and layouts. In saved or printed text it follows the text." + (zipped ? ` The ${zipped} and its log come in one ZIP file.` : "");
+  }
+  function printText() {
+    try { window.KhmercodeExport.printPDF(converted, logBox.checked && logOf()); }
+    catch { message("Printing is unavailable. Save the text instead."); }
+  }
+  function refusedPDF(why) {
+    const say = why === "encrypted" ? "This PDF is encrypted, so its pages cannot be corrected here."
+      : why === "font" ? "This PDF uses a font it does not contain, so its pages cannot be corrected without changing how they look."
+      : why === "browser" ? "This browser cannot correct the pages of a PDF. Try a newer one."
+      : "The pages of this PDF could not be corrected safely, so no copy was saved.";
+    $("leftNote").hidden = false;
+    $("leftNote").replaceChildren(say + " You can save the text, or print it as a PDF of its own. ",
+      Object.assign(el("button", { type: "button", className: "btn btn-sm", id: "printTextBtn", textContent: "Print the text" }), { onclick: printText }));
+    $("status").textContent = say;
   }
   $("saveBtn").addEventListener("click", async () => {
     if (!doc) return;
     if (!docMode()) return saveText();
-    const owner = doc, d = owner.structured, text = converted;
+    if (saving === doc) return;
+    const owner = saving = doc, d = owner.structured, text = converted;
     const kind = d.format, exporter = window.KhmercodeExport;
-    if (kind === "pdf") {
-      try { exporter.printPDF(text); }
-      catch { message("Printing is unavailable. Save the text instead."); }
-      return;
-    }
+    if (kind === "pdf" && !corrects()) { saving = null; return printText(); }
     const button = $("saveBtn");
+    // The layouts hold still while the file is made, and the log is of what is being saved.
+    const menus = [...$("docFonts").querySelectorAll("select")];
     button.disabled = $("saveTextBtn").disabled = true;
+    for (const m of menus) m.disabled = true;
+    $("importText").readOnly = true;
+    if ($("printTextBtn")) $("leftNote").hidden = true;
+    const slow = setTimeout(() => { if (doc !== owner) return; $("status").textContent = "Preparing the file…"; button.setAttribute("aria-busy", "true"); button.textContent = "Preparing…"; }, 500), said = button.textContent;
     try {
       const ext = kind === "doc" ? "docx" : kind;
-      const bytes = !d.importOnly ? await d.write() : kind === "doc" ? await exporter.word(text) : exporter.web(text, kind === "xhtml");
-      if (doc !== owner || converted !== text) return;
       const name = d.importOnly ? d.outputName.replace(/\.txt$/, "." + ext) : d.outputName;
-      download(bytes, name, MIME[ext] || (kind === "html" ? "text/html;charset=utf-8" : "application/xhtml+xml;charset=utf-8"));
+      const log = logBox.checked && logOf(name);
+      const bytes = kind === "pdf" ? await d.correct(text === owner.fresh ? undefined : text) : !d.importOnly ? await d.write() : kind === "doc" ? await exporter.word(text) : exporter.web(text, kind === "xhtml");
+      if (doc !== owner || converted !== text) return;
+      if (log) {
+        // One file a click: Chromium asks before a page saves a second one, and where that is refused it drops every
+        // later save of the tab, the document's too, and the page is not told (Edge, 2026-12-23).
+        const zip = await window.KhmercodeZip.make([[name, bytes, ext === "docx" || ext === "odt" || ext === "pdf"], [savedName("-log.txt"), "\uFEFF" + log]], new Date());
+        if (doc !== owner || converted !== text) return;
+        download(zip, savedName(".zip"), "application/zip");
+      } else download(bytes, name, MIME[ext] || (kind === "html" ? "text/html;charset=utf-8" : "application/xhtml+xml;charset=utf-8"));
       doc.edited = false;
-    } catch {
-      if (doc === owner) message("The document could not be saved. Copy the text instead.");
+    } catch (e) {
+      if (doc === owner && kind === "pdf") refusedPDF(e.kind);
+      else if (doc === owner) message("The document could not be saved. Copy the text instead.");
     } finally {
+      clearTimeout(slow);
+      if (saving === owner) saving = null;
+      if (doc === owner) { button.textContent = said; button.removeAttribute("aria-busy"); $("importText").readOnly = false; }
+      for (const m of menus) m.disabled = false;
       if (doc === owner) button.disabled = $("saveTextBtn").disabled = false;
     }
   });
@@ -519,8 +617,9 @@
     $("closeDocument").hidden = !doc;
     $("saveBtn").hidden = !doc;
     $("saveTextBtn").hidden = !docMode();
+    if (!doc) $("logLine").hidden = true;
     $("saveBtn").textContent = "Save as text";
-    $("saveBtn").removeAttribute("title");
+    for (const a of ["title", "aria-busy"]) $("saveBtn").removeAttribute(a);
   }
   function discardEdits() {
     return !doc?.edited || confirm("Discard your edits to the extracted text?");
@@ -528,7 +627,7 @@
   function closeDocument(clear = true) {
     if (!discardEdits()) return false;
     ++opening;
-    busy(false);
+    release();
     $("importText").value = "";
     if (!doc) return true;
     const was = docMode();
@@ -549,14 +648,14 @@
   // A folder or batch never selects a replacement document.
   function rejectedDrop(text) {
     ++opening;
-    busy(false);
+    release();
     message(text + (doc ? " The current document is still open." : ""));
   }
   async function open(list) {
     if (!list || !list.length) return;
     if (list.length > 1) { naming = ""; return rejectedDrop("Drop one document at a time."); }
     const ticket = ++opening;
-    message(""); busy(false);
+    message(""); release();
     const file = list[0], name = file.name || "The file";
     naming = file.name || "";
     if (file.size > DOC_LIMIT) return failedImport(`${name} is too large (${size(file.size)}). The page reads documents of up to 50 MB, and text files of up to 10 MB.`);
@@ -577,6 +676,7 @@
     if (!discardEdits()) return;
     doc = { name, encoding: read.encoding, characters: read.text.length };
     input.value = read.text; replaced = true;
+    doc.fresh = input.value;
     showDocument();
     update();
     $("status").textContent = `${name} opened.`;
@@ -589,7 +689,7 @@
     catch (e) {
       if (ticket !== opening) return;
       const kind = e && e.kind;
-      busy(false);
+      release();
       if (kind === "scan") return failedImport(`No text could be extracted from ${name}. For a scan, run OCR first.`);
       if (kind === "nottext") return failedImport(`No readable text was found in ${name}.`);
       if (kind === "limit") return failedImport(`${name} is too complex to read here. Try a smaller section.`);
@@ -599,7 +699,7 @@
         : `${name} could not be read: the file is damaged, or is not what its name says.`);
     }
     if (ticket !== opening) return;
-    busy(false); message("");
+    release(); message("");
     if (!discardEdits()) return;
     clearTimeout(timer);
     doc = { name, structured: d };
@@ -611,13 +711,13 @@
       if ($("outputRow").getBoundingClientRect().top > innerHeight - 100) panel.scrollIntoView({ block: "start" });
     }
   }
-  // How sure the layout of a font is, in a few words.
-  function sureness(f) {
+  // How sure the layout of a font is, in a few words. The log names the look-alikes, having no menu.
+  function sureness(f, log) {
     if (f.byHand) return f.layout ? "Chosen by hand." : "Left as it is (by hand).";
     const d = f.decision;
     return {
       named: "Named by the font.", candidates: "Its name stands for several layouts; its text chose this one.", likely: "Very likely (by its text).",
-      close: "Likely (by its text). Look-alikes are in the menu.", draft: "A draft’s table: unsure.", mixed: "Several layouts in this font: unsure.",
+      close: "Likely (by its text)." + (!log ? " Look-alikes are in the menu." : d.rivals?.length ? ` Look-alikes: ${d.rivals.map(NAME).join("; ")}.` : ""), draft: "A draft’s table: unsure.", mixed: "Several layouts in this font: unsure.",
       unconfirmed: "Uncertain font. Left as it is.",
       short: d.reason === "short" ? "Too little text to be sure." : "Several layouts fit about equally well.",
       unicode: "Already Unicode: left as it is.", "not-khmer": "Not legacy text: left as it is.", empty: "No text.", unknown: "No known layout: left as it is."
@@ -649,8 +749,8 @@
     const format = d.format === "doc" ? "DOCX" : d.format.toUpperCase();
     const label = "Save as " + format;
     $("saveBtn").textContent = label;
-    $("saveBtn").title = format === "PDF" ? "Choose Save as PDF in the print dialog. Only the edited text is included."
-      : d.importOnly ? "Save only the edited text" : "Keep formatting and set converted text in Khmer OS Battambang";
+    $("saveBtn").title = d.importOnly ? "Save only the edited text" : "Keep formatting and set converted text in Khmer OS Battambang";
+    sayLog(format);
     const messages = d.importOnly ? [...d.warnings] : [];
     if (!used && !d.pieces.some(p => p.fixed && p.mode)) messages.unshift("No legacy text was converted.");
     info.replaceChildren(...withOCR(messages.join(" ")));
@@ -658,24 +758,27 @@
     // The Khmer of the whole document, a few hundred runs at a time; nothing can be copied or saved before it is ready,
     // and what is saved is this document's.
     const mine = ++job;
+    converting = true;
     $("importText").readOnly = true;
     busy(true, d.pieces.length > 2000 ? "Converting the document…" : "");
     const text = await d.convertAsync();
     if (mine !== job || !doc || doc.structured !== d) return;
-    busy(false);
+    settled();
     converted = text;
-    $("retryPassage").hidden = false;
+    $("retryPassage").hidden = $("logLine").hidden = false;
     $("outputRow").hidden = false; $("outputEmpty").hidden = true;
     output.hidden = !!d.importOnly;
     $("importText").hidden = !d.importOnly;
     if (d.importOnly) {
-      $("importText").value = text;
+      $("importText").value = doc.fresh = text;
       $("importText").readOnly = false;
       $("importText").scrollTop = 0;
+      sayPDF();
     } else output.textContent = text.length > 200000 ? text.slice(0, 200000) + "…" : text;
     output.scrollTop = 0;
     $("leftNote").hidden = !d.moved;
     $("leftNote").textContent = d.moved ? `${count(d.moved, "cluster was", "clusters were")} typed across two runs of the document, and ${d.moved === 1 ? "was" : "were"} put whole into one of them.` : "";
+    notes = [...messages, ...(d.moved ? [$("leftNote").textContent] : [])];
     clearTimeout(speakTimer);
     const say = plain([...$("docLine").childNodes]) || "Document converted.";
     speakTimer = setTimeout(() => { if (say !== spoken) $("verdictLive").textContent = spoken = say; }, 900);

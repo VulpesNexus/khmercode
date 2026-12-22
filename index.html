@@ -29,6 +29,7 @@
 <script defer src="js/zip.js"></script>
 <script defer src="js/meps.js"></script>
 <script defer src="js/pdf.js"></script>
+<script defer src="js/pdf-write.js"></script>
 <script defer src="js/html.js"></script>
 <script defer src="js/doc.js"></script>
 <script defer src="js/documents.js"></script>
@@ -109,8 +110,13 @@
           </div>
         </div>
       </div>
-      <p class="field-help left-note" id="leftNote" hidden></p>
-      <p class="field-help left-note" id="retryPassage" hidden>Does something look wrong? Paste the original passage into <a href="index.html" target="_blank" rel="noopener">a new <i>Khmercode</i> tab</a> to try another layout.</p>
+      <div class="result-foot">
+        <div class="result-notes">
+          <p class="field-help left-note" id="leftNote" hidden></p>
+          <p class="field-help left-note" id="retryPassage" hidden>Does something look wrong? Paste the original passage into <a href="index.html" target="_blank" rel="noopener">a new <i>Khmercode</i> tab</a> to try another layout.</p>
+        </div>
+        <label class="sys-check log-line" id="logLine" title="The log lists warnings, fonts, and layouts. In saved or printed text it follows the text." hidden><input type="checkbox" id="logBox" autocomplete="off" checked><span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Include a conversion log</label>
+      </div>
       <details id="docReview" hidden>
         <summary>Review layouts</summary>
         <table class="layout-table font-table">
@@ -173,8 +179,8 @@
           <div class="how-block">
             <h3>Accuracy</h3>
             <p><i>Khmercode</i> holds <span data-figure="layouts">61</span> layouts (<span data-figure="variants">10</span> of them variants and <span data-figure="drafts">1</span> <span data-plural="drafts" data-one="draft" data-many="drafts">draft</span>) read from <span data-figure="fonts">984</span> fonts and <span data-figure="charted">10</span> more known from pictures only.</p>
-            <p>Their tables give a sign for <span data-figure="codes">10,693</span> codes. Of these, <span data-figure="agreed">9,305</span> are supported by two or more kinds of evidence, <span data-figure="single">553</span> rest on one (<span data-figure="catalog">132</span> of them on the <a href="https://www.khmerfonts.info/" target="_blank" rel="noopener">khmerfonts.info</a> catalog alone), and <span data-figure="ruled">835</span> needed a decision after review. Another <span data-figure="open">309</span> codes are left open, with no sign.</p>
-            <p>On <span data-figure="letters">58.19 million</span> letters of real text, <span data-figure="share">98.5 %</span> fall in words <a href="../khmeroman/"><i class="lean">Khmeroman</i></a>’s dictionaries know. From the first 1,500 characters of a text, this page names the right family first for <span data-figure="detected">648 of 676</span> real texts. Its “very likely” judgments were right for <span data-figure="likely">270 of 278</span>.</p>
+            <p>Their tables give a sign for <span data-figure="codes">10,781</span> codes. Of these, <span data-figure="agreed">9,300</span> are supported by two or more kinds of evidence, <span data-figure="single">544</span> rest on one (<span data-figure="catalog">132</span> of them on the <a href="https://www.khmerfonts.info/" target="_blank" rel="noopener">khmerfonts.info</a> catalog alone), and <span data-figure="ruled">937</span> needed a decision after review. Another <span data-figure="open">172</span> codes are left open, with no sign.</p>
+            <p>On <span data-figure="letters">58.19 million</span> letters of real text, <span data-figure="share">98.5 %</span> fall in words <a href="../khmeroman/"><i class="lean">Khmeroman</i></a>’s dictionaries know. From the first 1,500 characters of a text, this page names the right family first for <span data-figure="detected">648 of 676</span> real texts. Its “very likely” judgments were right for <span data-figure="likely">281 of 287</span>.</p>
           </div>
           <div class="how-block">
             <h3>How Detection Works</h3>
@@ -200,7 +206,7 @@
             <h3>Wanted Fonts</h3>
             <p>Some fonts survive only in pictures or old documents. A font file, keyboard chart, or sample of text can help settle a missing key. See the <a href="docs/WANTED.md" target="_blank" rel="noopener">list of wanted fonts</a>.</p>
             <p>For a correction, include the font name, the original keys, and the Khmer spelling you expected.</p>
-            <p>To share a layout or report a correction, write to <span class="project-address">pu.barang.kmeng.steav☆gmail.com</span> (replace ☆ with @).</p>
+            <p>To share a layout or report a correction, write to <span class="project-address">pu.barang.kmeng.steav☆gmail.com</span> (☆ → @).</p>
           </div>
           <div class="how-block">
             <h3>Offline &amp; Private</h3>
@@ -232,7 +238,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>Made by Pu Barang with love. <span class="solid">Phnom Penh, 2026.</span><br>MIT License. Version <span id="version">0.3</span>, see the <a href="https://github.com/VulpesNexus/khmercode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.</p>
+  <p>Made by Pu Barang with love. <span class="solid">Phnom Penh, 2026.</span><br>MIT License. Version <span id="version">0.3</span>, see the <a href="https://github.com/VulpesNexus/khmercode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.<br>Contact: <span class="project-address">pu.barang.kmeng.steav☆gmail.com</span> <span class="solid">(☆ → @).</span></p>
 </footer>
 <noscript><p class="notice">This page needs JavaScript: the conversion is computed in your browser.</p></noscript>
 </body>

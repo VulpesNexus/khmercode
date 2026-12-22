@@ -173,10 +173,11 @@
     const candidates = decision.kind === "short" ? decision.candidates : [decision.layout];
     for (const layout of candidates) {
       const text = K.toUnicode(probe, layout, null, font.name);
-      const bases = text.match(/[\u1780-\u17b3]/g) || [];
-      if (bases.length < 10 || new Set(bases).size < 6 || readings.has(text)) continue;
+      const bases = text.match(/[\u1780-\u17b3]/g) || [], words = text.replace(/[។.\s\u200b]+/g, "");
+      // Readings that differ in full stops and spaces alone (Limon's ។ is . in the UT fonts) are one reading.
+      if (bases.length < 10 || new Set(bases).size < 6 || readings.has(words)) continue;
       const share = K.knownShare(text, 2);
-      if (share >= 0.9) readings.set(text, { layout, share });
+      if (share >= 0.9) readings.set(words, { layout, share });
     }
     const [best, second] = [...readings.values()].sort((a, b) => b.share - a.share);
     if (!best || second && best.share - second.share < 0.04) return uncertain;
@@ -723,6 +724,113 @@
     doc.warnings ||= [];
     return doc;
   }
+  // ---- The corrected copy of a PDF (pdf-write.js) ----
+  // What a reader may drop without a word: spaces, and signs that show nothing.
+  const bare = s => s.replace(/[\s\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\ufff9-\ufffb]+/g, "");
+  // Each line of an edited text on the line it stands for. Lines that stand once in both texts, in the same order, hold
+  // the rest in place, however many lines were added or taken out. Between two of them the lines go one to one. One too
+  // many joins the line before it, so that no word is lost, and only its place can be off.
+  // Where every line is repeated: the longest run of lines the two passages share, of all ways to match them.
+  function common(old, i0, i1, now, j0, j1) {
+    const w = j1 - j0 + 1, t = new Uint16Array((i1 - i0 + 1) * w), out = [];
+    for (let i = i1 - 1; i >= i0; i--) for (let j = j1 - 1; j >= j0; j--) {
+      const k = (i - i0) * w + j - j0;
+      t[k] = old[i] === now[j] && old[i].trim() ? t[k + w + 1] + 1 : Math.max(t[k + w], t[k + 1]);
+    }
+    for (let i = i0, j = j0; i < i1 && j < j1;) {
+      const k = (i - i0) * w + j - j0;
+      if (old[i] === now[j] && old[i].trim()) out.push([i++, j++]); else if (t[k + w] >= t[k + 1]) i++; else j++;
+    }
+    return out;
+  }
+  function placeLines(old, now) {
+    const out = old.map(() => []), todo = [[0, old.length, 0, now.length]];
+    while (todo.length) {
+      let [i0, i1, j0, j1] = todo.pop();
+      while (i0 < i1 && j0 < j1 && old[i0] === now[j0]) { out[i0++].push([now[j0], j0]); j0++; }
+      const tail = [];
+      while (i0 < i1 && j0 < j1 && old[i1 - 1] === now[j1 - 1]) tail.push([--i1, --j1]);
+      for (const [i, j] of tail) out[i].push([now[j], j]);
+      if (j0 === j1) continue;
+      const once = (a, s, e) => { const m = new Map(); for (let k = s; k < e; k++) if (a[k].trim()) m.set(a[k], m.has(a[k]) ? -1 : k); return m; };
+      const there = once(now, j0, j1);
+      let pairs = [...once(old, i0, i1)].filter(([l, i]) => i >= 0 && there.get(l) >= 0).map(([l, i]) => [i, there.get(l)]);
+      if (!pairs.length && (i1 - i0) * (j1 - j0) <= 250000) pairs = common(old, i0, i1, now, j0, j1);
+      // The longest run of them that keeps the order.
+      const ends = [], from = [];
+      pairs.forEach(([, j], k) => {
+        let lo = 0, hi = ends.length;
+        while (lo < hi) { const mid = lo + hi >> 1; if (pairs[ends[mid]][1] < j) lo = mid + 1; else hi = mid; }
+        from[k] = lo ? ends[lo - 1] : -1; ends[lo] = k;
+      });
+      if (!ends.length) {
+        for (let j = j0; j < j1; j++) out[Math.max(0, i1 > i0 ? Math.min(i0 + j - j0, i1 - 1) : i0 - 1)].push([now[j], j]);
+        continue;
+      }
+      let i2 = i1, j2 = j1;
+      for (let k = ends.at(-1); k >= 0; k = from[k]) {
+        const [i, j] = pairs[k];
+        todo.push([i + 1, i2, j + 1, j2]); out[i].push([now[j], j]); i2 = i; j2 = j;
+      }
+      todo.push([i0, i2, j0, j2]);
+    }
+    return out.map(l => l.sort((a, b) => a[1] - b[1]).map(x => x[0]).join(" "));
+  }
+  // What the layer of each page to correct spells. A page needs one where a font was converted or a line edited.
+  function corrections(pieces, text) {
+    const lines = [], said = p => (p.out ?? p.text).replace(/[\r\n]+/g, " ");
+    for (const p of pieces) {
+      if (!lines.length || lines.at(-1).para !== p.para) lines.push({ para: p.para, page: p.page, pieces: [] });
+      lines.at(-1).pieces.push(p);
+    }
+    const old = lines.map(l => l.pieces.map(said).join(""));
+    const now = text === undefined || text === old.join("\n") ? old : placeLines(old, text.replace(/[\ud800-\udfff]/gu, "\ufffd").split("\n"));
+    const pages = new Map();
+    lines.forEach((l, k) => {
+      const page = pages.get(l.page) || pages.set(l.page, { page: l.page, runs: [], needed: false }).get(l.page);
+      if (now[k] !== old[k]) {
+        const { at } = l.pieces[0], wide = Math.hypot(at[0], at[1]) || 1;
+        const width = Math.max(...l.pieces.map(p => ((p.at[4] - at[4]) * at[0] + (p.at[5] - at[5]) * at[1]) / wide + p.width));
+        page.needed = true;
+        page.runs.push({ at, width, marks: null, source: now[k], text: now[k] });
+        return;
+      }
+      let before = null;
+      for (const p of l.pieces) {
+        page.needed ||= p.out != null || !!p.mode;
+        const run = { at: p.at, width: p.width, marks: p.marks, source: p.source ?? p.text, text: said(p) };
+        // A sign drawn apart from its letter joins it: PDFium sorts what overlaps by its place, and would part them.
+        const sign = before && /[\u1780-\u17d3]$/.test(before.text) && run.text.match(/^(?:\u17d2[\u1780-\u17b3]|[\u17b4-\u17d1\u17dd])+/);
+        if (sign) { before.text += sign[0]; run.text = run.text.slice(sign[0].length); }
+        page.runs.push(run);
+        if (run.text) before = run;
+      }
+    });
+    return [...pages.values()].filter(p => p.needed);
+  }
+  async function correctPDF(K, doc, bytes, name, text) {
+    const node = typeof module !== "undefined" && module.exports;
+    const writer = node ? require("./pdf-write.js") : root.KhmercodePDFWrite, reader = node ? require("./pdf.js") : root.KhmercodePDF;
+    const pages = corrections(doc.pieces, text);
+    if (!pages.length) throw new DocError("nothing");
+    let copy, back;
+    try { copy = await writer.correct(bytes, pages, { pageCount: doc.pages }); }
+    catch (e) { throw new DocError(e instanceof writer.WriteError ? e.kind : "damaged", e.message); }
+    // Nothing is saved on trust: the copy is read as any PDF is, and must say what was meant, page by page.
+    try { back = await reader.read(copy, name, DocError, K); }
+    catch (e) {
+      // With all of its text taken out, a document reads as a scan.
+      if (e.kind !== "scan" || pages.some(p => p.runs.some(r => bare(r.text)))) throw new DocError("check", e.message);
+      back = { pieces: [], leaks: 0, pages: doc.pages };
+    }
+    const got = new Map();
+    for (const p of back.pieces) got.set(p.page, (got.get(p.page) || "") + p.text);
+    // The reader turns letters written from right to left, which stray codes can be: they are compared without their order.
+    const same = (a, b) => a === b || /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/.test(a) && [...a].sort().join("") === [...b].sort().join("");
+    const off = pages.find(p => !same(bare(p.runs.map(r => r.text).join("")), bare(got.get(p.page) || "")));
+    if (off || back.leaks || back.pages !== doc.pages) throw new DocError("check", off ? "page " + off.page : back.leaks + " characters left");
+    return copy;
+  }
   async function open(K, bytes, name, decodeText) {
     if (bytes.length > 50 * 1024 * 1024) throw new DocError("limit", "Document exceeds 50 MB");
     const kind = kindOf(bytes, name);
@@ -795,11 +903,15 @@
       const text = await doc.convertAsync();
       return doc.importOnly ? new TextEncoder().encode("\uFEFF" + text) : doc.save();
     };
+    if (kind === "pdf") {
+      doc.correctable = () => doc.pieces.some(p => p.out != null || p.mode);
+      doc.correct = text => correctPDF(K, doc, bytes, name, text);
+    }
     doc.outputName = name.replace(/(\.[^.]+)?$/, m => "-unicode" + (doc.importOnly || kind === "text" ? ".txt" : m?.toLowerCase() === "." + kind ? m : "." + kind));
     return doc;
   }
 
-  const api = { open, kindOf, decide, convertPieces, legacyText, scan, REPLACEMENT, DocError, imports };
+  const api = { open, kindOf, decide, convertPieces, legacyText, scan, placeLines, REPLACEMENT, DocError, imports };
   root.KhmercodeDocuments = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

@@ -1,15 +1,15 @@
 layout	code	sign	for	against	how
 abc	0023	ិ៍	khmeros, machine	catalog រ្តិ៍	majority: 2 families against one (catalog)
-abc	0060	open	khmeros ្រ		by eye (this ruling): the fonts differ (្រ in one, a ៛-like sign in two); hunt/rulings/r6.png
+abc	0060	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 abc	00A1	~	khmeros, machine, teuktrey	catalog ˷	Latin signs only: the reading most families give (3 of 4)
 abc	00B2	«	machine, teuktrey	catalog “	Latin signs only: the reading most families give (2 of 3)
 abc	00B3	”	catalog	machine ៉; teuktrey »	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 abc-mac	007D	÷	catalog	machine ៖	the drawing is a Latin sign that looks like ៖: the tables, which name it, are followed (rule of look-alikes)
-abc-mac	00AC	open	-		as for DD
-abc-mac	00BC	open	-		as for DD
-abc-mac	00DD	open	-	catalog $; machine ៛	the Macintosh conversions are not drawn by the row sheets; the drawings and the catalog disagree
-abc-mac	00E5	open	-	catalog តិ៍; machine ំ	as for DD
-abc-mac	00EE	open	-	catalog ប៉ៅ; machine ៈ	as for DD
+abc-mac	00AC	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac	00BC	0	drawings, eye, catalog		A zero in the row of Latin digits the upper half holds. Some faces reuse the outline of their ០.
+abc-mac	00DD	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac	00E5	តិ៍	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
+abc-mac	00EE	ប៉ៅ	drawings, eye, catalog		12 of the 14 fonts that draw the key. The two Neakpoan builds draw ៈ (data/font-keys.tsv).
 abc-zwsp	002A	*		catalog ☆	by eye (this ruling): most held fonts draw an asterisk, a flower of six to eight petals, five a star and one a hexagram (hunt/charts-apply/render_abc-zwsp.png), and the chart of Mo.Kha.Sa.Chrieng an asterisk: the Latin *, which the catalog's ☆ names for the starred faces only
 abc-zwsp	00A1	~	khmeros, machine, teuktrey	catalog ˷	Latin signs only: the reading most families give (3 of 4)
 abc-zwsp	00B2	«	machine, teuktrey	catalog “	Latin signs only: the reading most families give (2 of 3)
@@ -48,12 +48,12 @@ aksor	2030	្ម	catalog, eye, machine	paeak ញ	majority: the drawings, the ca
 angkor	00BE	៍	catalog, machine	eye ៏	majority: 2 families against one (eye)
 angkor	2019	]	catalog, eye	machine ្យ	majority: 2 families against one (machine)
 anlongvill	2019	0	catalog	machine ០	the drawing is a Latin sign that looks like ០: the tables, which name it, are followed (rule of look-alikes)
-apsara	002F	open	-	catalog ,; pan ú	the fonts disagree: , in APSARA and APSARA_2, ុ in the others
+apsara	002F	,	drawings, eye, catalog, text		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23). Dates in the NCDD text of the face set it between numbers.
 apsara	007B	“	catalog, machine	pan ß	Latin signs only: the reading most families give (2 of 3)
 apsara	007D	”	catalog, machine	pan à	Latin signs only: the reading most families give (2 of 3)
 apsara	00B4	ខ្ញុំ	catalog, machine	pan ្ម	majority: 2 families against one (pan)
 apsara	00BC	/	catalog, machine	pan ò	Latin signs only: the reading most families give (2 of 3)
-baidok	0027	open	-	catalog ×; khmeros x	five fonts draw the same mark. The Latin readings × and x differ
+baidok	0027	×	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
 baidok	003B	ៈ	catalog, machine	khmeros :	majority: 2 families against one (khmeros)
 baidok	003D	+	catalog, khmeros	machine ្	majority: 2 families against one (machine)
 baidok	004A	ពា	khmeros	catalog ញ; machine ញ	as in the New fonts, whose layout it shares there
@@ -62,7 +62,7 @@ baidok	00C5	ឺ	catalog, khmeros	machine ឹ	majority: 2 families against one (m
 baidok	00D3	ឪ	catalog, khmeros	machine ឳ	majority: 2 families against one (machine)
 baidok	00E5	ឺ	catalog, khmeros	machine ឹ	majority: 2 families against one (machine)
 baidok	00F6	្ផ	catalog, khmeros	machine ្ឆ	majority: 2 families against one (machine)
-baidok	2013	open	-	catalog ឳ; machine ឪ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: ឪ and ឳ cannot be told apart in Baidok3D, and the drawings and the catalog swap them
+baidok	2013	ឳ	drawings, eye, catalog		The long hook of ឳ, unlike the ឪ of 00D3, in all five builds.
 cfc	00A4	○	catalog	machine ០	the drawing is a Latin sign that looks like ០: the tables, which name it, are followed (rule of look-alikes); Kh-TSMeKong alone draws ះ there, as on à (desktop batch 13): one font's glyph, not the layout's
 cic	006A	ឰ	catalog, machine	eye ញ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: the tall narrow body and hooked tail of ឰ in four CiC faces, as the drawings and the catalog say; the readers of sheet 11 read ញ
 cic	00B5	៏	catalog, machine	eye ៍	majority: 2 families against one (eye)
@@ -92,23 +92,23 @@ ftc	00ED	”	catalog, pan	machine ៉; teuktrey »	the drawing is a Latin sign t
 ftc	0192	=	catalog, machine	pan  	Latin signs only: the reading most families give (2 of 3)
 ftc	2020	អ្វី	eye	catalog !; machine !; pan  	by the readers of sheet 03 (FTC111, ICS01): អ្វី; the other FTC faces draw a Latin ! there, which no one types as †
 ftc	20AC	័	drawings, catalog	pan	byte 80 in 22 fonts, 18 drawing their own agreed > (័) point for point at the same height (hunt/rebuild13). The old character map missed all 22
-ftc333	0038	open	-	catalog ្ទ; machine ្ន	the glyph is too small at the sheet's size to tell ្ន from ្ទ
+ftc333	0038	្ន	drawings, eye	catalog ្ទ	UT Big Fant has the same drawings: ្ន on 00F1, ្ទ on 00DE, ្ឆ on 00E4. FTC333 has them on 0038, 00F2, and both 003C and 007E.
 ftc333	006D	ម	catalog	machine ឞ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: ម with a serif, as in the other FTC faces; ឞ is the labels' usual confusion
-ftc333	007E	open	-	catalog ្ន; machine ្ឆ	not settled by the drawing
+ftc333	007E	្ឆ	drawings, eye	catalog ្ន	The ្ឆ of 003C once more. See 0038.
 ftc333	00C1	!	catalog	machine វ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r3.png: a Latin !
 ftc333	00EB	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 gocambodia	0029	0	catalog	machine ០	the drawing is a Latin sign that looks like ០: the tables, which name it, are followed (rule of look-alikes)
 gocambodia	003E	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 kampot	0023	ឲ	catalog, charts	machine ឱ្យ	by eye: ឲ alone, without the subscript យ, in Kampot's own glyph (on the baseline in its four fonts) and in the chart of Chrieng Siksacakr (hunt/charts/sheets/siksa-*), as the catalog says; the labels name the word ឲ្យ, whose ្យ is typed after it
-kampot	0040	open		catalog °; machine ំ	by eye: the fonts differ: Kampot and its two bold faces draw a small raised ring, which cannot tell ° from ំ, and the chart of Chrieng Siksacakr the same; Moolkhom draws ៉, the glyph the Moul of the readers of the Center for Khmer Studies draws on ¨, which their text reads ៉ (95 times) (hunt/recheck8-run/sheets/kampot-40-e6-e5.png, cksmoul-6f-a8-b0.png); the labels read ំ, and the catalog's table of Chrieng Siksacakr °
+kampot	0040	°	drawings, eye, catalog	machine ំ	A spacing ring, half an em wide, in the six Kampot faces. The ំ of 004D has no advance. Moolkhom draws ៉ (data/font-keys.tsv).
 kampot	0060	្ឈ	catalog, charts	machine ឈ	letter or subscript: the glyph reaches 493 units of 1000 below the baseline in Kampot's own drawing (median of its four fonts, against 0 to 9 for its letters), and hangs below the line in the chart of Chrieng Siksacakr, read by eye (hunt/charts/sheets/siksa-*), so it is the subscript, as the catalog's table of Chrieng Siksacakr says; the labels read the letter
-kampot	00A5	open		catalog ”; machine ៉	by eye: two raised strokes in Kampot and in the chart of Chrieng Siksacakr (hunt/charts/sheets/siksa-*), a drawing that cannot tell ” from ៉; the labels read the one, and the only table that names it, the catalog's of Chrieng Siksacakr, another font, the other, so the rule of look-alikes does not settle it
+kampot	00A5	”	drawings, eye, catalog	machine ៉	Two raised strokes with an advance of their own in all seven fonts. The ៉ of 0022 has none.
 kampot	00C5	្ឍ	catalog, charts	machine ឍ	letter or subscript: the glyph reaches 492 units of 1000 below the baseline in Kampot's own drawing (median of its four fonts, against 0 to 9 for its letters), and hangs below the line in the chart of Chrieng Siksacakr, read by eye (hunt/charts/sheets/siksa-*), so it is the subscript, as the catalog's table of Chrieng Siksacakr says; the labels read the letter
 kampot	00D2	្ស	catalog, charts	machine ស	letter or subscript: the glyph reaches 473 units of 1000 below the baseline in Kampot's own drawing (median of its four fonts, against 0 to 9 for its letters), and hangs below the line in the chart of Chrieng Siksacakr, read by eye (hunt/charts/sheets/siksa-*), so it is the subscript, as the catalog's table of Chrieng Siksacakr says; the labels read the letter
 kampot	00DA	្យ	catalog, charts	machine យ	letter or subscript: the glyph reaches 473 units of 1000 below the baseline in Kampot's own drawing (median of its four fonts, against 0 to 9 for its letters), and hangs below the line in the chart of Chrieng Siksacakr, read by eye (hunt/charts/sheets/siksa-*), so it is the subscript, as the catalog's table of Chrieng Siksacakr says; the labels read the letter
 kampot	00DF	្ប	catalog, charts	machine ប	letter or subscript: the glyph reaches 494 units of 1000 below the baseline in Kampot's own drawing (median of its four fonts, against 0 to 9 for its letters), and hangs below the line in the chart of Chrieng Siksacakr, read by eye (hunt/charts/sheets/siksa-*), so it is the subscript, as the catalog's table of Chrieng Siksacakr says; the labels read the letter
 kampot	00E6	ៀ	catalog, realtext	machine ឿ	by eye and by real text: Kampot, Kampot gras Medium, and Kampot gras chhor draw the plain right part of ៀ, without the stroke on top that ឿ has (hunt/recheck8-run/sheets/kampot-40-e6-e5.png, cksmoul-6f-a8-b0.png); Moolkhom's glyph there is drawn point for point as the one the Moul of the readers of the Center for Khmer Studies draws on o, which their text reads ៀ (85 times; ឿ for it costs 0.786 points of letters in known words); the catalog's table of Chrieng Siksacakr gives ៀ, and the labels' ឿ are one stroke off. It was ruled open before, the chart of Chrieng Siksacakr being too small to tell
-kampot	00E8	open		catalog ្ឧ; machine ័	by eye: the fonts differ: Kampot and its two bold faces draw a mark high above the line (័), Moolkhom and the chart of Chrieng Siksacakr a sign below the baseline (hunt/charts/sheets/siksa-*; the catalog's ្ឧ)
+kampot	00E8	open			The fonts differ, and each has its own reading in data/font-keys.tsv. Unread: Moolkhom draws a letter under the line.
 kaohkong	00AD	ូ	catalog		by real text: the KSW texts read better with ូ there (93.3 % of their letters in known words) than with ួ (92.2 %), though ខ្លួន is once typed with it
 kaohkong	00BB	ាំ	catalog, khmeros	machine ៅ	majority: 2 families against one (machine)
 kaohkong	00BD	ុះ	khmeros	catalog ូះ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: ះ above and the short stroke of ុ below
@@ -124,18 +124,18 @@ khek	00C0	៉	khmeros, machine, pan	catalog "	majority: 3 families against one (
 khek	00C1	1	catalog, khmeros, teuktrey	pan ៅ	majority: 3 families against one (pan)
 khek	00C7	«	catalog, khmeros, machine, teuktrey	pan ‹	Latin signs only: the reading most families give (4 of 5)
 khek	00C8	»	catalog, khmeros, machine, teuktrey	pan ›	Latin signs only: the reading most families give (4 of 5)
-khek	00CA	open	-		one held font draws this key, too little to assign it to the layout
+khek	00CA	្ទ	drawings, eye		Khek Sangker Bold Italic alone draws the key.
 khek	00D6	none	-	catalog ▯; machine ០; pan *	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: the fonts draw an empty box there
 khek	00D8	្ជ	catalog, machine, pan	khmeros ្ផ	by eye (this ruling): the open bowl of ្ជ (hunt/rulings/khek-b9-d8-82-refs.png)
 khek	00DC	*	khmeros, pan, teuktrey	catalog ★	Latin signs only: the reading most families give (3 of 4)
-khek	00E0	open	-	catalog ♦; pan *	no held font draws it but as a mark the labels cannot name; the catalog gives an ornament, PAN *
+khek	00E0	♦	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
 khek	00E2	×	catalog, machine, teuktrey	khmeros x; pan *	Latin signs only: the reading most families give (3 of 5)
-khek	02C6	open	-		one held font draws this key, too little to assign it to the layout
-khek	02DC	open	-		one held font draws this key, too little to assign it to the layout
+khek	02C6	្ណ	drawings, eye		Khek Sangker Bold Italic alone draws the key.
+khek	02DC	ំ	drawings, eye		Khek Sangker Bold Italic alone draws the key.
 khek	201A	្ជ	catalog, machine, pan, teuktrey	khmeros ្ផ	by eye (this ruling): as Ø
 kscii	0022	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 kscii	0027	’	catalog	machine ់	the drawing is a Latin sign that looks like ់: the tables, which name it, are followed (rule of look-alikes)
-kscii	0078	open	-	catalog ឳ; machine ឪ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: ឪ and ឳ cannot be told apart in Mondulkiri K
+kscii	0078	ឳ	catalog, layout	machine ឪ	The font has one drawing for ឪ and ឳ. The KSCII map of 2004 puts ឨ, ឱ, and ឳ on r, x, and y. The held fonts draw ឱ on r and ឨ on y, which leaves ឳ for x, and it has no other key.
 kscii	00AD	|	catalog	machine ា	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: a plain vertical bar
 kscii	00B0	0	catalog	machine ០	the drawing is a Latin sign that looks like ០: the tables, which name it, are followed (rule of look-alikes)
 kscii	00DF	៑	catalog	machine ្	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: a small mark above, ៑ as the catalog says
@@ -160,28 +160,28 @@ vihear	2122	-	catalog	machine ក	the drawing is a Latin bar, as Kuhear's, ruled
 vihear	00C8	្ឍា	catalog		letter or subscript: the glyph reaches 178 units of 1000 below the baseline in Vihear Regular and 191 in Kuhear, as their ្ឈា on Ç (175, 190) and their subscripts on # do, where the letter ឈ on Q reaches 2 or 3 (hunt/tools/depth6.py), so it is the subscript ឍ with ា, as the catalog's tables of both give
 letter	00A9	©	catalog, charts	machine ៙	by eye: a C in a circle, the Latin ©, in the charts of the six Thivet fonts (hunt/charts/sheets/thivet-*) and in Khmer Normal Letter's own glyph, as the catalog says; the labels' ៙ is a misreading of that drawing
 letter	00EE	ុ	catalog	machine ៉	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: one short stroke below, as the catalog says
-limon	0027	open		machine ៚; catalog ៚	by eye (this ruling): the fonts differ (a dash in one, an empty box in three); hunt/rulings/r6.png
+limon	0027	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 limon	007B	“	catalog, khmeros, machine	teuktrey «	Latin signs only: the reading most families give (3 of 4)
 limon	007D	”	catalog, khmeros	machine ៉; teuktrey »	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
 limon	007E	none		machine ៹	by eye (this ruling): an ornament (the word limon in an oval) in the fonts that fill it; hunt/rulings/r6.png
 limon	00FF	open	-		no held font draws it; the catalog and Teuk Trey disagree
 limon	2022	*	catalog, machine	teuktrey ឫ	majority: 2 families against one (teuktrey)
-limon	20AC	open		catalog ៕; charts កា	by eye (this ruling): the fonts differ: two cuts of Sekmeas L1 draw >, the other Sekmeas faces …, the kb faces ៕ (hunt/charts-apply/render_limon.png), and Truth 11 the ligature កា (its file, drawn); no reading holds for the layout
-limon	00F9	open		machine ៑	by eye (this ruling): only Lemon S2D draws there, in its held build and in the catalog's (a raised bar, ៑ to the labels; hunt/recheck7-run/sheets/limon-u-grave.png), where the other Limon fonts draw nothing: one font's glyph is no reading of the layout, as for the catalog and the charts
+limon	20AC	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	00F9	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 limon-b	007D	”	catalog	machine ៉	the drawing is a Latin sign that looks like ៉: the tables, which name it, are followed (rule of look-alikes)
-limon-b	00AD	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts draw different signs there (៍ in one, ឺ in another)
+limon-b	00AD	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 limon-b	00BA	ូ	machine	catalog 9	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: a sign below the line in every font that fills it, not the digit 9
 limon-b	00C0	ឺ	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/limon-b-1.png: the mark of ឺ above, not a circle
 limon-b	00C8	ួ	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the double hook of ួ, not the digit 8
 limon-b	00D8	ញ្ញ	catalog	machine ្ញ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/limon-b-1.png: ញ with ញ below, one glyph
-limon-b	00EA	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ (the right part of ៀ in one, ៖ in another)
-limon-b	00EC	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ
-limon-b	00EF	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ (ប៉ៅ, ្ជ)
+limon-b	00EA	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	00EC	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	00EF	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 limon-b	00F5	ុ	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: one short stroke below in all three fonts
 limon-b	00F9	ឹ	machine	catalog ្ល	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png
 limon-b	00FB	ឹ	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png
 limon-b	0178	ំ	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: a circle above in two fonts of three; the third has a Latin 5
-limon-b	2026	open	-	catalog ្យ; machine ្ប	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: ្ប and ្យ cannot be told apart in these faces
+limon-b	2026	្ប	drawings, eye	catalog ្យ	The Mrt fonts keep ្ប here, with the double foot it has on 002F in the UT fonts. 002F holds the MRT mark in them.
 new	0021	!	catalog, machine	teuktrey 1	Latin signs only: the reading most families give (2 of 3)
 new	0023	ឫ	catalog, machine	teuktrey 3	majority: 2 families against one (teuktrey)
 new	0024	៛	catalog, machine	teuktrey 4	majority: 2 families against one (teuktrey)
@@ -197,7 +197,7 @@ new	00BC	រ្តិ៍	catalog	teuktrey /	by eye (this ruling): the glyph draw
 new	00BE	៍	catalog, machine	teuktrey ៏	majority: 2 families against one (teuktrey)
 new	00D3	ឪ	machine	catalog ឳ; teuktrey ឿ	the drawings of 64 fonts (90 %) give ឪ, as the KhmerOS table of the sister layout Baidok does; the catalog's ឳ and Teuk Trey's ឿ stand alone
 new	00F7	៖	catalog, machine	teuktrey +	majority: 2 families against one (teuktrey)
-new	2013	open	-		by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: one face draws it, as a sign that is neither candidate
+new	2013	្ត្វ	drawings, eye, catalog		Sophat, Sophat-A, and Sophat-C, the only fonts that draw the key: ្ត over ្វ.
 preah-vihear	0053	្យ	machine	catalog ្ស	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: the hook of ្យ without the inner stroke of ្ស
 preah-vihear	007E	ឃ	machine	catalog យ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: the loop at the upper left of ឃ
 preah-vihear	00A4	ឭ	catalog	machine ឰ	by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: ព with the hook below of ឭ
@@ -285,14 +285,14 @@ unitype	0052	ផ	catalog, machine	makers ធ	by a clear majority of families aga
 unitype	0055	ធ	catalog, machine	makers ផ	by a clear majority of families against one, and by eye: the flat top of ធ in both fonts (recheck8-run/sheets/unitype.png)
 unitype	0066	ឪ	catalog, machine	makers ឨ	by a clear majority of families against one, and by eye: ឧ with a hook rising on top, not the wave of ឨ (recheck8-run/sheets/unitype.png)
 unitype	00D1	្ប	catalog	machine ប	letter or subscript: the glyph hangs below the baseline in both fonts, a third of the em (recheck8-run/sheets/unitype.png), so it is the subscript, as the catalog says; the labels read the letter
-unitype	2026	open		catalog ៑; makers ្	by eye: a small chevron below the line in both fonts (recheck8-run/sheets/unitype.png), which is not ៑, drawn above the letter, and which Khmer text does not write as a visible ្; left open
+unitype	2026	្	makers, drawings	catalog ៑	UniType's own Khmer.map gives U+17D2 for the byte, and both fonts draw a small mark under the line.
 limon	0081	none		catalog (Truth 11 and Truth of DC-Cam)	one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)
 limon	008D	none		catalog (Truth 11 and Truth of DC-Cam)	one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)
 limon	008F	none		catalog (Truth 11 and Truth of DC-Cam)	one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)
 limon	0090	none		catalog (Truth 11 and Truth of DC-Cam)	one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)
 limon	009D	none		catalog (Truth 11 and Truth of DC-Cam)	one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)
-limon	00EB	open		catalog (Truth 11 and Truth of DC-Cam)	one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)
-limon	00EF	open		catalog (Truth 11 and Truth of DC-Cam)	one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)
+limon	00EB	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	00EF	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 limon	017D	none		catalog (Truth 11 and Truth of DC-Cam)	one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)
 limon	017E	none		catalog (Truth 11 and Truth of DC-Cam)	one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)
 limon	0061 00DB	none		catalog (Truth 11 and Truth of DC-Cam)	one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)
@@ -329,7 +329,7 @@ abc-mac-abc	00E2	×	twin	abc-mac ★	through the Windows builds of their designs
 abc-mac-abc	00E5	ំ	twin		through the Windows builds of their designs: the fonts whose code draws the picture of one code of their Windows build read it so, 13 of 13 (recheck9-run/consensus-abcmac.txt); the Macintosh fonts of other makers in abc-mac draw otherwise
 abc-mac-abc	00EE	ៈ	twin		through the Windows builds of their designs: the fonts whose code draws the picture of one code of their Windows build read it so, 23 of 23 (recheck9-run/consensus-abcmac.txt); the Macintosh fonts of other makers in abc-mac draw otherwise
 abc-mac-abc	00F1	ឡ	twin		through the Windows builds of their designs: the fonts whose code draws the picture of one code of their Windows build read it so, 7 of 8 (recheck9-run/consensus-abcmac.txt); the Macintosh fonts of other makers in abc-mac draw otherwise
-abc-mac-abc	00C7	open	twin	abc-mac \	through the Windows builds of their designs, 13 of 19 fonts read “ and 6 « (recheck9-run/consensus-abcmac.txt)
+abc-mac-abc	00C7	“	drawings, eye		The opening partner of ” on 00C8, in all 41 fonts. Some faces draw it as «.
 limon-b-sample	0021	1	eye		by eye (this ruling): the Latin digit 1, as in Limon (recheck9-run/sheets/s14-limonb.png, s21-sample.png)
 limon-b-sample	0040	2	eye		by eye (this ruling): the Latin digit 2, as in Limon (recheck9-run/sheets/s14-limonb.png, s21-sample.png)
 limon-b-sample	0023	3	eye		by eye (this ruling): the Latin digit 3, as in Limon (recheck9-run/sheets/s14-limonb.png, s21-sample.png)
@@ -356,15 +356,15 @@ thom-toch-thoukmeas	0178	ឯ	eye	thom-toch ។	by eye (this ruling): drawn alike
 thom-toch-thoukmeas	2013	ខ្ញុំ	eye	thom-toch ៎	by eye (this ruling): drawn alike in the three fonts (recheck9-run/sheets/s12-tboukmeas.png)
 thom-toch-thoukmeas	201D	ឧ	eye	thom-toch ៀ	by eye (this ruling): drawn alike in the three fonts (recheck9-run/sheets/s12-tboukmeas.png)
 thom-toch-thoukmeas	2122	ឥ	eye	thom-toch ៗ	by eye (this ruling): drawn alike in the three fonts (recheck9-run/sheets/s12-tboukmeas.png)
-thom-toch-thoukmeas	00AF	open	eye	thom-toch ្ជ	the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)
-thom-toch-thoukmeas	00B8	open	eye	thom-toch ិ	the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)
-thom-toch-thoukmeas	00C8	open	eye	thom-toch (	the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)
-thom-toch-thoukmeas	00D8	open	eye	thom-toch +	the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)
+thom-toch-thoukmeas	00AF	ឦ	drawings, eye, catalog		AngkorKhmer alone draws the key.
+thom-toch-thoukmeas	00B8	្ជ	drawings, eye, catalog		AngkorKhmer alone draws the key, as on 00C0.
+thom-toch-thoukmeas	00C8	ី	drawings, eye, catalog		ី, raised, in all three fonts.
+thom-toch-thoukmeas	00D8	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 new-baktouk	005E	ិ	eye, catalog	new 6	by eye (this ruling): a dome above the line in both, where the New fonts draw nothing (recheck9-run/sheets/s16-baktouk.png, c01-fz.png); the catalog's tables of both have ិ
-new-baktouk	007E	open	eye	new ក្នុ	the fonts differ (a wavy bar, ៊, in Baktoukwin; a tall curve, ្រ, in Peterawin; recheck9-run/sheets/s16-baktouk.png)
+new-baktouk	007E	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 vihear-pnomthom	005A	្គ	twin, eye	vihear ្ផ	through FTC444 and Limon F8, faces of their designs, whose ្គ it draws (recheck9-run/sheets/s17-ftc.png; recheck9-run/twinread9.txt); Kuhear draws the same, Vihear Regular ្ផ
 vihear-pnomthom	00A7	្ផ	twin, eye	vihear ្គ	through FTC444 and Limon F8, faces of their designs, whose ្ផ it draws (recheck9-run/sheets/s17-ftc.png; recheck9-run/twinread9.txt); Kuhear draws the same, Vihear Regular ្គ
-vihear-pnomthom	0053	open	eye	vihear ឯ	the fonts differ (ឯ in Pnomthom, សា in Sampeuv; recheck9-run/sheets/s17-ftc.png)
+vihear-pnomthom	0053	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 sekmeas-2006	0062 004A	ឫ	eye		by eye (this ruling): the six fonts draw J, £, and ¤ as Limon R1 draws them, the tails that b takes to make ឫ and ឬ, as in Limon, where the sequence is agreed (recheck9-run/sheets/s22-sekmeas2006.png); without it, Limon text typed b¤ was read ប្ញុ
 sekmeas-2006	0062 00A3	ឫ	eye		by eye (this ruling): the six fonts draw J, £, and ¤ as Limon R1 draws them, the tails that b takes to make ឫ and ឬ, as in Limon, where the sequence is agreed (recheck9-run/sheets/s22-sekmeas2006.png); without it, Limon text typed b¤ was read ប្ញុ
 sekmeas-2006	0062 00A4	ឬ	eye		by eye (this ruling): the six fonts draw J, £, and ¤ as Limon R1 draws them, the tails that b takes to make ឫ and ឬ, as in Limon, where the sequence is agreed (recheck9-run/sheets/s22-sekmeas2006.png); without it, Limon text typed b¤ was read ប្ញុ
@@ -385,7 +385,7 @@ abc-zwsp-head01	00A1	~	eye	abc2 ~	by eye (this ruling): drawn as ABC-HEAD-01 dra
 abc-zwsp-head01	00B3	”	eye	abc2 ”	by eye (this ruling): drawn as ABC-HEAD-01 draws it, which abc2 reads ”; the labels of the two that vote read ៉, as they read every such mark (recheck9-run/sheets/v01-zwsp-head01.png)
 abc-zwsp-head01	00C6	្ឍ	eye	abc2 ្ឍ	by eye (this ruling): drawn as ABC-HEAD-01 draws it, which abc2 reads ្ឍ; the labels of the two that vote read the letter ឍ (recheck9-run/sheets/v01-zwsp-head01.png)
 abc-zwsp-head01	2021	្ផ	eye	abc2 ្ផ	by eye (this ruling): drawn as ABC-HEAD-01 draws it, which abc2 reads ្ផ; the labels of the two that vote read ួ (recheck9-run/sheets/v01-zwsp-head01.png)
-abc-zwsp-head01	005E	open	eye	abc2 ៊	the fonts differ: the two builds named ABC-HEAD-01A and 01a placed by eye draw ៊, as ABC-HEAD-01 does; the two that vote draw ៕, as the zero-space build of December 2000 does (recheck9-run/sheets/v01-zwsp-head01.png)
+abc-zwsp-head01	005E	open			Still unread: two builds draw ៕ and two ៊ under one name.
 abc-head08	0023	ិ៍	eye	abc ិ៍	by eye (this ruling): drawn as ABC-HEAD-02 draws it, which abc reads ិ៍; the catalog's tables read រ្តិ៍ here as in abc, where two families against the catalog decided (recheck9-run/sheets/v02-head08.png)
 abc-head08	00A1	~	eye	abc ~	by eye (this ruling): drawn as ABC-HEAD-02 draws it, which abc reads ~; the catalog's ˷ is the same tilde (recheck9-run/sheets/v02-head08.png)
 abc-head08	201D	none	eye	abc ឧ	by eye (this ruling): the two fonts draw nothing there, where ABC-TEXT-24 and the other ABC fonts draw ឧ (recheck9-run/sheets/v02-head08.png)
@@ -397,17 +397,17 @@ abc-mac-abc	003A	ឰ	eye, machine	abc-mac ៈ	by eye (this ruling): the ABC conv
 abc-mac-abc	0053	ាំ	eye	abc-mac ាំ	by eye (this ruling): drawn as Watbovel draws it, which abc-mac reads ាំ; a ា with the ring above, which the labels read ៅ (recheck9-run/sheets/v03-abcmac.png)
 abc-mac-abc	00F3	ៀ	eye, machine	abc-mac ្ឍ	by eye (this ruling): the conversions that draw the code draw the right part of ៀ, as their labels read it; Watbovel draws ្ឍ (recheck9-run/sheets/v03-abcmac.png)
 new-baktouk	004A	ពា	eye	new ពា	by eye (this ruling): drawn as Aksardai draws it, which new reads ពា; the catalog's tables of the two read ញ, which no tail shows (recheck9-run/sheets/v04-baktouk.png)
-new-baktouk	0066	ឋ	eye	new ឋ	by eye (this ruling): drawn as Aksardai draws it, which new reads ឋ; the catalog's tables of the two read ថ, which the drawings do not show (recheck9-run/sheets/v04-baktouk.png)
-new-baktouk	007A	ថ	eye	new ថ	by eye (this ruling): drawn as Aksardai draws it, which new reads ថ; the catalog's tables of the two read ឋ, which the drawings do not show (recheck9-run/sheets/v04-baktouk.png)
+new-baktouk	0066	ថ	drawings, eye, catalog	new ឋ, eye ឋ	All four builds draw ថ here and ឋ on 007A, the reverse of Ekreach New (sheet g2 of 2026-12-23, the three side by side). This corrects the reading of 2026-12-21.
+new-baktouk	007A	ឋ	drawings, eye, catalog	new ថ, eye ថ	All four builds draw ឋ here and ថ on 0066, the reverse of Ekreach New (sheet g2 of 2026-12-23). This corrects the reading of 2026-12-21.
 new-baktouk	00AA	9	eye, catalog	new ្ក	by eye (this ruling): neither draws New's sign; Peterawin draws the digit 9, as the catalog reads it, and Baktoukwin nothing (recheck9-run/sheets/v04-baktouk.png)
 new-baktouk	00BA	0	eye, catalog	new ្ហ	by eye (this ruling): neither draws New's sign; Peterawin draws the digit 0, as the catalog reads it, and Baktoukwin nothing (recheck9-run/sheets/v04-baktouk.png)
 new-baktouk	02DC	ំ	eye, catalog	new ឮ	by eye (this ruling): neither draws New's sign; Baktoukwin draws a ring above the line, ំ, as the catalog reads it, and Peterawin nothing (recheck9-run/sheets/v04-baktouk.png)
 new-baktouk	201A	★	eye, catalog	new ្ណ	by eye (this ruling): neither draws New's sign; Peterawin draws a star, as the catalog reads it, and Baktoukwin nothing (recheck9-run/sheets/v04-baktouk.png)
 new-baktouk	00B1	none	eye	new ្ឍ	by eye (this ruling): no sign of text; Peterawin draws the Apple logo, Baktoukwin nothing (recheck9-run/sheets/v04-baktouk.png)
 new-baktouk	00C2	none	eye	new ្ញ	by eye (this ruling): neither draws anything there, where the New fonts draw ្ញ (recheck9-run/sheets/v04-baktouk.png)
-new-baktouk	00BD	open	eye	new វ៉	the fonts differ, and neither draws New's sign: Peterawin draws រំ, as the catalog reads it, Baktoukwin a tall sign of its own (recheck9-run/sheets/v04-baktouk.png)
-new-baktouk	00CF	open	eye	new ្ឃ	the fonts differ, and neither draws New's sign: Baktoukwin draws a letter with a vowel above, which the catalog reads តិ៍, Peterawin nothing (recheck9-run/sheets/v04-baktouk.png)
-new-baktouk	00EA	open	eye	new រ៉	the fonts differ, and neither draws New's sign: Baktoukwin draws a word of its own, which the catalog does not read, Peterawin nothing (recheck9-run/sheets/v04-baktouk.png)
+new-baktouk	00BD	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+new-baktouk	00CF	តិ៍	drawings, eye, catalog	new ្ឃ	Baktoukwin alone draws the key, as Baktouk for the Macintosh does on 00E5.
+new-baktouk	00EA	និង	drawings, eye	new រ៉	Baktoukwin alone draws the key: the word និង, beside នឹង on 00AF.
 vihear-pnomthom	002B	ូ	eye	vihear ូ	by eye (this ruling): drawn as Vihear Regular draws it, which vihear reads ូ; Sampeuv draws it alike and Pnomthom in its heavier form; the catalog's tables of the two give the two signs the other way round (recheck9-run/sheets/v05-pnomthom.png)
 vihear-pnomthom	007C	ួ	eye	vihear ួ	by eye (this ruling): drawn as Vihear Regular draws it, which vihear reads ួ; Sampeuv draws it alike and Pnomthom in its heavier form; the catalog's tables of the two give the two signs the other way round (recheck9-run/sheets/v05-pnomthom.png)
 thom-toch-thoukmeas	0047	អ	eye	thom-toch អ	by eye (this ruling): drawn as Angkor Thom draws it, which thom-toch reads អ; the label of Thoukmeas reads អា (recheck9-run/sheets/v06-thoukmeas.png)
@@ -444,14 +444,14 @@ abc-zwsp-1996	002D	-	eye	catalog _	by eye (this ruling): the glyph on - is a sho
 abc-zwsp-mondulkiri	002D	-	eye	catalog _	by eye (this ruling): the glyph on - is a short bar on or just above the baseline (recheck10-run/s-hyphen.png, s-hyphen2.png), and these fonts draw ៍ on _, so that the bar is the font's hyphen, not an underscore; as in the APSARA and ABC texts, where it is typed as a hyphen
 abc-mac	002D	-	eye	catalog _	by eye (this ruling): the glyph on - is a short bar on or just above the baseline (recheck10-run/s-hyphen.png, s-hyphen2.png), and these fonts draw ៍ on _, so that the bar is the font's hyphen, not an underscore; as in the APSARA and ABC texts, where it is typed as a hyphen
 abc-mac-abc	002D	-	eye	catalog _	by eye (this ruling): the glyph on - is a short bar on or just above the baseline (recheck10-run/s-hyphen.png, s-hyphen2.png), the font's hyphen; ABC's own fonts converted from the Macintosh draw a bar on _ as well, which is ruled the hyphen too (through the Windows builds of their designs), so neither key is an underscore; as in the APSARA and ABC texts, where - is typed as a hyphen
-kaohkong	2013	open		catalog ⚐	the fonts differ: the builds of 1996 draw a flag on – (96), Radio Free Asia's build of 2005 ័, set 16 units left of the ័ on ð; no text types it but a key chart (Radio Free Asia's 92,005 characters and FUNCINPEC's 255,909 never do)
+kaohkong	2013	⚐	drawings, eye, catalog		A flag in all 20 fonts.
 gocambodia	002C	,	eye	machine ់	by eye (this ruling): a comma on the baseline, with an advance of 287 units (recheck10-run/s-gocam.png); the font's ់ is on ', drawn alike but above the line (desktop batch 13)
 limon-aksarchreang	0029	បា	eye, realtext	limon ប	by eye (this ruling) and by real text: AKSARCHREANG draws ប and ា joined on ) (recheck10-run/s-aksar.png), where Limon draws ប alone; typed 899 times in its texts, which read 99.9 % of the letters of those words with បា and 94.0 % with ប
 limon-aksarchreang	00A4	ឬ	eye, realtext	limon ្ញុ	by eye (this ruling) and by real text: AKSARCHREANG draws ឬ on ¤ (recheck10-run/s-aksar.png), where Limon draws the subscript ញ with ុ; typed 176 times in its texts, as the word ឬ
 limon-aksarchreang	00C3	ឮ	eye, realtext	limon open	by eye (this ruling) and by real text: AKSARCHREANG draws ឮ on Ã (recheck10-run/s-aksar.png); typed 12 times, in ស្ដាប់ឮ, បានឮ, កម្រឮ and the like, each right by its context
 kaohkong-quotes	0022	"	eye, realtext	kaohkong ៉	by eye (this ruling): a spacing double quotation mark (advance 154 to 391 units) in all 14 fonts, where the family's ៉ is a zero-width mark on õ (hunt/kaohkong12/sheet-marks.png, advances.tsv); the pages typed in Kaoh Kong use it as a quotation mark, opening ការផ្ដល់ថ្នាំ and closing អ្វីទេ
 kaohkong-quotes	0027	'	eye	kaohkong ់	by eye (this ruling): a spacing apostrophe (advance 83 to 229 units) in all 14 fonts, where the family's ់ is a zero-width mark on ô (hunt/kaohkong12/sheet-marks.png, advances.tsv); no text types it
-kaohkong	0027	open	eye	catalog ់	the fonts differ: 15 draw a zero-width ់, a second key of the ់ on ô, and the Battambang faces and Preh Vihia a spacing apostrophe (hunt/kaohkong12/advances.tsv); no text types it
+kaohkong	0027	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 kaohkong	00CD	ឪ	realtext, machine	catalog ឳ, khmeros ឳ	by real text: every one of the 14 words the pages typed in Kaoh Kong type with it is ឪពុក or សម្តេចឪ, and the layout has no other key for ឪ; 9 of the fonts' labels read ឪ (hunt/kaohkong12/ctx-0322.txt, fonts-codes.tsv); the reading by eye of 2026-12-20 took its rising top for ឳ's tail (hunt/rulings/ksw-cc-cd-ce.png)
 kaohkong	02C6	💻	eye		by eye (this ruling): a computer, a dingbat as the catalog's are on the other codes of 0x80 to 0x9F, in every font drawn (hunt/kaohkong12/sheet-quotes.png); the weak reading ៅ was a picture's nearest neighbor
 kaohkong	2018	🕯	eye		by eye (this ruling): a candle, a dingbat as the catalog's are on the other codes of 0x80 to 0x9F, in every font drawn (hunt/kaohkong12/sheet-quotes.png); the weak reading ្ម was a picture's nearest neighbor
@@ -461,7 +461,7 @@ kaohkong-quotes	00BD	ុះ	khmeros, eye	catalog ូះ	as in kaohkong, whose ru
 kaohkong-quotes	00CD	ឪ	realtext, machine	catalog ឳ	as in kaohkong, whose ruling holds for the same drawing in these fonts
 kaohkong-quotes	00DA	©	catalog	machine ៙	as in kaohkong, whose ruling holds for the same drawing in these fonts
 kaohkong-quotes	00B6	¶	eye		as in kaohkong, whose ruling holds for the same drawing in these fonts
-kaohkong-quotes	2013	open		catalog ⚐	the fonts differ: 13 draw a flag on – (96), Radio Free Asia's build of 2005 ័, set 16 units left of the ័ on ð; no text types it but a key chart
+kaohkong-quotes	2013	⚐	drawings, eye, catalog		A flag in 13 of 14 builds. The build of Radio Free Asia (2005) draws ័.
 khek	002D	-	eye, realtext	machine ៑ (weak)	by eye (this ruling): a dash at mid-height, as wide as a letter, in the five Khek faces drawn (hunt/apply14/sheet-khek.png), no mark above the line; the Khek texts of PDFs type it at line ends inside words and in names (ប្រជា-ជាតិ, ង្វៀង-កុកឌិន, ហ្សឺ-ណែវ; the books of the Mac editions 3,375 times: hunt/pdfrescue/SUBSETS.md and data/evidence-lines.tsv)
 baidok	002D	-	eye, realtext	machine ៑	by eye (this ruling): a dash at mid-height in Baiduk3A, Baidok3C, and Baidok3D (hunt/apply14/sheet-baidok.png), where ៑ is a small mark above the letter; the AKSARCHREANG and Bidokk1 text read through Baiduk3A's drawings types it at line ends inside words (ឯក-រាជ្យ, លទ្ធ-ផល, វេជ្ជ-សាស្ត្រ: 3,571 uses in 16 subsets, hunt/pdfrescue/SUBSETS.md and data/evidence-lines.tsv); on the lists, 4 texts, +121 letters in known words, none fewer
 baidok	2014	ឪ	realtext		by real text: the AKSARCHREANG and Bidokk1 text read through Baiduk3A's drawings types it in ឪពុកម្ដាយ and ម្ដាយក្មេកឪពុកក្មេក, 88 uses in 6 subsets (hunt/pdfrescue/SUBSETS.md and data/evidence-lines.tsv); its drawing is the one of –, which stays open (ឪ and ឳ cannot be told apart in these fonts, hunt/rulings/r2.png)
@@ -603,41 +603,39 @@ vihear-pnomthom	00FD	none		catalog □	an ornament no text of the lists types: k
 vihear-pnomthom	00FE	none		catalog ☑	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
 vihear-pnomthom	00FF	none		catalog ■	an ornament no text of the lists types: kept out of the Khmer readings (hunt/confirm15)
 vri	0042 0061 00D8	none		catalog ញ្ញ	a sequence of keys whose parts the converter reads as ញ្ញ already: converted without it, its keys give ញ្ញ (hunt/confirm15)
-limon-b	00B1	open		catalog 7	by eye (sheet15, row 1): the fonts differ: 1 of the 5 that draw the key draw the catalog's 7, 3 something else (Mrt Round A, UT Big Bold, UT Round A)
-sekmeas08	0025	open		catalog ≤	by eye (sheet15, row 2): the fonts differ: 2 of the 16 that draw the key draw the catalog's ≤, 6 something else (Sekmeas L1, Sekmeas P1, Sekmeas02, Sekmeas04, Sekmeas05i, Sekmeas06)
-sekmeas08	005E	open		catalog ≥	by eye (sheet15, row 3): the fonts differ: 2 of the 16 that draw the key draw the catalog's ≥, 6 something else (Sekmeas L1, Sekmeas P1, Sekmeas02, Sekmeas04, Sekmeas05i, Sekmeas06)
+limon-b	00B1	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+sekmeas08	0025	«	drawings, eye		14 of the 16 fonts that draw the key. Two builds of Sekmeas L1 draw ≤.
+sekmeas08	005E	»	drawings, eye		14 of the 16 fonts that draw the key. Two builds of Sekmeas L1 draw ≥.
 sekmeas08	007E	˷	eye		by eye (sheet15, row 4): 13 of the 16 fonts that draw the key draw ˷; 1 draw something else (Sekmeas01); 2 not judged
 vri	201A	§	eye	catalog &	by eye (sheet15, row 5): the held fonts draw §
-abc-mac	005C	open		catalog រំ	by eye (sheet15, row 6): the fonts differ: 2 of the 8 that draw the key draw the catalog's រំ, 2 something else (Channa Neakpoan Regular, Neakpoan Regular)
+abc-mac	005C	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 limon	02C6	ឳ	eye		by eye (sheet15, row 9): 3 of the 5 fonts that draw the key draw ឳ; 1 draw something else (ThoeunA1); 1 not judged
-limon-b	00F2	open		catalog ្ម	by eye (sheet15, row 10): the fonts differ: 2 of the 4 that draw the key draw the catalog's ្ម, 2 something else (Mrt Round A, UT Round A)
+limon-b	00F2	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 angkorian	00BB	ឧ	eye	catalog ឱ	by eye (sheet15, row 13): the held fonts draw ឧ
 limon	201D	»	eye		by eye (sheet15, row 15): 2 of the 3 fonts that draw the key draw »; 1 draw something else (ThoeunA1)
 cfc	005E	៱	eye	catalog ·	by eye (sheet15, row 17): the held fonts draw ៱
-cfc	0153	open		catalog ​	by eye (sheet15, row 19): the fonts differ at this key
-cfc	203A	open		catalog ​	by eye (sheet15, row 20): the fonts differ at this key
-sekmeas08	20AC	open		catalog >	by eye (sheet15, row 21): the fonts differ: 2 of the 16 that draw the key draw the catalog's >, 10 something else (Sekmeas L1, Sekmeas P1, Sekmeas01, Sekmeas02, Sekmeas03, Sekmeas04, Sekmeas05i, Sekmeas06, Sekmeas08)
+cfc	0153	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+cfc	203A	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+sekmeas08	20AC	…	drawings, eye		14 of the 16 fonts that draw the key. Two builds of Sekmeas L1 draw >.
 cic	00BC	•	eye		by eye (sheet15, row 23): 3 of the 8 fonts that draw the key draw •; 1 draw something else (606d3cf16a412bdb); 4 not judged
-mornmon	003B	open		catalog :	by eye (sheet15, row 28): the fonts differ: 2 of the 6 that draw the key draw the catalog's :, 4 something else (1d009ed1b8cc531f, 920492773225ff6b, bf2aadaacb79b708, e2a4ebc410fa7208)
-limon-b	00D9 004A	open		catalog ញ	by eye (sheet15, row 31): not ញ, and the sign it is was not named; the reader: Don't know.
-limon-b-sample	00D9 004A	open		catalog ញ	by eye (sheet15, row 31): not ញ, and the sign it is was not named; the reader: Don't know.
+mornmon	003B	none	drawings, eye		A semicolon in four of the six files. Typed text keeps it. The two of MORN_MON_B04 draw a colon (data/font-keys.tsv).
+limon-b	00D9 004A	ញ	drawings, eye, catalog		UT Normal A and UT Normal D, the only fonts that draw 00D9: the pair is the ញ of 006A line for line (sheet s1 of 2026-12-23). This corrects the reading of sheet15, row 31.
+limon-b-sample	00D9 004A	open			No held font of this variant draws 00D9.
 angkorian	0031	៲	eye	catalog ១	by eye (sheet15, row 39): the held fonts draw ៲; the reader: Likely this one, but it's such a barebone glyph that I don't know if another one could be similar.
-angkorian	0075	open		catalog ុ	by eye (sheet15, row 42): the fonts differ at this key
+angkorian	0075	ុ	drawings, catalog, layout		A stroke under the right of the letter in all five fonts, in the shape of each period, on Limon's key.
 abc	007E	˷	eye		by eye (sheet15, row 48): 4 of the 7 fonts that draw the key draw ˷; 1 draw something else (ABC-FANCY-14); 2 not judged
-abc-mac	00D4	open		catalog “	by eye (sheet15, row 50): the fonts differ at this key
+abc-mac	00D4	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 abc-mac-abc	00D4	open		catalog “	by eye (sheet15, row 50): the fonts differ at this key
-abc-mac	00D5	open		catalog ”	by eye (sheet15, row 51): the fonts differ at this key
+abc-mac	00D5	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 abc-mac-abc	00D5	open		catalog ”	by eye (sheet15, row 51): the fonts differ at this key
 ftc333	00AB	~	eye	catalog _	by eye (sheet15, row 56): the held fonts draw ~
-limon-b	0028	9	eye	catalog បៅ	by eye (sheet15, row 58): the held fonts draw 9
-limon-b	002A	8	eye	catalog ប៉ៅ	by eye (sheet15, row 59): the held fonts draw 8
 vihear	00E2	ហ្នឹ	drawings, catalog		Vihear Regular (a028913bf2ad8201) has the seven contours of 0068 ហ, 007E ្ន, and 0077 ឹ, including every control point, translated by (0, 0), (528, −4), and (508, −24) font units.
 cks	0073 002B	none		catalog ឞ	by eye (sheet15, row 156): the keys draw two glyphs side by side (a letter, and ×, +, or ១), not one sign
-limon	00EC	open		catalog ឞ	by eye (sheet15, row 172): the fonts differ: 2 of the 5 that draw the key draw the catalog's ឞ, 2 something else (Lemon S2D)
-aphnom	00ED	open		catalog ឪ	by eye (sheet15, row 176): the fonts differ: 0 of the 8 that draw the key draw the catalog's ឪ, 2 something else (3f66f6c147a73a64, AMondulkiri)
-cjt	0062	open		catalog ឱ្យ	by eye (sheet15, row 177): the fonts differ: 0 of the 7 that draw the key draw the catalog's ឱ្យ, 3 something else (KhmerM CJT Muul, KhmerM CJT Muul Italic, KhmerM CJT X)
+limon	00EC	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+aphnom	00ED	ឪ	drawings, eye, catalog		Four fonts draw ឪ here and ឳ, with a curl, on 00F3. The other four have one drawing for both. ឪ has no other key.
+cjt	0062	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 cjt	0064	ឪ	eye	catalog ឳ	by eye (sheet15, row 178): the held fonts draw ឪ
-new-baktouk	201D	open		catalog ឧ	by eye (sheet15, row 183): the fonts differ: 2 of the 4 that draw the key draw the catalog's ឧ, 2 something else (Channa Peterawin, Peterawin)
+new-baktouk	201D	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 preah-vihear	007B	ឧ	eye	catalog ឱ	by eye (sheet15, row 190): the held fonts draw ឧ (the sign chosen without a box ticked)
 preah-vihear	2030	ឧ	eye	catalog ឱ	by eye (sheet15, row 195): the held fonts draw ឧ (the sign chosen without a box ticked)
 cks	006D 002B	none		catalog ្ម	by eye (sheet15, row 196): the keys draw two glyphs side by side (a letter, and ×, +, or ១), not one sign
@@ -646,16 +644,16 @@ limon	2026	'	eye		by eye (sheet15, row 211): 2 of the 3 fonts that draw the key 
 cfc	0072	ពា	eye	catalog ញ	by eye (sheet15, row 213): the held fonts draw ពា (the sign chosen without a box ticked)
 limon	201C	«	eye		by eye (sheet15, row 216): 2 of the 3 fonts that draw the key draw «; 1 draw something else (ThoeunA1)
 abc2	00DB	្ឍ	eye		by eye (sheet15, row 243): 4 of the 7 fonts that draw the key draw ្ឍ; 3 draw something else (ABC-HEAD-3, ABC-HEAD-THREE, ABCHEADTHREE)
-new	20AC	open		catalog ប	by eye (sheet15, row 248): the fonts differ: 0 of the 2 that draw the key draw the catalog's ប, 1 something else (kb006)
-abc-mac	003C	open		catalog “	by eye (sheet15, row 254): the fonts differ: 0 of the 14 that draw the key draw the catalog's “, 1 something else (Barny Regular)
-abc-mac	003E	open		catalog ”	by eye (sheet15, row 255): the fonts differ: 0 of the 14 that draw the key draw the catalog's ”, 1 something else (Barny Regular)
+new	20AC	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac	003C	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac	003E	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 cfc	003C	<	eye	catalog ·	by eye (sheet15, row 261): the held fonts draw <
 cfc	003E	>	eye	catalog ·	by eye (sheet15, row 262): the held fonts draw >
-cfc	005F	open		catalog ·	by eye (sheet15, row 263): the fonts draw an underscore, or dashes, not the interpunct
+cfc	005F	none	drawings, eye		A low bar in 34 of the 41 fonts that draw the key. Typed text keeps the character. The other seven have a dot (data/font-keys.tsv).
 cfc	00B7	none		catalog ្ក	by eye (sheet15, row 267): the fonts draw a dot, two of them the interpunct the key is: the key is read as itself
-limon-b	00F4	open		catalog ្ហ	by eye (sheet15, row 276): the fonts differ: 1 of the 6 that draw the key draw the catalog's ្ហ, 4 something else (Mrt Normal A, Mrt Normal B, UT Normal B, UT Normal C)
-upp	005D 00AF	open		catalog ញ្ញ	by eye (sheet15, row 288): the fonts differ: 1 of the 13 that draw the key draw the catalog's ញ្ញ, 3 something else (UPPDESMEK MediumA, UPPDESstm MediumA)
-upp	006C 0041 00AF	open		catalog ញ្ញ	by eye (sheet15, row 290): the fonts differ: 1 of the 13 that draw the key draw the catalog's ញ្ញ, 3 something else (UPPDESMEK MediumA, UPPDESstm MediumA)
+limon-b	00F4	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+upp	005D 00AF	none	parts		The parts give ញ្ញ: 005D is ញ, and the three faces the catalog reads so draw ្ញ on 00AF (data/font-keys.tsv).
+upp	006C 0041 00AF	none	parts		The parts give ញ្ញ: 006C 0041 is ពា, read ញ above a subscript, and the three faces the catalog reads so draw ្ញ on 00AF (data/font-keys.tsv).
 letter	0153	៕	eye	catalog ៗ	by eye (sheet15, row 295): the held fonts draw ៕ (the sign chosen without a box ticked)
 ts	00FE	ពា	eye	catalog ញ	by eye (sheet15, row 297): the held fonts draw ពា
 apsara	0054 004C	none		catalog ឡ	by eye (sheet15, row 299): T draws ទ and L draws ឡ whole, so the two keys show ទឡ, not one ឡ
@@ -743,30 +741,30 @@ cks	0078 003D	none		catalog ្ខ	by eye (sheet15, row 674): the keys draw two 
 cks	007A 002B	none		catalog ្ថ	by eye (sheet15, row 675): the keys draw two unrelated glyphs, not ្ថ: no code of its own, the keys are read one by one
 cks	007A 003D	none		catalog ្ថ	by eye (sheet15, row 676): the keys draw two unrelated glyphs, not ្ថ: no code of its own, the keys are read one by one
 mornmon	0064	ដ	eye		by eye (sheet15, row 710): 4 of the 6 fonts that draw the key draw ដ; 2 draw something else (1d009ed1b8cc531f, 920492773225ff6b)
-angkorian	0045	open		catalog ែ	by eye (sheet15, row 806): not ែ, and the sign it is was not named
+angkorian	0045	open			Still unread: forms of a period that no held source explains.
 angkorian	0049	ំ	eye	catalog ី	by eye (sheet15, row 808): the held fonts draw ំ (the sign chosen without a box ticked)
 angkorian	004A 002F	none		catalog ញ	by eye (sheet15, row 809): J draws ញ's head and / the full form of ្ញ under it: the pair ញ្ញ, which the converter reads from the two keys (J ពា, / ្ញ) as drawn
-angkorian	0063	open		catalog ច	by eye (sheet15, row 820): not ច, and the sign it is was not named; the reader: This font is really hard.
+angkorian	0063	ច	catalog, layout		28 other consonants stand on Limon's keys. ច and វ are the two still missing, on the two Limon keys still unread. The reader of sheet 15 did not know the old form.
 angkorian	0069	ំ	eye	catalog ិ	by eye (sheet15, row 822): the held fonts draw ំ (the sign chosen without a box ticked)
-angkorian	0076	open		catalog វ	by eye (sheet15, row 825): not វ, and the sign it is was not named
+angkorian	0076	វ	catalog, layout		28 other consonants stand on Limon's keys. ច and វ are the two still missing, on the two Limon keys still unread. The reader of sheet 15 did not know the old form.
 angkorian	00A9	្វ	eye	catalog ្ច	by eye (sheet15, row 832): the held fonts draw ្វ (the sign chosen without a box ticked)
-angkorian	00BF	open		catalog ំ	by eye (sheet15, row 835): the fonts differ at this key
-angkorian	00E5	open		catalog ឹ	by eye (sheet15, row 848): the fonts differ at this key
-angkorian	00E9	open		catalog ៃ	by eye (sheet15, row 851): the fonts differ at this key
+angkorian	00BF	open			Still unread: forms of a period that no held source explains.
+angkorian	00E5	open			Still unread: forms of a period that no held source explains.
+angkorian	00E9	open			Still unread: forms of a period that no held source explains.
 angkorian	00ED	ំ	eye	catalog ិ	by eye (sheet15, row 852): the held fonts draw ំ (the sign chosen without a box ticked)
-angkorian	02DC	open		catalog ូ	by eye (sheet15, row 860): the fonts differ at this key
-angkorian	201E	open		catalog ត	by eye (sheet15, row 861): the fonts differ at this key
-angkorian	2022	open		catalog ៀ	by eye (sheet15, row 862): the glyph is a subscript under the baseline (a ៣-like form with a squiggle under it), not ៀ, which rises above the letter
-kaohkong-quotes	017D	open		catalog 🕛	by eye (sheet16, row 15): a glyph between parentheses, not the clock face
-angkor	00C0	open		catalog ្ជ	by eye (sheet16, row 30): not ្ជ; the reader named ្ង as a guess ("it MIGHT be this one, but unsure")
-angkorian	007A	open		catalog ឋ	by eye (sheet16, row 34): not ឋ; the reader named ឞ as a guess ("if I had to choose")
+angkorian	02DC	open			Still unread: forms of a period that no held source explains.
+angkorian	201E	open			Still unread: forms of a period that no held source explains.
+angkorian	2022	open			Still unread: forms of a period that no held source explains.
+kaohkong-quotes	017D	🕛	drawings, eye, catalog		A clock at twelve in 13 builds, stored at U+008E. Kom Pong Toum draws (៦) (data/font-keys.tsv).
+angkor	00C0	្ជ	drawings, eye, catalog		The ្ជ of 00A2, moved, in Angkor, the only font that draws the key. The ្ង of 0047 has another head.
+angkorian	007A	ឞ	drawings, eye, twin	catalog ឋ	ប with a crossbar in all five fonts, as ឞ is drawn in Lemon S2D and Mondulkiri L. Its partner on 005A is ឝ, and 00BC holds the subscript ្ឞ. The reader of sheet 16 named the same letter.
 abc-mac-abc	00B3	៕	drawings	catalog .	all 41 fonts draw ៕ there, not the full stop the variant takes from abc-mac (hunt/confirm15/leftover18)
 abc-mac-abc	00F9	.	drawings	catalog ៕	all 41 fonts draw a full stop there, not the ៕ the variant takes from abc-mac (hunt/confirm15/leftover18)
 abc-mac-abc	00AD	≠	drawings	catalog +	26 of the 30 fonts that draw the key draw ≠, the others a double arrow, not + (hunt/confirm15/leftover18)
 abc-mac-abc	0081	open	drawings	catalog ឳ	none of the 41 fonts has a glyph there in any character map; the sign is the one of abc-mac, whose fonts draw otherwise (hunt/confirm15/leftover18)
 abc-mac	0081	ឪ	drawings	catalog ឳ	none of the 14 fonts draws ឳ: 7 draw their own agreed ឪ (key Ò) again (3 to the point, 4 within 0.06), Baktouk is nearest it, 4 draw a slash and 2 another sign (hunt/confirm15/leftover18)
 kaohkong	009D	none	drawings	catalog ័	all 20 fonts draw a cross or pinwheel ornament there, not ័ (hunt/confirm15/leftover18)
-kaohkong-quotes	009D	open	drawings	catalog ័	13 of 14 fonts draw a cross or pinwheel ornament; one build of Kaoh Kong draws ័ (hunt/confirm15/leftover18)
+kaohkong-quotes	009D	none	drawings, eye		An ornament in 13 of 14 builds. The build of Radio Free Asia (2005) draws ័. Overlapping segments of the character map give the byte two glyphs in several files.
 khek	0081	ឳ	drawings		six of eight Windows glyphs match þ (ឳ) exactly. Mac Khmer Kasskeo and Khmer Kasskeo Italic match Ò (ឪ). Mac Khmer Lumphat and Khmer Lumphat Italic match both. Keep þ for writing (hunt/confirm15/leftover18)
 abc	0042 2021	ឭ	parts		sequence (abc), twin of BJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
 abc	0062 2021	ឫ	parts		sequence (abc), twin of bJ: the same signs on other keys (86 of 86 settled pairs of twins agree) (hunt/confirm15/leftover18)
@@ -1071,7 +1069,7 @@ jayavarman	00E5	ិ៍	drawings		The 30 points of 0069 ិ move up 20 units. The
 jayavarman	00C2	្យ	drawings, eye		The long form of 00A5 has the same 196-unit advance and uncrossed stem, with the tail 128 units lower. Angkor Thom and Bayon Thom draw the same uncrossed form at 00A5.
 jayavarman	00CD	្ស	drawings, eye		The long form of 00DF has the same 202-unit advance and crossed stem, with the tail 151 units lower. Angkor Thom and Bayon Thom draw the same crossed form at 00DF.
 rasmei	00D0	none	drawings	machine ០	Glyph 210 has 20 separate dots arranged in an oval. The actual Khmer zero on 0029 has two continuous contours. Preserve the source character.
-rasmei	00D7	open	drawings	machine ំ	Glyph 204 is a spacing ring with an advance of 235 and a lower edge 234 units above the baseline. The normal ំ on 005D has zero advance, sits entirely left of the origin, and begins 397 units above the baseline. No independent example settles the spacing ring.
+rasmei	00D7	open			Still unread: a spacing ring, ° or ំ.
 abc	00D4	្ញ	drawings, eye		ABC-TEXT-02 (49c231c43233d32b) repeats all 44 upper contour points of the full subscript ញ on 00D8. The lower curl shifts left. Both forms have zero advance and sit below the baseline. Keep the usual spelling for writing.
 abc-zwsp	00D4	្ញ	drawings, eye		ABC-TEXT-02A (a3f59eb96e76ccdf) repeats all 41 upper contour points of the full subscript ញ on 00D8. The lower curl shifts left. Both forms have zero advance and sit below the baseline. Keep the usual spelling for writing.
 abc-zwsp-1996	00D4	្ញ	drawings, eye		All three ABC-TEXT-02A files with ink on 00D4 repeat all 42 upper contour points of the full subscript ញ on their own 00D8. The lower curl shifts left. Both forms have zero advance and sit below the baseline. Keep the usual spelling for writing.
@@ -1094,3 +1092,181 @@ srai	00E2 02DB	ញ	eye		SraiKhmer Normal. Joined drawings compared with the sing
 srai	201C 00F6	ែ	eye		SraiKhmer Normal. Joined drawings compared with the single-key form on the same sheet.
 srai	2211 02DB	ឭ	eye		SraiKhmer Normal. Joined drawings compared with the single-key form on the same sheet.
 srai	2211 F000	ឰ	eye		SraiKhmer Normal. Joined drawings compared with the single-key form on the same sheet.
+abc	00CA	្ឋ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
+abc	00CE	្ឌ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
+abc	02DC	្ណ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
+abc-zwsp	00CA	្ឋ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23). ABC-TEXT-05A has an empty box here, which reads nothing.
+abc-zwsp	00CE	្ឌ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23). ABC-TEXT-05A has an empty box here, which reads nothing.
+abc-zwsp	02DC	្ណ	drawings, eye		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23). ABC-TEXT-05A has an empty box here, which reads nothing.
+abc-zwsp	2014	_	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23). ABC-TEXT-05A has an empty box here, which reads nothing.
+abc-zwsp	201C	ឪ	drawings, eye		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23). ABC-TEXT-05A has an empty box here, which reads nothing.
+abc-zwsp	201E	ឺ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23). ABC-TEXT-05A has an empty box here, which reads nothing.
+abc-zwsp	2020	្ត	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23). ABC-TEXT-05A has an empty box here, which reads nothing.
+abc-zwsp	2021	្ញ	drawings, eye		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23). ABC-TEXT-05A has an empty box here, which reads nothing.
+abc-zwsp	2026	ឬ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23). ABC-TEXT-05A has an empty box here, which reads nothing.
+abc-zwsp-1996	00BA	0	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
+abc-zwsp-1996	00CE	្ឌ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
+abc-zwsp-1996	2014	_	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
+abc-zwsp-1996	201E	ឺ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
+abc-zwsp-1996	2026	ឬ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
+abc	00FF	្ញ	drawings, eye	teuktrey ញ	The full subscript ញ, point for point the drawing on 00D4 with the same position and advance, in the ABC-TEXT-02 cuts, the only held fonts that draw the key. Input only.
+abc-zwsp	00FF	្ញ	drawings, eye	teuktrey ញ	The full subscript ញ, point for point the drawing on 00D4 with the same position and advance, in the ABC-TEXT-02 cuts, the only held fonts that draw the key. Input only.
+abc-zwsp-1996	00FF	្ញ	drawings, eye, catalog		The full subscript ញ, point for point the drawing on 00D4 with the same position and advance, in the ABC-TEXT-02 cuts, the only held fonts that draw the key. Input only.
+abc-head08	00CA	open			The reading on the fonts of abc is theirs. No held font of this variant draws the key.
+abc-head08	00CE	open			The reading on the fonts of abc is theirs. No held font of this variant draws the key.
+abc-head08	02DC	open			The reading on the fonts of abc is theirs. No held font of this variant draws the key.
+abc-head08	00FF	open			The reading on the fonts of abc is theirs. No held font of this variant draws the key.
+abc-zwsp-head08	00CA	open			The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.
+abc-zwsp-head08	00CE	open			The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.
+abc-zwsp-head08	02DC	open			The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.
+abc-zwsp-head08	00FF	open			The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.
+abc-zwsp-head08	2014	open			The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.
+abc-zwsp-head08	2021	open			The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.
+abc-zwsp-head08	2026	្ខ	catalog, eye	abc-zwsp ឬ	As ABC-TEXT-24 and the plain HEAD-08 cut have it.
+abc-mac	002C	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+abc-mac	003B	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+abc-mac	003F	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+abc-mac-abc	0025	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+abc-mac-abc	002C	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+abc-mac-abc	002F	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+abc-mac-abc	003B	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+abc-mac-abc	003F	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+letter	003A	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+letter	005C	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+letter	005E	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+letter	007C	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+letter	00A8	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+letter	00AF	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+letter	2013	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+letter	2014	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+letter	2019	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+letter	201D	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+vri	005E	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+vri	02C6	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+cfc	002C	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+upp	002F	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+kampot	002B	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+kampot	002F	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+cic	0022	none	drawings, eye		A straight quotation mark with an advance of its own in seven of the eight fonts. Typed text keeps it. CiC_KhmerFR1 has ៉ (data/font-keys.tsv).
+cic	0040	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+cjt	0022	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+aksor	007C	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+limon-b	002C	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+ftc333	002C	none	drawings, eye		A Latin sign in its usual place in every held font that draws the key, beside the same font's Khmer signs (sheets of 2026-12-23). Typed text keeps it.
+abc-mac	00B7	ឹ	drawings, eye, catalog		Every held font that draws the key shows this sign beside the same font's settled keys (sheets of 2026-12-23).
+abc-mac	00F1	្ប	drawings, eye		The right half of ឡ, which 0054 before it completes, drawn as the subscript ្ប in all 14 fonts. ABC for Windows has it on the same character, Ò.
+abc-mac-abc	005C	/	drawings		ABC-HEAD-07 alone draws the key.
+abc-mac-abc	00B7	ឹ	drawings, eye		The ABC HEAD O1 build alone draws the key: ឹ, raised.
+abc-mac-abc	00BC	0	drawings, eye, parent	machine ០	The zero of the Latin digits on 00B0 to 00C1, taller than the ០ of 0030. ABC for Windows has it on the same character, º.
+abc-mac-abc	00D6	÷	drawings, eye		A division sign wider than the ៖ of 00D0, one drawing in all 30 fonts that hold it.
+abc-mac-abc	00D8	្ញ	drawings, eye		The full subscript ញ in ABC-TEXT-02 and ABC-TEXT-03, the drawing they have on 00EF.
+abc-mac-abc	2019	៌	drawings, eye, catalog		ABC-TEXT-02 and ABC-TEXT-03, the only fonts that draw the key.
+abc-mac-abc	2026	្ច	drawings, eye		ABC-TEXT-13 alone draws the key.
+limon	00E0	្ក	real text		The Limon S1 and S2 texts of the NCDD library type it for ្ក (សង្កាត់, ផ្កា, អង្ករ, បង្កើត, ទប់ស្កាត់). Over 50 words, 89.5 % of the letters fall in known words, against 83.0 % for the next sign. ThoeunA1 draws ៌ (data/font-keys.tsv). Input only.
+limon	002F	,	catalog, charts, khmeros, teuktrey	machine ់	The comma. Its drawing looks like the ់ of 003B, which has no advance.
+limon	00C8	open			The fonts differ, and each has its own reading in data/font-keys.tsv: ឯ in the texts set in Limon S1, ្យ in ThoeunA1. The charts of the four Apsara fonts of Sipar and of ChriengCKS-Regular show ÷.
+limon-b-sample	00D8	្ញ	drawings, eye	limon-b ញ្ញ	The full subscript ញ in the Limon cuts. The UT and Mrt fonts draw ញ with it, ញ្ញ.
+limon-b-sample	002E	។	drawings, eye		The Limon cuts draw ។, the UT and Mrt fonts a full stop.
+limon-b-sample	002D	none	drawings, eye		A hyphen, wavy in two cuts. Typed text keeps it.
+limon-b-sample	007D	”	drawings, eye, limon-b	machine ៉	A Latin sign that looks like ៉ and has an advance of its own.
+limon-aksarchreang	00E0	open			The Limon reading rests on texts in Limon S1 and S2. No subset of this font shows the key.
+limon-aksarchreang	00C8	open			The Limon reading rests on texts in Limon S1. No subset of this font shows the key.
+apsara	007E	្អ	catalog, pan		As before Udaya_Kh joined the layout. It draws nothing on the key.
+sekmeas08	0027	none	drawings, eye		An empty box in every font that fills the key.
+limon-b	002A	ប៉ៅ	drawings, eye, catalog		20 of the 22 UT and Mrt fonts. UT Normal A and UT Normal D have the signs of ( and * the other way round (data/font-keys.tsv). The 8 read here until 2026-12-23 is that of the Limon cuts, now in limon-b-sample.
+limon-b	0028	បៅ	drawings, eye, catalog		20 of the 22 UT and Mrt fonts. UT Normal A and UT Normal D have the signs of ( and * the other way round (data/font-keys.tsv). The 9 read here until 2026-12-23 is that of the Limon cuts, now in limon-b-sample.
+limon-b	0022	none	drawings, eye		An ornament, a tower with a face, in every UT and Mrt font.
+limon-b	00A8	none	drawings, eye		An ornament, a lion in the Mrt fonts and a Garuda in the UT ones.
+limon-b	00CE	none	drawings, eye		The words KHEK BROS, a maker's mark. The same drawing on 00BA and 00CC of some cuts had matched it to ូ.
+limon-b	00DB	្ញ	drawings, eye, catalog		UT Normal D alone draws the key: the full subscript ញ.
+limon-b	00EB	៎	drawings, eye, catalog		UT Normal D alone draws the key.
+limon-b	0161	្វ	drawings, eye, catalog		UT Normal D alone draws the key, low under the line.
+new	201C	្ហ	drawings, eye, catalog		Sophat and Sophat-A, the only fonts that draw the key.
+new-baktouk	2013	_	drawings, catalog	new ្ត្វ	The low bar. The ្ត្វ of New is that of the Sophat fonts.
+new-baktouk	201C	open			The New reading rests on Sophat. No held font of this variant draws the key.
+baidok	00A5	none	drawings, eye		An ornamental rule in every font.
+ftc	00C4	⓿	drawings, eye		A white zero in a black disc, in FTC111, FTC444, and ICS01, the only fonts that draw the key.
+ftc	00C5	❶	drawings, eye		A white one in a black disc, in FTC111, FTC444, and ICS01, the only fonts that draw the key.
+ftc	00E3	none	drawings, eye		An ornament in every font that draws the key.
+ftc	02DC	none	drawings, eye		An ornament, a disc in a ring, in every font that draws the key.
+ftc333	00C4	⓿	drawings, eye		As in ftc.
+ftc333	00C5	❶	drawings, eye		As in ftc.
+ftc333	00E3	none	drawings, eye		An ornament, as in ftc.
+ftc333	2020	អ្វី	drawings, eye		The word អ្វី, as on this key in ftc.
+rasmei	00C8	ឪ	drawings, eye		The ឪ of 00A5 once more.
+rasmei	2020	ឳ	drawings, eye		Differs from the ឪ of 00A5 and the ឱ of 00E8 in the long hook. ឳ has no other key.
+rasmei	0160	none	drawings, eye		An empty box.
+cfc	20AC	_	drawings, catalog		Kh-Koh Tral Regular Roman alone draws the key, at U+0080.
+upp	00CA	្ឫ	drawings, eye, catalog		UPPROUND alone draws the key.
+upp	00E6	៖	drawings, eye, catalog		uppsa alone draws the key.
+ts	00BD	none	drawings, eye		Only the tail of ឬ and ឮ, which 0062 and 0076 before it complete. Both pairs are read.
+cjt	0069	none	drawings, eye		Only the hook of ៅ, which stands after ា and the subscripts it completes. The 14 pairs are read.
+aksor	00C3	none	drawings, eye		Only the hook of ៅ, which stands after ា and the letters it completes. The pairs are read.
+cic	00DD	្ភ	drawings, eye, catalog		CiC_KhmerN2 alone draws the key.
+kampot	00AF	្ប	drawings, eye		The right half of ឡ, which 0066 before it completes, drawn as the subscript ្ប.
+aphnom	00D2	្ប	drawings, eye		The right half of ឡ, which 0054 before it completes, drawn as the subscript ្ប.
+aphnom	00D9	្ឃ	drawings, eye, catalog		ABaphnom alone draws the key.
+aphnom	2026	ឬ	drawings, eye, catalog		ABaphnom alone draws the key.
+unitype	00A6	្យ	drawings, eye	catalog ៀ	The ្យ of 00C9 with a longer stem in both fonts, without the hook of the ៀ on 00A4 and 00A5.
+gocambodia	00A8	្ញុ	drawings, eye		The ្ញ of 2014 with the stroke of ុ joined to its end.
+anlongvill	004C	្ប	drawings, eye		The right half of ឡ, which 0054 before it completes, drawn as the subscript ្ប.
+anlongvill	0060	none	drawings, eye		The words KHEK BROS, a maker's mark.
+anlongvill	00A6	្ញ	drawings, eye		The short form of the ្ញ on 004A.
+abc	0081	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc	201C	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc	20AC	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac	0025	open			The fonts differ, and each has its own reading in data/font-keys.tsv. Unread: Bassac and Sinsisamouth: ៖ or ÷.
+abc-mac	005D	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac	00B1	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac	00C0	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac	00D6	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac	0161	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac-abc	003C	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac-abc	003E	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-mac-abc	005D	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-zwsp	00B1	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-zwsp-1996	0060	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+abc-zwsp-1996	00B1	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+angkor	0060	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+apsara	0027	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+cic	201A	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+ftc	00F2	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	0022	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	00AA	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	00AD	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	00C2	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	00C3	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	00E3	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	00F4	open			The fonts differ, and each has its own reading in data/font-keys.tsv. Unread: Lemon S2D: a small ប-shaped vowel under the line, ្ឫ or ្ឬ by the drawing, ្ឭ in the catalog.
+limon	00F5	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	0161	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon	2030	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	0081	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	00AA	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	00B7	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	00B8	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	00C3	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	00CA	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	00CB	open			The fonts differ, and each has its own reading in data/font-keys.tsv. Unread: UT Normal A: a curl with its loop on the right, the reverse of ្ង.
+limon-b	00D5	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	00FF	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	0152	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	0153	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	0160	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	0192	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	02C6	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	02DC	open			Still unread: three Stand cuts draw a small ring inside the letter.
+limon-b	201A	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	203A	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b	20AC	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b-sample	00C3	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b-sample	02C6	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+new	00F4	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+new	00FB	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+new	00FD	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+new	02C6	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+upp	0040	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
+limon-b-sample	02DC	open			Still unread: LimonFantStand draws a small ring inside the letter.
+limon-b-sample	00CB	open			Still unread: LimonSampleBig draws a low wave inside the letter.
+new	201D	open			Still unread: Sophat draws a tail like that of ឬ.
+vri	00D4	open			Still unread: a short stem with a plain foot.

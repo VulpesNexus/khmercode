@@ -286,6 +286,9 @@ test("English headings and repeated ornaments do not trigger a layout for an unk
   const legacyPage = await D.open(K, pdf(legacy("language", "limon"), { font: "OldFont" }), "text.pdf");
   assert.ok(legacyPage.fonts[0].layout);
   assert.equal(legacyPage.convert(), KH.language);
+  // Layouts that agree on the words but not on a digit or a sign are not one reading: * is ៖ in Apsara and 8 in Limon.
+  const unsure = await D.open(K, pdf(legacy("language", "limon").replace(/\.$/, "*"), { font: "OldFont" }), "text.pdf");
+  assert.equal(unsure.fonts[0].layout, null);
 });
 
 test("a printed Khmer cluster replaces its drawing glyphs once, leaving adjacent text and non-Khmer spans alone", async () => {

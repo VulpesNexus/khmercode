@@ -41,13 +41,13 @@ test("UniType symbol and text codes agree without folding other private use char
 test("alternate keys follow the exact font run and never leak to its neighbours", () => {
   const runs = [
     ["ABCDEF+UTNormalA", "ž Ÿ", "2 5"], ["UT Round A", "ž Ÿ", "ំ ំ"],
-    ["ThoeunA1", "Ã È à ô õ", "ុ ្យ ៌ ំ ូ"], ["Limon S2", "Ã È à ô õ", "Ã È à ô õ"]
+    ["ThoeunA1", "Ã È à ô õ", "ុ ្យ ៌ ំ ូ"], ["Limon S2", "Ã È à ô õ", "Ã È ្ក ô õ"]
   ];
   const pieces = runs.map(([font, text]) => ({ font, text, para: 0, soft: true }));
   D.convertPieces(K, pieces, K.layoutOfFont);
   assert.deepEqual(pieces.map(p => p.out), runs.map(r => r[2]));
   assert.equal(K.toUnicode("ž Ÿ", "limon-b"), "ំ ំ");
-  assert.equal(K.toUnicode("à", "limon", null, "ThoeunB1"), "à");
+  assert.equal(K.toUnicode("sgàat;", "limon", null, "ThoeunB1"), "សង្កាត់");
   assert.equal(K.toUnicode("ឯកសារ", "limon", null, "ThoeunA1"), "ឯកសារ");
 });
 

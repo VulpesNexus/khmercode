@@ -62,6 +62,14 @@ The second review (2026-12-22) checked weak matches and single-source readings a
 
 A font belongs to a layout when its labels agree with the table on 85 % of the codes both give, and no letter differs but for the pairs one stroke apart the labels confuse. Fonts converted from the Macintosh show their glyphs at the characters their Mac bytes are in Mac Roman, and are read by those bytes. A PDF typeset on the Macintosh gives its text as the characters its bytes are in Mac Roman, not as the bytes: the Khek table is also kept so keyed (`khek-mac`), the same signs and grades, so that such a text is found and converted as it is extracted; other text from the Macintosh is given by its bytes, read as Windows-1252.
 
+## Readings of one font
+
+The fonts of a layout can differ on a few keys, mostly in the upper half. A sign that only some of them draw does not go into the table. *data/font-keys.tsv* gives it to the font, with the builds that show it and the evidence. *tools/finalize.py* checks each row against the placement of its builds and writes the readings into *data/layouts.js* under the key of the font's name. `Khmercode.toUnicode` uses them when it is given that name. Where the font draws a key otherwise, the sequences that hold the key are read from their parts. The readings never vote, and they are never used for detection or for writing legacy text. The test of fit compares a font with its own readings where it has any.
+
+A row is marked *name* when every held build of that name that draws the key shows the sign, and *build* when builds of one name differ. Only the first kind is shipped. The sign *none* leaves the character as typed, for an ornament or a Latin sign in its usual place.
+
+A row rests on the drawing compared by eye beside settled keys of the same font, on the drawing and the catalog's table of that very font, or on running text set in it. An exact outline alone is not enough ([the review of the open keys](OUTLINE-REVIEW.md) has an example). A font that differs on many keys may belong to another layout. Comparing each build with every table, on drawings read through other keys, moved twelve fonts on 2026-12-23.
+
 ## Fonts whose labels are misread
 
 The labels come from Unicode fonts of other designs, so a display, slanted, outline, or ornamental face is labeled badly, and fails the test of fit though it follows a layout. Since 2026-12-21 every such font gets a table by one of these, in this order:

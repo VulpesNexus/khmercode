@@ -38,6 +38,10 @@ test("the figures of About are those of the data, of README, and of FINDINGS", (
   assert.ok(readme.includes(`checked on ${figures("letters")[0]} letters of real text`));
   assert.ok(readme.includes(`${figures("share")[0]} of the letters fall in words the dictionaries know`));
   assert.ok(readme.includes(`Of the ${fmt(want.codes)} codes, ${fmt(want.catalog)} still rest on that catalog alone`));
+  const main = J.filter(l => !K.layouts.get(l.id).parent), codes = l => (l.count.agreed || 0) + (l.count.single || 0) + (l.count.ruled || 0);
+  const only = main.reduce((n, l) => n + Object.values(l.grades).filter(g => g === "single:catalog").length, 0);
+  assert.ok(readme.includes(`the count is ${only} of ${fmt(main.reduce((n, l) => n + codes(l), 0))}.`));
+  assert.ok(readme.includes(`repeats ${codes(JSON.parse(read("data/layouts.json")).find(l => l.id === "khek-mac"))} codes`));
   assert.ok(findings.includes(`the tables give readings for ${fmt(want.codes)} codes`));
   assert.ok(findings.includes(`Another ${fmt(want.open)} codes are open`));
   for (const k of ["detected", "likely"]) assert.ok(findings.includes(figures(k)[0]), k);
@@ -86,7 +90,7 @@ test("the wanted fonts contact stays masked in the guide and on the site", () =>
   const address = html.match(/class="project-address">([^<]+)</)[1];
   assert.match(address, /^[a-z.]+☆gmail\.com$/);
   for (const text of [html, read("docs/WANTED.md"), read("README.md")]) {
-    assert.ok(text.includes(address) && text.includes("replace ☆ with @"));
+    assert.ok(text.includes(address) && text.includes("(☆ → @)"));
     assert.ok(!text.includes(address.replace("☆", "@")));
   }
 });

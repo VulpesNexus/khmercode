@@ -197,8 +197,10 @@
    "Ç": "្ឃ",
    "È": "ៃ",
    "É": "ឯ",
+   "Ê": "្ឋ",
    "Ì": "ិ",
    "Í": "ី",
+   "Î": "្ឌ",
    "Ï": "្ធ",
    "Ð": "្ឌ",
    "Ñ": "្ណ",
@@ -230,12 +232,13 @@
    "ú": "ុ",
    "ü": "្យ",
    "þ": "្ត",
-   "ÿ": "ញ",
+   "ÿ": "្ញ",
    "Œ": "្ឈ",
    "œ": "្ឆ",
    "Š": "ឰ",
    "ƒ": "្ថ",
    "ˆ": "ី",
+   "˜": "្ណ",
    "–": "៖",
    "—": "_",
    "‘": "៊",
@@ -269,16 +272,19 @@
    "³": "ruled",
    "¸": "ruled",
    "È": "ruled",
+   "Ê": "ruled",
    "Ì": "ruled",
+   "Î": "ruled",
    "Ï": "ruled",
    "Ò": "ruled",
    "Ô": "ruled",
    "Õ": "ruled",
    "ë": "ruled",
-   "ÿ": "single:teuktrey",
+   "ÿ": "ruled",
    "Œ": "ruled",
    "œ": "ruled",
    "Š": "single:teuktrey",
+   "˜": "ruled",
    "–": "ruled",
    "—": "single:catalog",
    "‰": "ruled",
@@ -288,9 +294,9 @@
   },
   "count": {
    "agreed": 157,
-   "ruled": 22,
-   "single": 9,
-   "open": 7
+   "ruled": 26,
+   "single": 8,
+   "open": 4
   },
   "draft": false,
   "older": true,
@@ -428,8 +434,10 @@
    "Ç": "agreed",
    "È": "ruled",
    "É": "agreed",
+   "Ê": "ruled",
    "Ì": "ruled",
    "Í": "agreed",
+   "Î": "ruled",
    "Ï": "ruled",
    "Ð": "agreed",
    "Ñ": "agreed",
@@ -461,12 +469,13 @@
    "ú": "agreed",
    "ü": "agreed",
    "þ": "agreed",
-   "ÿ": "single:teuktrey",
+   "ÿ": "ruled",
    "Œ": "ruled",
    "œ": "ruled",
    "Š": "single:teuktrey",
    "ƒ": "agreed",
    "ˆ": "agreed",
+   "˜": "ruled",
    "–": "ruled",
    "—": "single:catalog",
    "‘": "agreed",
@@ -485,13 +494,10 @@
    "": "ruled"
   },
   "open": {
-   "`": "ruled open: by eye (this ruling): the fonts differ (្រ in one, a ៛-like sign in two); hunt/rulings/r6.png",
-   "": "drawing matched an unassigned character: U+17FE",
-   "Ê": "weak reading of the drawings only: ្ឋ (100% of 3)",
-   "Î": "weak reading of the drawings only: ៶ (100% of 1.0)",
-   "˜": "weak reading of the drawings only: ៸ (100% of 3)",
-   "“": "weak reading of the drawings only: ឪ (100% of 3)",
-   "€": "weak reading of the drawings only: ្ភ (75% of 3)"
+   "`": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "“": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "€": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -667,7 +673,7 @@
    ]
   },
   "singles": {
-   "teuktrey": 3,
+   "teuktrey": 2,
    "catalog": 2,
    "khmeros": 4
   },
@@ -677,19 +683,65 @@
    "«",
    "¸",
    "È",
+   "Ê",
    "Ì",
+   "Î",
    "Ï",
    "Ò",
    "Ô",
    "Õ",
    "ë",
+   "ÿ",
    "Œ",
    "œ",
+   "˜",
    "–",
    "‰",
    "",
    ""
-  ]
+  ],
+  "fontKeys": {
+   "abcfancy01": {
+    "`": "្រ"
+   },
+   "abcfancy04": {
+    "±": "$"
+   },
+   "abcfancy12": {
+    "“": "“"
+   },
+   "abcfancy13": {
+    "“": "“"
+   },
+   "abcfancy14": {
+    "`": "៛",
+    "“": "“"
+   },
+   "abctext02": {
+    "`": "ខ្ញុំ",
+    "": "្ផ",
+    "“": "ឪ",
+    "€": "្ភ"
+   },
+   "abctext16": {
+    "": "ឹ",
+    "„": "្ប"
+   },
+   "abctext19": {
+    "`": "៛"
+   },
+   "abctext21": {
+    "": "្ត",
+    "ˆ": "្វ",
+    "‚": "ឹ",
+    "„": "្ផ",
+    "€": "៕"
+   },
+   "abctext23": {
+    "Í": "ឺ",
+    "‚": "្ប"
+   }
+  }
  },
  {
   "id": "abc2",
@@ -1427,7 +1479,78 @@
    "Š",
    "•",
    "‹"
-  ]
+  ],
+  "fontKeys": {
+   "abcfancy1": {
+    "#": "រ្តិ៍",
+    "`": "្រ"
+   },
+   "abcfancy4": {
+    "^": "្វ",
+    "±": "$"
+   },
+   "abcfancy5": {
+    "#": "រ្តិ៍"
+   },
+   "abcfancy6": {
+    "#": "រ្តិ៍"
+   },
+   "abcfancyfive": {
+    "#": "រ្តិ៍"
+   },
+   "abcfancyfour": {
+    "^": "្វ",
+    "±": "$"
+   },
+   "abcfancyone": {
+    "#": "រ្តិ៍",
+    "`": "្រ"
+   },
+   "abcfancysix": {
+    "#": "រ្តិ៍"
+   },
+   "abcfancythree": {
+    "#": "រ្តិ៍"
+   },
+   "abcfancytwo": {
+    "#": "រ្តិ៍"
+   },
+   "abchead1": {
+    "#": "រ្តិ៍"
+   },
+   "abchead2": {
+    "#": "រ្តិ៍"
+   },
+   "abchead3": {
+    "#": "រ្តិ៍",
+    "Û": "!"
+   },
+   "abcheadone": {
+    "#": "រ្តិ៍"
+   },
+   "abcheadthree": {
+    "#": "រ្តិ៍",
+    "Û": "!"
+   },
+   "abcheadtwo": {
+    "#": "រ្តិ៍"
+   },
+   "abctext1": {
+    "#": "រ្តិ៍"
+   },
+   "abctext3": {
+    "#": "រ្តិ៍"
+   },
+   "abctextone": {
+    "#": "រ្តិ៍"
+   },
+   "abctexttwo": {
+    "#": "រ្តិ៍"
+   },
+   "abctextthree": {
+    "#": "រ្តិ៍"
+   }
+  }
  },
  {
   "id": "abc-zwsp-head01",
@@ -1882,7 +2005,7 @@
    "™": "agreed"
   },
   "open": {
-   "^": "ruled open: the fonts differ: the two builds named ABC-HEAD-01A and 01a placed by eye draw ៊, as ABC-HEAD-01 does; the two that vote draw ៕, as the zero-space build of December 2000 does (recheck9-run/sheets/v01-zwsp-head01.png)"
+   "^": "ruled open: Still unread: two builds draw ៕ and two ៊ under one name."
   },
   "catalog": {
    "yes": [
@@ -2772,7 +2895,6 @@
    "ú": "ុ",
    "ü": "្យ",
    "þ": "្ត",
-   "ÿ": "ញ",
    "Œ": "្ឈ",
    "œ": "្ឆ",
    "Š": "ឰ",
@@ -2814,7 +2936,6 @@
    "Ï": "ruled",
    "Ô": "ruled",
    "ë": "ruled",
-   "ÿ": "single:teuktrey",
    "Œ": "ruled",
    "œ": "ruled",
    "Š": "single:teuktrey",
@@ -2832,8 +2953,8 @@
   "count": {
    "agreed": 156,
    "ruled": 23,
-   "single": 9,
-   "open": 8
+   "single": 8,
+   "open": 9
   },
   "draft": false,
   "older": true,
@@ -3004,7 +3125,6 @@
    "ú": "agreed",
    "ü": "agreed",
    "þ": "agreed",
-   "ÿ": "single:teuktrey",
    "Œ": "ruled",
    "œ": "ruled",
    "Š": "single:teuktrey",
@@ -3028,14 +3148,15 @@
    "": "ruled"
   },
   "open": {
-   "`": "open in abc: ruled open: by eye (this ruling): the fonts differ (្រ in one, a ៛-like sign in two); hunt/rulings/r6.png",
-   "Ê": "open in abc: weak reading of the drawings only: ្ឋ (100% of 3)",
+   "`": "open in abc: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ê": "ruled open: The reading on the fonts of abc is theirs. No held font of this variant draws the key.",
    "Ì": "ruled open: The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.",
-   "Î": "open in abc: weak reading of the drawings only: ៶ (100% of 1.0)",
+   "Î": "ruled open: The reading on the fonts of abc is theirs. No held font of this variant draws the key.",
    "Ò": "ruled open: The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.",
    "Õ": "ruled open: The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.",
-   "˜": "open in abc: weak reading of the drawings only: ៸ (100% of 3)",
-   "€": "open in abc: weak reading of the drawings only: ្ភ (75% of 3)"
+   "ÿ": "ruled open: The reading on the fonts of abc is theirs. No held font of this variant draws the key.",
+   "˜": "ruled open: The reading on the fonts of abc is theirs. No held font of this variant draws the key.",
+   "€": "open in abc: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -3205,7 +3326,7 @@
    ]
   },
   "singles": {
-   "teuktrey": 3,
+   "teuktrey": 2,
    "catalog": 2,
    "khmeros": 4
   },
@@ -3404,8 +3525,10 @@
    "Ç": "្ឃ",
    "È": "ៃ",
    "É": "ឯ",
+   "Ê": "្ឋ",
    "Ì": "ិ",
    "Í": "ី",
+   "Î": "្ឌ",
    "Ï": "្ធ",
    "Ð": "្ឌ",
    "Ñ": "្ណ",
@@ -3438,15 +3561,22 @@
    "ú": "ុ",
    "ü": "្យ",
    "þ": "្ត",
-   "ÿ": "ញ",
+   "ÿ": "្ញ",
    "Œ": "្ឈ",
    "œ": "្ឆ",
    "Š": "ឰ",
    "ƒ": "្ថ",
    "ˆ": "ី",
+   "˜": "្ណ",
    "–": "៖",
+   "—": "_",
    "‘": "៊",
    "’": "៌",
+   "“": "ឪ",
+   "„": "ឺ",
+   "†": "្ត",
+   "‡": "្ញ",
+   "…": "ឬ",
    "‰": "្គ",
    "‹": "ឩ",
    "€": "្ភ",
@@ -3469,18 +3599,27 @@
    "¹": "ruled",
    "º": "single:khmeros",
    "È": "ruled",
+   "Ê": "ruled",
    "Ì": "ruled",
+   "Î": "ruled",
    "Ï": "ruled",
    "Ò": "ruled",
    "Ô": "ruled",
    "Õ": "ruled",
    "ë": "ruled",
    "î": "ruled",
-   "ÿ": "single:teuktrey",
+   "ÿ": "ruled",
    "Œ": "ruled",
    "œ": "ruled",
    "Š": "single:teuktrey",
+   "˜": "ruled",
    "–": "ruled",
+   "—": "ruled",
+   "“": "ruled",
+   "„": "ruled",
+   "†": "ruled",
+   "‡": "ruled",
+   "…": "ruled",
    "‰": "ruled",
    "‹": "single:teuktrey",
    "€": "ruled",
@@ -3489,9 +3628,9 @@
   },
   "count": {
    "agreed": 149,
-   "ruled": 24,
-   "single": 8,
-   "open": 10
+   "ruled": 34,
+   "single": 7,
+   "open": 1
   },
   "draft": false,
   "older": true,
@@ -3629,8 +3768,10 @@
    "Ç": "agreed",
    "È": "ruled",
    "É": "agreed",
+   "Ê": "ruled",
    "Ì": "ruled",
    "Í": "agreed",
+   "Î": "ruled",
    "Ï": "ruled",
    "Ð": "agreed",
    "Ñ": "agreed",
@@ -3663,15 +3804,22 @@
    "ú": "agreed",
    "ü": "agreed",
    "þ": "agreed",
-   "ÿ": "single:teuktrey",
+   "ÿ": "ruled",
    "Œ": "ruled",
    "œ": "ruled",
    "Š": "single:teuktrey",
    "ƒ": "agreed",
    "ˆ": "agreed",
+   "˜": "ruled",
    "–": "ruled",
+   "—": "ruled",
    "‘": "agreed",
    "’": "agreed",
+   "“": "ruled",
+   "„": "ruled",
+   "†": "ruled",
+   "‡": "ruled",
+   "…": "ruled",
    "‰": "ruled",
    "‹": "single:teuktrey",
    "€": "ruled",
@@ -3679,16 +3827,7 @@
    "": "ruled"
   },
   "open": {
-   "±": "weak reading of the drawings only: ៎ (100% of 1.0)",
-   "Ê": "weak reading of the drawings only: ្ឋ (100% of 3)",
-   "Î": "weak reading of the drawings only: ៶ (100% of 1.0)",
-   "˜": "weak reading of the drawings only: ៸ (100% of 3)",
-   "—": "weak reading of the drawings only: ៑ (50% of 3)",
-   "“": "weak reading of the drawings only: ឪ (100% of 3)",
-   "„": "weak reading of the drawings only: ឺ (100% of 2.0)",
-   "†": "weak reading of the drawings only: ្ត (100% of 3.1)",
-   "‡": "weak reading of the drawings only: ្ញ (100% of 3)",
-   "…": "weak reading of the drawings only: ឫ (100% of 2.0)"
+   "±": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -3851,7 +3990,7 @@
   },
   "singles": {
    "khmeros": 5,
-   "teuktrey": 3
+   "teuktrey": 2
   },
   "readOnly": [
    "\"",
@@ -3861,21 +4000,40 @@
    "¸",
    "¹",
    "È",
+   "Ê",
    "Ì",
+   "Î",
    "Ï",
    "Ò",
    "Ô",
    "Õ",
    "ë",
    "î",
+   "ÿ",
    "Œ",
    "œ",
+   "˜",
    "–",
+   "—",
+   "“",
+   "„",
+   "†",
+   "‡",
+   "…",
    "‰",
    "€",
    "",
    ""
-  ]
+  ],
+  "fontKeys": {
+   "abcfancy04a": {
+    "±": "$"
+   },
+   "abctext02a": {
+    "`": "ខ្ញុំ",
+    "±": "៎"
+   }
+  }
  },
  {
   "id": "abc-zwsp-head08",
@@ -4051,7 +4209,6 @@
    "ú": "ុ",
    "ü": "្យ",
    "þ": "្ត",
-   "ÿ": "ញ",
    "Œ": "្ឈ",
    "œ": "្ឆ",
    "Š": "ឰ",
@@ -4091,14 +4248,16 @@
    "Ï": "ruled",
    "Ô": "ruled",
    "ë": "ruled",
-   "ÿ": "single:teuktrey",
    "Œ": "ruled",
    "œ": "ruled",
    "Š": "single:teuktrey",
    "ˆ": "ruled",
    "–": "ruled",
    "‚": "ruled",
+   "“": "ruled",
    "„": "ruled",
+   "†": "ruled",
+   "…": "ruled",
    "‰": "ruled",
    "‹": "single:teuktrey",
    "€": "ruled",
@@ -4106,10 +4265,10 @@
    "": "ruled"
   },
   "count": {
-   "agreed": 155,
-   "ruled": 23,
-   "single": 7,
-   "open": 10
+   "agreed": 152,
+   "ruled": 26,
+   "single": 6,
+   "open": 11
   },
   "draft": false,
   "older": true,
@@ -4278,7 +4437,6 @@
    "ú": "agreed",
    "ü": "agreed",
    "þ": "agreed",
-   "ÿ": "single:teuktrey",
    "Œ": "ruled",
    "œ": "ruled",
    "Š": "single:teuktrey",
@@ -4288,11 +4446,11 @@
    "‘": "agreed",
    "’": "agreed",
    "‚": "ruled",
-   "“": "agreed",
+   "“": "ruled",
    "„": "ruled",
-   "†": "agreed",
+   "†": "ruled",
    "•": "agreed",
-   "…": "agreed",
+   "…": "ruled",
    "‰": "ruled",
    "‹": "single:teuktrey",
    "€": "ruled",
@@ -4301,16 +4459,17 @@
    "": "ruled"
   },
   "open": {
-   "±": "open in abc-zwsp: weak reading of the drawings only: ៎ (100% of 1.0)",
-   "Ê": "open in abc-zwsp: weak reading of the drawings only: ្ឋ (100% of 3)",
+   "±": "open in abc-zwsp: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ê": "ruled open: The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.",
    "Ì": "ruled open: The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.",
-   "Î": "open in abc-zwsp: weak reading of the drawings only: ៶ (100% of 1.0)",
+   "Î": "ruled open: The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.",
    "Ò": "ruled open: The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.",
    "Õ": "ruled open: The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.",
    "î": "ruled open: The reading on ABC-TEXT-02 is specific to the text cuts. No matching drawing on HEAD-08.",
-   "˜": "open in abc-zwsp: weak reading of the drawings only: ៸ (100% of 3)",
-   "—": "open in abc-zwsp: weak reading of the drawings only: ៑ (50% of 3)",
-   "‡": "open in abc-zwsp: weak reading of the drawings only: ្ញ (100% of 3)"
+   "ÿ": "ruled open: The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.",
+   "˜": "ruled open: The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.",
+   "—": "ruled open: The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key.",
+   "‡": "ruled open: The reading on the fonts of abc-zwsp is theirs. No held font of this variant draws the key."
   },
   "catalog": {
    "yes": [
@@ -4478,7 +4637,7 @@
    ]
   },
   "singles": {
-   "teuktrey": 3,
+   "teuktrey": 2,
    "khmeros": 4
   },
   "readOnly": [
@@ -4497,7 +4656,10 @@
    "ˆ",
    "–",
    "‚",
+   "“",
    "„",
+   "†",
+   "…",
    "‰",
    "€",
    "",
@@ -4673,6 +4835,7 @@
    "¶": "្ង",
    "¸": "្ឍ",
    "¹": "ខ្ញុំ",
+   "º": "0",
    "»": "ឦ",
    "¼": "ះ",
    "½": "៖",
@@ -4689,6 +4852,7 @@
    "Ê": "្ឋ",
    "Ì": "ិ",
    "Í": "ី",
+   "Î": "្ឌ",
    "Ï": "្ធ",
    "Ð": "្ឌ",
    "Ñ": "្ណ",
@@ -4720,17 +4884,21 @@
    "ú": "ុ",
    "ü": "្យ",
    "þ": "្ត",
+   "ÿ": "្ញ",
    "Œ": "្ឈ",
    "œ": "្ឆ",
    "ƒ": "្ថ",
    "ˆ": "ី",
    "˜": "៸",
    "–": "៖",
+   "—": "_",
    "‘": "៊",
    "’": "៌",
    "“": "ឪ",
+   "„": "ឺ",
    "†": "្ត",
    "‡": "្ញ",
+   "…": "ឬ",
    "‰": "្គ",
    "€": "្ភ",
    "": "្ទ",
@@ -4745,22 +4913,28 @@
    "²": "ruled",
    "³": "ruled",
    "¸": "ruled",
+   "º": "ruled",
    "È": "ruled",
    "Ê": "single:machine",
    "Ì": "ruled",
+   "Î": "ruled",
    "Ï": "ruled",
    "Ò": "ruled",
    "Ô": "ruled",
    "Õ": "single:machine",
    "ë": "ruled",
    "î": "ruled",
+   "ÿ": "ruled",
    "Œ": "ruled",
    "œ": "ruled",
    "˜": "single:machine",
    "–": "ruled",
+   "—": "ruled",
    "“": "ruled",
+   "„": "ruled",
    "†": "single:machine",
    "‡": "single:machine",
+   "…": "ruled",
    "‰": "ruled",
    "€": "ruled",
    "": "ruled",
@@ -4768,9 +4942,9 @@
   },
   "count": {
    "agreed": 146,
-   "ruled": 21,
+   "ruled": 27,
    "single": 7,
-   "open": 8
+   "open": 2
   },
   "draft": false,
   "grades": {
@@ -4886,6 +5060,7 @@
    "¶": "agreed",
    "¸": "ruled",
    "¹": "agreed",
+   "º": "ruled",
    "»": "agreed",
    "¼": "agreed",
    "½": "agreed",
@@ -4902,6 +5077,7 @@
    "Ê": "single:machine",
    "Ì": "ruled",
    "Í": "agreed",
+   "Î": "ruled",
    "Ï": "ruled",
    "Ð": "agreed",
    "Ñ": "agreed",
@@ -4933,31 +5109,29 @@
    "ú": "agreed",
    "ü": "agreed",
    "þ": "agreed",
+   "ÿ": "ruled",
    "Œ": "ruled",
    "œ": "ruled",
    "ƒ": "agreed",
    "ˆ": "agreed",
    "˜": "single:machine",
    "–": "ruled",
+   "—": "ruled",
    "‘": "agreed",
    "’": "agreed",
    "“": "ruled",
+   "„": "ruled",
    "†": "single:machine",
    "‡": "single:machine",
+   "…": "ruled",
    "‰": "ruled",
    "€": "ruled",
    "": "ruled",
    "": "ruled"
   },
   "open": {
-   "`": "weak reading of the drawings only: ្រ (57% of 3.0)",
-   "±": "weak reading of the drawings only: ៎ (100% of 3.0)",
-   "º": "weak reading of the drawings only: ០ (100% of 5.0)",
-   "Î": "weak reading of the drawings only: ៶ (100% of 3.0)",
-   "ÿ": "weak reading of the drawings only: ្ញ (100% of 3.0)",
-   "—": "weak reading of the drawings only: ៑ (60% of 9)",
-   "„": "weak reading of the drawings only: ឺ (100% of 5.0)",
-   "…": "weak reading of the drawings only: ឫ (100% of 5.0)"
+   "`": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "±": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -5124,22 +5298,40 @@
    "TL",
    "",
    "¸",
+   "º",
    "È",
    "Ì",
+   "Î",
    "Ï",
    "Ò",
    "Ô",
    "ë",
    "î",
+   "ÿ",
    "Œ",
    "œ",
    "–",
+   "—",
    "“",
+   "„",
+   "…",
    "‰",
    "€",
    "",
    ""
-  ]
+  ],
+  "fontKeys": {
+   "abcfancy01a": {
+    "`": "្រ"
+   },
+   "abcfancy04a": {
+    "±": "$"
+   },
+   "abctext02a": {
+    "`": "ខ្ញុំ",
+    "±": "៎"
+   }
+  }
  },
  {
   "id": "abc-zwsp-mondulkiri",
@@ -6466,10 +6658,12 @@
    "´": "្យ",
    "µ": "្ម",
    "¶": "្ត",
+   "·": "ឹ",
    "¸": "្ភ",
    "¹": "្ផ",
    "º": "្ប",
    "»": "9",
+   "¼": "0",
    "½": "្ឋ",
    "¾": "ឮ",
    "¿": "ៀ",
@@ -6492,6 +6686,7 @@
    "á": "៌",
    "ã": "ឺ",
    "ä": "ឯ",
+   "å": "តិ៍",
    "æ": "្ទ",
    "ç": "ួ",
    "è": "ូ",
@@ -6500,7 +6695,9 @@
    "ë": "្ឌ",
    "ì": "្ធ",
    "í": "្អ",
+   "î": "ប៉ៅ",
    "ï": "្ញ",
+   "ñ": "្ប",
    "ò": "ឫ",
    "ó": "្ឍ",
    "ô": "្ឃ",
@@ -6534,7 +6731,12 @@
    "": "ruled",
    "­": "single:catalog",
    "°": "single:catalog",
+   "·": "ruled",
    "º": "single:catalog",
+   "¼": "ruled",
+   "å": "ruled",
+   "î": "ruled",
+   "ñ": "ruled",
    "ù": "single:catalog",
    "þ": "single:catalog",
    "̂": "ruled",
@@ -6543,9 +6745,9 @@
   },
   "count": {
    "agreed": 150,
-   "ruled": 8,
+   "ruled": 13,
    "single": 6,
-   "open": 21
+   "open": 13
   },
   "draft": false,
   "grades": {
@@ -6655,10 +6857,12 @@
    "´": "agreed",
    "µ": "agreed",
    "¶": "agreed",
+   "·": "ruled",
    "¸": "agreed",
    "¹": "agreed",
    "º": "single:catalog",
    "»": "agreed",
+   "¼": "ruled",
    "½": "agreed",
    "¾": "agreed",
    "¿": "agreed",
@@ -6681,6 +6885,7 @@
    "á": "agreed",
    "ã": "agreed",
    "ä": "agreed",
+   "å": "ruled",
    "æ": "agreed",
    "ç": "agreed",
    "è": "agreed",
@@ -6689,7 +6894,9 @@
    "ë": "agreed",
    "ì": "agreed",
    "í": "agreed",
+   "î": "ruled",
    "ï": "agreed",
+   "ñ": "ruled",
    "ò": "agreed",
    "ó": "agreed",
    "ô": "agreed",
@@ -6715,27 +6922,19 @@
    "™": "agreed"
   },
   "open": {
-   "%": "weak reading of the drawings only: ៖ (97% of 2.0)",
-   ",": "weak reading of the drawings only: ុ (49% of 1.0)",
-   ";": "weak reading of the drawings only: ុ (100% of 0.0)",
-   "<": "ruled open: by eye (sheet15, row 254): the fonts differ: 0 of the 14 that draw the key draw the catalog's “, 1 something else (Barny Regular)",
-   ">": "ruled open: by eye (sheet15, row 255): the fonts differ: 0 of the 14 that draw the key draw the catalog's ”, 1 something else (Barny Regular)",
-   "?": "weak reading of the drawings only: ា (100% of 0.1)",
-   "\\": "ruled open: by eye (sheet15, row 6): the fonts differ: 2 of the 8 that draw the key draw the catalog's រំ, 2 something else (Channa Neakpoan Regular, Neakpoan Regular)",
-   "]": "weak reading of the drawings only: ៚ (100% of 1.0)",
-   "¬": "ruled open: as for DD",
-   "±": "weak reading of the drawings only: ំ (60% of 3)",
-   "·": "weak reading of the drawings only: ឹ (100% of 1.0)",
-   "¼": "ruled open: as for DD",
-   "À": "weak reading of the drawings only: ែ (49% of 1.1)",
-   "Ô": "ruled open: by eye (sheet15, row 50): the fonts differ at this key",
-   "Õ": "ruled open: by eye (sheet15, row 51): the fonts differ at this key",
-   "Ö": "weak reading of the drawings only: ០ (100% of 0.2)",
-   "Ý": "ruled open: the Macintosh conversions are not drawn by the row sheets; the drawings and the catalog disagree",
-   "å": "ruled open: as for DD",
-   "î": "ruled open: as for DD",
-   "ñ": "weak reading of the drawings only: ្ប (39% of 1.4)",
-   "š": "weak reading of the drawings only: ៑ (100% of 0.5)"
+   "%": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv. Unread: Bassac and Sinsisamouth: ៖ or ÷.",
+   "<": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   ">": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "\\": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "]": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "¬": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "±": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "À": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ô": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Õ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ö": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ý": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "š": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -6847,6 +7046,7 @@
     "¹",
     "º",
     "»",
+    "¼",
     "½",
     "¾",
     "¿",
@@ -6869,6 +7069,7 @@
     "á",
     "ã",
     "ä",
+    "å",
     "æ",
     "ç",
     "è",
@@ -6877,6 +7078,7 @@
     "ë",
     "ì",
     "í",
+    "î",
     "ï",
     "ò",
     "ó",
@@ -6912,10 +7114,170 @@
    "BÆ",
    "bÆ",
    "",
+   "·",
+   "ñ",
    "̂",
    "̃",
    "Σ"
-  ]
+  ],
+  "fontKeys": {
+   "baktouk": {
+    "%": "៌",
+    "<": "“",
+    ">": "”",
+    "\\": "រំ",
+    "¬": "ូ",
+    "Ô": "[",
+    "Õ": "]",
+    "Ö": "\\",
+    "Ý": "$"
+   },
+   "barny": {
+    "<": "<",
+    ">": ">",
+    "\\": "រំ",
+    "]": "ឲ្យ",
+    "¬": "ូ",
+    "±": "",
+    "À": "♥",
+    "Ô": "“",
+    "Õ": "”",
+    "Ö": "រំ",
+    "Ý": "$"
+   },
+   "bassac": {
+    "$": "×",
+    "<": "“",
+    ">": "”",
+    "]": "❖",
+    "¬": "ុ",
+    "±": "៖",
+    "À": "រ៉",
+    "Ö": "▶"
+   },
+   "channabassac": {
+    "<": "“",
+    ">": "”",
+    "]": "❖",
+    "¬": "ុ",
+    "±": "៖",
+    "À": "រ៉",
+    "Ö": "▶"
+   },
+   "channaneakpoan": {
+    "<": "<",
+    ">": ">",
+    "\\": "*",
+    "]": "៚",
+    "¬": "ូ",
+    "±": "៎",
+    "À": "\"",
+    "Ô": "÷",
+    "Õ": "Õ",
+    "Ö": "Ö",
+    "Ý": "៛",
+    "î": "ៈ"
+   },
+   "channaprak": {
+    "<": "<",
+    ">": ">",
+    "\\": "រំ",
+    "]": "♣",
+    "¬": "ុ",
+    "±": "",
+    "À": "♥",
+    "Ô": "Ô",
+    "Õ": "”",
+    "Ý": "$"
+   },
+   "channasinsisamouth": {
+    "<": "“",
+    ">": "”",
+    "]": "❖",
+    "¬": "ុ",
+    "±": "៖",
+    "À": "រ៉",
+    "Ö": "▶"
+   },
+   "neakpoan": {
+    "<": "<",
+    ">": ">",
+    "\\": "*",
+    "]": "៚",
+    "¬": "ូ",
+    "±": "៎",
+    "À": "\"",
+    "Ô": "÷",
+    "Õ": "Õ",
+    "Ö": "Ö",
+    "Ý": "៛",
+    "î": "ៈ"
+   },
+   "pixel": {
+    "<": "<",
+    ">": ">",
+    "«": "ៃ",
+    "¬": "ុ",
+    "Ô": "“",
+    "Õ": "”"
+   },
+   "prak": {
+    "<": "<",
+    ">": ">",
+    "\\": "រំ",
+    "]": "♣",
+    "«": "ៃ",
+    "¬": "ុ",
+    "±": "",
+    "À": "♥",
+    "Ô": "Ô",
+    "Õ": "”",
+    "Ý": "$"
+   },
+   "prek": {
+    "%": "ិ៍",
+    "<": "<",
+    ">": ">",
+    "¬": "ុ",
+    "±": "និង",
+    "À": "រំ",
+    "Ô": "“",
+    "Õ": "”",
+    "š": "š"
+   },
+   "sinsisamouth": {
+    "<": "“",
+    ">": "”",
+    "]": "❖",
+    "¬": "ុ",
+    "±": "៖",
+    "À": "រ៉",
+    "Ö": "▶"
+   },
+   "vimenakatt": {
+    "<": "<",
+    ">": ">",
+    "\\": "♦",
+    "]": "♣",
+    "~": "្ន",
+    "«": "ៃ",
+    "¬": "ុ",
+    "±": "",
+    "À": "♥",
+    "Ô": "Ô",
+    "Õ": "”",
+    "Ý": "$"
+   },
+   "watbovel": {
+    "<": "<",
+    ">": ">",
+    "\\": "\\",
+    "¬": "ូ",
+    "Ô": "“",
+    "Õ": "”",
+    "Ý": "$"
+   }
+  }
  },
  {
   "id": "abc-mac-abc",
@@ -7015,6 +7377,7 @@
    "Y": "ួ",
    "Z": "ឍ",
    "[": "ឱ្យ",
+   "\\": "/",
    "^": "៍",
    "_": "-",
    "`": "ខ្ញុំ",
@@ -7071,11 +7434,12 @@
    "´": "្យ",
    "µ": "្ម",
    "¶": "្ត",
+   "·": "ឹ",
    "¸": "្ភ",
    "¹": "្ផ",
    "º": "្ប",
    "»": "9",
-   "¼": "០",
+   "¼": "0",
    "½": "្ឋ",
    "¾": "ឮ",
    "¿": "ៀ",
@@ -7085,6 +7449,7 @@
    "Ä": "្ថ",
    "Å": "្ខ",
    "Æ": "្ញ",
+   "Ç": "“",
    "È": "”",
    "É": "ឬ",
    "Ë": "្ឌ",
@@ -7095,7 +7460,9 @@
    "Ñ": "_",
    "Ò": "ឪ",
    "Ó": "ឧ",
+   "Ö": "÷",
    "×": "បៅ",
+   "Ø": "្ញ",
    "Ý": "៛",
    "à": "័",
    "á": "៌",
@@ -7137,9 +7504,11 @@
    "Σ": "ឹ",
    "–": "្ន",
    "‘": "៊",
+   "’": "៌",
    "‚": "្ជ",
    "”": "ិ",
    "†": "ៃ",
+   "…": "្ច",
    "™": "៚",
    "∙": "៌",
    "": "្គ",
@@ -7153,6 +7522,7 @@
    "J": "ruled",
    "JÆ": "single:catalog",
    "S": "ruled",
+   "\\": "ruled",
    "^": "ruled",
    "_": "ruled",
    "`": "ruled",
@@ -7163,11 +7533,15 @@
    "­": "ruled",
    "±": "ruled",
    "³": "ruled",
-   "¼": "single:machine",
+   "·": "ruled",
+   "¼": "ruled",
+   "Ç": "ruled",
    "È": "ruled",
    "Ë": "ruled",
    "Í": "single:machine",
    "Ð": "ruled",
+   "Ö": "ruled",
+   "Ø": "ruled",
    "Ý": "ruled",
    "â": "ruled",
    "å": "ruled",
@@ -7181,7 +7555,9 @@
    "̃": "ruled",
    "Σ": "ruled",
    "‘": "single:machine",
+   "’": "ruled",
    "†": "ruled",
+   "…": "ruled",
    "∙": "ruled",
    "": "ruled",
    "": "ruled",
@@ -7189,9 +7565,9 @@
   },
   "count": {
    "agreed": 139,
-   "ruled": 35,
-   "single": 4,
-   "open": 20
+   "ruled": 43,
+   "single": 3,
+   "open": 8
   },
   "draft": false,
   "grades": {
@@ -7243,6 +7619,7 @@
    "Y": "agreed",
    "Z": "agreed",
    "[": "agreed",
+   "\\": "ruled",
    "^": "ruled",
    "_": "ruled",
    "`": "ruled",
@@ -7299,11 +7676,12 @@
    "´": "agreed",
    "µ": "agreed",
    "¶": "agreed",
+   "·": "ruled",
    "¸": "agreed",
    "¹": "agreed",
    "º": "agreed",
    "»": "agreed",
-   "¼": "single:machine",
+   "¼": "ruled",
    "½": "agreed",
    "¾": "agreed",
    "¿": "agreed",
@@ -7313,6 +7691,7 @@
    "Ä": "agreed",
    "Å": "agreed",
    "Æ": "agreed",
+   "Ç": "ruled",
    "È": "ruled",
    "É": "agreed",
    "Ë": "ruled",
@@ -7323,7 +7702,9 @@
    "Ñ": "agreed",
    "Ò": "agreed",
    "Ó": "agreed",
+   "Ö": "ruled",
    "×": "agreed",
+   "Ø": "ruled",
    "Ý": "ruled",
    "à": "agreed",
    "á": "agreed",
@@ -7365,9 +7746,11 @@
    "Σ": "ruled",
    "–": "agreed",
    "‘": "single:machine",
+   "’": "ruled",
    "‚": "agreed",
    "”": "agreed",
    "†": "ruled",
+   "…": "ruled",
    "™": "agreed",
    "∙": "ruled",
    "": "ruled",
@@ -7375,41 +7758,32 @@
    "": "ruled"
   },
   "open": {
-   "%": "open in abc-mac: weak reading of the drawings only: ៖ (97% of 2.0)",
-   ",": "open in abc-mac: weak reading of the drawings only: ុ (49% of 1.0)",
-   "/": "weak reading of the drawings only: ៸ (58% of 45)",
-   ";": "open in abc-mac: weak reading of the drawings only: ុ (100% of 0.0)",
-   "<": "open in abc-mac: ruled open: by eye (sheet15, row 254): the fonts differ: 0 of the 14 that draw the key draw the catalog's “, 1 something else (Barny Regular)",
-   ">": "open in abc-mac: ruled open: by eye (sheet15, row 255): the fonts differ: 0 of the 14 that draw the key draw the catalog's ”, 1 something else (Barny Regular)",
-   "?": "open in abc-mac: weak reading of the drawings only: ា (100% of 0.1)",
-   "\\": "open in abc-mac: ruled open: by eye (sheet15, row 6): the fonts differ: 2 of the 8 that draw the key draw the catalog's រំ, 2 something else (Channa Neakpoan Regular, Neakpoan Regular)",
-   "]": "open in abc-mac: weak reading of the drawings only: ៚ (100% of 1.0)",
+   "<": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   ">": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "]": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
    "": "ruled open: none of the 41 fonts has a glyph there in any character map; the sign is the one of abc-mac, whose fonts draw otherwise (hunt/confirm15/leftover18)",
-   "·": "open in abc-mac: weak reading of the drawings only: ឹ (100% of 1.0)",
-   "À": "open in abc-mac: weak reading of the drawings only: ែ (49% of 1.1)",
-   "Ç": "ruled open: through the Windows builds of their designs, 13 of 19 fonts read “ and 6 « (recheck9-run/consensus-abcmac.txt)",
+   "À": "open in abc-mac: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
    "Ô": "ruled open: by eye (sheet15, row 50): the fonts differ at this key",
    "Õ": "ruled open: by eye (sheet15, row 51): the fonts differ at this key",
-   "Ö": "open in abc-mac: weak reading of the drawings only: ០ (100% of 0.2)",
-   "Ø": "weak reading of the drawings only: ្ញ (100% of 2.0)",
-   "š": "open in abc-mac: weak reading of the drawings only: ៑ (100% of 0.5)",
-   "’": "weak reading of the drawings only: ៌ (100% of 3)",
-   "…": "weak reading of the drawings only: ្ច (100% of 1.0)"
+   "š": "open in abc-mac: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [],
    "no": []
   },
   "singles": {
-   "machine": 3,
+   "machine": 2,
    "catalog": 1
   },
   "readOnly": [
    ":",
    "BÆ",
+   "\\",
    "bÆ",
    "¬",
+   "·",
    "Ë",
+   "Ø",
    "å",
    "ñ",
    "ó",
@@ -7418,12 +7792,37 @@
    "̂",
    "̃",
    "Σ",
+   "’",
    "†",
+   "…",
    "∙",
    "",
    "",
    ""
-  ]
+  ],
+  "fontKeys": {
+   "abcheado1": {
+    "<": "់",
+    ">": "៉"
+   },
+   "abctext01": {
+    "<": "“",
+    ">": "”",
+    "]": "❖"
+   },
+   "abctext02": {
+    "]": "ឪ"
+   },
+   "abctext13": {
+    "<": "“",
+    ">": "”"
+   },
+   "abctext21": {
+    "<": "“",
+    ">": "”",
+    "]": "❖"
+   }
+  }
  },
  {
   "id": "limon",
@@ -7583,11 +7982,7 @@
    "ThoeunA1",
    "Truth",
    "Truth    11",
-   "Udaya_Kh",
    "VATHANA",
-   "Wat Phnom T1",
-   "Wat Phnom T2",
-   "Wat Phnom T4",
    "a2d1fcc95ee03ab1.ttf",
    "beehive",
    "dccam",
@@ -7601,7 +7996,7 @@
    "kheang 01",
    "khmerzs"
   ],
-  "twins": 90,
+  "twins": 87,
   "table": {
    " ³": " ៖",
    "!": "1",
@@ -7755,6 +8150,7 @@
    "Ü": "ួ",
    "Þ": "្ទ",
    "ß": "្ថ",
+   "à": "្ក",
    "á": "្ក",
    "ä": "្ឆ",
    "å": "ឹ",
@@ -7796,6 +8192,7 @@
    "": "៌"
   },
   "marked": {
+   "/": "ruled",
    "]_": "single:khmeros",
    "]u": "single:khmeros",
    "]ľ": "ruled",
@@ -7806,7 +8203,7 @@
    "¤": "ruled",
    "Ê": "ruled",
    "Ò": "ruled",
-   "û": "single:machine",
+   "à": "ruled",
    "Ğ": "ruled",
    "ľ": "ruled",
    "Ŀ": "ruled",
@@ -7825,9 +8222,9 @@
   },
   "count": {
    "agreed": 165,
-   "ruled": 17,
-   "single": 9,
-   "open": 19
+   "ruled": 19,
+   "single": 8,
+   "open": 18
   },
   "draft": false,
   "older": true,
@@ -7845,7 +8242,7 @@
    ",": "agreed",
    ".": "agreed",
    ".l.": "agreed",
-   "/": "agreed",
+   "/": "ruled",
    "0": "agreed",
    "1": "agreed",
    "2": "agreed",
@@ -7984,6 +8381,7 @@
    "Ü": "agreed",
    "Þ": "agreed",
    "ß": "agreed",
+   "à": "ruled",
    "á": "agreed",
    "ä": "agreed",
    "å": "agreed",
@@ -8001,7 +8399,7 @@
    "÷": "agreed",
    "ø": "agreed",
    "ú": "agreed",
-   "û": "single:machine",
+   "û": "agreed",
    "ü": "agreed",
    "ý": "agreed",
    "þ": "agreed",
@@ -8025,25 +8423,24 @@
    "": "ruled"
   },
   "open": {
-   "\"": "weak reading of the drawings only: ្ម (93% of 1.0)",
-   "'": "ruled open: by eye (this ruling): the fonts differ (a dash in one, an empty box in three); hunt/rulings/r6.png",
-   "ª": "weak reading of the drawings only: ឝ (100% of 0.5)",
-   "­": "weak reading of the drawings only: ៑ (60% of 3)",
-   "Â": "weak reading of the drawings only: ឩ (100% of 1.0)",
-   "Ã": "weak reading of the drawings only: ុ (100% of 3)",
-   "È": "weak reading of the drawings only: ្យ (100% of 1.0)",
-   "à": "weak reading of the drawings only: ៌ (100% of 3)",
-   "ã": "weak reading of the drawings only: ឺ (100% of 0.1)",
-   "ë": "ruled open: one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)",
-   "ì": "ruled open: by eye (sheet15, row 172): the fonts differ: 2 of the 5 that draw the key draw the catalog's ឞ, 2 something else (Lemon S2D)",
-   "ï": "ruled open: one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)",
-   "ô": "weak reading of the drawings only: ំ (100% of 3)",
-   "õ": "weak reading of the drawings only: ូ (60% of 3)",
-   "ù": "ruled open: by eye (this ruling): only Lemon S2D draws there, in its held build and in the catalog's (a raised bar, ៑ to the labels; hunt/recheck7-run/sheets/limon-u-grave.png), where the other Limon fonts draw nothing: one font's glyph is no reading of the layout, as for the catalog and the charts",
+   "\"": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "'": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ª": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "­": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Â": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ã": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "È": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv: ឯ in the texts set in Limon S1, ្យ in ThoeunA1. The charts of the four Apsara fonts of Sipar and of ChriengCKS-Regular show ÷.",
+   "ã": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ë": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ì": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ï": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ô": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv. Unread: Lemon S2D: a small ប-shaped vowel under the line, ្ឫ or ្ឬ by the drawing, ្ឭ in the catalog.",
+   "õ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ù": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
    "ÿ": "ruled open: no held font draws it; the catalog and Teuk Trey disagree",
-   "š": "weak reading of the drawings only: ្ញ (100% of 0.1)",
-   "‰": "weak reading of the drawings only: ្ហ (100% of 3)",
-   "€": "ruled open: by eye (this ruling): the fonts differ: two cuts of Sekmeas L1 draw >, the other Sekmeas faces …, the kb faces ៕ (hunt/charts-apply/render_limon.png), and Truth 11 the ligature កា (its file, drawn); no reading holds for the layout"
+   "š": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "‰": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "€": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -8207,6 +8604,7 @@
     "÷",
     "ø",
     "ú",
+    "û",
     "ü",
     "ý",
     "þ",
@@ -8225,7 +8623,6 @@
    ]
   },
   "singles": {
-   "machine": 1,
    "teuktrey": 5,
    "khmeros": 3
   },
@@ -8234,13 +8631,124 @@
    "]",
    "Ê",
    "Ò",
+   "à",
    "Ğ",
    "ľ",
    "Ŀ",
    "ˆ",
    "",
    ""
-  ]
+  ],
+  "fontKeys": {
+   "mondulkiril": {
+    "¨": "៕",
+    "ì": "ឞ"
+   },
+   "chhaystyle1": {
+    "\"": "\""
+   },
+   "chhaytext8": {
+    "\"": "្ម",
+    "'": "-"
+   },
+   "khmermondulkiril": {
+    "¨": "៕",
+    "ì": "ឞ"
+   },
+   "lemons2d": {
+    "ª": "ឝ",
+    "­": "ឞ",
+    "Ò": "+",
+    "ë": "៚",
+    "ì": "៙",
+    "ï": "្ហ",
+    "õ": "្វ",
+    "ù": "៑",
+    "ý": "៎"
+   },
+   "limonf1": {
+    "\"": "\""
+   },
+   "limons1": {
+    "È": "ឯ"
+   },
+   "phanravir1": {
+    "\"": "៕",
+    "'": "៖",
+    "`": "«"
+   },
+   "thoeuna1": {
+    "Â": "ឩ",
+    "Ã": "ុ",
+    "È": "្យ",
+    "à": "៌",
+    "ã": "★",
+    "ë": "្ភ",
+    "ì": "/",
+    "ï": "×",
+    "ô": "ំ",
+    "õ": "ូ",
+    "š": "~",
+    "‰": "្ហ"
+   },
+   "truth": {
+    "\"": "្ព",
+    "'": "'",
+    "ë": "្ស",
+    "ï": "◌",
+    "ù": "„",
+    "€": "កា"
+   },
+   "truth11": {
+    "'": "'",
+    "ë": "្ស",
+    "ï": "◌",
+    "ù": "„",
+    "€": "កា"
+   },
+   "vathana": {
+    "­": "-"
+   },
+   "dccam": {
+    "\"": "្ព"
+   },
+   "kb2": {
+    "\"": "ឳ",
+    "'": "៚",
+    "`": "៖",
+    "®": "៙",
+    "‘": "៌",
+    "€": "៕"
+   },
+   "kb2a": {
+    "\"": "ឳ",
+    "'": "៚",
+    "`": "៖",
+    "®": "៙",
+    "‘": "៌",
+    "€": "៕"
+   },
+   "kb3": {
+    "\"": "ឳ",
+    "'": "៚",
+    "`": "៖",
+    "®": "៙",
+    "€": "៕"
+   },
+   "kb3a": {
+    "\"": "ឳ",
+    "'": "៚",
+    "`": "៖",
+    "®": "៙",
+    "€": "៕"
+   },
+   "kheang": {
+    "ã": "ឺ"
+   },
+   "kheang01": {
+    "ã": "ឺ"
+   }
+  }
  },
  {
   "id": "apsara",
@@ -8255,6 +8763,7 @@
    "APSARA_3",
    "APSARA_4",
    "NORLEAK",
+   "Udaya_Kh",
    "VORLEAK"
   ],
   "twins": 1,
@@ -8269,6 +8778,7 @@
    "+": "៎",
    ",": "្ប",
    ".": "។",
+   "/": ",",
    "0": "០",
    "1": "១",
    "2": "២",
@@ -8417,16 +8927,18 @@
   "marked": {
    "(": "single:catalog",
    "+": "single:catalog",
+   "/": "ruled",
    "{": "ruled",
    "}": "ruled",
+   "~": "ruled",
    "´": "ruled",
    "¼": "ruled",
    "Ğ": "ruled"
   },
   "count": {
-   "agreed": 147,
+   "agreed": 146,
    "single": 2,
-   "ruled": 5,
+   "ruled": 7,
    "open": 1
   },
   "draft": false,
@@ -8441,6 +8953,7 @@
    "+": "single:catalog",
    ",": "agreed",
    ".": "agreed",
+   "/": "ruled",
    "0": "agreed",
    "1": "agreed",
    "2": "agreed",
@@ -8526,7 +9039,7 @@
    "{": "ruled",
    "|": "agreed",
    "}": "ruled",
-   "~": "agreed",
+   "~": "ruled",
    "¡": "agreed",
    "¢": "agreed",
    "£": "agreed",
@@ -8587,7 +9100,7 @@
    "’": "agreed"
   },
   "open": {
-   "/": "ruled open: the fonts disagree: , in APSARA and APSARA_2, ុ in the others"
+   "'": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -8601,6 +9114,7 @@
     "+",
     ",",
     ".",
+    "/",
     "0",
     "1",
     "2",
@@ -8686,7 +9200,6 @@
     "{",
     "|",
     "}",
-    "~",
     "¡",
     "¢",
     "£",
@@ -8698,11 +9211,13 @@
     "¬",
     "®",
     "°",
+    "±",
     "²",
     "³",
     "´",
     "µ",
     "¶",
+    "¸",
     "¹",
     "»",
     "¼",
@@ -8753,8 +9268,33 @@
    "catalog": 2
   },
   "readOnly": [
+   "~",
    "Ğ"
-  ]
+  ],
+  "fontKeys": {
+   "apsara": {
+    "+": "+"
+   },
+   "apsararound": {
+    "´": "្ម"
+   },
+   "apsara3": {
+    "³": "ះ",
+    "Æ": "្ឋ",
+    "æ": "្ឍ"
+   },
+   "apsara4": {
+    "¹": "៕",
+    "‘": "៌"
+   },
+   "udayakh": {
+    "\"": "ឩ",
+    "'": "ឰ"
+   },
+   "vorleak": {
+    "´": "្ម"
+   }
+  }
  },
  {
   "id": "sekmeas08",
@@ -8782,6 +9322,7 @@
   "table": {
    "!": "៕",
    "#": "ៈ",
+   "%": "«",
    "&": "៖",
    "(": "_",
    ")": "ប",
@@ -8838,6 +9379,7 @@
    "[": "ឱ្យ",
    "\\": "ឥ",
    "]": "ឧ",
+   "^": "»",
    "_": "៍",
    "`": "៛",
    "a": "ា",
@@ -8932,9 +9474,11 @@
    "ü": "្យ",
    "þ": "្ត",
    "‘": "៊",
-   "’": "៌"
+   "’": "៌",
+   "€": "…"
   },
   "marked": {
+   "%": "ruled",
    "0": "ruled",
    "1": "ruled",
    "2": "ruled",
@@ -8945,6 +9489,7 @@
    "7": "ruled",
    "8": "ruled",
    "S": "ruled",
+   "^": "ruled",
    "bJ": "ruled",
    "b£": "ruled",
    "b¤": "ruled",
@@ -8956,17 +9501,19 @@
    "²": "ruled",
    "¼": "ruled",
    "Å": "ruled",
-   "Ú": "ruled"
+   "Ú": "ruled",
+   "€": "ruled"
   },
   "count": {
    "agreed": 131,
-   "ruled": 22,
-   "open": 4
+   "ruled": 25,
+   "open": 0
   },
   "draft": false,
   "grades": {
    "!": "agreed",
    "#": "agreed",
+   "%": "ruled",
    "&": "agreed",
    "(": "agreed",
    ")": "agreed",
@@ -9023,6 +9570,7 @@
    "[": "agreed",
    "\\": "agreed",
    "]": "agreed",
+   "^": "ruled",
    "_": "agreed",
    "`": "agreed",
    "a": "agreed",
@@ -9117,14 +9665,10 @@
    "ü": "agreed",
    "þ": "agreed",
    "‘": "agreed",
-   "’": "agreed"
+   "’": "agreed",
+   "€": "ruled"
   },
-  "open": {
-   "%": "ruled open: by eye (sheet15, row 2): the fonts differ: 2 of the 16 that draw the key draw the catalog's ≤, 6 something else (Sekmeas L1, Sekmeas P1, Sekmeas02, Sekmeas04, Sekmeas05i, Sekmeas06)",
-   "'": "weak reading of the drawings only: ឞ (96% of 1.5)",
-   "^": "ruled open: by eye (sheet15, row 3): the fonts differ: 2 of the 16 that draw the key draw the catalog's ≥, 6 something else (Sekmeas L1, Sekmeas P1, Sekmeas02, Sekmeas04, Sekmeas05i, Sekmeas06)",
-   "€": "ruled open: by eye (sheet15, row 21): the fonts differ: 2 of the 16 that draw the key draw the catalog's >, 10 something else (Sekmeas L1, Sekmeas P1, Sekmeas01, Sekmeas02, Sekmeas03, Sekmeas04, Sekmeas05i, Sekmeas06, Sekmeas08)"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "!",
@@ -9279,7 +9823,11 @@
     "‘",
     "’"
    ],
-   "no": []
+   "no": [
+    "%",
+    "^",
+    "€"
+   ]
   },
   "singles": {},
   "readOnly": [
@@ -9624,17 +10172,9 @@
  },
  {
   "id": "limon-b",
-  "name": "Limon, UT, and Mrt fonts",
+  "name": "UT and Mrt fonts",
   "family": "limon",
   "fonts": [
-   "LimonFantHigh Medium",
-   "LimonFantStand Medium",
-   "LimonRoundHigh Medium",
-   "LimonRoundLow Medium",
-   "LimonRoundStand",
-   "LimonSampleBig Medium",
-   "LimonSampleHigh Medium",
-   "LimonSampleLowNew",
    "Mrt Big Bold",
    "Mrt Big Fant",
    "Mrt Big Stand",
@@ -9658,15 +10198,15 @@
    "UT Round B",
    "UT Round C"
   ],
-  "twins": 19,
+  "twins": 13,
   "table": {
    "$": "៛",
    "%": "៖",
    "&": "ិ៍",
    "'": "៕",
-   "(": "9",
+   "(": "បៅ",
    ")": "បា",
-   "*": "8",
+   "*": "ប៉ៅ",
    "+": "៎",
    "/": "្ប",
    "0": "០",
@@ -9718,7 +10258,6 @@
    "\\": "ឥ",
    "]": "ឪ",
    "_": "៍",
-   "`": "្អ",
    "a": "ា",
    "b": "ប",
    "bJ": "ឫ",
@@ -9753,7 +10292,6 @@
    "{": "“",
    "|": "ឦ",
    "}": "”",
-   "~": "ិ៍",
    "": "ី",
    "¡": "!",
    "¢": "្ជ",
@@ -9796,7 +10334,9 @@
    "Ö": "្ភ",
    "Ø": "ញ្ញ",
    "Ù": "ញ",
+   "ÙJ": "ញ",
    "Ú": "ូ",
+   "Û": "្ញ",
    "Ü": "ួ",
    "Ý": "ុ",
    "Þ": "្ទ",
@@ -9809,6 +10349,7 @@
    "æ": "្ឋ",
    "ç": "្ខ",
    "é": "ៃ",
+   "ë": "៎",
    "í": "ិ",
    "î": "្ឬ",
    "ð": "្ហ",
@@ -9826,6 +10367,7 @@
    "ĝ": "ឮ",
    "Ğ": "ឭ",
    "Ģ": "ឬ",
+   "š": "្វ",
    "ŧ": "៛",
    "Ÿ": "ំ",
    "ž": "ំ",
@@ -9836,6 +10378,7 @@
    "„": "+",
    "†": "៑",
    "‡": "័",
+   "…": "្ប",
    "": "្ញ",
    "": "្ន",
    "": "្ន",
@@ -9870,11 +10413,9 @@
    "(": "ruled",
    "*": "ruled",
    "B": "ruled",
-   "`": "single:machine",
    "b": "ruled",
    "{": "single:catalog",
    "}": "ruled",
-   "~": "single:machine",
    "": "single:machine",
    "£": "single:machine",
    "º": "ruled",
@@ -9883,20 +10424,25 @@
    "È": "ruled",
    "Ì": "single:machine",
    "Ø": "ruled",
+   "ÙJ": "ruled",
+   "Û": "ruled",
    "Ý": "ruled",
    "à": "single:machine",
    "â": "single:machine",
+   "ë": "ruled",
    "õ": "ruled",
    "ù": "ruled",
    "û": "ruled",
    "ĝ": "ruled",
    "Ğ": "ruled",
    "Ģ": "ruled",
+   "š": "ruled",
    "ŧ": "ruled",
    "Ÿ": "ruled",
    "ž": "ruled",
    "†": "single:machine",
    "‡": "single:machine",
+   "…": "ruled",
    "": "ruled",
    "": "ruled",
    "": "ruled",
@@ -9929,9 +10475,9 @@
   },
   "count": {
    "agreed": 146,
-   "ruled": 48,
-   "single": 11,
-   "open": 34
+   "ruled": 53,
+   "single": 9,
+   "open": 25
   },
   "draft": false,
   "grades": {
@@ -9993,7 +10539,6 @@
    "\\": "agreed",
    "]": "agreed",
    "_": "agreed",
-   "`": "single:machine",
    "a": "agreed",
    "b": "agreed",
    "bJ": "agreed",
@@ -10028,7 +10573,6 @@
    "{": "single:catalog",
    "|": "agreed",
    "}": "ruled",
-   "~": "single:machine",
    "": "single:machine",
    "¡": "agreed",
    "¢": "agreed",
@@ -10071,7 +10615,9 @@
    "Ö": "agreed",
    "Ø": "ruled",
    "Ù": "agreed",
+   "ÙJ": "ruled",
    "Ú": "agreed",
+   "Û": "ruled",
    "Ü": "agreed",
    "Ý": "ruled",
    "Þ": "agreed",
@@ -10084,6 +10630,7 @@
    "æ": "agreed",
    "ç": "agreed",
    "é": "agreed",
+   "ë": "ruled",
    "í": "agreed",
    "î": "agreed",
    "ð": "agreed",
@@ -10101,6 +10648,7 @@
    "ĝ": "ruled",
    "Ğ": "ruled",
    "Ģ": "ruled",
+   "š": "ruled",
    "ŧ": "ruled",
    "Ÿ": "ruled",
    "ž": "ruled",
@@ -10111,6 +10659,7 @@
    "„": "agreed",
    "†": "single:machine",
    "‡": "single:machine",
+   "…": "ruled",
    "": "ruled",
    "": "ruled",
    "": "ruled",
@@ -10142,40 +10691,31 @@
    "": "ruled"
   },
   "open": {
-   "\"": "weak reading of the drawings only: បៅ (100% of 4.0)",
-   ",": "weak reading of the drawings only: ្ប (49% of 15.9)",
-   "": "weak reading of the drawings only: ័ (47% of 8.0)",
-   "¨": "weak reading of the drawings only: បៅ (57% of 0.1)",
-   "ª": "weak reading of the drawings only: ំ (71% of 24)",
-   "­": "ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts draw different signs there (៍ in one, ឺ in another)",
-   "±": "ruled open: by eye (sheet15, row 1): the fonts differ: 1 of the 5 that draw the key draw the catalog's 7, 3 something else (Mrt Round A, UT Big Bold, UT Round A)",
-   "·": "weak reading of the drawings only: ិ (100% of 2.0)",
-   "¸": "weak reading of the drawings only: ូ (43% of 12)",
-   "Ã": "weak reading of the drawings only: ួ (67% of 12)",
-   "Ê": "weak reading of the drawings only: ិ (80% of 4.0)",
-   "Ë": "weak reading of the drawings only: ិ (48% of 12.0)",
-   "Î": "weak reading of the drawings only: លា (100% of 0.2)",
-   "Õ": "weak reading of the drawings only: ឬ (75% of 3)",
-   "Û": "weak reading of the drawings only: ្ញ (100% of 3)",
-   "ê": "ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ (the right part of ៀ in one, ៖ in another)",
-   "ë": "weak reading of the drawings only: ៎ (100% of 3)",
-   "ì": "ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ",
-   "ï": "ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ (ប៉ៅ, ្ជ)",
-   "ò": "ruled open: by eye (sheet15, row 10): the fonts differ: 2 of the 4 that draw the key draw the catalog's ្ម, 2 something else (Mrt Round A, UT Round A)",
-   "ô": "ruled open: by eye (sheet15, row 276): the fonts differ: 1 of the 6 that draw the key draw the catalog's ្ហ, 4 something else (Mrt Normal A, Mrt Normal B, UT Normal B, UT Normal C)",
-   "ÿ": "weak reading of the drawings only: ្ហ (75% of 3)",
-   "Œ": "weak reading of the drawings only: ឭ (75% of 3)",
-   "œ": "weak reading of the drawings only: ះ (67% of 24)",
-   "Š": "weak reading of the drawings only: ្ហ (100% of 1.0)",
-   "š": "weak reading of the drawings only: ្វ (100% of 1.0)",
-   "ƒ": "weak reading of the drawings only: ៏ (55% of 8.0)",
-   "ˆ": "weak reading of the drawings only: ០ (69% of 9)",
-   "˜": "weak reading of the drawings only: ំ (50% of 3.0)",
-   "‚": "weak reading of the drawings only: ់ (46% of 8.0)",
-   "…": "ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: ្ប and ្យ cannot be told apart in these faces",
-   "›": "weak reading of the drawings only: ះ (67% of 12)",
-   "€": "weak reading of the drawings only: ័ (60% of 6.0)",
-   "ÙJ": "ruled open: by eye (sheet15, row 31): not ញ, and the sign it is was not named; the reader: Don't know."
+   "": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ª": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "­": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "±": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "·": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "¸": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ã": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ê": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ë": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv. Unread: UT Normal A: a curl with its loop on the right, the reverse of ្ង.",
+   "Õ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ê": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ì": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ï": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ò": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ô": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ÿ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Œ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "œ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Š": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ƒ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ˆ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "˜": "ruled open: Still unread: three Stand cuts draw a small ring inside the letter.",
+   "‚": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "›": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "€": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -10183,7 +10723,9 @@
     "%",
     "&",
     "'",
+    "(",
     ")",
+    "*",
     "+",
     "/",
     "0",
@@ -10302,6 +10844,7 @@
     "Ö",
     "Ø",
     "Ù",
+    "ÙJ",
     "Ú",
     "Ü",
     "Þ",
@@ -10330,15 +10873,14 @@
     "„"
    ],
    "no": [
-    "(",
-    "*",
     "º",
-    "ù"
+    "ù",
+    "…"
    ]
   },
   "singles": {
-   "machine": 10,
-   "catalog": 1
+   "catalog": 1,
+   "machine": 8
   },
   "readOnly": [
    "B",
@@ -10346,16 +10888,21 @@
    "º",
    "À",
    "È",
+   "ÙJ",
+   "Û",
    "Ý",
+   "ë",
    "õ",
    "ù",
    "û",
    "ĝ",
    "Ğ",
    "Ģ",
+   "š",
    "ŧ",
    "Ÿ",
    "ž",
+   "…",
    "",
    "",
    "",
@@ -10385,16 +10932,251 @@
    "",
    "",
    ""
-  ]
+  ],
+  "fontKeys": {
+   "mrtbig": {
+    "": "័",
+    "·": "ឈ",
+    "ƒ": "៏",
+    "‚": "់",
+    "€": "%"
+   },
+   "mrtbigfant": {
+    "": "័",
+    "ª": "ំ",
+    "Ë": "ិ",
+    "œ": "ះ",
+    "ƒ": "៏",
+    "‚": "់",
+    "€": "%"
+   },
+   "mrtbigstand": {
+    "": "័",
+    "ª": "ំ",
+    "Ë": "ិ",
+    "œ": "ះ",
+    "ƒ": "៏",
+    "‚": "់",
+    "€": "%"
+   },
+   "mrtnormala": {
+    "": "់",
+    "¸": "ូ",
+    "Ã": "ួ",
+    "Ê": "ិ",
+    "Ë": "៍",
+    "ê": "ៀ",
+    "ô": "ុ",
+    "œ": "ី",
+    "ƒ": "+",
+    "‚": "៏",
+    "›": "ះ",
+    "€": "័"
+   },
+   "mrtnormalb": {
+    "": "់",
+    "¸": "ូ",
+    "Ã": "ួ",
+    "Ê": "ិ",
+    "Ì": "Ì",
+    "ô": "ុ",
+    "œ": "ី",
+    "ƒ": "+",
+    "‚": "៏",
+    "›": "ះ",
+    "€": "័"
+   },
+   "mrtnormalc": {
+    "": "័",
+    "ª": "ំ",
+    "Ë": "ិ",
+    "œ": "ះ",
+    "ƒ": "៏",
+    "‚": "់",
+    "€": "%"
+   },
+   "mrtrounda": {
+    "": "់",
+    "ª": "ូ",
+    "­": "ឺ",
+    "±": "ួ",
+    "·": "ិ",
+    "¸": "៍",
+    "º": "º",
+    "Ë": "ិ",
+    "ì": "្ន",
+    "ï": "្ជ",
+    "ò": "្ច",
+    "ƒ": "+",
+    "ˆ": "០",
+    "‚": "៏",
+    "›": "ី",
+    "€": "័"
+   },
+   "mrtroundb": {
+    "": "័",
+    "ª": "ំ",
+    "¸": "ទ",
+    "œ": "ះ",
+    "ƒ": "៏",
+    "‚": "់",
+    "€": "%"
+   },
+   "utbig": {
+    "": "័",
+    "±": "ភ",
+    "·": "ឈ",
+    "œ": "ះ",
+    "ƒ": "៏",
+    "‚": "់",
+    "€": "%"
+   },
+   "utbigfant": {
+    "": "័",
+    "ª": "ំ",
+    "Ã": "ឃ",
+    "Ë": "ិ",
+    "œ": "ះ",
+    "ƒ": "៏",
+    "‚": "់",
+    "€": "%"
+   },
+   "utbigstand": {
+    "": "័",
+    "ª": "ំ",
+    "Ë": "ិ",
+    "œ": "ះ",
+    "ƒ": "៏",
+    "‚": "់",
+    "€": "%"
+   },
+   "utnormala": {
+    "(": "ប៉ៅ",
+    "*": "បៅ",
+    "": "{",
+    "ª": "៎",
+    "±": "7",
+    "¸": "8",
+    "Õ": "ំ",
+    "ê": "៖",
+    "ì": "្ត",
+    "ò": "្ម",
+    "ô": "្ហ",
+    "ÿ": "្ម",
+    "Œ": "្ល",
+    "Š": "`",
+    "Ÿ": "5",
+    "ž": "2",
+    "ƒ": "]",
+    "ˆ": ";",
+    "‚": "[",
+    "€": "}"
+   },
+   "utnormalb": {
+    "": "់",
+    "¸": "ូ",
+    "Ã": "ួ",
+    "Ê": "ិ",
+    "Ë": "៍",
+    "ê": "ៀ",
+    "ô": "ុ",
+    "œ": "ី",
+    "ƒ": "+",
+    "‚": "៏",
+    "›": "ះ",
+    "€": "័"
+   },
+   "utnormalc": {
+    "": "់",
+    "¸": "ូ",
+    "Ã": "ួ",
+    "Ê": "ិ",
+    "Ì": "Ì",
+    "ô": "ុ",
+    "œ": "ី",
+    "ƒ": "+",
+    "‚": "៏",
+    "›": "ះ",
+    "€": "័"
+   },
+   "utnormald": {
+    "(": "ប៉ៅ",
+    "*": "បៅ",
+    "ª": "ំ",
+    "­": "៍",
+    "±": "7",
+    "¸": "6",
+    "À": "ំ",
+    "È": "8",
+    "Ê": "2",
+    "Ë": "្ត",
+    "Õ": "ឬ",
+    "ï": "ប៉ៅ",
+    "ò": "្ម",
+    "ô": "្ហ",
+    "û": "ុ",
+    "ÿ": "្ហ",
+    "Œ": "ឭ",
+    "Š": "្ហ",
+    "ˆ": ">",
+    "˜": "}",
+    "‚": "ញ",
+    "€": ";"
+   },
+   "utnormale": {
+    "": "័",
+    "ª": "ំ",
+    "Ë": "ិ",
+    "œ": "ះ",
+    "ƒ": "៏",
+    "‚": "់",
+    "€": "%"
+   },
+   "utrounda": {
+    "": "់",
+    "ª": "ូ",
+    "­": "ឺ",
+    "±": "ួ",
+    "·": "ិ",
+    "¸": "៍",
+    "º": "º",
+    "Ë": "ិ",
+    "ì": "្ន",
+    "ï": "្ជ",
+    "ò": "្ច",
+    "ƒ": "+",
+    "ˆ": "០",
+    "‚": "៏",
+    "›": "ី",
+    "€": "័"
+   },
+   "utroundb": {
+    "": "័",
+    "ª": "ំ",
+    "¸": "ទ",
+    "œ": "ះ",
+    "ƒ": "៏",
+    "‚": "់",
+    "€": "%"
+   }
+  }
  },
  {
   "id": "limon-b-sample",
-  "name": "LimonSampleStand",
+  "name": "LimonFant, LimonRound, and LimonSample",
   "family": "limon",
   "fonts": [
+   "LimonFantHigh Medium",
+   "LimonFantStand Medium",
+   "LimonRoundHigh Medium",
+   "LimonRoundLow Medium",
+   "LimonRoundStand",
+   "LimonSampleBig Medium",
+   "LimonSampleHigh Medium",
+   "LimonSampleLowNew",
    "LimonSampleStand Medium"
   ],
-  "twins": 0,
+  "twins": 6,
   "extends": "limon-b",
   "table": {
    "!": "1",
@@ -10409,6 +11191,7 @@
    "*": "8",
    "+": "៎",
    ",": "្ប",
+   ".": "។",
    "/": ",",
    "0": "០",
    "1": "១",
@@ -10538,9 +11321,10 @@
    "Ñ": "្ណ",
    "Ó": "ឿ",
    "Ö": "្ភ",
-   "Ø": "ញ្ញ",
+   "Ø": "្ញ",
    "Ù": "ញ",
    "Ú": "ូ",
+   "Û": "្ញ",
    "Ü": "ួ",
    "Ý": "ុ",
    "Þ": "្ទ",
@@ -10553,6 +11337,7 @@
    "æ": "្ឋ",
    "ç": "្ខ",
    "é": "ៃ",
+   "ë": "៎",
    "í": "ិ",
    "î": "្ឬ",
    "ð": "្ហ",
@@ -10570,6 +11355,7 @@
    "ĝ": "ឮ",
    "Ğ": "ឭ",
    "Ģ": "ឬ",
+   "š": "្វ",
    "ŧ": "៛",
    "Ÿ": "ំ",
    "ž": "ំ",
@@ -10580,6 +11366,7 @@
    "„": "+",
    "†": "៑",
    "‡": "័",
+   "…": "្ប",
    "": "្ញ",
    "": "្ន",
    "": "្ន",
@@ -10622,6 +11409,7 @@
    ")": "ruled",
    "*": "ruled",
    ",": "ruled",
+   ".": "ruled",
    "/": "ruled",
    ">": "ruled",
    "@": "ruled",
@@ -10642,20 +11430,24 @@
    "È": "ruled",
    "Ì": "single:machine",
    "Ø": "ruled",
+   "Û": "ruled",
    "Ý": "ruled",
    "à": "single:machine",
    "â": "single:machine",
+   "ë": "ruled",
    "õ": "ruled",
    "ù": "ruled",
    "û": "ruled",
    "ĝ": "ruled",
    "Ğ": "ruled",
    "Ģ": "ruled",
+   "š": "ruled",
    "ŧ": "ruled",
    "Ÿ": "ruled",
    "ž": "ruled",
    "†": "single:machine",
    "‡": "ruled",
+   "…": "ruled",
    "": "ruled",
    "": "ruled",
    "": "ruled",
@@ -10687,10 +11479,10 @@
    "": "ruled"
   },
   "count": {
-   "ruled": 68,
+   "ruled": 73,
    "agreed": 138,
    "single": 6,
-   "open": 31
+   "open": 26
   },
   "draft": false,
   "grades": {
@@ -10706,6 +11498,7 @@
    "*": "ruled",
    "+": "agreed",
    ",": "ruled",
+   ".": "ruled",
    "/": "ruled",
    "0": "agreed",
    "1": "agreed",
@@ -10838,6 +11631,7 @@
    "Ø": "ruled",
    "Ù": "agreed",
    "Ú": "agreed",
+   "Û": "ruled",
    "Ü": "agreed",
    "Ý": "ruled",
    "Þ": "agreed",
@@ -10850,6 +11644,7 @@
    "æ": "agreed",
    "ç": "agreed",
    "é": "agreed",
+   "ë": "ruled",
    "í": "agreed",
    "î": "agreed",
    "ð": "agreed",
@@ -10867,6 +11662,7 @@
    "ĝ": "ruled",
    "Ğ": "ruled",
    "Ģ": "ruled",
+   "š": "ruled",
    "ŧ": "ruled",
    "Ÿ": "ruled",
    "ž": "ruled",
@@ -10877,6 +11673,7 @@
    "„": "agreed",
    "†": "single:machine",
    "‡": "ruled",
+   "…": "ruled",
    "": "ruled",
    "": "ruled",
    "": "ruled",
@@ -10908,37 +11705,32 @@
    "": "ruled"
   },
   "open": {
-   "": "open in limon-b: weak reading of the drawings only: ័ (47% of 8.0)",
-   "ª": "open in limon-b: weak reading of the drawings only: ំ (71% of 24)",
-   "­": "open in limon-b: ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts draw different signs there (៍ in one, ឺ in another)",
-   "±": "open in limon-b: ruled open: by eye (sheet15, row 1): the fonts differ: 1 of the 5 that draw the key draw the catalog's 7, 3 something else (Mrt Round A, UT Big Bold, UT Round A)",
-   "·": "open in limon-b: weak reading of the drawings only: ិ (100% of 2.0)",
-   "¸": "open in limon-b: weak reading of the drawings only: ូ (43% of 12)",
-   "Ã": "open in limon-b: weak reading of the drawings only: ួ (67% of 12)",
-   "Ê": "open in limon-b: weak reading of the drawings only: ិ (80% of 4.0)",
-   "Ë": "open in limon-b: weak reading of the drawings only: ិ (48% of 12.0)",
-   "Î": "open in limon-b: weak reading of the drawings only: លា (100% of 0.2)",
-   "Õ": "open in limon-b: weak reading of the drawings only: ឬ (75% of 3)",
-   "Û": "open in limon-b: weak reading of the drawings only: ្ញ (100% of 3)",
-   "ê": "open in limon-b: ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ (the right part of ៀ in one, ៖ in another)",
-   "ë": "open in limon-b: weak reading of the drawings only: ៎ (100% of 3)",
-   "ì": "open in limon-b: ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ",
-   "ï": "open in limon-b: ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: the fonts differ (ប៉ៅ, ្ជ)",
-   "ò": "open in limon-b: ruled open: by eye (sheet15, row 10): the fonts differ: 2 of the 4 that draw the key draw the catalog's ្ម, 2 something else (Mrt Round A, UT Round A)",
-   "ô": "open in limon-b: ruled open: by eye (sheet15, row 276): the fonts differ: 1 of the 6 that draw the key draw the catalog's ្ហ, 4 something else (Mrt Normal A, Mrt Normal B, UT Normal B, UT Normal C)",
-   "ÿ": "open in limon-b: weak reading of the drawings only: ្ហ (75% of 3)",
-   "Œ": "open in limon-b: weak reading of the drawings only: ឭ (75% of 3)",
-   "œ": "open in limon-b: weak reading of the drawings only: ះ (67% of 24)",
-   "Š": "open in limon-b: weak reading of the drawings only: ្ហ (100% of 1.0)",
-   "š": "open in limon-b: weak reading of the drawings only: ្វ (100% of 1.0)",
-   "ƒ": "open in limon-b: weak reading of the drawings only: ៏ (55% of 8.0)",
-   "ˆ": "open in limon-b: weak reading of the drawings only: ០ (69% of 9)",
-   "˜": "open in limon-b: weak reading of the drawings only: ំ (50% of 3.0)",
-   "‚": "open in limon-b: weak reading of the drawings only: ់ (46% of 8.0)",
-   "…": "open in limon-b: ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r1.png: ្ប and ្យ cannot be told apart in these faces",
-   "›": "open in limon-b: weak reading of the drawings only: ះ (67% of 12)",
-   "€": "open in limon-b: weak reading of the drawings only: ័ (60% of 6.0)",
-   "ÙJ": "ruled open: by eye (sheet15, row 31): not ញ, and the sign it is was not named; the reader: Don't know."
+   "": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ª": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "­": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "±": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "·": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "¸": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ã": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ê": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Ë": "ruled open: Still unread: LimonSampleBig draws a low wave inside the letter.",
+   "Õ": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ê": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ì": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ï": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ò": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ô": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ÿ": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Œ": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "œ": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Š": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ƒ": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ˆ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "˜": "ruled open: Still unread: LimonFantStand draws a small ring inside the letter.",
+   "‚": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "›": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "€": "open in limon-b: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ÙJ": "ruled open: No held font of this variant draws 00D9."
   },
   "catalog": {
    "yes": [],
@@ -10957,13 +11749,17 @@
    "º",
    "À",
    "È",
+   "Ø",
+   "Û",
    "Ý",
+   "ë",
    "õ",
    "ù",
    "û",
    "ĝ",
    "Ğ",
    "Ģ",
+   "š",
    "ŧ",
    "Ÿ",
    "ž",
@@ -10997,18 +11793,29 @@
    "",
    "",
    ""
-  ]
+  ],
+  "fontKeys": {
+   "limonfanthighmedium": {
+    "Ã": "្យ"
+   },
+   "limonroundstand": {
+    "ˆ": "០"
+   }
+  }
  },
  {
   "id": "truth",
-  "name": "Truth (Wat Phnom T3, Truth-1, and Truth-5)",
+  "name": "Truth (Wat Phnom T1 to T5, Truth-1, and Truth-5)",
   "family": "limon",
   "fonts": [
+   "Wat Phnom T1",
+   "Wat Phnom T2",
    "Wat Phnom T3",
    "Wat Phnom T3",
+   "Wat Phnom T4",
    "Wat Phnom T5"
   ],
-  "twins": 2,
+  "twins": 5,
   "table": {
    " ³": " ៖",
    "!": "1",
@@ -11547,7 +12354,29 @@
    "b£",
    "~",
    "ú"
-  ]
+  ],
+  "fontKeys": {
+   "watphnomt1": {
+    "!": "!",
+    "%": "%"
+   },
+   "watphnomt2": {
+    "!": "!",
+    "%": "%"
+   },
+   "watphnomt3": {
+    "!": "!",
+    "%": "%"
+   },
+   "watphnomt4": {
+    "!": "!",
+    "%": "%"
+   },
+   "watphnomt5": {
+    "!": "!",
+    "%": "%"
+   }
+  }
  },
  {
   "id": "limon-aksarchreang",
@@ -11754,6 +12583,7 @@
   },
   "marked": {
    ")": "ruled",
+   "/": "ruled",
    "]_": "single:khmeros",
    "]u": "single:khmeros",
    "]ľ": "ruled",
@@ -11765,7 +12595,6 @@
    "Ã": "ruled",
    "Ê": "ruled",
    "Ò": "ruled",
-   "û": "single:machine",
    "Ğ": "ruled",
    "ľ": "ruled",
    "Ŀ": "ruled",
@@ -11784,8 +12613,8 @@
   },
   "count": {
    "agreed": 164,
-   "ruled": 19,
-   "single": 9,
+   "ruled": 20,
+   "single": 8,
    "open": 18
   },
   "draft": false,
@@ -11804,7 +12633,7 @@
    ",": "agreed",
    ".": "agreed",
    ".l.": "agreed",
-   "/": "agreed",
+   "/": "ruled",
    "0": "agreed",
    "1": "agreed",
    "2": "agreed",
@@ -11961,7 +12790,7 @@
    "÷": "agreed",
    "ø": "agreed",
    "ú": "agreed",
-   "û": "single:machine",
+   "û": "agreed",
    "ü": "agreed",
    "ý": "agreed",
    "þ": "agreed",
@@ -11985,31 +12814,30 @@
    "": "ruled"
   },
   "open": {
-   "\"": "open in limon: weak reading of the drawings only: ្ម (93% of 1.0)",
-   "'": "open in limon: ruled open: by eye (this ruling): the fonts differ (a dash in one, an empty box in three); hunt/rulings/r6.png",
-   "ª": "open in limon: weak reading of the drawings only: ឝ (100% of 0.5)",
-   "­": "open in limon: weak reading of the drawings only: ៑ (60% of 3)",
-   "Â": "open in limon: weak reading of the drawings only: ឩ (100% of 1.0)",
-   "È": "open in limon: weak reading of the drawings only: ្យ (100% of 1.0)",
-   "à": "open in limon: weak reading of the drawings only: ៌ (100% of 3)",
-   "ã": "open in limon: weak reading of the drawings only: ឺ (100% of 0.1)",
-   "ë": "open in limon: ruled open: one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)",
-   "ì": "open in limon: ruled open: by eye (sheet15, row 172): the fonts differ: 2 of the 5 that draw the key draw the catalog's ឞ, 2 something else (Lemon S2D)",
-   "ï": "open in limon: ruled open: one maker's glyph, not the layout's: only DC-Cam's Truth fonts fill the code, Truth 11 and the catalog's build of Truth drawing the same; the other Limon fonts draw nothing there or, for Lemon S2D on Ò ë ï, other signs. Truth 11's Ò is its second code for the subscript ត, which the text it sets types 837 times (desktop batch 6)",
-   "ô": "open in limon: weak reading of the drawings only: ំ (100% of 3)",
-   "õ": "open in limon: weak reading of the drawings only: ូ (60% of 3)",
-   "ù": "open in limon: ruled open: by eye (this ruling): only Lemon S2D draws there, in its held build and in the catalog's (a raised bar, ៑ to the labels; hunt/recheck7-run/sheets/limon-u-grave.png), where the other Limon fonts draw nothing: one font's glyph is no reading of the layout, as for the catalog and the charts",
+   "\"": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "'": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ª": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "­": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "Â": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "È": "ruled open: The Limon reading rests on texts in Limon S1. No subset of this font shows the key.",
+   "à": "ruled open: The Limon reading rests on texts in Limon S1 and S2. No subset of this font shows the key.",
+   "ã": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ë": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ì": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ï": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ô": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv. Unread: Lemon S2D: a small ប-shaped vowel under the line, ្ឫ or ្ឬ by the drawing, ្ឭ in the catalog.",
+   "õ": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ù": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
    "ÿ": "open in limon: ruled open: no held font draws it; the catalog and Teuk Trey disagree",
-   "š": "open in limon: weak reading of the drawings only: ្ញ (100% of 0.1)",
-   "‰": "open in limon: weak reading of the drawings only: ្ហ (100% of 3)",
-   "€": "open in limon: ruled open: by eye (this ruling): the fonts differ: two cuts of Sekmeas L1 draw >, the other Sekmeas faces …, the kb faces ៕ (hunt/charts-apply/render_limon.png), and Truth 11 the ligature កា (its file, drawn); no reading holds for the layout"
+   "š": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "‰": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "€": "open in limon: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [],
    "no": []
   },
   "singles": {
-   "machine": 1,
    "teuktrey": 5,
    "khmeros": 3
   },
@@ -12087,6 +12915,7 @@
    "a": "ា",
    "b": "ប",
    "b/": "ឫ",
+   "c": "ច",
    "d": "ដ",
    "e": "េ",
    "f": "ថ",
@@ -12104,9 +12933,12 @@
    "r": "រ",
    "s": "ស",
    "t": "ត",
+   "u": "ុ",
+   "v": "វ",
    "w": "ឹ",
    "x": "ខ",
    "y": "យ",
+   "z": "ឞ",
    "{": "ឰ",
    "|": "្ឥ",
    "}": "ឯ",
@@ -12161,12 +12993,16 @@
    "[": "single:catalog",
    "]": "single:catalog",
    "b/": "ruled",
+   "c": "ruled",
    "d": "single:catalog",
    "f": "single:catalog",
    "i": "ruled",
    "j": "single:catalog",
    "o": "single:catalog",
+   "u": "ruled",
+   "v": "ruled",
    "w": "single:catalog",
+   "z": "ruled",
    "{": "single:catalog",
    "|": "single:catalog",
    "¢": "single:catalog",
@@ -12187,9 +13023,9 @@
   },
   "count": {
    "agreed": 63,
-   "ruled": 9,
+   "ruled": 13,
    "single": 30,
-   "open": 11
+   "open": 7
   },
   "draft": false,
   "grades": {
@@ -12239,6 +13075,7 @@
    "a": "agreed",
    "b": "agreed",
    "b/": "ruled",
+   "c": "ruled",
    "d": "single:catalog",
    "e": "agreed",
    "f": "single:catalog",
@@ -12256,9 +13093,12 @@
    "r": "agreed",
    "s": "agreed",
    "t": "agreed",
+   "u": "ruled",
+   "v": "ruled",
    "w": "single:catalog",
    "x": "agreed",
    "y": "agreed",
+   "z": "ruled",
    "{": "single:catalog",
    "|": "single:catalog",
    "}": "agreed",
@@ -12297,17 +13137,13 @@
    "þ": "single:catalog"
   },
   "open": {
-   "E": "ruled open: by eye (sheet15, row 806): not ែ, and the sign it is was not named",
-   "c": "ruled open: by eye (sheet15, row 820): not ច, and the sign it is was not named; the reader: This font is really hard.",
-   "u": "ruled open: by eye (sheet15, row 42): the fonts differ at this key",
-   "v": "ruled open: by eye (sheet15, row 825): not វ, and the sign it is was not named",
-   "z": "ruled open: by eye (sheet16, row 34): not ឋ; the reader named ឞ as a guess (\"if I had to choose\")",
-   "¿": "ruled open: by eye (sheet15, row 835): the fonts differ at this key",
-   "å": "ruled open: by eye (sheet15, row 848): the fonts differ at this key",
-   "é": "ruled open: by eye (sheet15, row 851): the fonts differ at this key",
-   "˜": "ruled open: by eye (sheet15, row 860): the fonts differ at this key",
-   "„": "ruled open: by eye (sheet15, row 861): the fonts differ at this key",
-   "•": "ruled open: by eye (sheet15, row 862): the glyph is a subscript under the baseline (a ៣-like form with a squiggle under it), not ៀ, which rises above the letter"
+   "E": "ruled open: Still unread: forms of a period that no held source explains.",
+   "¿": "ruled open: Still unread: forms of a period that no held source explains.",
+   "å": "ruled open: Still unread: forms of a period that no held source explains.",
+   "é": "ruled open: Still unread: forms of a period that no held source explains.",
+   "˜": "ruled open: Still unread: forms of a period that no held source explains.",
+   "„": "ruled open: Still unread: forms of a period that no held source explains.",
+   "•": "ruled open: Still unread: forms of a period that no held source explains."
   },
   "catalog": {
    "yes": [
@@ -12354,6 +13190,7 @@
     "a",
     "b",
     "b/",
+    "c",
     "d",
     "e",
     "f",
@@ -12370,6 +13207,8 @@
     "r",
     "s",
     "t",
+    "u",
+    "v",
     "w",
     "x",
     "y",
@@ -12412,6 +13251,7 @@
     "I",
     "J",
     "i",
+    "z",
     "©",
     "»",
     "í"
@@ -12425,6 +13265,7 @@
    "I",
    "b/",
    "i",
+   "u",
    "©",
    "»",
    "í"
@@ -12634,6 +13475,7 @@
    "Ç": "«",
    "È": "»",
    "É": "ឬ",
+   "Ê": "្ទ",
    "Í": "្ច",
    "Î": "្ឈ",
    "Ï": "្ឆ",
@@ -12653,6 +13495,7 @@
    "Ý": "៛",
    "Þ": "ឰ",
    "ß": "៊",
+   "à": "♦",
    "á": "៌",
    "â": "×",
    "ã": "ឺ",
@@ -12685,6 +13528,8 @@
    "Ĕ": "ឳ",
    "ĕ": "្ច",
    "Œ": "ឩ",
+   "ˆ": "្ណ",
+   "˜": "ំ",
    "‘": "្ដ",
    "’": "់",
    "‚": "្ជ",
@@ -12707,21 +13552,25 @@
    "Á": "ruled",
    "Ç": "ruled",
    "È": "ruled",
+   "Ê": "ruled",
    "Óß": "single:khmeros",
    "Ø": "ruled",
    "Ù": "single:pan",
    "Ü": "ruled",
+   "à": "ruled",
    "â": "ruled",
    "Ĕ": "ruled",
    "ĕ": "ruled",
+   "ˆ": "ruled",
+   "˜": "ruled",
    "‚": "ruled",
    "∙": "ruled"
   },
   "count": {
    "agreed": 162,
    "single": 5,
-   "ruled": 19,
-   "open": 4
+   "ruled": 23,
+   "open": 0
   },
   "draft": false,
   "older": true,
@@ -12856,6 +13705,7 @@
    "Ç": "ruled",
    "È": "ruled",
    "É": "agreed",
+   "Ê": "ruled",
    "Í": "agreed",
    "Î": "agreed",
    "Ï": "agreed",
@@ -12875,6 +13725,7 @@
    "Ý": "agreed",
    "Þ": "agreed",
    "ß": "agreed",
+   "à": "ruled",
    "á": "agreed",
    "â": "ruled",
    "ã": "agreed",
@@ -12907,18 +13758,15 @@
    "Ĕ": "ruled",
    "ĕ": "ruled",
    "Œ": "agreed",
+   "ˆ": "ruled",
+   "˜": "ruled",
    "‘": "agreed",
    "’": "agreed",
    "‚": "ruled",
    "”": "agreed",
    "∙": "ruled"
   },
-  "open": {
-   "Ê": "ruled open: one held font draws this key, too little to assign it to the layout",
-   "à": "ruled open: no held font draws it but as a mark the labels cannot name; the catalog gives an ornament, PAN *",
-   "ˆ": "ruled open: one held font draws this key, too little to assign it to the layout",
-   "˜": "ruled open: one held font draws this key, too little to assign it to the layout"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "\"",
@@ -13062,6 +13910,7 @@
     "Ý",
     "Þ",
     "ß",
+    "à",
     "á",
     "â",
     "ã",
@@ -13112,11 +13961,34 @@
    "",
    " ",
    "À",
+   "Ê",
    "Ü",
    "Ĕ",
    "ĕ",
+   "ˆ",
+   "˜",
    "∙"
-  ]
+  ],
+  "fontKeys": {
+   "aaaksardaikham": {
+    "Ô": "ិ៍",
+    "Õ": "រ្តិ៍"
+   },
+   "aatoukmeaskham": {
+    "Ô": "ិ៍",
+    "Õ": "រ្តិ៍",
+    "þ": "ឪ"
+   },
+   "aatoulkorkkham": {
+    "Ô": "ិ៍",
+    "Õ": "រ្តិ៍"
+   },
+   "aangkorwatkham": {
+    "Ô": "ិ៍",
+    "Õ": "រ្តិ៍",
+    "þ": "ឪ"
+   }
+  }
  },
  {
   "id": "khek-mac",
@@ -13229,6 +14101,7 @@
    "|": "”",
    "}": "វ៉",
    "~": "្ន",
+   " ": "្ទ",
    "¡": "1",
    "¢": "4",
    "£": "3",
@@ -13272,12 +14145,14 @@
    "Ú": "ឫ",
    "Û": "្ឍ",
    "ß": "្ស",
+   "à": "្ណ",
    "å": "ឩ",
    "æ": "ឮ",
    "ç": "្ច",
    "ë": "្ដ",
    "í": "់",
    "î": "៉",
+   "ò": "ំ",
    "ø": "ៀ",
    "ÿ": "្ជ",
    "Ĕ": "ឳ",
@@ -13305,6 +14180,7 @@
    "”ﬂ": "ឨ",
    "„": "ឺ",
    "†": "្ត",
+   "‡": "♦",
    "•": "8",
    "…": "ឬ",
    "‰": "ឯ",
@@ -13346,21 +14222,25 @@
    "¡": "ruled",
    "«": "ruled",
    "»": "ruled",
+   " ": "ruled",
    "”ﬂ": "single:khmeros",
    "ÿ": "ruled",
    "Ÿ": "single:pan",
    "‹": "ruled",
+   "‡": "ruled",
    "‚": "ruled",
    "Ĕ": "ruled",
    "ĕ": "ruled",
+   "à": "ruled",
+   "ò": "ruled",
    "Ç": "ruled",
    "∙": "ruled"
   },
   "count": {
    "agreed": 162,
    "single": 5,
-   "ruled": 19,
-   "open": 4
+   "ruled": 23,
+   "open": 0
   },
   "draft": false,
   "older": true,
@@ -13495,6 +14375,7 @@
    "«": "ruled",
    "»": "ruled",
    "…": "agreed",
+   " ": "ruled",
    "Õ": "agreed",
    "Œ": "agreed",
    "œ": "agreed",
@@ -13514,6 +14395,7 @@
    "›": "agreed",
    "ﬁ": "agreed",
    "ﬂ": "agreed",
+   "‡": "ruled",
    "·": "agreed",
    "‚": "ruled",
    "„": "agreed",
@@ -13546,18 +14428,15 @@
    "Ĕ": "ruled",
    "ĕ": "ruled",
    "å": "agreed",
+   "à": "ruled",
+   "ò": "ruled",
    "ë": "agreed",
    "í": "agreed",
    "Ç": "ruled",
    "î": "agreed",
    "∙": "ruled"
   },
-  "open": {
-   " ": "ruled open: one held font draws this key, too little to assign it to the layout",
-   "‡": "ruled open: no held font draws it but as a mark the labels cannot name; the catalog gives an ornament, PAN *",
-   "à": "ruled open: one held font draws this key, too little to assign it to the layout",
-   "ò": "ruled open: one held font draws this key, too little to assign it to the layout"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "\"",
@@ -13713,6 +14592,7 @@
     "”",
     "„",
     "†",
+    "‡",
     "•",
     "…",
     "‰",
@@ -13748,13 +14628,36 @@
    "khmeros": 2
   },
   "readOnly": [
+   " ",
    "¿",
    "Å",
+   "à",
+   "ò",
    "Ĕ",
    "ĕ",
    "‹",
    "∙"
-  ]
+  ],
+  "fontKeys": {
+   "aaaksardaikham": {
+    "‘": "ិ៍",
+    "’": "រ្តិ៍"
+   },
+   "aatoukmeaskham": {
+    "‘": "ិ៍",
+    "’": "រ្តិ៍",
+    "˛": "ឪ"
+   },
+   "aatoulkorkkham": {
+    "‘": "ិ៍",
+    "’": "រ្តិ៍"
+   },
+   "aangkorwatkham": {
+    "‘": "ិ៍",
+    "’": "រ្តិ៍",
+    "˛": "ឪ"
+   }
+  }
  },
  {
   "id": "new",
@@ -14017,10 +14920,12 @@
    "ÿ": "ញ",
    "Š": "ឰ",
    "˜": "ឮ",
+   "–": "្ត្វ",
    "—": "ឭ",
    "‘": "(",
    "’": ")",
    "‚": "្ណ",
+   "“": "្ហ",
    "•": "ឫ",
    "‹": "ឩ",
    "€\\": "ឫ",
@@ -14050,7 +14955,9 @@
    "ÿ": "single:teuktrey",
    "Š": "single:teuktrey",
    "˜": "single:teuktrey",
+   "–": "ruled",
    "—": "single:teuktrey",
+   "“": "ruled",
    "•": "single:teuktrey",
    "‹": "single:teuktrey",
    "€\\": "single:catalog",
@@ -14060,9 +14967,9 @@
   },
   "count": {
    "agreed": 163,
-   "ruled": 21,
+   "ruled": 23,
    "single": 7,
-   "open": 8
+   "open": 6
   },
   "draft": false,
   "grades": {
@@ -14247,10 +15154,12 @@
    "ÿ": "single:teuktrey",
    "Š": "single:teuktrey",
    "˜": "single:teuktrey",
+   "–": "ruled",
    "—": "single:teuktrey",
    "‘": "agreed",
    "’": "agreed",
    "‚": "agreed",
+   "“": "ruled",
    "•": "single:teuktrey",
    "‹": "single:teuktrey",
    "€\\": "single:catalog",
@@ -14259,14 +15168,12 @@
    "": "ruled"
   },
   "open": {
-   "ô": "weak reading of the drawings only: ្ក (50% of 3)",
-   "û": "weak reading of the drawings only: ្ឋ (100% of 3)",
-   "ý": "weak reading of the drawings only: ៙ (84% of 3)",
-   "ˆ": "weak reading of the drawings only: ឪ (100% of 3)",
-   "–": "ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r4.png: one face draws it, as a sign that is neither candidate",
-   "“": "weak reading of the drawings only: ្ហ (100% of 3)",
-   "”": "weak reading of the drawings only: ្ម (100% of 0.5)",
-   "€": "ruled open: by eye (sheet15, row 248): the fonts differ: 0 of the 2 that draw the key draw the catalog's ប, 1 something else (kb006)"
+   "ô": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "û": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ý": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ˆ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "”": "ruled open: Still unread: Sophat draws a tail like that of ឬ.",
+   "€": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -14446,6 +15353,7 @@
     "ú",
     "ü",
     "þ",
+    "–",
     "‘",
     "’",
     "‚",
@@ -14467,10 +15375,99 @@
    "bÂ",
    "Ý",
    "õ",
+   "–",
+   "“",
    "",
    "",
    ""
-  ]
+  ],
+  "fontKeys": {
+   "bakprea": {
+    "÷": "="
+   },
+   "chuoktipnew": {
+    "×": "៖",
+    "÷": "="
+   },
+   "kasskeo": {
+    "÷": "="
+   },
+   "kasskeonew": {
+    "÷": "="
+   },
+   "kasthom": {
+    "÷": "="
+   },
+   "krachesnew": {
+    "ª": "្ង",
+    "¯": "្ហ",
+    "·": "្គ",
+    "¸": "្ខ",
+    "º": "្ឃ",
+    "Â": "្ប",
+    "Ã": "្ព",
+    "ô": "្ក",
+    "û": "្ឋ",
+    "ý": "្ឍ",
+    "€": "ប"
+   },
+   "otakinew": {
+    "€": "ប"
+   },
+   "otaki": {
+    "×": "៖",
+    "÷": "=",
+    "€": "ប"
+   },
+   "prektrop": {
+    "×": "៖",
+    "÷": "="
+   },
+   "rachana": {
+    "÷": "="
+   },
+   "rachany": {
+    "÷": "="
+   },
+   "sakalnew": {
+    "€": "ប"
+   },
+   "sophat": {
+    "û": "♡",
+    "ý": "្ឫ",
+    "ˆ": "‰",
+    "€": "#"
+   },
+   "sophata": {
+    "ˆ": "‰"
+   },
+   "sophatb": {
+    "ˆ": "‰"
+   },
+   "sophatd": {
+    "ô": "ៈ"
+   },
+   "takeo": {
+    "×": "៖",
+    "÷": "="
+   },
+   "toukmeas": {
+    "^": "្ង",
+    "÷": "="
+   },
+   "toukmeasnew": {
+    "^": "្ង"
+   },
+   "tuolkork": {
+    "×": "÷",
+    "÷": "="
+   },
+   "kb006": {
+    "ý": "៙",
+    "ˆ": "ឳ",
+    "€": "ឳ"
+   }
+  }
  },
  {
   "id": "baidok",
@@ -14490,6 +15487,7 @@
    "$": "្ហ",
    "%": "្វ",
    "&": "័",
+   "'": "×",
    "(": "៌",
    ")": "៊",
    "*": "៏",
@@ -14642,6 +15640,7 @@
    "ž": ">",
    "ƒ": "«",
    "˜": "ឰ",
+   "–": "ឳ",
    "—": "ឪ",
    "‘": "(",
    "’": ")",
@@ -14654,6 +15653,7 @@
    "™": "៛"
   },
   "marked": {
+   "'": "ruled",
    ".l.": "single:khmeros",
    ";": "ruled",
    "=": "ruled",
@@ -14666,13 +15666,14 @@
    "óu": "single:khmeros",
    "ó¾": "single:khmeros",
    "ö": "ruled",
+   "–": "ruled",
    "—": "ruled"
   },
   "count": {
    "agreed": 154,
-   "ruled": 9,
+   "ruled": 11,
    "single": 4,
-   "open": 3
+   "open": 0
   },
   "draft": false,
   "older": true,
@@ -14682,6 +15683,7 @@
    "$": "agreed",
    "%": "agreed",
    "&": "agreed",
+   "'": "ruled",
    "(": "agreed",
    ")": "agreed",
    "*": "agreed",
@@ -14834,6 +15836,7 @@
    "ž": "agreed",
    "ƒ": "agreed",
    "˜": "agreed",
+   "–": "ruled",
    "—": "ruled",
    "‘": "agreed",
    "’": "agreed",
@@ -14845,11 +15848,7 @@
    "€": "agreed",
    "™": "agreed"
   },
-  "open": {
-   "'": "ruled open: five fonts draw the same mark. The Latin readings × and x differ",
-   "¥": "weak reading of the drawings only: ៑ (100% of 0.8)",
-   "–": "ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r2.png: ឪ and ឳ cannot be told apart in Baidok3D, and the drawings and the catalog swap them"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "\"",
@@ -14857,6 +15856,7 @@
     "$",
     "%",
     "&",
+    "'",
     "(",
     ")",
     "*",
@@ -15004,6 +16004,7 @@
     "ž",
     "ƒ",
     "˜",
+    "–",
     "—",
     "‘",
     "’",
@@ -15024,7 +16025,8 @@
   },
   "readOnly": [
    "Å",
-   "å"
+   "å",
+   "–"
   ]
  },
  {
@@ -15115,7 +16117,7 @@
    "d": "ដ",
    "e": "េ",
    "e&": "ែ",
-   "f": "ឋ",
+   "f": "ថ",
    "g": "ង",
    "h": "ហ",
    "i": "ិ",
@@ -15135,7 +16137,7 @@
    "w": "ឹ",
    "x": "ខ",
    "y": "យ",
-   "z": "ថ",
+   "z": "ឋ",
    "{": "ៀ",
    "|": "្ប",
    "}": "ឿ",
@@ -15181,6 +16183,7 @@
    "Ë": "្ព",
    "Í": "ី",
    "Î": "្ខ",
+   "Ï": "តិ៍",
    "Ð": "្ឌ",
    "Ñ": "្ណ",
    "Ò": "វ៉",
@@ -15203,6 +16206,7 @@
    "ç": ".",
    "è": "្វ",
    "é": "ៃ",
+   "ê": "និង",
    "í": "ិ",
    "î": "ិ",
    "ð": "្ឋ",
@@ -15251,13 +16255,16 @@
    "º": "ruled",
    "¼": "ruled",
    "¾": "ruled",
+   "Ï": "ruled",
    "Ó": "ruled",
    "Ý": "ruled",
+   "ê": "ruled",
    "õ": "ruled",
    "÷": "ruled",
    "ÿ": "single:teuktrey",
    "Š": "single:teuktrey",
    "˜": "ruled",
+   "–": "ruled",
    "—": "single:teuktrey",
    "‚": "ruled",
    "•": "single:teuktrey",
@@ -15268,10 +16275,10 @@
    "": "ruled"
   },
   "count": {
-   "agreed": 158,
-   "ruled": 27,
+   "agreed": 157,
+   "ruled": 30,
    "single": 6,
-   "open": 11
+   "open": 9
   },
   "draft": false,
   "grades": {
@@ -15416,6 +16423,7 @@
    "Ë": "agreed",
    "Í": "agreed",
    "Î": "agreed",
+   "Ï": "ruled",
    "Ð": "agreed",
    "Ñ": "agreed",
    "Ò": "agreed",
@@ -15438,6 +16446,7 @@
    "ç": "agreed",
    "è": "agreed",
    "é": "agreed",
+   "ê": "ruled",
    "í": "agreed",
    "î": "agreed",
    "ð": "agreed",
@@ -15453,7 +16462,7 @@
    "ÿ": "single:teuktrey",
    "Š": "single:teuktrey",
    "˜": "ruled",
-   "–": "agreed",
+   "–": "ruled",
    "—": "single:teuktrey",
    "‘": "agreed",
    "’": "agreed",
@@ -15468,17 +16477,15 @@
    "": "ruled"
   },
   "open": {
-   "~": "ruled open: the fonts differ (a wavy bar, ៊, in Baktoukwin; a tall curve, ្រ, in Peterawin; recheck9-run/sheets/s16-baktouk.png)",
-   "½": "ruled open: the fonts differ, and neither draws New's sign: Peterawin draws រំ, as the catalog reads it, Baktoukwin a tall sign of its own (recheck9-run/sheets/v04-baktouk.png)",
-   "Ï": "ruled open: the fonts differ, and neither draws New's sign: Baktoukwin draws a letter with a vowel above, which the catalog reads តិ៍, Peterawin nothing (recheck9-run/sheets/v04-baktouk.png)",
-   "ê": "ruled open: the fonts differ, and neither draws New's sign: Baktoukwin draws a word of its own, which the catalog does not read, Peterawin nothing (recheck9-run/sheets/v04-baktouk.png)",
-   "ô": "open in new: weak reading of the drawings only: ្ក (50% of 3)",
-   "û": "open in new: weak reading of the drawings only: ្ឋ (100% of 3)",
-   "ý": "open in new: weak reading of the drawings only: ៙ (84% of 3)",
-   "ˆ": "open in new: weak reading of the drawings only: ឪ (100% of 3)",
-   "“": "open in new: weak reading of the drawings only: ្ហ (100% of 3)",
-   "”": "ruled open: by eye (sheet15, row 183): the fonts differ: 2 of the 4 that draw the key draw the catalog's ឧ, 2 something else (Channa Peterawin, Peterawin)",
-   "€": "open in new: ruled open: by eye (sheet15, row 248): the fonts differ: 0 of the 2 that draw the key draw the catalog's ប, 1 something else (kb006)"
+   "~": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "½": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ô": "open in new: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "û": "open in new: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ý": "open in new: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "ˆ": "open in new: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "“": "ruled open: The New reading rests on Sophat. No held font of this variant draws the key.",
+   "”": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "€": "open in new: ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -15549,6 +16556,7 @@
     "d",
     "e",
     "e&",
+    "f",
     "g",
     "h",
     "i",
@@ -15568,6 +16576,7 @@
     "w",
     "x",
     "y",
+    "z",
     "{",
     "|",
     "}",
@@ -15602,6 +16611,7 @@
     "Ç",
     "É",
     "Í",
+    "Ï",
     "Ð",
     "Ñ",
     "Ö",
@@ -15638,8 +16648,7 @@
    ],
    "no": [
     "J",
-    "f",
-    "z"
+    "ê"
    ]
   },
   "singles": {
@@ -15651,13 +16660,35 @@
    "%",
    "^",
    "bÂ",
+   "Ï",
    "Ý",
    "õ",
    "˜",
    "",
    "",
    ""
-  ]
+  ],
+  "fontKeys": {
+   "baktoukwin": {
+    "~": "៊",
+    "¯": "នឹង",
+    "½": "្ប",
+    "¾": "័",
+    "”": "ឧ"
+   },
+   "channapeterawin": {
+    "~": "្រ",
+    "½": "រំ",
+    "”": "”"
+   },
+   "peterawin": {
+    "O": "ឪ",
+    "~": "្រ",
+    "½": "រំ",
+    "Ó": "ឱ",
+    "”": "”"
+   }
+  }
  },
  {
   "id": "kuhear",
@@ -17534,7 +18565,7 @@
    "™": "ruled"
   },
   "open": {
-   "S": "ruled open: the fonts differ (ឯ in Pnomthom, សា in Sampeuv; recheck9-run/sheets/s17-ftc.png)"
+   "S": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -17762,7 +18793,15 @@
   "readOnly": [
    "+",
    "|"
-  ]
+  ],
+  "fontKeys": {
+   "pnomthom": {
+    "S": "ឯ"
+   },
+   "sampeuv": {
+    "S": "សា"
+   }
+  }
  },
  {
   "id": "ftc",
@@ -17977,6 +19016,8 @@
    "Á": "!",
    "Â": "ប៉ៅ",
    "Ã": "ឪ",
+   "Ä": "⓿",
+   "Å": "❶",
    "Æ": "ឭ",
    "È": "ឱ",
    "Ê": "ឪ",
@@ -18019,6 +19060,8 @@
    "e€": "ruled",
    "«": "ruled",
    "¼": "single:eye",
+   "Ä": "ruled",
+   "Å": "ruled",
    "È": "ruled",
    "ë": "ruled",
    "í": "ruled",
@@ -18028,9 +19071,9 @@
   },
   "count": {
    "agreed": 150,
-   "ruled": 10,
+   "ruled": 12,
    "single": 1,
-   "open": 5
+   "open": 1
   },
   "draft": false,
   "grades": {
@@ -18160,6 +19203,8 @@
    "Á": "agreed",
    "Â": "agreed",
    "Ã": "agreed",
+   "Ä": "ruled",
+   "Å": "ruled",
    "Æ": "agreed",
    "È": "ruled",
    "Ê": "agreed",
@@ -18197,11 +19242,7 @@
    "™": "agreed"
   },
   "open": {
-   "Ä": "weak reading of the drawings only: ៙ (100% of 0.1)",
-   "Å": "weak reading of the drawings only: ៰ (100% of 1.0)",
-   "ã": "weak reading of the drawings only: ្ញ (100% of 1.5)",
-   "ò": "weak reading of the drawings only: ៕ (100% of 1.0)",
-   "˜": "weak reading of the drawings only: ៙ (100% of 2.6)"
+   "ò": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -18372,10 +19413,131 @@
   },
   "readOnly": [
    "e€",
+   "Ä",
+   "Å",
    "È",
    "ƒ",
    "€"
-  ]
+  ],
+  "fontKeys": {
+   "awchrung": {
+    "‚": "ឭ",
+    "†": "!",
+    "…": "-"
+   },
+   "awmoule": {
+    "ƒ": "ឱ",
+    "‚": "ៈ"
+   },
+   "bakheing": {
+    "ƒ": "ឱ"
+   },
+   "batambang": {
+    "†": "!"
+   },
+   "bbakheing": {
+    ">": "ឭ"
+   },
+   "bhakheing": {
+    ">": "ឭ"
+   },
+   "bhatambang": {
+    "†": "!"
+   },
+   "blakheing": {
+    ">": "ឭ"
+   },
+   "bmakheing": {
+    ">": "ឭ"
+   },
+   "cbhrungs": {
+    "¬": "=",
+    "ƒ": "ឱ",
+    "‚": "ៈ"
+   },
+   "chrungs": {
+    "¬": "=",
+    "ƒ": "ឱ",
+    "‚": "ៈ"
+   },
+   "cmhrungs": {
+    "¬": "=",
+    "ƒ": "ឱ"
+   },
+   "cwhrungs": {
+    "¬": "=",
+    "ƒ": "ឱ",
+    "‚": "ៈ"
+   },
+   "ftc111": {
+    "ò": "ò"
+   },
+   "ftc222": {
+    "ƒ": "ឱ",
+    "‚": "ៈ"
+   },
+   "ftc444": {
+    "ë": "(",
+    "í": ")",
+    "ò": "៕",
+    "ø": "ិ៍"
+   },
+   "ics01": {
+    "ò": "ò",
+    "ƒ": "៛"
+   },
+   "kbachmool": {
+    "ƒ": "ឱ",
+    "‚": "ៈ"
+   },
+   "khbachmool": {
+    "ƒ": "ឱ",
+    "‚": "ៈ"
+   },
+   "klbachmool": {
+    "ƒ": "ឱ",
+    "‚": "ៈ"
+   },
+   "lbumphat": {
+    "ƒ": "ឱ",
+    "‚": "="
+   },
+   "lhumphat": {
+    "ƒ": "ឱ",
+    "‚": "="
+   },
+   "llumphat": {
+    "ƒ": "ឱ",
+    "‚": "="
+   },
+   "lmumphat": {
+    "ƒ": "ឱ",
+    "‚": "="
+   },
+   "lumphat": {
+    "ƒ": "ឱ",
+    "‚": "="
+   },
+   "mhundul": {
+    "ƒ": "ឱ",
+    "‚": "ៈ"
+   },
+   "shiemreapa": {
+    "†": "!"
+   },
+   "siemreapmedium": {
+    "í": "៌"
+   },
+   "siemreapa": {
+    "†": "!"
+   },
+   "sliemreapa": {
+    "†": "!"
+   },
+   "smiemreapa": {
+    "†": "!"
+   }
+  }
  },
  {
   "id": "ftc333",
@@ -18409,6 +19571,7 @@
    "5": "្ព",
    "6": "្ញ",
    "7": "្ល",
+   "8": "្ន",
    "9": "្ជ",
    ":": "ៈ",
    ";": "ឥ",
@@ -18488,6 +19651,7 @@
    "{": "្គ",
    "|": "ូ",
    "}": "ខ្ញុំ",
+   "~": "្ឆ",
    "¡": "៎",
    "¢": "១",
    "£": "២",
@@ -18512,6 +19676,8 @@
    "Á": "!",
    "Â": "ប៉ៅ",
    "Ã": "ឪ",
+   "Ä": "⓿",
+   "Å": "❶",
    "Æ": "ឭ",
    "È": "ឱ",
    "Ê": "ឪ",
@@ -18552,26 +19718,32 @@
    "‚": "៖",
    "”": "្រ",
    "„": "=",
+   "†": "អ្វី",
    "‡": "័",
    "…": "ឬ",
    "‰": "បៅ",
    "™": "៩"
   },
   "marked": {
+   "8": "ruled",
    "J": "ruled",
    "m": "ruled",
+   "~": "ruled",
    "«": "ruled",
    "Á": "ruled",
+   "Ä": "ruled",
+   "Å": "ruled",
    "ê": "single:catalog",
    "ë": "ruled",
    "ò": "single:machine",
-   "˜": "single:machine"
+   "˜": "single:machine",
+   "†": "ruled"
   },
   "count": {
    "agreed": 161,
-   "ruled": 5,
+   "ruled": 10,
    "single": 3,
-   "open": 7
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -18597,6 +19769,7 @@
    "5": "agreed",
    "6": "agreed",
    "7": "agreed",
+   "8": "ruled",
    "9": "agreed",
    ":": "agreed",
    ";": "agreed",
@@ -18676,6 +19849,7 @@
    "{": "agreed",
    "|": "agreed",
    "}": "agreed",
+   "~": "ruled",
    "¡": "agreed",
    "¢": "agreed",
    "£": "agreed",
@@ -18700,6 +19874,8 @@
    "Á": "ruled",
    "Â": "agreed",
    "Ã": "agreed",
+   "Ä": "ruled",
+   "Å": "ruled",
    "Æ": "agreed",
    "È": "agreed",
    "Ê": "agreed",
@@ -18740,20 +19916,13 @@
    "‚": "agreed",
    "”": "agreed",
    "„": "agreed",
+   "†": "ruled",
    "‡": "agreed",
    "…": "agreed",
    "‰": "agreed",
    "™": "agreed"
   },
-  "open": {
-   ",": "weak reading of the drawings only: ់ (100% of 0.0)",
-   "8": "ruled open: the glyph is too small at the sheet's size to tell ្ន from ្ទ",
-   "~": "ruled open: not settled by the drawing",
-   "Ä": "weak reading of the drawings only: ៙ (100% of 0.1)",
-   "Å": "weak reading of the drawings only: ៰ (100% of 0.5)",
-   "ã": "weak reading of the drawings only: ្ញ (100% of 0.8)",
-   "†": "weak reading of the drawings only: ឭ (100% of 0.2)"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "!",
@@ -18923,14 +20092,19 @@
     "™"
    ],
    "no": [
+    "8",
     "J",
+    "~",
     "«"
    ]
   },
   "singles": {
    "catalog": 1,
    "machine": 2
-  }
+  },
+  "readOnly": [
+   "~"
+  ]
  },
  {
   "id": "kaohkong",
@@ -19129,6 +20303,7 @@
    "œ": "±",
    "š": "«",
    "ˆ": "💻",
+   "–": "⚐",
    "‘": "🕯",
    "›": "»"
   },
@@ -19143,13 +20318,14 @@
    "Ú": "ruled",
    "þÁþ": "single:khmeros",
    "ˆ": "ruled",
+   "–": "ruled",
    "‘": "ruled"
   },
   "count": {
    "agreed": 160,
    "single": 4,
-   "ruled": 7,
-   "open": 2
+   "ruled": 8,
+   "open": 1
   },
   "draft": false,
   "older": true,
@@ -19323,12 +20499,12 @@
    "œ": "agreed",
    "š": "agreed",
    "ˆ": "ruled",
+   "–": "ruled",
    "‘": "ruled",
    "›": "agreed"
   },
   "open": {
-   "'": "ruled open: the fonts differ: 15 draw a zero-width ់, a second key of the ់ on ô, and the Battambang faces and Preh Vihia a spacing apostrophe (hunt/kaohkong12/advances.tsv); no text types it",
-   "–": "ruled open: the fonts differ: the builds of 1996 draw a flag on – (96), Radio Free Asia's build of 2005 ័, set 16 units left of the ័ on ð; no text types it but a key chart (Radio Free Asia's 92,005 characters and FUNCINPEC's 255,909 never do)"
+   "'": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -19494,6 +20670,7 @@
     "ÿ",
     "œ",
     "š",
+    "–",
     "›"
    ],
    "no": [
@@ -19508,7 +20685,48 @@
   "readOnly": [
    " ¬",
    "­"
-  ]
+  ],
+  "fontKeys": {
+   "battambang": {
+    "'": "'"
+   },
+   "kswbattambang": {
+    "'": "'"
+   },
+   "kswkompongcham": {
+    "'": "់"
+   },
+   "kswprehvihia": {
+    "'": "'"
+   },
+   "kswpreyveng": {
+    "'": "់"
+   },
+   "kswpursat": {
+    "'": "់"
+   },
+   "kswstungtreng": {
+    "'": "់"
+   },
+   "kswsvayrieng": {
+    "'": "់"
+   },
+   "kompongcham": {
+    "'": "់"
+   },
+   "preyveng": {
+    "'": "់"
+   },
+   "pursat": {
+    "'": "់"
+   },
+   "stungtreng": {
+    "'": "់"
+   },
+   "svayrieng": {
+    "'": "់"
+   }
+  }
  },
  {
   "id": "kaohkong-quotes",
@@ -19705,8 +20923,10 @@
    "œ": "±",
    "Š": "💣",
    "š": "«",
+   "Ž": "🕛",
    "ˆ": "💻",
    "˜": "👌",
+   "–": "⚐",
    "‘": "🕯",
    "’": "👍",
    "”": "✍",
@@ -19723,14 +20943,16 @@
    "½": "ruled",
    "Í": "ruled",
    "Ú": "ruled",
+   "Ž": "ruled",
    "ˆ": "ruled",
+   "–": "ruled",
    "‘": "ruled"
   },
   "count": {
    "agreed": 168,
    "single": 2,
-   "ruled": 9,
-   "open": 3
+   "ruled": 11,
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -19906,19 +21128,17 @@
    "œ": "agreed",
    "Š": "agreed",
    "š": "agreed",
+   "Ž": "ruled",
    "ˆ": "ruled",
    "˜": "agreed",
+   "–": "ruled",
    "‘": "ruled",
    "’": "agreed",
    "”": "agreed",
    "›": "agreed",
    "™": "agreed"
   },
-  "open": {
-   "": "ruled open: 13 of 14 fonts draw a cross or pinwheel ornament; one build of Kaoh Kong draws ័ (hunt/confirm15/leftover18)",
-   "Ž": "ruled open: by eye (sheet16, row 15): a glyph between parentheses, not the clock face",
-   "–": "ruled open: the fonts differ: 13 draw a flag on – (96), Radio Free Asia's build of 2005 ័, set 16 units left of the ័ on ð; no text types it but a key chart"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "0",
@@ -20087,7 +21307,9 @@
     "œ",
     "Š",
     "š",
+    "Ž",
     "˜",
+    "–",
     "’",
     "”",
     "›",
@@ -20104,7 +21326,21 @@
   "readOnly": [
    " ¬",
    "­"
-  ]
+  ],
+  "fontKeys": {
+   "kompongtoum": {
+    "Ý": "(៩)",
+    "Œ": "(៦)",
+    "Ž": "(៦)",
+    "ž": "(៧)",
+    "ƒ": "(៤)",
+    "‚": "(៨)",
+    "„": "(៥)",
+    "†": "(២)",
+    "…": "(១)",
+    "‹": "(៧)"
+   }
+  }
  },
  {
   "id": "fk",
@@ -21205,6 +22441,7 @@
    "Å": "ហ៊",
    "Æ": "្ហ",
    "Ç": "3",
+   "È": "ឪ",
    "Ê": "រ៉",
    "Ë": "2",
    "Ì": "\\",
@@ -21270,6 +22507,7 @@
    "“": "៎",
    "”": "{",
    "„": ".",
+   "†": "ឳ",
    "‡": "^",
    "•": "ី",
    "…": "្ត",
@@ -21306,6 +22544,7 @@
    "µ": "single:khmeros",
    "¸": "single:khmeros",
    "Æ": "single:machine",
+   "È": "ruled",
    "Ì": "ruled",
    "Ñ": "single:khmeros",
    "Õ": "single:khmeros",
@@ -21321,14 +22560,15 @@
    "þ": "single:machine",
    "Ÿ": "single:khmeros",
    "—": "ruled",
+   "†": "ruled",
    "‡": "ruled",
    "‰": "single:khmeros"
   },
   "count": {
    "agreed": 155,
    "single": 38,
-   "ruled": 7,
-   "open": 4
+   "ruled": 9,
+   "open": 1
   },
   "draft": false,
   "older": true,
@@ -21462,6 +22702,7 @@
    "Å": "agreed",
    "Æ": "single:machine",
    "Ç": "agreed",
+   "È": "ruled",
    "Ê": "agreed",
    "Ë": "agreed",
    "Ì": "ruled",
@@ -21527,6 +22768,7 @@
    "“": "agreed",
    "”": "agreed",
    "„": "agreed",
+   "†": "ruled",
    "‡": "ruled",
    "•": "agreed",
    "…": "agreed",
@@ -21535,10 +22777,7 @@
    "›": "agreed"
   },
   "open": {
-   "È": "weak reading of the drawings only: ឪ (100% of 0.8)",
-   "×": "ruled open: Glyph 204 is a spacing ring with an advance of 235 and a lower edge 234 units above the baseline. The normal ំ on 005D has zero advance, sits entirely left of the origin, and begins 397 units above the baseline. No independent example settles the spacing ring.",
-   "Š": "weak reading of the drawings only: ឝ (100% of 0.4)",
-   "†": "weak reading of the drawings only: ឪ (100% of 0.7)"
+   "×": "ruled open: Still unread: a spacing ring, ° or ំ."
   },
   "catalog": {
    "yes": [],
@@ -21549,6 +22788,7 @@
    "machine": 2
   },
   "readOnly": [
+   "È",
    "ô"
   ]
  },
@@ -21774,6 +23014,7 @@
    "‡": "​",
    "•": "·",
    "‹": "ួ",
+   "€": "_",
    "™": "​"
   },
   "marked": {
@@ -21794,13 +23035,14 @@
    "š": "single:catalog",
    "’": "single:machine",
    "‡": "single:catalog",
-   "•": "single:catalog"
+   "•": "single:catalog",
+   "€": "ruled"
   },
   "count": {
-   "ruled": 7,
+   "ruled": 8,
    "single": 11,
    "agreed": 150,
-   "open": 5
+   "open": 2
   },
   "draft": false,
   "grades": {
@@ -21971,14 +23213,12 @@
    "‡": "single:catalog",
    "•": "single:catalog",
    "‹": "agreed",
+   "€": "ruled",
    "™": "agreed"
   },
   "open": {
-   ",": "weak reading of the drawings only: ់ (50% of 7.0)",
-   "_": "ruled open: by eye (sheet15, row 263): the fonts draw an underscore, or dashes, not the interpunct",
-   "œ": "ruled open: by eye (sheet15, row 19): the fonts differ at this key",
-   "›": "ruled open: by eye (sheet15, row 20): the fonts differ at this key",
-   "€": "weak reading of the drawings only: ឈា (100% of 3)"
+   "œ": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv.",
+   "›": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -22161,8 +23401,39 @@
   "readOnly": [
    "\"",
    "Úå",
-   "÷"
-  ]
+   "÷",
+   "€"
+  ],
+  "fontKeys": {
+   "khkohnou": {
+    "œ": "÷",
+    "›": "×"
+   },
+   "khkohrong": {
+    "œ": "ឱ្យ"
+   },
+   "khkohrussey": {
+    "_": "·"
+   },
+   "khkohachses": {
+    "œ": "ឱ",
+    "˜": "ឪ",
+    "–": "ហ",
+    "›": "ឪ"
+   },
+   "khkohkrachakses": {
+    "_": "·"
+   },
+   "khsrokkhleang": {
+    "_": "·"
+   },
+   "khstraslekritk": {
+    "_": "·"
+   },
+   "khtsmekong": {
+    "¤": "ះ"
+   }
+  }
  },
  {
   "id": "thom-toch",
@@ -22892,11 +24163,13 @@
    "¬": "្ល",
    "­": "ក",
    "®": "្រ",
+   "¯": "ឦ",
    "°": "ឧ",
    "´": "ៃ",
    "µ": "្ម",
    "¶": "្ផ",
    "·": "៌",
+   "¸": "្ជ",
    "¹": "ី",
    "º": "ឹ",
    "»": "ឺ",
@@ -22909,6 +24182,7 @@
    "Å": "“",
    "Æ": "ឭ",
    "Ç": "”",
+   "È": "ី",
    "É": ")",
    "Ê": "្ទ",
    "Ë": "ូ",
@@ -22975,11 +24249,14 @@
    "[": "ruled",
    "¢": "ruled",
    "­": "single:machine",
+   "¯": "ruled",
    "°": "single:machine",
+   "¸": "ruled",
    "¿": "ruled",
    "À": "single:machine",
    "Ã": "ruled",
    "Ç": "ruled",
+   "È": "ruled",
    "Í": "ruled",
    "Ò": "ruled",
    "æ": "ruled",
@@ -23006,9 +24283,9 @@
   },
   "count": {
    "agreed": 151,
-   "ruled": 23,
+   "ruled": 26,
    "single": 11,
-   "open": 4
+   "open": 1
   },
   "draft": false,
   "grades": {
@@ -23122,11 +24399,13 @@
    "¬": "agreed",
    "­": "single:machine",
    "®": "agreed",
+   "¯": "ruled",
    "°": "single:machine",
    "´": "agreed",
    "µ": "agreed",
    "¶": "agreed",
    "·": "agreed",
+   "¸": "ruled",
    "¹": "agreed",
    "º": "agreed",
    "»": "agreed",
@@ -23139,6 +24418,7 @@
    "Å": "agreed",
    "Æ": "agreed",
    "Ç": "ruled",
+   "È": "ruled",
    "É": "agreed",
    "Ê": "agreed",
    "Ë": "agreed",
@@ -23199,10 +24479,7 @@
    "": "ruled"
   },
   "open": {
-   "¯": "ruled open: the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)",
-   "¸": "ruled open: the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)",
-   "È": "ruled open: the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)",
-   "Ø": "ruled open: the three fonts draw another sign than Thom's, not read for sure (recheck9-run/sheets/s12-tboukmeas.png)"
+   "Ø": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [],
@@ -23214,8 +24491,11 @@
   },
   "readOnly": [
    "¢",
+   "¯",
+   "¸",
    "¿",
    "Ã",
+   "È",
    "÷",
    "œ",
    "Ÿ",
@@ -23227,7 +24507,22 @@
    "™",
    "∙",
    ""
-  ]
+  ],
+  "fontKeys": {
+   "angkorkhmer": {
+    "¿": "្គ",
+    "Ø": "្ម",
+    "ÿ": "្ប",
+    "‚": "្ញ"
+   },
+   "tboukmeas": {
+    "¿": "ុ",
+    "Ø": "្ផ"
+   },
+   "thoukmeas": {
+    "Ø": "្ផ"
+   }
+  }
  },
  {
   "id": "jayavarman",
@@ -23740,6 +25035,7 @@
    "Ç": "្ហ",
    "È": "្ហ",
    "É": "្អ",
+   "Ê": "្ឫ",
    "Î": "្យ",
    "Ð": "ឺ",
    "Ö": "ៗ",
@@ -23758,6 +25054,7 @@
    "ã": "ឹ",
    "ä": "ឺ",
    "å": "ំ",
+   "æ": "៖",
    "ç": ".",
    "è": "ួ",
    "ë": "ូ",
@@ -23778,13 +25075,15 @@
   "marked": {
    "MÜ": "ruled",
    "j": "single:eye",
-   "Ð": "ruled"
+   "Ê": "ruled",
+   "Ð": "ruled",
+   "æ": "ruled"
   },
   "count": {
    "agreed": 151,
    "single": 1,
-   "ruled": 2,
-   "open": 6
+   "ruled": 4,
+   "open": 1
   },
   "draft": false,
   "grades": {
@@ -23908,6 +25207,7 @@
    "Ç": "agreed",
    "È": "agreed",
    "É": "agreed",
+   "Ê": "ruled",
    "Î": "agreed",
    "Ð": "ruled",
    "Ö": "agreed",
@@ -23926,6 +25226,7 @@
    "ã": "agreed",
    "ä": "agreed",
    "å": "agreed",
+   "æ": "ruled",
    "ç": "agreed",
    "è": "agreed",
    "ë": "agreed",
@@ -23944,12 +25245,7 @@
    "ƒ": "agreed"
   },
   "open": {
-   "/": "weak reading of the drawings only: ៸ (64% of 9)",
-   "@": "weak reading of the drawings only: ឮ (100% of 3)",
-   "Ê": "weak reading of the drawings only: ឫ (100% of 0.8)",
-   "æ": "weak reading of the drawings only: ៖ (100% of 1.0)",
-   "]¯": "ruled open: by eye (sheet15, row 288): the fonts differ: 1 of the 13 that draw the key draw the catalog's ញ្ញ, 3 something else (UPPDESMEK MediumA, UPPDESstm MediumA)",
-   "lA¯": "ruled open: by eye (sheet15, row 290): the fonts differ: 1 of the 13 that draw the key draw the catalog's ញ្ញ, 3 something else (UPPDESMEK MediumA, UPPDESstm MediumA)"
+   "@": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -24112,8 +25408,29 @@
   },
   "readOnly": [
    "MÜ",
-   "Ð"
-  ]
+   "Ê",
+   "Ð",
+   "æ"
+  ],
+  "fontKeys": {
+   "uppmeas": {
+    "¯": "្ញ"
+   },
+   "upproeun": {
+    "¯": "្ញ",
+    "È": "្អ"
+   },
+   "upproundmediuma": {
+    "@": "ឮ"
+   },
+   "uppsethmediuma": {
+    "¯": "្ញ",
+    "í": "។"
+   },
+   "uppdesmediuma": {
+    "@": "±"
+   }
+  }
  },
  {
   "id": "ts",
@@ -24286,7 +25603,7 @@
    "single": 1,
    "agreed": 135,
    "ruled": 4,
-   "open": 1
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -24431,9 +25748,7 @@
    "‘": "agreed",
    "’": "agreed"
   },
-  "open": {
-   "½": "weak reading of the drawings only: ្ម (100% of 0.3)"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "0",
@@ -24854,7 +26169,7 @@
    "agreed": 231,
    "ruled": 6,
    "single": 3,
-   "open": 3
+   "open": 1
   },
   "draft": false,
   "grades": {
@@ -25100,9 +26415,7 @@
    "™i": "agreed"
   },
   "open": {
-   "\"": "weak reading of the drawings only: ៉ (57% of 8.0)",
-   "b": "ruled open: by eye (sheet15, row 177): the fonts differ: 0 of the 7 that draw the key draw the catalog's ឱ្យ, 3 something else (KhmerM CJT Muul, KhmerM CJT Muul Italic, KhmerM CJT X)",
-   "i": "weak reading of the drawings only: ់ (100% of 1.1)"
+   "b": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -25356,7 +26669,21 @@
   },
   "readOnly": [
    "d"
-  ]
+  ],
+  "fontKeys": {
+   "khmermcjtmuul": {
+    "b": "ឱ"
+   },
+   "khmermcjtx": {
+    "b": "ឱ"
+   },
+   "khmerrcjt": {
+    "b": "ឲ"
+   },
+   "khmerrcjtx": {
+    "b": "ឲ"
+   }
+  }
  },
  {
   "id": "cic",
@@ -25502,6 +26829,7 @@
    "Ø": "ៗ",
    "Ú": "៛",
    "Ü": "្ភ",
+   "Ý": "្ភ",
    "à": "្គ",
    "á": "្ល",
    "â": "្ក",
@@ -25555,14 +26883,15 @@
    "j": "ruled",
    "µ": "ruled",
    "¼": "ruled",
+   "Ý": "ruled",
    "ò": "ruled",
    "†": "ruled"
   },
   "count": {
    "agreed": 169,
-   "ruled": 5,
+   "ruled": 6,
    "single": 1,
-   "open": 4
+   "open": 1
   },
   "draft": false,
   "grades": {
@@ -25694,6 +27023,7 @@
    "Ø": "agreed",
    "Ú": "agreed",
    "Ü": "agreed",
+   "Ý": "ruled",
    "à": "agreed",
    "á": "agreed",
    "â": "agreed",
@@ -25743,10 +27073,7 @@
    "™": "agreed"
   },
   "open": {
-   "\"": "weak reading of the drawings only: ៉ (76% of 3.2)",
-   "@": "weak reading of the drawings only: ៙ (71% of 1.6)",
-   "Ý": "weak reading of the drawings only: ្ភ (100% of 1.0)",
-   "‚": "weak reading of the drawings only: ់ (100% of 0.7)"
+   "‚": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -25931,8 +27258,21 @@
    "catalog": 1
   },
   "readOnly": [
-   "j"
-  ]
+   "j",
+   "Ý"
+  ],
+  "fontKeys": {
+   "cickhmerfr1": {
+    "\"": "៉",
+    "‚": "់"
+   },
+   "cickhmern1": {
+    "‚": "’"
+   },
+   "cickhmern2": {
+    "Ü": "្ផ"
+   }
+  }
  },
  {
   "id": "kampot",
@@ -25969,6 +27309,7 @@
    "9": "៩",
    ":": "ៈ",
    ";": "។",
+   "@": "°",
    "A": "ៅ",
    "B": "ផ",
    "C": "ឆ",
@@ -26041,6 +27382,7 @@
    "¢": "្ឆ",
    "£": "្ល",
    "¤": "្រ",
+   "¥": "”",
    "§": "័",
    "¨": "្ព",
    "©": "្ច",
@@ -26048,6 +27390,7 @@
    "«": "ឰ",
    "¬": "្ល",
    "®": "្រ",
+   "¯": "្ប",
    "±": "៎",
    "´": "⸰",
    "µ": "្ម",
@@ -26147,8 +27490,11 @@
   },
   "marked": {
    "#": "ruled",
+   "@": "ruled",
    "J": "ruled",
    "`": "ruled",
+   "¥": "ruled",
+   "¯": "ruled",
    "Å": "ruled",
    "Ò": "ruled",
    "Ú": "ruled",
@@ -26162,9 +27508,9 @@
   },
   "count": {
    "agreed": 182,
-   "ruled": 8,
+   "ruled": 11,
    "single": 5,
-   "open": 6
+   "open": 1
   },
   "draft": false,
   "grades": {
@@ -26188,6 +27534,7 @@
    "9": "agreed",
    ":": "agreed",
    ";": "agreed",
+   "@": "ruled",
    "A": "agreed",
    "B": "agreed",
    "C": "agreed",
@@ -26260,6 +27607,7 @@
    "¢": "agreed",
    "£": "agreed",
    "¤": "agreed",
+   "¥": "ruled",
    "§": "agreed",
    "¨": "agreed",
    "©": "agreed",
@@ -26267,6 +27615,7 @@
    "«": "agreed",
    "¬": "agreed",
    "®": "agreed",
+   "¯": "ruled",
    "±": "agreed",
    "´": "agreed",
    "µ": "agreed",
@@ -26365,12 +27714,7 @@
    "™": "agreed"
   },
   "open": {
-   "+": "weak reading of the drawings only: ្ (53% of 1.8)",
-   "/": "weak reading of the drawings only: ៸ (79% of 2.9)",
-   "@": "ruled open: by eye: the fonts differ: Kampot and its two bold faces draw a small raised ring, which cannot tell ° from ំ, and the chart of Chrieng Siksacakr the same; Moolkhom draws ៉, the glyph the Moul of the readers of the Center for Khmer Studies draws on ¨, which their text reads ៉ (95 times) (hunt/recheck8-run/sheets/kampot-40-e6-e5.png, cksmoul-6f-a8-b0.png); the labels read ំ, and the catalog's table of Chrieng Siksacakr °",
-   "¥": "ruled open: by eye: two raised strokes in Kampot and in the chart of Chrieng Siksacakr (hunt/charts/sheets/siksa-*), a drawing that cannot tell ” from ៉; the labels read the one, and the only table that names it, the catalog's of Chrieng Siksacakr, another font, the other, so the rule of look-alikes does not settle it",
-   "¯": "weak reading of the drawings only: ្ឡ (88% of 1.6)",
-   "è": "ruled open: by eye: the fonts differ: Kampot and its two bold faces draw a mark high above the line (័), Moolkhom and the chart of Chrieng Siksacakr a sign below the baseline (hunt/charts/sheets/siksa-*; the catalog's ្ឧ)"
+   "è": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv. Unread: Moolkhom draws a letter under the line."
   },
   "catalog": {
    "yes": [
@@ -26394,6 +27738,7 @@
     "9",
     ":",
     ";",
+    "@",
     "A",
     "B",
     "C",
@@ -26465,6 +27810,7 @@
     "¢",
     "£",
     "¤",
+    "¥",
     "§",
     "¨",
     "©",
@@ -26577,9 +27923,34 @@
    "catalog": 5
   },
   "readOnly": [
+   "¯",
    "Ò",
    "æ"
-  ]
+  ],
+  "fontKeys": {
+   "kampot": {
+    "è": "័"
+   },
+   "kampotgrasmedium": {
+    "è": "័"
+   },
+   "kampotgraschhor": {
+    "è": "័"
+   },
+   "kampotgrasitalique": {
+    "è": "័"
+   },
+   "kompongb": {
+    "è": "្ឧ"
+   },
+   "moolkhom": {
+    "@": "៉",
+    "î": "ក",
+    "÷": "តិ",
+    "∂": "ភ",
+    "": "ឥ"
+   }
+  }
  },
  {
   "id": "aphnom",
@@ -26720,10 +28091,12 @@
    "Î": "្ឌ",
    "Ð": "្ត",
    "Ñ": "្ន",
+   "Ò": "្ប",
    "Ó": "ឱ្យ",
    "Ö": "្ផ",
    "×": "្គ",
    "Ø": "្ល",
+   "Ù": "្ឃ",
    "Ú": "ុ",
    "Ü": "ួ",
    "Þ": "្ត",
@@ -26735,6 +28108,7 @@
    "æ": "្ឍ",
    "ç": "្ញ",
    "é": "ឯ",
+   "í": "ឪ",
    "ð": "្ឌ",
    "ñ": "្ណ",
    "ó": "ឳ",
@@ -26749,7 +28123,8 @@
    "‘": "៌",
    "’": "៍",
    "†": "្ត",
-   "‡": "័"
+   "‡": "័",
+   "…": "ឬ"
   },
   "marked": {
    "9": "single:catalog",
@@ -26757,14 +28132,18 @@
    "O": "single:catalog",
    "d": "ruled",
    "u": "single:catalog",
+   "Ò": "ruled",
    "Ó": "single:catalog",
-   "Š": "ruled"
+   "Ù": "ruled",
+   "í": "ruled",
+   "Š": "ruled",
+   "…": "ruled"
   },
   "count": {
    "agreed": 146,
    "single": 5,
-   "ruled": 2,
-   "open": 4
+   "ruled": 6,
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -26891,10 +28270,12 @@
    "Î": "agreed",
    "Ð": "agreed",
    "Ñ": "agreed",
+   "Ò": "ruled",
    "Ó": "single:catalog",
    "Ö": "agreed",
    "×": "agreed",
    "Ø": "agreed",
+   "Ù": "ruled",
    "Ú": "agreed",
    "Ü": "agreed",
    "Þ": "agreed",
@@ -26906,6 +28287,7 @@
    "æ": "agreed",
    "ç": "agreed",
    "é": "agreed",
+   "í": "ruled",
    "ð": "agreed",
    "ñ": "agreed",
    "ó": "agreed",
@@ -26920,14 +28302,10 @@
    "‘": "agreed",
    "’": "agreed",
    "†": "agreed",
-   "‡": "agreed"
+   "‡": "agreed",
+   "…": "ruled"
   },
-  "open": {
-   "Ò": "weak reading of the drawings only: ្ឍ (68% of 1.0)",
-   "Ù": "weak reading of the drawings only: ឃ (100% of 0.9)",
-   "í": "ruled open: by eye (sheet15, row 176): the fonts differ: 0 of the 8 that draw the key draw the catalog's ឪ, 2 something else (3f66f6c147a73a64, AMondulkiri)",
-   "…": "weak reading of the drawings only: ឬ (100% of 0.2)"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "\"",
@@ -27068,6 +28446,7 @@
     "æ",
     "ç",
     "é",
+    "í",
     "ð",
     "ñ",
     "ó",
@@ -27089,7 +28468,10 @@
    "catalog": 5
   },
   "readOnly": [
-   "Š"
+   "Ò",
+   "Ù",
+   "Š",
+   "…"
   ]
  },
  {
@@ -27271,7 +28653,7 @@
    "agreed": 147,
    "single": 1,
    "ruled": 2,
-   "open": 10
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -27426,18 +28808,7 @@
    "˜": "agreed",
    "‡": "agreed"
   },
-  "open": {
-   ":": "weak reading of the drawings only: ៈ (76% of 18.6)",
-   "\\": "weak reading of the drawings only: ៶ (57% of 12.0)",
-   "^": "weak reading of the drawings only: ៱ (61% of 9.0)",
-   "|": "weak reading of the drawings only: ា (48% of 12)",
-   "¨": "weak reading of the drawings only: ៉ (56% of 0.3)",
-   "¯": "weak reading of the drawings only: ៑ (67% of 18)",
-   "–": "weak reading of the drawings only: ក (56% of 15)",
-   "—": "weak reading of the drawings only: ៑ (56% of 15)",
-   "’": "weak reading of the drawings only: ់ (52% of 3.7)",
-   "”": "weak reading of the drawings only: ៉ (57% of 4.0)"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "0",
@@ -27749,6 +29120,7 @@
    "½": "៌",
    "¾": "៍",
    "¿": "?",
+   "À": "្ជ",
    "Á": "បៅ",
    "Â": "ប៉ៅ",
    "Ã": "្យ",
@@ -27854,6 +29226,7 @@
    "¨": "single:catalog",
    "´": "single:machine",
    "¾": "ruled",
+   "À": "ruled",
    "ë": "single:catalog",
    "˜": "ruled",
    "˜ž": "ruled",
@@ -27863,8 +29236,8 @@
   "count": {
    "agreed": 218,
    "single": 4,
-   "ruled": 10,
-   "open": 2
+   "ruled": 11,
+   "open": 1
   },
   "draft": false,
   "grades": {
@@ -28006,6 +29379,7 @@
    "½": "agreed",
    "¾": "ruled",
    "¿": "agreed",
+   "À": "ruled",
    "Á": "agreed",
    "Â": "agreed",
    "Ã": "agreed",
@@ -28102,8 +29476,7 @@
    "™": "agreed"
   },
   "open": {
-   "`": "weak reading of the drawings only: ូ (50% of 1.0)",
-   "À": "ruled open: by eye (sheet16, row 30): not ្ជ; the reader named ្ង as a guess (\"it MIGHT be this one, but unsure\")"
+   "`": "ruled open: The fonts differ, and each has its own reading in data/font-keys.tsv."
   },
   "catalog": {
    "yes": [
@@ -28242,6 +29615,7 @@
     "½",
     "¾",
     "¿",
+    "À",
     "Á",
     "Â",
     "Ã",
@@ -28350,10 +29724,20 @@
    "/",
    "b",
    "bž",
+   "À",
    "˜",
    "˜ž",
    "–"
-  ]
+  ],
+  "fontKeys": {
+   "angkor": {
+    "`": "ូ"
+   },
+   "jayvaraman": {
+    "+": "៌",
+    "`": "្គ"
+   }
+  }
  },
  {
   "id": "preah-vihear",
@@ -29067,6 +30451,7 @@
    "u": "ឯ",
    "v": "ឰ",
    "w": "ឱ្យ",
+   "x": "ឳ",
    "y": "ឨ",
    "z": "ា",
    "~": "ិ",
@@ -29201,6 +30586,7 @@
    "\"": "ruled",
    "'": "ruled",
    "`": "single:catalog",
+   "x": "ruled",
    "­": "ruled",
    "°": "ruled",
    "ß": "ruled",
@@ -29214,10 +30600,10 @@
    "": "ruled"
   },
   "count": {
-   "ruled": 11,
+   "ruled": 12,
    "agreed": 180,
    "single": 3,
-   "open": 1
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -29286,6 +30672,7 @@
    "u": "agreed",
    "v": "agreed",
    "w": "agreed",
+   "x": "ruled",
    "y": "agreed",
    "z": "agreed",
    "~": "agreed",
@@ -29416,9 +30803,7 @@
    "": "ruled",
    "": "ruled"
   },
-  "open": {
-   "x": "ruled open: by eye (this ruling): the glyph drawn large beside the candidates, hunt/rulings/r5.png: ឪ and ឳ cannot be told apart in Mondulkiri K"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "\"",
@@ -29488,6 +30873,7 @@
     "u",
     "v",
     "w",
+    "x",
     "y",
     "z",
     "~",
@@ -29864,7 +31250,7 @@
    "agreed": 199,
    "single": 8,
    "ruled": 1,
-   "open": 1
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -30077,9 +31463,7 @@
    "›": "agreed",
    "™": "agreed"
   },
-  "open": {
-   ";": "ruled open: by eye (sheet15, row 28): the fonts differ: 2 of the 6 that draw the key draw the catalog's :, 4 something else (1d009ed1b8cc531f, 920492773225ff6b, bf2aadaacb79b708, e2a4ebc410fa7208)"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "\"",
@@ -30295,6 +31679,14 @@
   },
   "singles": {
    "catalog": 8
+  },
+  "fontKeys": {
+   "channamornmonb04": {
+    ";": ":"
+   },
+   "mornmonb04": {
+    ";": ":"
+   }
   }
  },
  {
@@ -30539,7 +31931,7 @@
    "ruled": 11,
    "agreed": 199,
    "single": 2,
-   "open": 2
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -30756,10 +32148,7 @@
    "‹": "agreed",
    "›": "agreed"
   },
-  "open": {
-   "|": "weak reading of the drawings only: ា (50% of 3)",
-   "Ã": "weak reading of the drawings only: ់ (100% of 1.0)"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "\"",
@@ -31195,7 +32584,7 @@
    "agreed": 151,
    "ruled": 16,
    "single": 4,
-   "open": 3
+   "open": 1
   },
   "draft": false,
   "grades": {
@@ -31372,9 +32761,7 @@
    "": "ruled"
   },
   "open": {
-   "^": "weak reading of the drawings only: ៱ (55% of 2.0)",
-   "Ô": "weak reading of the drawings only: ៀ (100% of 0.5)",
-   "ˆ": "weak reading of the drawings only: ៝ (100% of 0.5)"
+   "Ô": "ruled open: Still unread: a short stem with a plain foot."
   },
   "catalog": {
    "yes": [
@@ -31689,6 +33076,7 @@
    "£": "]",
    "¤": "ៀ",
    "¥": "ៀ",
+   "¦": "្យ",
    "§": "្រ",
    "¨": "ខ្ញុំ",
    "©": "រ៉",
@@ -31793,6 +33181,7 @@
    "†": "បា",
    "‡": "បៅ",
    "•": "ឹ",
+   "…": "្",
    "‰": "័",
    "‹": "៊",
    "›": "ឿ",
@@ -31805,14 +33194,16 @@
    "R": "ruled",
    "U": "ruled",
    "f": "ruled",
+   "¦": "ruled",
    "Ñ": "ruled",
+   "…": "ruled",
    "": "ruled",
    "": "ruled"
   },
   "count": {
    "agreed": 197,
-   "ruled": 6,
-   "open": 2
+   "ruled": 8,
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -31908,6 +33299,7 @@
    "£": "agreed",
    "¤": "agreed",
    "¥": "agreed",
+   "¦": "ruled",
    "§": "agreed",
    "¨": "agreed",
    "©": "agreed",
@@ -32012,6 +33404,7 @@
    "†": "agreed",
    "‡": "agreed",
    "•": "agreed",
+   "…": "ruled",
    "‰": "agreed",
    "‹": "agreed",
    "›": "agreed",
@@ -32020,10 +33413,7 @@
    "": "ruled",
    "": "ruled"
   },
-  "open": {
-   "¦": "weak reading of the drawings only: ឿ (50% of 0.7)",
-   "…": "ruled open: by eye: a small chevron below the line in both fonts (recheck8-run/sheets/unitype.png), which is not ៑, drawn above the letter, and which Khmer text does not write as a visible ្; left open"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "!",
@@ -32247,10 +33637,13 @@
     "€",
     "™"
    ],
-   "no": []
+   "no": [
+    "…"
+   ]
   },
   "singles": {},
   "readOnly": [
+   "¦",
    "Ñ",
    "",
    ""
@@ -32850,6 +34243,7 @@
    "¥": "៊",
    "¦": "្ឃ",
    "§": "្ធ",
+   "¨": "្ញុ",
    "©": "្ច",
    "«": "ឧ",
    "¬": "្ខ",
@@ -32909,13 +34303,14 @@
    ")": "ruled",
    "-": "single:catalog",
    "<": "ruled",
-   ">": "ruled"
+   ">": "ruled",
+   "¨": "ruled"
   },
   "count": {
    "agreed": 153,
-   "ruled": 3,
+   "ruled": 4,
    "single": 1,
-   "open": 1
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -33022,6 +34417,7 @@
    "¥": "agreed",
    "¦": "agreed",
    "§": "agreed",
+   "¨": "ruled",
    "©": "agreed",
    "«": "agreed",
    "¬": "agreed",
@@ -33077,9 +34473,7 @@
    "’": "agreed",
    "€": "agreed"
   },
-  "open": {
-   "¨": "weak reading of the drawings only: ្ញ (100% of 0.4)"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "!",
@@ -33296,6 +34690,7 @@
    "I": "ី",
    "J": "្ញ",
    "K": "គ",
+   "L": "្ប",
    "M": "ំ",
    "N": "ណ",
    "O": "ឿ",
@@ -33355,6 +34750,7 @@
    "£": "5",
    "¤": "4",
    "¥": "៖",
+   "¦": "្ញ",
    "§": "្ធ",
    "¨": "្គ",
    "©": "្ច",
@@ -33409,12 +34805,14 @@
    "’": "0"
   },
   "marked": {
+   "L": "ruled",
+   "¦": "ruled",
    "’": "ruled"
   },
   "count": {
    "agreed": 149,
-   "ruled": 1,
-   "open": 3
+   "ruled": 3,
+   "open": 0
   },
   "draft": false,
   "grades": {
@@ -33457,6 +34855,7 @@
    "I": "agreed",
    "J": "agreed",
    "K": "agreed",
+   "L": "ruled",
    "M": "agreed",
    "N": "agreed",
    "O": "agreed",
@@ -33516,6 +34915,7 @@
    "£": "agreed",
    "¤": "agreed",
    "¥": "agreed",
+   "¦": "ruled",
    "§": "agreed",
    "¨": "agreed",
    "©": "agreed",
@@ -33569,11 +34969,7 @@
    "‘": "agreed",
    "’": "ruled"
   },
-  "open": {
-   "L": "weak reading of the drawings only: ្ប (100% of 0.3)",
-   "`": "weak reading of the drawings only: លា (100% of 0.0)",
-   "¦": "weak reading of the drawings only: ្ញ (100% of 0.8)"
-  },
+  "open": {},
   "catalog": {
    "yes": [
     "#",
@@ -33730,7 +35126,11 @@
    ],
    "no": []
   },
-  "singles": {}
+  "singles": {},
+  "readOnly": [
+   "L",
+   "¦"
+  ]
  },
  {
   "id": "courbevoie",

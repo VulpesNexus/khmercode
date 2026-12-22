@@ -17,7 +17,7 @@ The complete editions listed under *Wanted fonts* are still sought, even where a
 - the installer, the diskette or CD image, or the archive as it was handed out (*.zip*, *.sit*, *.hqx*, *.exe*);
 - a memory of who made or sold it, when, and under what name.
 
-**Contact Pu Barang** at `pu.barang.kmeng.steav☆gmail.com` (replace ☆ with @). Please include the font name and any version or date you know. For a correction, the original keys and the expected Khmer spelling are especially helpful. Remove private details from samples before sharing them.
+**Contact Pu Barang** at `pu.barang.kmeng.steav☆gmail.com` (☆ → @). Please include the font name and any version or date you know. For a correction, the original keys and the expected Khmer spelling are especially helpful. Remove private details from samples before sharing them.
 
 ## How to read the lists
 
@@ -356,8 +356,8 @@ The tests of 2026-12-21 covered 58.19 million letters of real text in 23 layouts
 | `abc`, `abc2` | ABC; ABC (1994 form) | many fonts; real text since 2026-12-21: a report of 2007 in ABC-TEXT-THREE (56,737 characters) and RACHA's pages | longer documents in the ABC fonts of 1995 and later |
 | `abc-zwsp`, `abc-zwsp-1996` | ABC Zero Space (2000) and ABC Zero Space (1996 to January 2000) | 222,493 characters from the later web pages and 2,501 characters from *SEROSPAC.DOC* (1997) | ABC-TEXT-18A itself, other early Word documents, and printouts of the same texts |
 | `abc-mac`, `abc-mac-abc` | ABC for the Macintosh and ABC's own conversions | no original Macintosh text to check the two encodings | documents typed on the Macintosh in ABC fonts (original files) |
-| `apsara` | Apsara and Vorleak | nine fonts; real text since 2026-12-21: the UNESCO convention of 2003 and a health plan of 2008 in APSARA (139,828 characters) | documents set in VORLEAK or NORLEAK |
-| `limon-b` | Limon, UT, and Mrt fonts | some keys differ between builds and lack examples in text | documents set in the UT Computer Center fonts (UT, Mrt, LimonFant, and LimonRound) |
+| `apsara` | Apsara and Vorleak | ten fonts; real text since 2026-12-21: the UNESCO convention of 2003 and a health plan of 2008 in APSARA (139,828 characters) | documents set in VORLEAK or NORLEAK |
+| `limon-b` | UT and Mrt fonts | the upper half differs from cut to cut. The readings come from the drawings, with no running text | documents set in the UT Computer Center fonts (UT and Mrt), with the font names intact |
 | `cfc` | CFC Kh- fonts | 47 fonts; real text since 2026-12-21: cfcambodge.org's pages of 2001 and 2002 (4,532 characters) | longer documents typed in the Kh- fonts, before 2003, when the names went to Unicode fonts |
 | `thom-toch` | Prum, Thom, and Toch | 24 fonts, and Thoukmeas's variant; real text since 2026-12-21: a compilation of 2008 in Prum Toch and four more faces (39,997 characters), which settles J | more documents set in Apsara Thom or Toch, Prum, Bayon, Hangmeas, or Seila |
 | `upp` | UPP | 13 fonts; no real text | documents typed in the UPP fonts (CINOTEC, 1992–1996) |
@@ -375,7 +375,7 @@ The tests of 2026-12-21 covered 58.19 million letters of real text in 23 layouts
 | `mornmon` | Morn Mon | three fonts and their renamed copies. The catalog alone supports 8 codes | documents typed in Morn Mon's fonts; MONA01 and its keyboard pages (above) |
 | `angkorian` | Angkorian letters (Angkor1 to Angkor5) | some codes rely on the catalog alone. The letters on the shifted digit keys have no Unicode form | the NUNV/UNDP and UNESCO team's documentation and texts set in these fonts |
 | `srai` | SraiKhmer Normal | One file, catalog 1113. The draft follows its literal Windows keys. | An original keyboard chart, a named document, and its printout |
-| the variants `abc-zwsp-head01`, `abc-head08`, `abc-zwsp-head08`, `limon-b-sample`, `new-baktouk`, `thom-toch-thoukmeas`, `vihear-pnomthom` | ABC-HEAD-01A, ABC-TEXT-22 and ABC-HEAD-08, ABC-HEAD-08A, LimonSampleStand, Baktoukwin and Peterawin, Thoukmeas, Pnomthom and Sampeuv | one to four fonts each, display faces mostly; no real text; their own codes read by eye | documents typed in any of them |
+| the variants `abc-zwsp-head01`, `abc-head08`, `abc-zwsp-head08`, `limon-b-sample`, `new-baktouk`, `thom-toch-thoukmeas`, `vihear-pnomthom` | ABC-HEAD-01A, ABC-TEXT-22 and ABC-HEAD-08, ABC-HEAD-08A, the LimonFant, LimonRound, and LimonSample cuts, Baktoukwin and Peterawin, Thoukmeas, Pnomthom and Sampeuv | one to nine fonts each, display faces mostly; no real text; their own codes read by eye | documents typed in any of them |
 | `limon-aksarchreang` | AKSARCHREANG | no font file; four PDFs and their text (146,916 letters), which settle its three codes of its own | the font itself, which would place its 24 glyphs that no PDF puts on a code |
 
 ## Ruled out

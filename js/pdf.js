@@ -497,8 +497,18 @@
 
   function extract(K, content, num, state) {
     let line = 0, run = null, previous = null;
+    // A copy corrected here (pdf-write.js) spells each corrected page in a layer of its own. The drawing under it is
+    // left out, and has nothing to say: what it still says is counted, for the check made before a copy is saved.
+    const face0 = item => content.styles[item.fontName]?.sourceFont || "";
+    const layered = Object.values(content.styles).some(s => s.sourceFont === "KhmerLayer");
+    if (layered) {
+      for (const i of content.items) if (i.str?.trim() && face0(i) !== "KhmerLayer" && !content.styles[i.fontName]?.legacyMode) state.leaks += i.str.trim().length;
+      content = { ...content, items: content.items.filter(i => i.str === undefined || face0(i) === "KhmerLayer") };
+    }
     const flush = nextLatin => {
       if (!run) return;
+      // The text as drawn, one character for each glyph: the marks count along it.
+      run.source = run.mode === "meps" ? run.tokens.map(t => t.space ? " " : "x").join("") : run.text;
       if (run.mode === "meps") {
         const meps = node ? require("./meps.js") : root.KhmercodeMeps;
         run.text = meps.decode(K, run.tokens).text;
@@ -531,7 +541,7 @@
           }
         }
         state.missing += (run.text.match(/\ufffd/g) || []).length;
-        if (/[\u1780-\u17ff]/.test(run.text) && !/[A-Za-z\u00c0-\u00ff]/.test(run.text)) run.fixed = true;
+        if (layered || /[\u1780-\u17ff]/.test(run.text) && !/[A-Za-z\u00c0-\u00ff]/.test(run.text)) run.fixed = true;
         state.pieces.push(run);
       }
       run = null;
@@ -560,7 +570,14 @@
         if (state.length > 10000000 || state.pieces.length >= 200000 || ++state.items > 2000000) throw new state.Error("limit", "Too much PDF text");
         if (run && (run.font !== font || run.mode !== mode)) flush(mode ? "" : item.str);
         run ||= { font, mode, fixed: !!mode, page: num, x: item.transform[4], y: item.transform[5],
-          para: num + "/" + line, soft: false, text: "", tokens: mode ? [] : undefined };
+          para: num + "/" + line, soft: false, text: "", tokens: mode ? [] : undefined,
+          at: item.transform, width: 0, marks: [] };
+        // Where the characters stand along the baseline, for the corrected copy (pdf-write.js).
+        // A run can go on from one printed line to the next: a mark holds its height over the first baseline, and its size.
+        const [a, b, , , x, y] = run.at, wide = Math.hypot(a, b) || 1, dx = item.transform[4] - x, dy = item.transform[5] - y;
+        const from = (dx * a + dy * b) / wide, up = (dy * a - dx * b) / wide;
+        run.marks.push([mode === "meps" ? run.tokens.length : run.text.length, from, from + item.width, up, Math.hypot(item.transform[2], item.transform[3])]);
+        run.width = Math.max(run.width, from + item.width);
         if (mode === "meps") {
           for (const c of item.str) {
             const byte = c.charCodeAt(0) - 0xe000;
@@ -591,7 +608,7 @@
     let lib;
     try { lib = await library(); }
     catch { throw new DocError("library", "Could not load the local PDF reader"); }
-    const state = { pieces: [], length: 0, items: 0, missing: 0, Error: DocError };
+    const state = { pieces: [], length: 0, items: 0, missing: 0, leaks: 0, Error: DocError };
     const warnings = [], emptyPages = [];
     let task;
     try {
@@ -625,7 +642,7 @@
       if (state.unverifiedOrder) warnings.push("Unverified AksarJhar glyph numbering. Compare the text with the original PDF.");
       if (state.meps) warnings.push("Watch Tower glyphs decoded. Check spacing and reading order.");
       if (state.notoKhmer) warnings.push("Damaged Noto Sans Khmer text recovered from glyphs. Check vowels, subscripts, and spacing against the page.");
-      return { pieces: state.pieces, pages: pdf.numPages, emptyPages, warnings };
+      return { pieces: state.pieces, pages: pdf.numPages, emptyPages, warnings, leaks: state.leaks };
     } catch (e) {
       if (e instanceof DocError) throw e;
       if (e.name === "PasswordException") throw new DocError("password", "Protected PDF");

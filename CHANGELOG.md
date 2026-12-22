@@ -5,6 +5,10 @@ The website is *index.html* and what it loads. A version number moves when the p
 ## 0.3 — Unreleased
 
 - Open PDFs, HTML pages, XHTML pages, and Word 97–2003 documents. Edit the extracted text and save a UTF-8 copy. The command line reads documents too.
+- The project address stands in the footer too, with ☆ for the at sign, as on *Khmeroman*.
+- Save a corrected PDF: its pages stay as they are drawn, and Khmer Unicode under them takes the place of the legacy characters for searching and copying. Edits go into the hidden text. The copy is read back and compared before it is saved.
+- The name of an open file is followed by its format on the same line. The space around the separators, between frames, and above the footer is the same, as on *Khmeroman*.
+- Save a conversion log with each document: its warnings, fonts, and layouts. Saved text carries the log after a separator, and other formats come with it in a ZIP file. Untick *Include a conversion log* to save the document alone.
 - Read RTF bytes using the document and font code pages. Check the media type and body before treating an OpenDocument package as text.
 - Open text and documents in the same frame. Keep a copy icon for pasted text and labeled actions for documents. Clear stale output after a failed import and protect unsaved edits.
 - Read the two Thai Siksacakr faces in six verified PDFs and distinguish Thai in Khom script from Khmer.
@@ -13,6 +17,9 @@ The website is *index.html* and what it loads. A version number moves when the p
 - Recovered missing Windows and Macintosh keys, corrected four ABC Macintosh readings, and distinguished the Kaoh Kong ornament from a Khmer mark.
 - Accept text offered by *Khmeroman* and share the small detector. File conversion and layout selection stay in *Khmercode*.
 - Add a draft SraiKhmer layout and separate the two ABC-FANCY-11 builds. Check 459 single-source readings and correct five extraction errors in ten identified PDFs.
+- Read 669 keys by the name of the font, in documents that name it. The UT and Mrt cuts, Kom Pong Toum, Baktoukwin, and the Macintosh faces gain most.
+- Read à as ្ក in Limon, and È as ឯ in Limon S1, after texts that type them. Corrected ( and * in the UT and Mrt fonts, f and z in Baktoukwin and Peterawin, and ÿ in ABC.
+- Count keys a layout cannot read against it when naming the layout of a text. Short passages gain most.
 - Added Anlongvill Khek (upper half) and New Vanthear. The initial review placed 978 legacy font files. A second reading of JAYAVARMANHead took it out of draft.
 - Recovered combining keys in CKS Moul, checked alternate character maps, and separated the extra keys of UT Normal A and ThoeunA1 by font name. The Khmeroman export can now be checked against a neighboring copy.
 

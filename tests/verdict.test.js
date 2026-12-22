@@ -67,9 +67,12 @@ test("a short text, or one that unrelated layouts read about as well, asks for m
   const short = K.verdict("GkSrbBa©Úl ¬lIm:Un¦");
   assert.deepEqual([short.kind, short.reason, family(short.layout)], ["short", "short", "limon"]);
   assert.deepEqual([K.verdict("km<uCa").kind, K.verdict("km<uCa").reason], ["short", "short"]);
-  const unsure = K.verdict(K.toLegacy(SCHOOL, "limon"));
+  const unsure = K.verdict(K.toLegacy("ភាសាខ្មែរជាភាសាផ្លូវការនៃព្រះរាជាណាចក្រកម្ពុជា។", "limon"));
   assert.deepEqual([unsure.kind, unsure.reason], ["short", "ambiguous"]);
   assert.ok(unsure.rivals.some(id => family(id) !== family(unsure.layout)));
+  // Rivals that skip keys of this one no longer keep it from being named.
+  const school = K.verdict(K.toLegacy(SCHOOL, "limon"));
+  assert.deepEqual([school.kind, family(school.layout)], ["close", "limon"]);
 });
 
 test("parts typed with fonts of different layouts are told apart", () => {

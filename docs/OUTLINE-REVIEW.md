@@ -1,56 +1,70 @@
-# What can still be checked against the held fonts
+# The open keys, font by font
 
-23 December 2026 · Snapshot before any new converter rulings
+23 December 2026
 
-## Layouts and files
+The outline comparison of this date left 309 open positions. For 59 of them, a key without a reading repeated the drawing of a key with one. Each was looked at beside settled keys of the same font, and so was every other open key that a held font draws (1,659 drawings on 224 keys). Of the 59, 18 gave a sign to the whole layout, five closed as ornaments or Latin signs, and 35 are now read font by font, because the fonts of the layout draw different signs. One is unread (” in Sophat).
 
-The [placement list](../data/fonts.tsv) assigns 984 distinct builds to 57 layouts. Four more layouts rely on charts, images, or embedded subsets (ABC Zero Space for CKS, Limon AKSARCHREANG, Courbevoie, and Banteaymeanchey). The total of 61 includes ten variants and the SraiKhmer draft. The separate Macintosh representation of Khek uses the same keys and is counted once.
+## Result
 
-| Coverage of observed positions | Layouts | Open positions | Readings from a single source |
-| --- | ---: | ---: | ---: |
-| All positions agreed or individually ruled (Vihear and New Vanthear) | 2 | 0 | 0 |
-| All positions read, some on a single source | 17 | 0 | 300 |
-| At least one observed position without a reading | 42 | 309 | 253 |
-| Total | 61 | 309 | 553 |
+| | Before | After |
+| --- | ---: | ---: |
+| Readings in the tables | 10,693 | 10,781 |
+| Open positions | 309 | 172 |
+| Of which read font by font | 0 | 87 |
+| Of which no held font draws | not counted | 72 |
+| Of which drawn and still unread | not counted | 13 |
+| Layouts with no open position | 19 | 33 |
 
-Of 10,693 assigned readings, 9,305 have agreement, 835 have explicit rulings, and 553 rest on one source. SraiKhmer accounts for 134 of the last group. Zero open positions says nothing about unseen keys or the amount of running text available to test a layout. A key shared by several layouts counts in each. The four layout IDs beginning with `limon` account for 102 open positions and the twelve beginning with `abc` account for 85.
+Some keys closed without a reading, because their drawing is a Latin sign in its usual place, an ornament, or half of a sign that the key before it completes. The [rulings](../data/rulings.tsv) say which.
 
-## Where the same drawings settle a reading
+[data/font-keys.tsv](../data/font-keys.tsv) holds 669 readings that belong to one font name and 11 that belong to a single build. The converter uses the first kind when it knows the font of a text, as it does in documents. Pasted text has no font name and keeps the table of the layout. The other 11 are kept as a record, because builds of the same name disagree.
 
-In five builds of *ABC-TEXT-02* and *ABC-TEXT-02A*, Windows ÿ (U+00FF) draws the same subscript ញ as Ô (U+00D4). Both keys have zero advance and every point coincides. The [rulings for Ô](../data/rulings.tsv) identify the sign independently by comparison with Ø (U+00D8). The full letter on j has a tall body above the baseline. The subscript has Unicode sequence U+17D2 U+1789.
+## How a reading was accepted
 
-| Layout | SHA-256 prefix | Points in each drawing | Current reading of ÿ |
-| --- | --- | ---: | --- |
-| abc | 49c231c43233d32b | 72 | ញ |
-| abc-zwsp | a3f59eb96e76ccdf | 69 | ញ |
-| abc-zwsp-1996 | 22e24c792caf3e5d, 36979f05640ad309, 41bf24ab658dc611 | 70 | Open |
+1. The key was drawn large beside the nearest settled keys of the same font, on one baseline.
+2. The reading was compared with the khmerfonts.info table of that same font. Over the open keys the two agree 391 times and differ 36 times. Each difference was looked at again. Most come from one table serving several fonts.
+3. If every font that draws the key agrees, the sign went into the table of the layout, as a ruling. If not, each font has its own row.
 
-For the 1996 layout, three of 49 builds draw U+00FF in their Windows maps. In each, the two glyphs also have identical recompiled TrueType data and horizontal metrics. The Macintosh ÿ character selects a different byte. Keep the byte conventions separate. The two other layouts follow the Teuktrey table at this key. The saved proof lists contain no example to decide how broadly to apply the correction. Test these as input alternatives, preserving the preferred output key. Do not extend the reading by name to every ABC cut.
+The same comparison was run on keys that already had a reading. Where a font's drawing and its own catalog table agree against the layout, the font has a row of its own (169 readings, 127 builds).
 
-## Where a match needs a narrower interpretation
+An exact outline is not proof. On Î, five UT and Mrt cuts repeat a drawing the tables read as ូ. It is the maker's mark KHEK BROS.
 
-- **ABC Zero Space, 1996.** On ±, three *ABC-TEXT-02A* builds repeat the zero-width + sign. Two *ABC-FANCY-04A* builds draw a spacing dollar sign with an advance of 293 units. A comparison against a family table alone loses that distinction.
-- **Wat Phnom T3 and T5.** All three builds draw ! and % exactly like ¡ and ° respectively. They are punctuation. The shared Truth table follows KhmerOS in reading them as 1 and 5. The saved Truth evidence has one isolated ! and no % example. Keep the finding specific to the Wat Phnom cuts until a Truth-1 or Truth-5 example distinguishes the alternatives.
-- **Mondulkiri K.** Both builds draw x and s alike. The 124 points, position, and advance of x match ឪ in the Unicode *.Mondulkiri U* build f2336c3293f0eb89. This identifies the ink. The catalog gives ឳ for x and the [2004 KSCII map](../data/bauhahn/MAPS.md) gives ឱ. A document using both keys or a matching keyboard is needed to establish the typist’s intended distinction.
-- **Kom Pong Toum.** Ž and Œ share a 158-point drawing in eb4bd52907e01f38. Both show a parenthesized sign. Assigning the family’s telephone character to Ž would repeat a misleading comparison.
-- **Kraches New.** In 0205f679f24b9134, ô repeats the comma key’s subscript ក. The Sophat symbol fonts do not support extending that reading across New.
+## Corrections to earlier readings
 
-## How to use the [open-position register](open-positions.tsv)
+- **`limon-b`.** Eight Limon cuts (LimonFant, LimonRound, and LimonSample) moved to `limon-b-sample`. They have Latin digits where the UT and Mrt fonts have Khmer signs. The keys ( and * of `limon-b` had been read 9 and 8 from those eight. They are បៅ and ប៉ៅ, and the other way round in UT Normal A and UT Normal D.
+- **`truth`.** Wat Phnom T1, T2, and T4 moved here from `limon`. All five Wat Phnom fonts draw ! and % as such, and Wat Phnom T2 types ! as an exclamation mark. The table keeps 1 and 5 for the Truth faces.
+- **`apsara`.** Udaya_Kh moved here from `limon`.
+- **`new-baktouk`.** The letters on f and z are ថ and ឋ. They had been read the other way round.
+- **ABC.** ÿ is the subscript ្ញ in the ABC-TEXT-02 cuts. Two tables gave ញ.
+- **Kom Pong Toum.** Œ and Ž show ៦ in parentheses. Ten keys carry the digits ១ to ៩ this way, without ៣. The other fonts of the layout have a telephone and a clock there.
+- **Mondulkiri K.** x is ឳ. The font has one drawing for ឪ and ឳ, but ឱ and ឨ stand on r and y, the two other keys of the trio in the [KSCII map](../data/bauhahn/MAPS.md), and ឳ has no other key.
 
-The 309 rows are keyed by layout and hexadecimal text sequence in [layouts.json](../data/layouts.json). The scan considered single keys with ink from all 984 builds. It used the project’s Macintosh byte convention where specified and the low byte of Windows symbol mappings in the 16 files without ordinary comparable entries. Twenty-five damaged glyph entries could not be decoded. No fitted or repaired glyph was used as a donor.
+## Settled by running text
 
-The comparison preserves units per em, point order, curve flags, and contour boundaries for TrueType, or drawing commands for CFF. An exact match also requires the same position and advance as a key graded agreed or ruled. Font name, visual similarity, and the number of copies give no independent vote. A separate comparison with 2,466 Unicode fonts supplied the Mondulkiri control.
+Texts in Limon S1, S2, and S5 type à where the word needs ្ក (សង្កាត់, ផ្កា, បង្កើត). No held Limon font of those names draws the key, so it is read and never written. ThoeunA1 draws ៌ there and has its own reading. Its text pasted without a font name now shows ្ក for ៌, where the key used to stay unread.
 
-| Register result | Positions | Interpretation |
-| --- | ---: | --- |
-| One candidate | 4 | Every checked drawing matched and the comparison tables suggested one reading. The four cases are ÿ, ±, x, and Ž above. |
-| Conflicting | 2 | All drawings matched, with competing readings. Repeated placeholder shapes are one cause. |
-| Partial | 53 | Only some builds had an exact match. Review each build separately. |
-| No exact match | 165 | Ink was available. Compare components, alternate vertical forms, or original typesetting. |
-| No direct comparison | 85 | No comparable single-key ink in this scan. Inspect sequences, variant inheritance, charts, and PDF subsets. |
+Texts in Limon S1 also type È where the word needs ឯ (ឯករាជ្យ, ឯកសារ). The charts of five other Limon fonts show ÷ on that key, so the reading belongs to Limon S1 alone.
 
-The candidate column lists machine comparisons, including misleading ones. Use it to find control drawings, never as an import table. The next local checks are to replay the build-specific readings on the original documents, compare compound outlines in Limon and ABC, and test the six contextual AU ligatures in the [Arun map](../data/bauhahn/MAPS.md). A named document paired with its printout is particularly valuable for [SraiKhmer](HELD-REVIEW.md).
+Replaying the 2,621 saved texts changes ten. In the changed words of the six Limon texts, the share of letters in known words rises from 86.8 to 96.5 %. The other four change only a key chart, a poem's list of keys, and one exclamation mark.
 
-## Separate evidence
+## Detection
 
-The [Watch Tower study](WATCHTOWER.md) covers 238 observed positions. The 72 hypothetical positions in its original ranges are outside the 309. The [AksarJhar review](PDF-SAMPLES.md) accounts for the remaining marks in the 20-document replay, including editorial inferences. [Later samples](../data/pdf/review/Washington.md) raise the drawing count to 167. The [Siksacakr faces](SIKSACAKR.md) set Thai and the [six FEMC&T faces](SIX-FONTS.md) have labeled printed samples but no verified input keys. The [wanted list](WANTED.md) tracks missing originals separately from layout coverage.
+A layout could come first by skipping keys, since the letters around a skipped key can still form words. Unread keys now count against a layout there too. Measured on the saved texts, the text's own layout comes first more often than before:
+
+| First characters of the text | Right family, before and after | Own layout, before and after |
+| --- | ---: | ---: |
+| 60 | 2,366 → 2,383 | 2,185 → 2,215 |
+| 300 | 2,519 → 2,520 | 2,184 → 2,335 |
+| 1,500 | 2,547 → 2,550 | 2,381 → 2,389 |
+
+The weight was chosen on these same texts. Weights from half to twice as large do about as well.
+
+## What is still open
+
+The [register](open-positions.tsv) lists each position with its state, the readings of each font, and a note.
+
+- **Drawn and unread (13).** Seven are Angkorian signs whose form changes from one period to the next. The others are a small ring inside the letter (three Stand cuts and LimonFantStand), a low wave in LimonSampleBig, a tail in Sophat, a spacing ring in Rasmei, and a short stem in VriKHmer.
+- **Not drawn (72).** Mostly variants that inherit a key from their parent. Only another build or a text can settle them.
+- **Unread in one font.** Bassac and Sinsisamouth on %, Moolkhom on è, Lemon S2D on ô, and UT Normal A on Ë. The other fonts of those layouts are read.
+
+The [Arun map](../data/bauhahn/MAPS.md) was checked for its six contextual keys. Each is a consonant with the right half of ៅ, complete only after a typed េ. The nearest held layout, `kampot`, has other signs on all six, so the map settles none of its keys. The ligatures of Limon and ABC need no separate comparison now, since every open key those fonts draw has a reading, except for the ones above.

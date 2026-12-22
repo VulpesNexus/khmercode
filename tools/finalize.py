@@ -31,7 +31,10 @@ Inputs:
 - the tables of khmerfonts.info, one for each font, from where they are (--catalog): they stay outside the repository,
   and only whether they confirm each code is recorded;
 - data/rulings.tsv: every code where the witnesses disagree and a decision was made, with how.
-- data/read-only.tsv: alternate character map entries to accept on input only, even without another key.
+- data/read-only.tsv: alternate character map entries to accept on input only, even without another key;
+- data/font-keys.tsv: the readings of one font where the fonts of its layout differ, or where it differs from the
+  layout's table. They never change the table. Those marked "name" are shipped, for a text whose font is named;
+  those marked "build" are records only, because builds of one name draw different signs.
 
 A witness is a family of evidence: the drawings (machine), the readings by eye, the readings of fonts known from
 pictures (charts), real text typed in the layout's fonts (realtext), fonts read through a twin of another layout
@@ -93,6 +96,13 @@ def macroman(c):
     try: b = c.encode("cp1252")[0]
     except UnicodeEncodeError: b = ord(c)
     return bytes([b]).decode("mac_roman") if b < 0x100 else c
+
+# As fontKey in js/khmercode.js and key in tools/names.py: folded, without a subset tag or the style words at its end.
+STYLE = re.compile(r"(bolditalic|boldoblique|italic|oblique|bold|regular|normal|roman|book|plain)$")
+def font_key(name):
+    k = re.sub(r"[\s\-_.,]+", "", re.sub(r"^[A-Z]{6}\+", "", name.strip())).lower()
+    while STYLE.search(k) and STYLE.sub("", k): k = STYLE.sub("", k)
+    return k
 
 def tsv(path):
     if not os.path.exists(path): return []
@@ -230,6 +240,11 @@ def main():
     rulings = {}
     for r in tsv(os.path.join(D, "rulings.tsv")): rulings[(r["layout"], key(r["code"]))] = r
 
+    # The readings of one font (data/font-keys.tsv). They never vote. The test of fit compares a font with its own.
+    font_rows = tsv(os.path.join(D, "font-keys.tsv")); own = collections.defaultdict(dict)
+    for r in font_rows:
+        for h in r["builds"].split(): own[h][key(r["code"])] = key(r["code"]) if r["sign"] == "none" else r["sign"]
+
     # ---- weighing ----
     def fits(hs, table):
         """How well the labels of each font agree with a table, and the letters on which they differ."""
@@ -239,7 +254,7 @@ def main():
             # Only the codes the table holds: a code the layout leaves out says nothing of the font.
             for k, l in list(ti.items()) + [(k, l) for k, (l, w) in lo.items() if k not in ti and w >= 0.45]:
                 if k not in table: continue
-                t = norm(table[k]); l = norm(l)
+                t = norm(own[h].get(k, table[k])); l = norm(l)
                 if not isK(l) and not isK(t): continue
                 tot += 1; agree += l == t
                 if k in ti and LETTER(l) and LETTER(t) and l != t: conflict.append(k)
@@ -437,7 +452,7 @@ def main():
     for e in out:
         for h, (a, tot, conflict) in e.get("_fit", {}).items():
             if silent(h): continue
-            real = [k for k in conflict if not any({norm(labels_of(h, k)), norm(e["table"].get(k, k))} <= p for p in PAIRS)]
+            real = [k for k in conflict if not any({norm(labels_of(h, k)), norm(own[h].get(k, e["table"].get(k, k)))} <= p for p in PAIRS)]
             if a < 0.85 or real:
                 unplaced[h] = (e["id"], a, tot, real)
     if unplaced:
@@ -470,11 +485,26 @@ def main():
         aliases = {k for ks in keys_of.values() if len(ks) > 1 and any(not weak(x) for x in ks) for k in ks if weak(k)}
         ro = sorted(aliases | input_only[e["id"]])
         if ro: e["readOnly"] = ro
+    # Readings of one font, by the key a font name is looked up by (fontKey in js/khmercode.js). "none" leaves the
+    # character as typed: an ornament, or a Latin sign in its usual place.
+    where = {h: l for l, hs in members.items() for h in hs}
+    for r in font_rows:
+        lid, k, held = r["layout"], key(r["code"]), r["builds"].split()
+        if r["use"] not in ("name", "build") or not r["sign"] or not held or any(where.get(h) != lid for h in held):
+            raise ValueError(f"Invalid font key: {lid} {r['font']} {r['code']}")
+        if r["use"] == "build": continue
+        for name in {font_key(labels[h]["name"]) for h in held}:
+            keys = by_id[lid].setdefault("fontKeys", {}).setdefault(name, {}); sign = k if r["sign"] == "none" else r["sign"]
+            if keys.setdefault(k, sign) != sign: raise ValueError(f"Two readings of one font name: {lid} {r['font']} {r['code']}")
+    for e in out:
+        base = by_id.get(lay[e["id"]].get("macroman"))
+        if base and "fontKeys" in base:
+            e["fontKeys"] = {n: {"".join(map(macroman, k)): "".join(map(macroman, s)) if s == k else s for k, s in ks.items()} for n, ks in base["fontKeys"].items()}
     slim = [{k: v for k, v in e.items() if v is not None} for e in out]
     json.dump(slim, open(os.path.join(D, "layouts.json"), "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1)
     with open(os.path.join(D, "layouts.js"), "w", encoding="utf8", newline="\n") as f:
         f.write("// Generated by tools/finalize.py from the fonts listed in data/fonts.tsv and the witnesses in data/witnesses. Do not edit by hand.\n(function (root) {\n  const K = root.Khmercode || require(\"../js/khmercode.js\");\n")
-        for l in slim: f.write("  K.addLayout(" + json.dumps({"id": l["id"], "name": l["name"], "family": l["family"], **({"parent": l["extends"]} if l.get("extends") else {}), "draft": bool(l["draft"]), "fonts": l["fonts"], "table": l["table"], **({"readOnly": l["readOnly"]} if l.get("readOnly") else {})}, ensure_ascii=False, separators=(",", ":")) + ");\n")
+        for l in slim: f.write("  K.addLayout(" + json.dumps({"id": l["id"], "name": l["name"], "family": l["family"], **({"parent": l["extends"]} if l.get("extends") else {}), "draft": bool(l["draft"]), "fonts": l["fonts"], "table": l["table"], **({"readOnly": l["readOnly"]} if l.get("readOnly") else {}), **({"fontKeys": l["fontKeys"]} if l.get("fontKeys") else {})}, ensure_ascii=False, separators=(",", ":")) + ");\n")
         f.write("})(typeof globalThis !== \"undefined\" ? globalThis : this);\n")
     placed = {h: l for l, hs in members.items() for h in hs}
     byname = collections.defaultdict(set)

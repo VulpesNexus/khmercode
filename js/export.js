@@ -30,13 +30,45 @@
     ]);
   }
 
+  // What the page said of a conversion, as plain text: it would go with the tab. Saved beside a document, or after a
+  // separator at the end of saved text.
+  function log({ file, encoding, saved, date, version, edited, notes, fonts }) {
+    const two = n => String(n).padStart(2, "0"), characters = n => n.toLocaleString("en") + (n === 1 ? " character" : " characters");
+    return [
+      "Khmercode conversion log", "",
+      "File: " + file,
+      ...(encoding ? ["Read as: " + encoding] : []),
+      ...(saved ? ["Saved as: " + saved] : []),
+      `Date: ${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())} ${two(date.getHours())}:${two(date.getMinutes())}`,
+      "Version: " + version,
+      "", "Warnings",
+      ...(edited ? ["- The text was edited on the page before it was saved."] : []),
+      ...notes.map(n => "- " + n),
+      ...(edited || notes.length ? [] : ["None."]),
+      "", fonts.length && !fonts[0].name ? "Layout" : "Fonts",
+      ...(fonts.length ? [] : ["None."]),
+      ...fonts.map(f => "- " + (f.name ? f.name + (f.chars ? ` (${characters(f.chars)})` : "") + ". " : "") +
+        (f.layout ? (f.name ? "Layout: " : "") + f.layout + ". " : "") + f.sure)
+    ].join("\n") + "\n";
+  }
+  const append = (text, log) => text + "\n\n" + "-".repeat(72) + "\n\n" + log;
+
   // Browser printing keeps complex-script shaping and selectable text. Print
   // a static snapshot, independent of the preview's height or scroll position.
-  function printPDF(text) {
+  // The log is printed after the text, on a page of its own: no browser tells a page that its dialog was canceled, and a
+  // log saved beside it would then stay alone.
+  function printPDF(text, log) {
     const sheet = document.createElement("div");
     sheet.id = "printText";
     sheet.lang = "km";
-    sheet.textContent = text;
+    sheet.append(text);
+    if (log) {
+      const page = document.createElement("div");
+      page.className = "print-log";
+      page.lang = "en";
+      page.textContent = log;
+      sheet.append(page);
+    }
     document.getElementById(sheet.id)?.remove();
     document.body.append(sheet);
     const remove = () => sheet.remove();
@@ -44,5 +76,5 @@
     try { window.print(); }
     catch (e) { remove(); throw e; }
   }
-  root.KhmercodeExport = { web, word, printPDF };
+  root.KhmercodeExport = { web, word, printPDF, log, append };
 })(globalThis);

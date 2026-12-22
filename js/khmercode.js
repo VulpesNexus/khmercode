@@ -20,7 +20,7 @@
     const back = new Map(), rank = c => (c.length > 1 ? 4 : /[A-Za-z0-9]/.test(c) ? 0 : c < "\u0080" ? 1 : 2) * 0x10000 + c.codePointAt(0);
     const readOnly = new Set([...(base && base.readOnly || []), ...(l.readOnly || [])]);
     for (const [c, s] of Object.entries(table)) if (!readOnly.has(c) && (!back.has(s) || rank(c) < rank(back.get(s)))) back.set(s, c);
-    layouts.set(l.id, { id: l.id, name: l.name, family: l.family || l.id, parent: l.parent || null, draft: !!l.draft, fonts: l.fonts || [], table, back, readOnly: [...readOnly], max: Math.max(1, ...Object.keys(table).map(k => k.length)) });
+    layouts.set(l.id, { id: l.id, name: l.name, family: l.family || l.id, parent: l.parent || null, draft: !!l.draft, fonts: l.fonts || [], table, back, readOnly: [...readOnly], fontKeys: l.fontKeys || null, max: Math.max(1, ...Object.keys(table).map(k => k.length)) });
   }
 
   const isBase = u => u.length === 1 && u >= "\u1780" && u <= "\u17B3";
@@ -220,25 +220,29 @@
   //   invalidClusters   two vowels on one letter, or three subscripts: kept as typed;
   //   doubledKeys       a vowel, sign, or subscript typed twice and read once;
   //   macTwin           the Macintosh twin used where the text holds characters only a Macintosh gives.
-  // A named run can distinguish alternate keys that would conflict in the family table.
-  // Keep these substitutions local to the matching face, including PDF subset names.
-  const namedKeys = new Map([
-    // The Moolkhom titles in Antelme (2005) include តិ where Kampot has ។.
-    ["kampot/moolkhom", { "÷": "តិ", "î": "ក", "∂": "ភ", "\uF8FF": "ឥ" }],
-    ["limon-b/utnormala", { "ž": "2", "Ÿ": "5" }],
-    ["apsara/apsara", { "/": ",", "+": "+" }],
-    ["apsara/apsara2", { "/": "," }],
-    ["thom-toch-thoukmeas/angkorkhmer", { "ÿ": "្ប", "‚": "្ញ" }],
-    ["limon/thoeuna1", { "Â": "ឩ", "ë": "្ភ", "‰": "្ហ", "Ã": "ុ", "È": "្យ", "à": "៌", "ô": "ំ", "õ": "ូ" }]
-  ]);
+  // The fonts of a layout can differ on a key. A run whose font is named takes that font's own readings
+  // (data/font-keys.tsv) over the layout's table. Text with no font name keeps the table.
+  // A sequence of keys rests on the signs of its keys, so one that holds a key the font draws otherwise is left out: the
+  // parts are read instead (ប and ្ញ make ឫ in the New fonts, but Kraches New has ្ប on that key).
+  const own = new WeakMap();
+  function ownTable(L, name) {
+    const keys = L.fontKeys && Object.hasOwn(L.fontKeys, name) && L.fontKeys[name];
+    if (!keys) return L;
+    if (!own.has(L)) own.set(L, new Map());
+    if (!own.get(L).has(name)) {
+      const changed = Object.keys(keys).filter(k => L.table[k] !== keys[k]);
+      const table = Object.fromEntries(Object.entries(L.table).filter(([k]) => k.length === 1 || !changed.some(c => k.includes(c))));
+      own.get(L).set(name, { ...L, table: Object.assign(table, keys) });
+    }
+    return own.get(L).get(name);
+  }
   function toUnicode(text, layout, report, fontName) {
     const rep = report && typeof report === "object" ? report : null;
     if (isKhmerUnicode(text)) { if (rep) { rep.unicode = true; rep.wordFinalVisarga = 0; } return text; }
     let L = typeof layout === "string" ? layouts.get(layout) : layout;
     const twin = macTwin(text, L);
     if (twin) L = twin;
-    const keys = fontName && namedKeys.get(L.id + "/" + fontKey(fontName));
-    if (keys) L = { ...L, table: { ...L.table, ...keys } };
+    if (fontName) L = ownTable(L, fontKey(fontName));
     const counts = rep ? { loneSigns: 0, invalidClusters: 0, doubledKeys: 0 } : null;
     const out = after(reorder(draw(text, L), counts));
     if (rep) {
@@ -531,9 +535,11 @@
       const vowels = (khmer.match(/[\u17B6-\u17C5]/g) || []).length, bare = s.bases >= 12 ? Math.max(0.3, Math.min(1, vowels / s.bases / 0.15)) : 1;
       // Text already in Khmer Unicode is in no legacy layout.
       const judged = judge ? judge(khmer) : null, missing = unread(text, L);
-      // A spelling model can reward a reading that skips hard-to-read keys
-      // in the middle of words. A dictionary already rates the resulting words.
-      const coverage = judge ? 1 : 1 - Math.min(0.25, 5 * missing / Math.max(1, s.signs));
+      // A spelling model can reward a reading that skips hard-to-read keys in the middle of words. A dictionary
+      // rates the words, but the letters around a skipped key can still be words, so unread keys count there too, at a
+      // fifth of the weight. Weighed on the 2,621 saved texts on 2026-12-23: from half to twice this weight, the right
+      // family and the text's own layout come first at least as often on the first 60, 300, and 1,500 characters.
+      const coverage = 1 - Math.min(0.25, (judge ? 1 : 5) * missing / Math.max(1, s.signs));
       // A complete reading of repeated Mac Roman keys is positive evidence
       // for the Macintosh PDF table, even on short lines.
       const platform = L === mac && macKeys.length >= 2 && !missing ? 1.1 : 1;

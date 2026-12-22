@@ -140,7 +140,10 @@
   }
 
   // A package made anew, for the tests: [[name, bytes or text, stored?]].
-  async function make(files) {
+  // Dated so that the same files always give the same bytes, unless a date is given.
+  async function make(files, when) {
+    const day = when ? Math.max(0, when.getFullYear() - 1980) << 9 | when.getMonth() + 1 << 5 | when.getDate() : 0x5B95;
+    const time = when ? when.getHours() << 11 | when.getMinutes() << 5 | when.getSeconds() >> 1 : 0;
     const entries = [];
     let offset = 0;
     const parts = [], centrals = [];
@@ -149,10 +152,10 @@
       const packed = stored || !canDeflate ? data : await pipe(data, new CompressionStream("deflate-raw")), method = stored || !canDeflate ? 0 : 8;
       const nb = new TextEncoder().encode(name), crc = crc32(data);
       const head = new Uint8Array(30 + nb.length);
-      put32(head, 0, 0x04034b50); put16(head, 4, 20); put16(head, 6, 0x800); put16(head, 8, method); put16(head, 12, 0x5B95);
+      put32(head, 0, 0x04034b50); put16(head, 4, 20); put16(head, 6, 0x800); put16(head, 8, method); put16(head, 10, time); put16(head, 12, day);
       put32(head, 14, crc); put32(head, 18, packed.length); put32(head, 22, data.length); put16(head, 26, nb.length); head.set(nb, 30);
       const central = new Uint8Array(46 + nb.length);
-      put32(central, 0, 0x02014b50); put16(central, 4, 20); put16(central, 6, 20); put16(central, 8, 0x800); put16(central, 10, method); put16(central, 14, 0x5B95);
+      put32(central, 0, 0x02014b50); put16(central, 4, 20); put16(central, 6, 20); put16(central, 8, 0x800); put16(central, 10, method); put16(central, 12, time); put16(central, 14, day);
       put32(central, 16, crc); put32(central, 20, packed.length); put32(central, 24, data.length); put16(central, 28, nb.length); put32(central, 42, offset); central.set(nb, 46);
       parts.push(head, packed); centrals.push(central); offset += head.length + packed.length;
       entries.push(name);

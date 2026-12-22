@@ -14,10 +14,13 @@ abc-mac-abc	2219	Reviewed alternate character. Keep the ordinary spelling when w
 abc-mac-abc	F000	Reviewed alternate character. Keep the ordinary spelling when writing.
 abc-mac-abc	F001	Reviewed alternate character. Keep the ordinary spelling when writing.
 abc-mac-abc	F002	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-mac-abc	005C	ABC-HEAD-07 alone draws it.
 abc-zwsp	F001	Reviewed alternate character. Keep the ordinary spelling when writing.
 abc-zwsp	F002	Reviewed alternate character. Keep the ordinary spelling when writing.
 abc-zwsp-1996	F001	Reviewed alternate character. Keep the ordinary spelling when writing.
 abc-zwsp-1996	F002	Reviewed alternate character. Keep the ordinary spelling when writing.
+abc-zwsp-1996	2014	Only some cuts draw the low bar here. An underscore is still written with the hyphen.
+abc-zwsp-1996	00BA	Only the TEXT-02A and TEXT-08A cuts draw it.
 abc-zwsp-head08	F001	Read-only alias inherited from abc-zwsp.
 abc-zwsp-head08	F002	Read-only alias inherited from abc-zwsp.
 apsara	011E	Reviewed alternate character. Keep the ordinary spelling when writing.
@@ -117,6 +120,7 @@ limon-b-sample	F143	Read-only alias inherited from limon-b.
 new	F18A	Reviewed alternate character. Keep the ordinary spelling when writing.
 new	F249	Reviewed alternate character. Keep the ordinary spelling when writing.
 new	F279	Reviewed alternate character. Keep the ordinary spelling when writing.
+new	2013	Only the Sophat fonts draw it.
 new-baktouk	F18A	Read-only alias inherited from new.
 new-baktouk	F249	Read-only alias inherited from new.
 new-baktouk	F279	Read-only alias inherited from new.
@@ -144,6 +148,7 @@ limon-b-sample	0062 F012	Alternate drawing in a subset of the files. Keep the or
 abc	00AB F002	Alternate sequence. Retain the existing write key for this vowel.
 abc-head08	00AB F002	Alternate sequence. Retain the existing write key for this vowel.
 abc-zwsp	00AB F002	Alternate sequence. Retain the existing write key for this vowel.
+abc-zwsp	2014	Only some cuts draw the low bar here. An underscore is still written with the hyphen.
 abc-zwsp-head08	00AB F002	Alternate sequence. Retain the existing write key for this vowel.
 limon	005D 013E	Alternate sequence. Retain the existing write key for this vowel.
 limon-aksarchreang	005D 013E	Alternate sequence. Retain the existing write key for this vowel.
@@ -160,3 +165,9 @@ srai	00E2 02DB	The single-key spelling has the same drawing.
 srai	201C 00F6	The single-key spelling has the same drawing.
 srai	2211 02DB	The single-key spelling has the same drawing.
 srai	2211 F000	The single-key spelling has the same drawing.
+cfc	20AC	Kh-Koh Tral Regular Roman alone draws it.
+kampot	00AF	The right half of ឡ. The subscript is written with ß.
+upp	00CA	UPPROUND alone draws it.
+upp	00E6	uppsa alone draws it.
+ftc	00C4	Only FTC111, FTC444, and ICS01 draw it.
+ftc	00C5	Only FTC111, FTC444, and ICS01 draw it.

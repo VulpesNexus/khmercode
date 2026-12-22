@@ -148,7 +148,7 @@ test("layouts of their own: the Center for Khmer Studies fonts, Sekmeas of 2006,
   assert.deepEqual([..."îÔËÏÈÌÎ"].map(k => K.layouts.get("abc-zwsp-cks").table[k]), [..."កភគចតឆធ"]);
   // Ordinary ABC Zero Space has raised vowels on î and Ì, and a second subscript NYO on Ô.
   assert.deepEqual([..."îÔËÏÈÌÎ"].map(k => K.layouts.get("abc-zwsp").table[k]),
-    ["ិ", "្ញ", undefined, "្ធ", "ៃ", "ិ", undefined]);
+    ["ិ", "្ញ", undefined, "្ធ", "ៃ", "ិ", "្ឌ"]);
   // Sekmeas A, B, and C of 2006: ៗ ៛ on @ #, ប៉ៅ បៅ បា on & ( ), ៖ on ², where Limon has digits and ៗ
   assert.equal(K.toUnicode("@#&()²", "sekmeas-2006"), "ៗ៛ប៉ៅបៅបា៖");
   assert.equal(K.toUnicode("@#&()²", "limon"), "2379បៗ");
@@ -485,7 +485,7 @@ test("a reference font's glyph at an unassigned character cannot supply a readin
   for (const l of data) {
     for (const s of Object.values(l.table)) assert.doesNotMatch(s, /\p{Cn}/u, l.id);
     if (l.id === "abc") {
-      assert.match(l.open["\u0081"], /unassigned character: U\+17FE/);
+      assert.match(l.open["\u0081"], /font-keys\.tsv/);
       assert.equal(K.toUnicode("\u0081", l.id), "\u0081");
     }
   }

@@ -479,8 +479,8 @@ Limon F5	LimonF5	limon	limon	PAN,held	limon: 5 fonts held, PAN's Limon table
 Limon F6	LimonF6	limon	limon	PAN,held	limon: 5 fonts held, PAN's Limon table	
 Limon F7	LimonF7	limon	limon	PAN,held	limon: 5 fonts held, PAN's Limon table	
 Limon F8	LimonF8	limon	limon	PAN,held,text	limon: 4 fonts held, 3 texts of 2,406 letters read at 99.9 %, PAN's Limon table	
-LimonFantHigh Medium		limon-b	limon-b	held	limon-b: 1 font held	
-LimonFantStand Medium		limon-b	limon-b	held	limon-b: 1 font held	
+LimonFantHigh Medium		limon-b-sample	limon-b-sample	held	limon-b-sample: 1 font held	
+LimonFantStand Medium		limon-b-sample	limon-b-sample	held	limon-b-sample: 1 font held	
 Limon R1	LimonR1 | LimonR1-Normal | Limon_R1	limon	limon	PAN,held,text	limon: 7 fonts held, 432 texts of 900,506 letters read at 98.0 %, PAN's Limon table	
 LimonR1L		limon	limon	text	limon: 149 texts of 35,000 letters read at 97.2 %	
 Limon R2	LimonR2 | Limon_R2	limon	limon	PAN,held,text	limon: 5 fonts held, 17 texts of 13,131 letters read at 98.3 %, PAN's Limon table	
@@ -488,9 +488,9 @@ Limon R3	LimonR3 | Limon_R3	limon	limon	PAN,held,text	limon: 5 fonts held, 21 te
 Limon R4	LimonR4 | Limon_R4	limon	limon	PAN,held,text	limon: 5 fonts held, 11 texts of 11,225 letters read at 99.1 %, PAN's Limon table	
 LimonR4L		limon	limon	text	limon: 1 text of 50 letters read at 100.0 %	
 Limon R5	LimonR5 | Limon_R5	limon	limon	PAN,held,text	limon: 4 fonts held, 4 texts of 1,055 letters read at 96.8 %, PAN's Limon table	
-LimonRoundHigh Medium		limon-b	limon-b	held	limon-b: 1 font held	
-LimonRoundLow Medium		limon-b	limon-b	held	limon-b: 1 font held	
-LimonRoundStand		limon-b	limon-b	held	limon-b: 1 font held	
+LimonRoundHigh Medium		limon-b-sample	limon-b-sample	held	limon-b-sample: 1 font held	
+LimonRoundLow Medium		limon-b-sample	limon-b-sample	held	limon-b-sample: 1 font held	
+LimonRoundStand		limon-b-sample	limon-b-sample	held	limon-b-sample: 1 font held	
 Limon S0	LimonS0	limon	limon	held,text	limon: 3 fonts held, 2 texts of 314 letters read at 98.4 %	
 Limon S01		limon	limon	text	limon: 1 text of 1,656 letters read at 96.2 %	
 LimonS0-MediumA		limon	limon	held,text	limon: known from the subsets PDFs embed, 1 text of 359 letters read at 97.5 %	
@@ -505,9 +505,9 @@ Limon S5	LimonS5 | Limon_S5	limon	limon	PAN,held,text	limon: 5 fonts held, 23 te
 Limon S6	LimonS6 | Limon_S6	limon	limon	PAN,held,text	limon: 5 fonts held, 12 texts of 168,912 letters read at 96.7 %, PAN's Limon table	
 Limon S7	LimonS7 | Limon_S7	limon	limon	PAN,held,text	limon: 5 fonts held, 11 texts of 195,226 letters read at 98.4 %, PAN's Limon table	
 LimonS7L		limon	limon	text	limon: 1 text of 2,562 letters read at 99.2 %	
-LimonSampleBig Medium		limon-b	limon-b	held	limon-b: 1 font held	
-LimonSampleHigh Medium		limon-b	limon-b	held	limon-b: 1 font held	
-LimonSampleLowNew		limon-b	limon-b	held,text	limon-b: 1 font held, 4 texts of 540 letters read at 63.9 % with limon	
+LimonSampleBig Medium		limon-b-sample	limon-b-sample	held	limon-b-sample: 1 font held	
+LimonSampleHigh Medium		limon-b-sample	limon-b-sample	held	limon-b-sample: 1 font held	
+LimonSampleLowNew		limon-b-sample	limon-b-sample	held,text	limon-b-sample: 1 font held, 4 texts of 540 letters read at 63.9 % with limon	
 LimonSampleStand Medium		limon-b-sample	limon-b-sample	held	limon-b-sample: 1 font held	
 Llumphat Regular		ftc	ftc	held	ftc: 1 font held	
 LMN_No_Space		limon	limon	text	limon: 1 text of 15,903 letters read at 98.3 %	
@@ -680,7 +680,7 @@ TTE4E32F40t00		limon	limon	text	limon: 1 text of 233,231 letters read at 96.6 %
 TTE4F04A08t00		limon	limon	text	limon: 1 text of 5,342 letters read at 99.1 %	
 Tuolkork		new	new	held	new: 2 fonts held	
 Tuolkork New		new	new	held	new: 1 font held	
-Udaya_Kh		limon	limon	held	limon: 1 font held	
+Udaya_Kh		apsara	apsara	held	apsara: 1 font held	
 Uddong		new	new	held	new: 1 font held	
 Uddong New		new	new	held,text	new: 1 font held, 4 texts of 4,372 letters read at 97.7 %	
 uppdes mediumA		upp	upp	held	upp: 1 font held	
@@ -718,8 +718,8 @@ VORLEAK		apsara	apsara	PAN,held	apsara: 1 font held, PAN's VORLEAK table
 VriKHmer CB Bold		vri	vri	held	vri: 2 fonts held	
 VriKHmer CN Normal		vri	vri	held	vri: 2 fonts held	
 Watbovel Regular		abc-mac	abc-mac	held	abc-mac: 1 font held	
-Wat Phnom T1	Wat-PhnomT1		limon truth	catalog,held,text	limon: 1 font held; truth: the catalog's table of a font of this name, 1 text of 1,684 letters read at 96.6 %	fonts of this name are in several forms of one family: limon, truth
-Wat Phnom T2	Wat-PhnomT2		limon truth	catalog,held,text	limon: 1 font held; truth: the catalog's table of a font of this name, 1 text of 62,269 letters read at 92.2 %	fonts of this name are in several forms of one family: limon, truth
+Wat Phnom T1	Wat-PhnomT1	truth	truth	held,text	truth: 1 font held, 1 text of 1,684 letters read at 96.6 %	
+Wat Phnom T2	Wat-PhnomT2	truth	truth	held,text	truth: 1 font held, 1 text of 62,269 letters read at 92.2 %	
 Wat Phnom T3	Wat-PhnomT3	truth	truth	held,text	truth: 2 fonts held, 1 text of 723 letters read at 93.9 %	
-Wat Phnom T4	Wat-PhnomT4		limon truth	catalog,held,text	limon: 1 font held; truth: the catalog's table of a font of this name, 1 text of 8,497 letters read at 99.9 %	fonts of this name are in several forms of one family: limon, truth
-Wat Phnom T5		truth	truth	catalog,held	truth: 1 font held, the catalog's table of a font of this name	
+Wat Phnom T4	Wat-PhnomT4	truth	truth	held,text	truth: 1 font held, 1 text of 8,497 letters read at 99.9 %	
+Wat Phnom T5		truth	truth	held	truth: 1 font held	

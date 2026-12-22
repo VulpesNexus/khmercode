@@ -29,11 +29,11 @@ test("a document's face can resolve a key without affecting a paste or a sibling
   assert.equal(read("limon", "Limon S1", "ë ‰ Â"), "ë ‰ Â");
   assert.equal(read("apsara", "ABCDEF+APSARA", "/ +"), ", +");
   assert.equal(read("apsara", "APSARA_2", "/ +"), ", ៎");
-  assert.equal(read("apsara", "APSARA_1", "/ +"), "/ ៎");
+  assert.equal(read("apsara", "APSARA_1", "/ +"), ", ៎");
   assert.equal(read("limon", "APSARA", "/ +"), K.toUnicode("/ +", "limon"));
   assert.equal(read("thom-toch-thoukmeas", "AngkorKhmer", "ÿ ‚"), "្ប ្ញ");
   assert.equal(K.toUnicode("ÿ ‚", "thom-toch-thoukmeas"), "្ឃ ៊");
-  assert.equal(K.toUnicode("/ +", "apsara"), "/ ៎");
+  assert.equal(K.toUnicode("/ +", "apsara"), ", ៎");
 });
 
 test("the 1997 Word specimen supplies a candidate only, and FANCY-11 has two builds", () => {
