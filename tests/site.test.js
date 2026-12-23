@@ -8,7 +8,7 @@ const fmt = n => n.toLocaleString("en");
 // Khek's table keyed by the Mac Roman characters a PDF gives: no layout of its own, and not counted as one.
 const REKEYED = ["khek-mac"];
 
-test("the figures of About are those of the data, of README, and of FINDINGS", () => {
+test("the figures of About are those of the data, of README, of DATA, and of FINDINGS", () => {
   const J = JSON.parse(read("data/layouts.json")).filter(l => !REKEYED.includes(l.id));
   const sum = k => J.reduce((n, l) => n + (l.count[k] || 0), 0), rows = f => read(f).trim().split("\n").length - 1;
   const want = {
@@ -33,15 +33,17 @@ test("the figures of About are those of the data, of README, and of FINDINGS", (
   assert.equal(read("data/figures.js"), tool.source(tool.figures()), "data/figures.js is stale: run node tools/figures.js");
   const F = require("../data/figures.js");
   for (const [k, v] of Object.entries(want)) assert.equal(F[k], v, k);
-  const readme = read("README.md"), findings = read("docs/FINDINGS.md");
+  const readme = read("README.md"), notes = read("docs/DATA.md"), findings = read("docs/FINDINGS.md");
   assert.ok(readme.includes(`It knows ${want.layouts} of them, read from ${want.fonts} fonts`));
   assert.ok(readme.includes(`checked on ${figures("letters")[0]} letters of real text`));
   assert.ok(readme.includes(`${figures("share")[0]} of the letters fall in words the dictionaries know`));
-  assert.ok(readme.includes(`Of the ${fmt(want.codes)} codes, ${fmt(want.catalog)} still rest on that catalog alone`));
+  assert.ok(notes.includes(`knows ${want.layouts} layouts, read from ${want.fonts} fonts`));
+  for (const k of ["letters", "share"]) assert.ok(notes.includes(figures(k)[0]), k);
+  assert.ok(notes.includes(`Of the ${fmt(want.codes)} codes, ${fmt(want.catalog)} still rest on that catalog alone`));
   const main = J.filter(l => !K.layouts.get(l.id).parent), codes = l => (l.count.agreed || 0) + (l.count.single || 0) + (l.count.ruled || 0);
   const only = main.reduce((n, l) => n + Object.values(l.grades).filter(g => g === "single:catalog").length, 0);
-  assert.ok(readme.includes(`the count is ${only} of ${fmt(main.reduce((n, l) => n + codes(l), 0))}.`));
-  assert.ok(readme.includes(`repeats ${codes(JSON.parse(read("data/layouts.json")).find(l => l.id === "khek-mac"))} codes`));
+  assert.ok(notes.includes(`the count is ${only} of ${fmt(main.reduce((n, l) => n + codes(l), 0))}.`));
+  assert.ok(notes.includes(`repeats ${codes(JSON.parse(read("data/layouts.json")).find(l => l.id === "khek-mac"))} codes`));
   assert.ok(findings.includes(`the tables give readings for ${fmt(want.codes)} codes`));
   assert.ok(findings.includes(`Another ${fmt(want.open)} codes are open`));
   for (const k of ["detected", "likely"]) assert.ok(findings.includes(figures(k)[0]), k);
