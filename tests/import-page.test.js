@@ -36,17 +36,20 @@ test("local imports can be edited, saved in the appropriate format, and survive 
     // it, since the dialog can be canceled and the page is not told.
     const printing = "window.print = () => {const l = printText.querySelector('.print-log'); window.printedLog = l ? l.textContent : ''; if (l) l.remove(); window.printed = printText.textContent}; saveBtn.click(); window.dispatchEvent(new Event('afterprint'))";
     await b.run(printing);
-    assert.deepEqual(await b.run("[printed.trim(), !!document.querySelector('#printText'), saves, printedLog.split('\\n').slice(0, 3), logLine.textContent.trim()]"), ["body", false, 0, ["Khmercode conversion log", "", "File: pages.pdf"], "Include a conversion log"]);
+    assert.deepEqual(await b.run("[printed.trim(), !!document.querySelector('#printText'), saves, printedLog.split('\\n').slice(0, 3), logLine.textContent.trim()]"), ["body", false, 0, ["Khmercode conversion log", "", "File: pages.pdf"], "Include a log"]);
     await drop("lesson.pdf", pdf(legacy("language", "limon"), { font: "ABCDEF+LimonS1" }),
       "dropLead.textContent === 'lesson.pdf' && importText.value !== 'body' && !saveBtn.disabled");
     // One with legacy text is saved as its own pages, with Khmer Unicode under them, beside its log.
     const saved = async name => { for (let i = 0; i < 80 && !await b.run("savedName === " + JSON.stringify(name) + " && !saveBtn.disabled"); i++) await new Promise(r => setTimeout(r, 60)); return b.run("[saves, savedName]"); };
     const readPDF = "a => KhmercodeDocuments.open(Khmercode, a, 'a.pdf').then(d => [d.convert(), d.fonts.length, d.pieces[0].font])";
-    assert.deepEqual(await b.run("[logLine.textContent.trim(), logLine.title.split('. ')[2]]"), ["Include a conversion log", "The PDF and its log come in one ZIP file."]);
+    assert.deepEqual(await b.run("[logLine.textContent.trim(), logLine.title.split('. ')[2]]"), ["Include a log", "The PDF and its log come in one ZIP file."]);
     await b.run("saves = 0; printed = ''; saveBtn.click()");
     assert.deepEqual(await saved("lesson-unicode.zip"), [1, "lesson-unicode.zip"]);
     const inZip = await b.run("savedBlob.arrayBuffer().then(async a => {const [d, l] = KhmercodeZip.read(new Uint8Array(a)).entries; return [d.name, l.name, await (" + readPDF + ")(await d.data()), new TextDecoder().decode(await l.data())]})");
     assert.deepEqual(inZip.slice(0, 3), ["lesson-unicode.pdf", "lesson-unicode-log.txt", [KH.language, 0, "KhmerLayer"]]);
+    // A stream with stray bytes after its end: some browsers drop what they had unpacked, and the page reads it itself.
+    assert.deepEqual(await b.run(`(async () => { const plain = new Uint8Array(400000).map((_, i) => (i * i >> 3) % 251), r = new Response(new Blob([plain]).stream().pipeThrough(new CompressionStream("deflate"))), packed = new Uint8Array(await r.arrayBuffer()), out = [];
+      for (const extra of [0, 1, 3]) { const d = new Uint8Array(packed.length + extra); d.set(packed); const u = await KhmercodePDFWrite.inflate(d); out.push(u.length === plain.length && u.every((x, i) => x === plain[i])); } return out; })()`), [true, true, true]);
     // An edit is saved in the layer.
     await b.run("logBox.click(); importText.value = 'កែ edited'; importText.dispatchEvent(new Event('input')); saves = 0; saveBtn.click()");
     assert.deepEqual(await saved("lesson-unicode.pdf"), [1, "lesson-unicode.pdf"]);

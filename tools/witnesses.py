@@ -14,8 +14,7 @@ Written here:
 - pan.tsv: the conversion tables of PAN Localization Cambodia (the 2008 converter), as resolved to bytes.
 - teuktrey.tsv and teuktrey-fonts.tsv: the tables of the Teuk Trey converter (Open Forum of Cambodia, 2001-2003), by
   the name each gives the glyph, and the fonts each table is for.
-- makers.tsv: tables made by the makers of fonts or of their software: Lin Chear's ABC converter (2004) and UniType's
-  Khmer.map (Unicode to the byte of the UT fonts). Also the readings of drawings and space widths from the
+- makers.tsv: the table made by the maker of a font: UniType's Khmer.map (Unicode to the byte of the UT fonts). Also the readings of drawings and space widths from the
   confirmation work. These belong to the machine family, even when read by more than one method.
 - ommony-imp.tsv: the byte table of Paeak Khmer '98 from Ekreach New (Om Mony) to Aksor Khmer.
 - eye.tsv and eye-sheets.tsv: the readings by eye of the sheets, from large drawings, with the fonts each sheet drew.
@@ -44,7 +43,6 @@ KHMEROS_TYPES = ["abc", "abc2", "abc3", "abc-zwsp", "limon", "truth", "baidok", 
 PAN = "hunt/transcoder/tables"
 PAN_TABLES = ["ABC", "ABCZS", "limon", "khek", "fk", "Acleda", "AnlongvillKhek", "Apsara", "BattSiem", "VORLEAK"]
 TEUKTREY = "hunt/retry/x"
-LINCHEAR = "hunt/transcoder/tables/ref_LinChear_cvt_ABC_2004.tsv"
 UNITYPE = "hunt/keyboards/maps/unitype_khmer_map_unicode_to_byte.tsv"
 OMMONY = "hunt/keyboards/maps/paeak98_ommony_imp_ekreach_to_aksor.tsv"
 SHEETS = "hunt/sheets"
@@ -194,11 +192,6 @@ def main():
     write(os.path.join(out, "teuktrey-fonts.tsv"), ["table", "version", "font"], fonts)
     # ---- makers ----
     rows = []
-    for r in tsv(os.path.join(W, LINCHEAR)):
-        b = int(r["legacy_bytes"], 16)
-        if b < 0x21: continue
-        u = unescape(r["unicode"])
-        if u and u != char(b): rows.append(("linchear", "ABC", code(char(b)), u))
     for r in tsv(os.path.join(W, UNITYPE)):
         if not r["font byte hex"]: continue
         u = "".join(chr(int(x[2:], 16)) for x in r["unicode"].split())

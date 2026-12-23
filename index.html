@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- The promise that nothing leaves the page, kept by the browser as well. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Khmercode: the Khmer transcoder</title>
 <meta name="description" content="Convert Khmer text typed with legacy fonts, such as Limon, ABC, and FK, to Unicode. The layout is found from the text itself. Runs in the browser and works offline.">
@@ -115,7 +117,7 @@
           <p class="field-help left-note" id="leftNote" hidden></p>
           <p class="field-help left-note" id="retryPassage" hidden>Does something look wrong? Paste the original passage into <a href="index.html" target="_blank" rel="noopener">a new <i>Khmercode</i> tab</a> to try another layout.</p>
         </div>
-        <label class="sys-check log-line" id="logLine" title="The log lists warnings, fonts, and layouts. In saved or printed text it follows the text." hidden><input type="checkbox" id="logBox" autocomplete="off" checked><span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Include a conversion log</label>
+        <label class="sys-check log-line" id="logLine" title="The log lists warnings, fonts, and layouts. In saved or printed text it follows the text." hidden><input type="checkbox" id="logBox" autocomplete="off" checked><span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>Include a log</label>
       </div>
       <details id="docReview" hidden>
         <summary>Review layouts</summary>
@@ -136,7 +138,7 @@
         <svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </summary>
       <div class="folded-body">
-        <p class="folded-note">Each layout is a table of the Khmer sign every key draws, read from the fonts that follow it. A variant is a layout for fonts that draw a few signs of their own; a draft rests on one kind of evidence only. If you can help for a missing or incomplete layout, <a href="https://github.com/VulpesNexus/khmercode/issues/new" target="_blank" rel="noopener">let us know</a>.</p>
+        <p class="folded-note">Each layout is a table of the Khmer sign every key draws, read from the fonts that follow it. A variant is a layout for fonts that draw a few signs of their own; a draft rests on one kind of evidence only. If you can help with a missing or incomplete layout, <a href="https://github.com/VulpesNexus/khmercode/issues/new" target="_blank" rel="noopener">let us know</a>.</p>
         <table class="layout-table">
           <thead><tr><th scope="col">Layout</th><th scope="col" class="num">Fonts</th><th scope="col">Evidence</th></tr></thead>
           <tbody id="layoutList"></tbody>
@@ -179,8 +181,8 @@
           <div class="how-block">
             <h3>Accuracy</h3>
             <p><i>Khmercode</i> holds <span data-figure="layouts">61</span> layouts (<span data-figure="variants">10</span> of them variants and <span data-figure="drafts">1</span> <span data-plural="drafts" data-one="draft" data-many="drafts">draft</span>) read from <span data-figure="fonts">984</span> fonts and <span data-figure="charted">10</span> more known from pictures only.</p>
-            <p>Their tables give a sign for <span data-figure="codes">10,781</span> codes. Of these, <span data-figure="agreed">9,300</span> are supported by two or more kinds of evidence, <span data-figure="single">544</span> rest on one (<span data-figure="catalog">132</span> of them on the <a href="https://www.khmerfonts.info/" target="_blank" rel="noopener">khmerfonts.info</a> catalog alone), and <span data-figure="ruled">937</span> needed a decision after review. Another <span data-figure="open">172</span> codes are left open, with no sign.</p>
-            <p>On <span data-figure="letters">58.19 million</span> letters of real text, <span data-figure="share">98.5 %</span> fall in words <a href="../khmeroman/"><i class="lean">Khmeroman</i></a>’s dictionaries know. From the first 1,500 characters of a text, this page names the right family first for <span data-figure="detected">648 of 676</span> real texts. Its “very likely” judgments were right for <span data-figure="likely">281 of 287</span>.</p>
+            <p>Their tables give a sign for <span data-figure="codes">10,782</span> codes. Of these, <span data-figure="agreed">9,300</span> are supported by two or more kinds of evidence, <span data-figure="single">544</span> rest on one (<span data-figure="catalog">132</span> of them on the <a href="https://www.khmerfonts.info/" target="_blank" rel="noopener">khmerfonts.info</a> catalog alone), and <span data-figure="ruled">938</span> needed a decision after review. Another <span data-figure="open">171</span> codes are open: most have a reading for some fonts only, and the others none.</p>
+            <p>On <span data-figure="letters">58.19 million</span> letters of real text, <span data-figure="share">98.5 %</span> fall in words <a href="../khmeroman/"><i class="lean">Khmeroman</i></a>’s dictionaries know. From the first 1,500 characters of a text, this page names the right group of related layouts first for <span data-figure="detected">648 of 676</span> real texts. Its “very likely” judgments were right for <span data-figure="likely">281 of 287</span>.</p>
           </div>
           <div class="how-block">
             <h3>How Detection Works</h3>
@@ -198,13 +200,13 @@
               <li>Pasting loses font names. Paste one layout at a time. If several layouts fit, add more text from the same source.</li>
               <li>Short passages can go unnoticed among Latin text. Check names, words split across lines, and punctuation against the original.</li>
               <li>DOCX, ODT, and RTF keep their formatting. Plain text saves as UTF-8.</li>
-              <li>PDF, HTML, XHTML, and Word 97–2003 files yield editable text only. Check column order and line breaks. Scans need <a id="ocrLink" href="https://khmerscan.com/" target="_blank" rel="noopener noreferrer" title="KhmerScan (opens in a new tab)">OCR</a> first.</li>
+              <li>A PDF keeps its pages, with Khmer Unicode under them. HTML, XHTML, and Word 97–2003 files yield editable text only. Check column order and line breaks. Scans need <a id="ocrLink" href="https://khmerscan.com/" target="_blank" rel="noopener noreferrer" title="KhmerScan (opens in a new tab)">OCR</a> first.</li>
               <li>To try another layout without closing a document, paste the original passage into a new <i>Khmercode</i> tab.</li>
             </ul>
           </div>
           <div class="how-block" id="wantedFonts">
             <h3>Wanted Fonts</h3>
-            <p>Some fonts survive only in pictures or old documents. A font file, keyboard chart, or sample of text can help settle a missing key. See the <a href="docs/WANTED.md" target="_blank" rel="noopener">list of wanted fonts</a>.</p>
+            <p>Some fonts survive only in pictures or old documents. A font file, keyboard chart, or sample of text can help settle a missing key. See the <a href="https://github.com/VulpesNexus/khmercode/blob/main/docs/WANTED.md" target="_blank" rel="noopener">list of wanted fonts</a>.</p>
             <p>For a correction, include the font name, the original keys, and the Khmer spelling you expected.</p>
             <p>To share a layout or report a correction, write to <span class="project-address">pu.barang.kmeng.steav☆gmail.com</span> (☆ → @).</p>
           </div>
@@ -212,16 +214,17 @@
             <h3>Offline &amp; Private</h3>
             <p>Your browser reads and converts documents locally. The page works offline from a copy on disk.</p>
             <p>A link from <i>Khmeroman</i> can carry text after the # in its address. Your browser may keep a copy in its history. For sensitive text, open <i>Khmercode</i> separately and paste it here.</p>
-            <p><i>Khmercode</i> is free and open source.</p>
+            <p><i>Khmercode</i> is free and open source, except its wordmark and icon.</p>
           </div>
           <div class="how-block how-lead">
             <h3>Sources &amp; Credits</h3>
             <ul class="how-list related" id="credits">
-              <li><a href="https://www.khmerfonts.info/" target="_blank" rel="noopener">Khmer fonts</a><span class="source-note">khmerfonts.info, a long-running catalog of Khmer typefaces. Its tables were consulted as a witness and are not included. GPL 2 or later.</span></li>
+              <li><a href="https://www.khmerfonts.info/" target="_blank" rel="noopener">Khmer fonts</a><span class="source-note">khmerfonts.info, a long-running catalog of Khmer typefaces. Its tables were consulted as a witness and are not copied here. A few readings rest on it alone and are marked so. GPL 2 or later.</span></li>
               <li><a href="https://sourceforge.net/p/khmer/code/" target="_blank" rel="noopener">KhmerOS Khmer Converter</a><span class="source-note">Its tables give the codes that rest on them alone. LGPL 2.1 or later. Those of PAN Localization Cambodia and Teuk Trey are kept as evidence.</span></li>
+              <li><a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener">Mozilla PDF.js</a><span class="source-note">Reads PDFs, in a modified build. Apache License 2.0.</span></li>
               <li><a href="https://github.com/silnrsi/khmerlbdict" target="_blank" rel="noopener">SIL Khmer <span class="whole">line-breaking</span> dictionary</a><span class="source-note">Its words rate each reading. MIT.</span></li>
               <li><a href="https://github.com/google/language-resources/tree/master/km/data" target="_blank" rel="noopener">Google Khmer lexicon</a><span class="source-note">How usual each sign is after another, counted over its words. CC BY 4.0.</span></li>
-              <li><span class="credit-name">The makers of the fonts</span><span class="source-note">Om Mony, Khek Brothers, Long Bolay, Vann Chansaren, Pierre Thivet, D. Kanjahn, Phal Channa, Vong Sotheara, <span class="whole">DC-Cam</span>, UniType, and many more, some unnamed. <a href="docs/FINDINGS.md" target="_blank" rel="noopener"><i>FINDINGS.md</i></a> names them where they are known.</span></li>
+              <li><span class="credit-name">The makers of the fonts</span><span class="source-note">Om Mony, Khek Brothers, Long Bolay, Vann Chansaren, Pierre Thivet, D. Kanjahn, Phal Channa, Vong Sotheara, <span class="whole">DC-Cam</span>, UniType, and many more, some unnamed. <a href="https://github.com/VulpesNexus/khmercode/blob/main/docs/FINDINGS.md" target="_blank" rel="noopener"><i>FINDINGS.md</i></a> names them where they are known.</span></li>
               <li><span class="credit-name">This page</span><span class="source-note">Set in Arimo, Cambo, Tinos, and Noto Serif Khmer, under the SIL Open Font License. The wordmark and the icon are built from AngloAngkor, a commercial font, under its license, and are not covered by the MIT License.</span></li>
             </ul>
           </div>
@@ -241,5 +244,12 @@
   <p>Made by Pu Barang with love. <span class="solid">Phnom Penh, 2026.</span><br>MIT License. Version <span id="version">0.3</span>, see the <a href="https://github.com/VulpesNexus/khmercode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.<br>Contact: <span class="project-address">pu.barang.kmeng.steav☆gmail.com</span> <span class="solid">(☆ → @).</span></p>
 </footer>
 <noscript><p class="notice">This page needs JavaScript: the conversion is computed in your browser.</p></noscript>
+<script>
+  // Written for the oldest browsers, where the scripts above stop before they start and the page would only stay empty.
+  window.addEventListener("load", function () {
+    if (!document.getElementById("network").textContent || !Array.prototype.at || !Object.hasOwn)
+      document.getElementById("outputEmpty").textContent = "This page could not start. Your browser may be too old for it: try a current version of Chrome, Edge, Firefox, or Safari.";
+  });
+</script>
 </body>
 </html>

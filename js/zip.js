@@ -21,11 +21,26 @@
   const u16 = (b, i) => b[i] | b[i + 1] << 8, u32 = (b, i) => (b[i] | b[i + 1] << 8 | b[i + 2] << 16 | b[i + 3] << 24) >>> 0;
   const put16 = (b, i, v) => { b[i] = v & 0xFF; b[i + 1] = v >>> 8 & 0xFF; };
   const put32 = (b, i, v) => { b[i] = v & 0xFF; b[i + 1] = v >>> 8 & 0xFF; b[i + 2] = v >>> 16 & 0xFF; b[i + 3] = v >>> 24 & 0xFF; };
-  async function pipe(bytes, transform) {
-    return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(transform)).arrayBuffer());
+  async function pipe(bytes, transform, most = Infinity) {
+    const r = new Blob([bytes]).stream().pipeThrough(transform).getReader(), chunks = [];
+    let n = 0;
+    for (;;) {
+      const { done, value } = await r.read();
+      if (done) break;
+      if ((n += value.length) > most) { r.cancel().catch(() => {}); throw new ZipError("limit", "too much data"); }
+      chunks.push(value);
+    }
+    const out = new Uint8Array(n);
+    let at = 0;
+    for (const c of chunks) { out.set(c, at); at += c.length; }
+    return out;
   }
-  const canInflate = typeof DecompressionStream !== "undefined";
-  const canDeflate = typeof CompressionStream !== "undefined";
+  // Some browsers have the streams and not this format.
+  const can = Stream => { try { new Stream("deflate-raw"); return true; } catch { return false; } };
+  const canInflate = typeof DecompressionStream !== "undefined" && can(DecompressionStream);
+  const canDeflate = typeof CompressionStream !== "undefined" && can(CompressionStream);
+  // What the entries of one package may hold in all, unpacked: a small file can be made to unpack to anything.
+  const MOST = 256 * 1024 * 1024;
 
   // The entries of a package, in their order: { name, method, flags, crc, csize, usize, local, central, end, data() }.
   const u64 = (b, i) => u32(b, i) + u32(b, i + 4) * 0x100000000;
@@ -55,7 +70,7 @@
     if (count === 0xFFFF || start === 0xFFFFFFFF) throw new ZipError("corrupt", "ZIP64 fields with no ZIP64 record");
     if (start + size > bytes.length) throw new ZipError("corrupt", "central directory out of bounds");
     const entries = [];
-    let p = start;
+    let p = start, unpacked = 0;
     for (let k = 0; k < count; k++) {
       if (u32(bytes, p) !== 0x02014b50) throw new ZipError("corrupt", "bad central header");
       const flags = u16(bytes, p + 8), method = u16(bytes, p + 10), crc = u32(bytes, p + 16);
@@ -87,11 +102,13 @@
       entry.data = async () => {
         if (entry.encrypted) throw new ZipError("password", "encrypted entry");
         let out;
+        if (usize > MOST - unpacked || csize > MOST - unpacked) throw new ZipError("limit", "too much data in " + name);
         if (method === 0) out = entry.raw();
         else if (method === 8) {
           if (!canInflate) throw new ZipError("browser", "this browser cannot decompress");
-          try { out = await pipe(entry.raw(), new DecompressionStream("deflate-raw")); } catch { throw new ZipError("corrupt", "bad compressed data in " + name); }
+          try { out = await pipe(entry.raw(), new DecompressionStream("deflate-raw"), MOST - unpacked); } catch (e) { throw e.kind ? e : new ZipError("corrupt", "bad compressed data in " + name); }
         } else throw new ZipError("corrupt", "unknown compression in " + name);
+        unpacked += out.length;
         if (crc32(out) !== crc) throw new ZipError("corrupt", "checksum of " + name);
         return out;
       };

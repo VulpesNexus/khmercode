@@ -36,14 +36,26 @@
   const escapeAttr = s => escapeXml(s).replace(/"/g, "&quot;");
 
   // ---- A small XML scanner: tags and the text between them, with their places in the source ----
-  const TAG = /<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<!\[CDATA\[[\s\S]*?\]\]>|<!DOCTYPE[^>]*>|<(\/?)([A-Za-z_][\w:.-]*)((?:\s+[^\s=>/]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>/g;
+  // What is not a tag is passed over by its end, looked for once: a file made to never end one is refused, not scanned again
+  // from each place where one could begin.
+  const TAG = /<(\/?)([A-Za-z_][\w:.-]*)((?:\s+[^\s=>/]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>/y, ASIDE = [["<!--", "-->"], ["<![CDATA[", "]]>"], ["<?", "?>"], ["<!DOCTYPE", ">"]];
   function* scan(xml) {
-    TAG.lastIndex = 0;
-    let at = 0, m;
-    while ((m = TAG.exec(xml))) {
-      if (m.index > at) yield { text: true, start: at, end: m.index };
-      if (m[2]) yield { name: m[2], close: !!m[1], empty: !!m[4], attrs: m[3], start: m.index, end: TAG.lastIndex };
-      at = TAG.lastIndex;
+    let at = 0, from = 0;
+    for (let i; (i = xml.indexOf("<", from)) >= 0;) {
+      const aside = ASIDE.find(([open]) => xml.startsWith(open, i));
+      let m = null, end;
+      if (aside) {
+        end = xml.indexOf(aside[1], i + aside[0].length);
+        if (end < 0) throw new DocError("corrupt", "unended " + aside[0]);
+        end += aside[1].length;
+      } else {
+        TAG.lastIndex = i;
+        if (!(m = TAG.exec(xml))) { from = i + 1; continue; }
+        end = TAG.lastIndex;
+      }
+      if (i > at) yield { text: true, start: at, end: i };
+      if (m) yield { name: m[2], close: !!m[1], empty: !!m[4], attrs: m[3], start: i, end };
+      at = from = end;
     }
     if (at < xml.length) yield { text: true, start: at, end: xml.length };
   }
@@ -72,10 +84,11 @@
       const layout = pieces[i].fixed || pieces[i].preserve ? null : layoutOf(pieces[i].font);
       if (!layout) { pieces[i].out = null; i++; continue; }
       let j = i + 1;
-      while (j < pieces.length && pieces[j].soft && !pieces[j].fixed && !pieces[j].preserve && pieces[j].para === pieces[i].para && pieces[j].font === pieces[i].font) j++;
+      while (j < pieces.length && j < i + 2000 && pieces[j].soft && !pieces[j].fixed && !pieces[j].preserve && pieces[j].para === pieces[i].para && pieces[j].font === pieces[i].font) j++;
       const seg = pieces.slice(i, j), texts = seg.map(p => legacyText(p.text)), joined = texts.join("");
       const conv = s => s ? K.toUnicode(s, layout, null, pieces[i].font) : "";
-      const wordAround = q => { let s = q, e = q; while (s > 0 && !/\s/.test(joined[s - 1])) s--; while (e < joined.length && !/\s/.test(joined[e])) e++; return [s, e]; };
+      // The word around a place, or as much of it as a cluster could reach.
+      const wordAround = q => { let s = q, e = q; while (s > Math.max(0, q - 64) && !/\s/.test(joined[s - 1])) s--; while (e < joined.length && e < q + 64 && !/\s/.test(joined[e])) e++; return [s, e]; };
       const clean = q => { const [s, e] = wordAround(q); return s === q || e === q || conv(joined.slice(s, q)) + conv(joined.slice(q, e)) === conv(joined.slice(s, e)); };
       const cuts = [0];
       let at = 0;
@@ -84,8 +97,9 @@
         let q = at;
         if (!clean(q)) {
           const [s, e] = wordAround(q);
-          q = s;                                              // the whole word, failing a closer place
-          for (let d = 1; d < 12; d++) { if (q !== s) break; if (at - d > s && clean(at - d)) q = at - d; else if (at + d < e && clean(at + d)) q = at + d; }
+          const word = s === 0 || /\s/.test(joined[s - 1]) ? s : at;
+          q = word;                                           // the whole word, failing a closer place
+          for (let d = 1; d < 12; d++) { if (q !== word) break; if (at - d > s && clean(at - d)) q = at - d; else if (at + d < e && clean(at + d)) q = at + d; }
           moved++;
         }
         cuts.push(Math.max(cuts[cuts.length - 1], q));
@@ -185,7 +199,8 @@
   }
 
   // ---- Word (.docx) ----
-  const W_PARTS = /^word\/(document|header\d*|footer\d*|footnotes|endnotes|comments)\.xml$/;
+  const W_PARTS = /^word\/(document\d*|header\d*|footer\d*|footnotes|endnotes|comments)\.xml$/;
+  const W_MAIN = /^word\/document\d*\.xml$/;
   const SLOTS = ["ascii", "hAnsi", "eastAsia", "cs"], THEMES = { ascii: "asciiTheme", hAnsi: "hAnsiTheme", eastAsia: "eastAsiaTheme", cs: "cstheme" };
   const fontsOf = attrs => { const a = attrsOf(attrs), o = {}; for (const s of SLOTS) { if (a["w:" + s] !== undefined) o[s] = a["w:" + s]; if (a["w:" + THEMES[s]] !== undefined) o[THEMES[s]] = a["w:" + THEMES[s]]; } if (a["w:hint"]) o.hint = a["w:hint"]; return o; };
   function docxStyles(xml) {
@@ -236,16 +251,19 @@
   function docxPieces(xml, part, ctx) {
     const pieces = [], paras = [];
     let para = 0, run = null, runs = [], inRPr = 0, inT = null, hard = true, inPPr = false, rPr = null;
+    // What Word does not show: deleted or moved text, hidden text, and the copy of a drawing kept for older programs.
+    let unseen = 0;
     for (const t of scan(xml)) {
       if (t.text) {
         if (inT && run) {
-          pieces.push({ part, text: xmlText(xml.slice(t.start, t.end)), run, para: paras.length ? paras.at(-1).id : -1, soft: !hard, start: t.start, end: t.end, tag: inT });
+          pieces.push({ part, text: xmlText(xml.slice(t.start, t.end)), run, para: paras.length ? paras.at(-1).id : -1, soft: !hard, start: t.start, end: t.end, tag: inT, unseen: unseen > 0 || !!run.flags.vanish });
           run.pieces.push(pieces.at(-1));
           hard = false;
         }
         continue;
       }
       const n = t.name;
+      if (!t.empty && (n === "w:del" || n === "w:moveFrom" || n === "mc:Fallback")) unseen += t.close ? -1 : 1;
       if (n === "w:p") {
         if (!t.close && !t.empty) paras.push({ id: ++para, style: null });
         else if (t.close) paras.pop();
@@ -262,12 +280,12 @@
         run.children.push(t);
         if (n === "w:rFonts") { run.fonts = fontsOf(t.attrs); run.rFonts = t; }
         else if (n === "w:rStyle") run.style = attrsOf(t.attrs)["w:val"];
-        else if (n === "w:cs" || n === "w:rtl") { const v = attrsOf(t.attrs)["w:val"]; run.flags[n.slice(2)] = v !== "0" && v !== "false"; }
+        else if (n === "w:cs" || n === "w:rtl" || n === "w:vanish") { const v = attrsOf(t.attrs)["w:val"]; run.flags[n.slice(2)] = v !== "0" && v !== "false"; }
       } else if ((n === "w:t" || n === "w:delText") && run) {
         if (!t.close && !t.empty) inT = { start: t.start, end: t.end, attrs: t.attrs }; else inT = null;
       }
-      if (run && !t.close && !inRPr && (n === "w:tab" || n === "w:br" || n === "w:cr"))
-        pieces.push({ part, text: n === "w:tab" ? "\t" : "\n", para: paras.at(-1)?.id ?? -1, fixed: true });
+      if (run && !t.close && !inRPr && (n === "w:tab" || n === "w:ptab" || n === "w:br" || n === "w:cr" || n === "w:noBreakHyphen"))
+        pieces.push({ part, text: n === "w:noBreakHyphen" ? "\u2011" : n === "w:br" || n === "w:cr" ? "\n" : "\t", para: paras.at(-1)?.id ?? -1, fixed: true, unseen: unseen > 0 });
       if (HARD_W.has(n)) hard = true;
     }
     for (const p of pieces) if (!p.fixed) p.font = docxFont(ctx, p.run.pStyle, p.run.style, p.run.fonts, p.run.flags, p.text);
@@ -299,14 +317,14 @@
   }
   async function readDocx(zip, K) {
     const text = async name => { const e = zip.get(name); return e ? new TextDecoder().decode(await e.data()) : null; };
-    if (!zip.get("word/document.xml")) throw new DocError("corrupt", "no word/document.xml");
+    if (!zip.entries.some(e => W_MAIN.test(e.name))) throw new DocError("corrupt", "no word/document.xml");
     const parts = new Map();
     for (const e of zip.entries) if (W_PARTS.test(e.name)) parts.set(e.name, await text(e.name));
     const st = docxStyles(await text("word/styles.xml"));
     const ctx = { ...st, theme: docxTheme(await text("word/theme/theme1.xml")), known: f => !!K.fontInfo(f) };
     const pieces = [];
-    const order = n => n === "word/document.xml" ? 0 : /header|footer/.test(n) ? 1 : 2;
-    for (const [name, xml] of [...parts].sort((a, b) => order(a[0]) - order(b[0]))) pieces.push(...docxPieces(xml, name, ctx).map(p => Object.assign(p, { para: name + ":" + p.para })));
+    const order = n => W_MAIN.test(n) ? 0 : /header|footer/.test(n) ? 1 : 2;
+    for (const [name, xml] of [...parts].sort((a, b) => order(a[0]) - order(b[0]))) for (const p of docxPieces(xml, name, ctx)) pieces.push(Object.assign(p, { para: name + ":" + p.para }));
     return {
       pieces,
       async save() {
@@ -448,7 +466,7 @@
             edits.push([p.start, p.end, `<text:span text:style-name="${styles.get(key)}">${odtEscape(p.out)}</text:span>`]);
           }
           if (!edits.length) continue;
-          const props = key => { const [size, weight, slant] = key.split("|"); let s = ""; for (const [k, v] of [["font-size", size], ["font-weight", weight], ["font-style", slant]]) if (v) s += ` fo:${k}="${v}" style:${k}-complex="${v}" style:${k}-asian="${v}"`; return s; };
+          const props = key => { const [size, weight, slant] = key.split("|"); let s = ""; for (const [k, v] of [["font-size", size], ["font-weight", weight], ["font-style", slant]]) if (v) s += ` fo:${k}="${escapeAttr(v)}" style:${k}-complex="${escapeAttr(v)}" style:${k}-asian="${escapeAttr(v)}"`; return s; };
           const defs = [...styles].map(([key, n]) => `<style:style style:name="${n}" style:family="text"><style:text-properties style:font-name="${escapeAttr(REPLACEMENT)}" style:font-name-asian="${escapeAttr(REPLACEMENT)}" style:font-name-complex="${escapeAttr(REPLACEMENT)}"${props(key)}/></style:style>`).join("");
           const face = `<style:font-face style:name="${escapeAttr(REPLACEMENT)}" svg:font-family="&apos;${escapeAttr(REPLACEMENT)}&apos;"/>`;
           const has = re => re.exec(xml);
@@ -540,7 +558,7 @@
     let i = 0;
     while (i < n) {
       const c = src[i], start = i;
-      if (c === "{") { skipChars = 0; stack.push(state); state = { ...state, open: i, owns: false }; firstInGroup = true; depth++; i++; continue; }
+      if (c === "{") { if (depth > 5000) throw new DocError("limit", "RTF nesting"); skipChars = 0; stack.push(state); state = { ...state, open: i, owns: false }; firstInGroup = true; depth++; i++; continue; }
       if (c === "}") {
         skipChars = 0;
         if (depth === tableDepth) { tableEnd = i; tableDepth = -1; }
@@ -621,7 +639,7 @@
       else if (w === "uc" && v >= 0) state.uc = v;
       else if (w === "deleted") { state.deleted = v !== 0; }
       else if (w === "u") { const code = v < 0 ? v + 65536 : v; add(String.fromCharCode(code), start, i); if (!state.skip && !state.table) skipChars = state.uc; }
-      else if (SYMBOL_RTF[w]) add(SYMBOL_RTF[w], start, i);
+      else if (Object.hasOwn(SYMBOL_RTF, w)) add(SYMBOL_RTF[w], start, i);
       else if (HARD_RTF.has(w)) { flush(); hard = true; if (w === "par" || w === "sect" || w === "row" || w === "cell" || w === "nestcell") para++; }
     }
     flush();
@@ -632,6 +650,7 @@
       p.fontId = p.font ?? deff;
       p.font = fonts.get(p.fontId)?.name || "";
       if (paired.has(p.upr) && !p.ud) p.fallback = true;
+      if (p.deleted) p.unseen = true;
     }
     return {
       pieces,
@@ -639,7 +658,7 @@
       // that the entries of the legacy fonts, and the text left in them, stay as they were.
       async save() {
         const edits = [], used = pieces.some(p => p.out != null && p.out.trim());
-        const id = Math.max(-1, ...fonts.keys()) + 1;
+        const id = [...fonts.keys()].reduce((a, b) => Math.max(a, b), -1) + 1;
         const escape = t => t.split("").map(c => c === "\\" || c === "{" || c === "}" ? "\\" + c : c.charCodeAt(0) < 0x80 ? c : `\\u${c.charCodeAt(0) > 32767 ? c.charCodeAt(0) - 65536 : c.charCodeAt(0)}?`).join("");
         // The complex-script font is set as Word writes it (\rtlch\fcs1 \afN \ltrch\fcs0): a bare \afN inside a tracked
         // change makes Word 2013 drop the change and keep its text as ordinary text (Word 2013, 2026-12-21).
@@ -686,7 +705,7 @@
     if (starts(bytes, 0x50, 0x4B, 0x03, 0x04) || starts(bytes, 0x50, 0x4B, 0x05, 0x06)) {
       try {
         const zip = Zip.read(bytes);
-        if (zip.get("word/document.xml")) return "docx";
+        if (zip.entries.some(x => W_MAIN.test(x.name))) return "docx";
         if (isOdt(zip)) return "odt";
       } catch { return e === "odt" ? "odt" : e === "docx" || e === "docm" || e === "dotx" ? "docx" : "zip"; }
       return "zip";
@@ -702,7 +721,7 @@
     if (/^(?:html?|xhtml|xht)$/.test(e) || /^<(?:!doctype\s+html\b|html\b|head\b|body\b)/i.test(markup))
       return /^(?:xhtml|xht)$/.test(e) || /^<\?xml\b/i.test(head) ? "xhtml" : "html";
     if (/^(?:xml|svg|xsl|xsd|od[sp]|ot[pt]|xlsx|pptx)$/.test(e) || /^<\?xml\b/i.test(head)) return "unsupported";
-    return e === "doc" || e === "dot" ? "doc" : "text";
+    return (e === "doc" || e === "dot") && probe.includes(0) ? "doc" : "text";
   }
   function decodePlain(bytes) {
     const encoding = starts(bytes, 0xff, 0xfe) ? "utf-16le" : starts(bytes, 0xfe, 0xff) ? "utf-16be" : "utf-8";
@@ -776,8 +795,64 @@
     }
     return out.map(l => l.sort((a, b) => a[1] - b[1]).map(x => x[0]).join(" "));
   }
+  // The reader can take two printed lines for one run, the second under the first or beside it. Each gets its own part of
+  // the text: what stands on each is converted alone, and must be what the whole has there.
+  function printedLines(run, convert) {
+    const { marks, source, text } = run, cuts = [[0, 0]];
+    for (let k = 1; k < (marks?.length || 0); k++) {
+      if (Math.abs(marks[k][3] - marks[k - 1][3]) <= marks[k][4] * 0.5) continue;
+      const [s, t] = cuts.at(-1), before = convert(source.slice(s, marks[k][0]));
+      if (before === null || !text.startsWith(before, t)) return [run];
+      cuts.push([marks[k][0], t + before.length]);
+    }
+    return cuts.map(([s, t], i) => {
+      const [s1, t1] = cuts[i + 1] || [source.length, text.length], own = marks?.filter(m => m[0] >= s && (m[0] < s1 || i === cuts.length - 1)).map(m => [m[0] - s, ...m.slice(1)]);
+      return { ...run, source: source.slice(s, s1), text: text.slice(t, t1), marks: own?.length ? own : marks, xs: run.xs?.slice(s, s1), ends: run.ends?.slice(s, s1) };
+    });
+  }
+  // The words of a source, [start, end] each. What parts them is a key that gives a space. In some layouts another key
+  // does, and the space bar gives a break with no width, but only between Khmer letters: the way to cut that gives as many
+  // words as the text has is taken.
+  function typedWords({ source, text }, convert) {
+    const gaps = new Map(), count = (text.match(/\S+/g) || []).length;
+    for (const c of source) if (!gaps.has(c)) gaps.set(c, /^\s+$/.test(convert(c) ?? c));
+    const cut = gap => {
+      const out = [];
+      let from = -1;
+      for (let k = 0; k <= source.length; k++) {
+        if (k === source.length || gap(source[k])) { if (from >= 0) out.push([from, k]); from = -1; }
+        else if (from < 0) from = k;
+      }
+      return out;
+    };
+    const ways = [c => gaps.get(c), c => c !== " " && gaps.get(c), c => /\s/.test(c)].map(cut);
+    return ways.find(w => w.length === count) || ways[0];
+  }
+  // Which characters of the source each cluster of the text was typed with: [place in the text, place in the source], one
+  // after the other. A cluster is converted alone, and must come out as it stands in the text. Where that fails, the
+  // rest of the word is left out, and shares the room there is.
+  function clusterStarts({ source, text, words }, clusters, convert) {
+    const b = [...text.matchAll(/\S+/g)], out = [];
+    if (words.length !== b.length) return out;
+    b.forEach((word, i) => {
+      const typed = source.slice(...words[i]), end = typed.length;
+      let from = 0, at = 0;
+      for (const c of clusters(word[0])) {
+        // A break with no width comes from the space bar, which gives a space here, where no letter follows it.
+        const open = s => s?.replace(/[\s\u200b]+$/, ""), want = open(c);
+        if (want) while (typed[from] === " ") from++;
+        out.push([word.index + at, words[i][0] + from]);
+        let k = 1;
+        while (from + k <= end && k <= 16 && open(convert(typed.slice(from, from + k))) !== want) k++;
+        if (from + k > end || k > 16) return;
+        if (want !== c) while (typed[from + k] === " ") k++;
+        from += k; at += c.length;
+      }
+    });
+    return out;
+  }
   // What the layer of each page to correct spells. A page needs one where a font was converted or a line edited.
-  function corrections(pieces, text) {
+  function corrections(pieces, text, convert, clusters) {
     const lines = [], said = p => (p.out ?? p.text).replace(/[\r\n]+/g, " ");
     for (const p of pieces) {
       if (!lines.length || lines.at(-1).para !== p.para) lines.push({ para: p.para, page: p.page, pieces: [] });
@@ -796,14 +871,25 @@
         return;
       }
       let before = null;
+      const first = page.runs.length;
       for (const p of l.pieces) {
         page.needed ||= p.out != null || !!p.mode;
-        const run = { at: p.at, width: p.width, marks: p.marks, source: p.source ?? p.text, text: said(p) };
+        const run = { at: p.at, width: p.width, marks: p.marks, xs: p.xs, ends: p.ends, source: p.source ?? p.text, text: said(p) };
         // A sign drawn apart from its letter joins it: PDFium sorts what overlaps by its place, and would part them.
         const sign = before && /[\u1780-\u17d3]$/.test(before.text) && run.text.match(/^(?:\u17d2[\u1780-\u17b3]|[\u17b4-\u17d1\u17dd])+/);
         if (sign) { before.text += sign[0]; run.text = run.text.slice(sign[0].length); }
-        page.runs.push(run);
-        if (run.text) before = run;
+        const alone = s => p.mode ? null : p.out == null ? s.replace(/[\r\n]+/g, " ") : convert(p.font, s), parts = printedLines(run, alone);
+        for (const part of parts) { part.words = typedWords(part, alone); part.starts = clusterStarts(part, clusters, alone); }
+        page.runs.push(...parts);
+        if (run.text) before = parts.at(-1);
+      }
+      // Spaces that end a printed line show nothing, and a selection would run on past the words.
+      let end = true;
+      for (let k = page.runs.length - 1; k >= first; k--) {
+        const run = page.runs[k], up = m => m ? m[3] : 0;
+        if (k < page.runs.length - 1 && page.runs[k + 1].at === run.at && up(run.marks?.at(-1)) !== up(page.runs[k + 1].marks?.[0])) end = true;
+        if (end) run.text = run.text.trimEnd();
+        if (run.text) end = false;
       }
     });
     return [...pages.values()].filter(p => p.needed);
@@ -811,7 +897,18 @@
   async function correctPDF(K, doc, bytes, name, text) {
     const node = typeof module !== "undefined" && module.exports;
     const writer = node ? require("./pdf-write.js") : root.KhmercodePDFWrite, reader = node ? require("./pdf.js") : root.KhmercodePDF;
-    const pages = corrections(doc.pieces, text);
+    const layouts = new Map(doc.fonts.map(f => [f.name, f.layout]));
+    // The same few letters are converted again and again to find which key each came from.
+    const known = new Map();
+    const convert = (font, s) => {
+      if (!layouts.get(font)) return null;
+      if (!known.has(font)) known.set(font, new Map());
+      const mine = known.get(font);
+      let out = mine.get(s);
+      if (out === undefined) { out = K.toUnicode(legacyText(s), layouts.get(font), null, font); if (s.length <= 16 && mine.size < 100000) mine.set(s, out); }
+      return out;
+    };
+    const pages = corrections(doc.pieces, text, convert, writer.clusters);
     if (!pages.length) throw new DocError("nothing");
     let copy, back;
     try { copy = await writer.correct(bytes, pages, { pageCount: doc.pages }); }
@@ -831,6 +928,7 @@
     if (off || back.leaks || back.pages !== doc.pages) throw new DocError("check", off ? "page " + off.page : back.leaks + " characters left");
     return copy;
   }
+  const refused = e => e instanceof DocError ? e : new DocError(["password", "limit", "browser"].includes(e.kind) ? e.kind : "corrupt", e.message);
   async function open(K, bytes, name, decodeText) {
     if (bytes.length > 50 * 1024 * 1024) throw new DocError("limit", "Document exceeds 50 MB");
     const kind = kindOf(bytes, name);
@@ -840,11 +938,12 @@
       try { zip = Zip.read(bytes); } catch (e) { throw new DocError("corrupt", e.message); }
       if (zip.entries.some(e => e.encrypted)) throw new DocError("password", "encrypted entries");
       if (kind === "odt" && zip.get("META-INF/manifest.xml")) {
-        const manifest = new TextDecoder().decode(await zip.get("META-INF/manifest.xml").data());
+        let manifest;
+        try { manifest = new TextDecoder().decode(await zip.get("META-INF/manifest.xml").data()); } catch (e) { throw refused(e); }
         if (/manifest:encryption-data/.test(manifest)) throw new DocError("password", "encrypted OpenDocument");
       }
       try { doc = kind === "docx" ? await readDocx(zip, K) : await readOdt(zip); }
-      catch (e) { throw e instanceof DocError ? e : new DocError(e.kind === "password" ? "password" : "corrupt", e.message); }
+      catch (e) { throw refused(e); }
     } else if (kind === "rtf") doc = readRtf(bytes, K);
     else if (imports.has(kind)) doc = await imported(K, bytes, name, kind);
     else if (kind === "text") {
@@ -854,7 +953,11 @@
     } else throw new DocError(kind === "password" ? "password" : "unsupported", kind, { format: kind });
     doc.format = kind;
     const fonts = new Map();
+    let before = null;
     for (const p of doc.pieces) {
+      // A word can be split over several runs: they are judged as one text.
+      const joined = p.soft && before && !before.fixed && !before.preserve && before.font === p.font && before.para === p.para;
+      before = p;
       if (p.fixed) continue;
       const f = fonts.get(p.font) || fonts.set(p.font, { name: p.font, chars: 0, parts: [] }).get(p.font);
       if (fonts.size > 512) throw new DocError("limit", "Too many different fonts");
@@ -866,11 +969,11 @@
         else f.protectedScript ||= "other-script";
         continue;
       }
-      if (f.chars < 400000) f.parts.push(p.text.slice(0, 400000 - f.chars));
+      if (f.chars < 400000) f.parts.push((joined || !f.parts.length ? "" : "\n") + p.text.slice(0, 400000 - f.chars));
       f.chars += p.text.length;
     }
     for (const f of fonts.values()) {
-      f.text = f.parts.join("\n");
+      f.text = f.parts.join("");
       delete f.parts;
       f.decision = kind === "text" ? decide(K, f.name, f.text) : classify(K, f);
       f.layout = f.decision.layout;
@@ -882,7 +985,7 @@
     function preview() {
       let out = "", para = null;
       for (const p of doc.pieces) {
-        if (p.fallback) continue;
+        if (p.fallback || p.unseen) continue;
         if (para !== null && p.para !== para) out += "\n";
         para = p.para;
         out += p.out ?? p.text;

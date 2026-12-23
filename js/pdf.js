@@ -490,10 +490,57 @@
         }
         const str = item.str.replace(/\S[\s\S]*\S|\S/u, span.used ? "" : span.text);
         span.used = true;
-        if (str || item.hasEOL) yield { ...item, str };
+        if (str || item.hasEOL) yield { ...item, str, places: null };
       }
     }
   }
+
+  // Some files print a letter twice, a hair apart, to make it bold, or a whole word or line again over itself. It is read
+  // once. Two letters are one when they are the same letter of the same font, and begin and end on the same spot: a
+  // subscript that a font names as its plain letter begins where the next letter does, and has no width. In real files the
+  // two prints are within 0.02 of the letter size, and the closest letters that are meant twice, the dots of a narrow font,
+  // from 0.045 on. A word is left out only when each of its letters is there already, for new text can be laid over old.
+  function printedOnce(item, drawn) {
+    const { places, str } = item;
+    if (!places || !str.trim()) return item;
+    const cell = (Math.hypot(item.transform[2], item.transform[3]) || 1) * 0.03, letters = [];
+    const same = (p, q) => p.every((v, i) => Math.abs(v - q[i]) < cell);
+    let at = 0;
+    for (let i = 0; i < places.length; i += 6) {
+      const c = str.slice(at, at + places[i]), spot = places.slice(i + 1, i + 5);
+      at += places[i];
+      letters.push({ c, i, spot, gone: false, wide: Math.hypot(spot[2] - spot[0], spot[3] - spot[1]) > cell / 3, set: !!c.trim() && spot.every(Number.isFinite) });
+    }
+    if (at !== str.length) return item;
+    // Letter by letter: each stands twice in a row, also from one item to the next. One with no width can be a sign typed
+    // twice, unless others are doubled.
+    for (const doubled of [false, true]) {
+      if (doubled && !letters.some(l => l.gone)) break;
+      let last = drawn.last;
+      for (const l of letters) {
+        if (l.gone) continue;
+        if (l.set && last?.set && l.c === last.c && last.font === item.fontName && (l.wide || doubled) && same(l.spot, last.spot)) l.gone = true;
+        else { last = l; l.font = item.fontName; }
+      }
+      if (doubled || !letters.some(l => l.gone)) drawn.last = last;
+    }
+    const key = (l, a, b) => item.fontName + " " + l.c + " " + (Math.round(l.spot[0] / cell) + a) + " " + (Math.round(l.spot[1] / cell) + b);
+    const there = l => { for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (drawn.get(key(l, a, b))?.some(p => same(p, l.spot))) return true; return false; };
+    for (let s = 0; s < letters.length;) {
+      let e = s;
+      while (e < letters.length && letters[e].c.trim()) e++;
+      const word = letters.slice(s, e).filter(l => !l.gone);
+      if (word.some(l => l.wide) && word.every(l => l.set && there(l))) for (const l of word) l.gone = true;
+      else for (const l of word) if (l.set) { const k = key(l, 0, 0); if (drawn.has(k)) drawn.get(k).push(l.spot); else drawn.set(k, [l.spot]); }
+      s = e + 1;
+    }
+    const kept = letters.filter(l => !l.gone);
+    if (kept.length === letters.length) return item;
+    return kept.some(l => l.c.trim()) ? { ...item, str: kept.map(l => l.c).join(""), places: kept.flatMap(l => places.slice(l.i, l.i + 6)) } : { ...item, str: "", places: null };
+  }
+
+  // Whether two pieces of text run in different directions, or one is the mirror of the other.
+  const turned = (p, q) => [0, 2].some(i => p[i] * q[i] + p[i + 1] * q[i + 1] < 0.98 * Math.hypot(p[i], p[i + 1]) * Math.hypot(q[i], q[i + 1]));
 
   function extract(K, content, num, state) {
     let line = 0, run = null, previous = null;
@@ -546,8 +593,9 @@
       }
       run = null;
     };
-    for (const item of textItems(content)) {
-      const style = content.styles[item.fontName] || {};
+    const drawn = new Map();
+    for (const whole of textItems(content)) {
+      const item = layered ? whole : printedOnce(whole, drawn), style = content.styles[item.fontName] || {};
       const face = (style.sourceFont || "").replace(/^[A-Z]{6}\+/, "");
       const mode = style.legacyMode || (/^AksarJhar$/i.test(face) ? "aksar" : "");
       if (style.legacyMode === "aksar" && !originalOrder.has(style.legacyProgram) &&
@@ -568,18 +616,36 @@
       if (item.str) {
         state.length += item.str.length;
         if (state.length > 10000000 || state.pieces.length >= 200000 || ++state.items > 2000000) throw new state.Error("limit", "Too much PDF text");
-        if (run && (run.font !== font || run.mode !== mode)) flush(mode ? "" : item.str);
+        if (run && (run.font !== font || run.mode !== mode || turned(run.at, item.transform))) flush(mode ? "" : item.str);
         run ||= { font, mode, fixed: !!mode, page: num, x: item.transform[4], y: item.transform[5],
           para: num + "/" + line, soft: false, text: "", tokens: mode ? [] : undefined,
-          at: item.transform, width: 0, marks: [] };
+          at: item.transform, width: 0, marks: [], xs: [], ends: [] };
         // Where the characters stand along the baseline, for the corrected copy (pdf-write.js).
         // A run can go on from one printed line to the next: a mark holds its height over the first baseline, and its size.
         const [a, b, , , x, y] = run.at, wide = Math.hypot(a, b) || 1, dx = item.transform[4] - x, dy = item.transform[5] - y;
         const from = (dx * a + dy * b) / wide, up = (dy * a - dx * b) / wide;
         run.marks.push([mode === "meps" ? run.tokens.length : run.text.length, from, from + item.width, up, Math.hypot(item.transform[2], item.transform[3])]);
         run.width = Math.max(run.width, from + item.width);
+        // Where each character begins and ends, along the first baseline. NaN where the library does not say.
+        const xs = [], ends = [], put = (list, u, v) => list.push(((u - x) * a + (v - y) * b) / wide);
+        for (let i = 0, p = item.places || []; i < p.length; i += 6) {
+          // A line can begin with a space of another size, which the library then gives for all of it.
+          const mark = run.marks.at(-1);
+          if (mode !== "meps" && xs.length < item.str.length && p[i + 5] && Math.abs(p[i + 5] - mark[4]) > mark[4] * 0.1)
+          {
+            const start = ((p[i + 1] - x) * a + (p[i + 2] - y) * b) / wide;
+            run.marks.push([run.text.length + xs.length, start, mark[2], ((p[i + 2] - y) * a - (p[i + 1] - x) * b) / wide, p[i + 5]]);
+            mark[2] = start;
+          }
+          put(xs, p[i + 1], p[i + 2]); put(ends, p[i + 3], p[i + 4]);
+          for (let k = 1; k < p[i]; k++) { xs.push(NaN); ends.push(NaN); }
+        }
+        if (xs.length !== item.str.length) for (const list of [xs, ends]) { list.length = item.str.length; list.fill(NaN); }
+        if (mode !== "meps") for (let i = 0; i < xs.length; i++) { run.xs.push(xs[i]); run.ends.push(ends[i]); }
         if (mode === "meps") {
+          let at = -1;
           for (const c of item.str) {
+            at++;
             const byte = c.charCodeAt(0) - 0xe000;
             if (byte >= 0 && byte <= 255) run.tokens.push({ half, byte, name: style.glyphNames?.[byte] || "" });
             else if (/\s/.test(c)) {
@@ -587,6 +653,7 @@
               if (item.str.length === 1 && item.width > (previous?.height || 10) * 0.2) run.tokens.push({ space: true });
             }
             else run.tokens.push({ half, byte: -1, name: ".notdef" });
+            if (run.xs.length < run.tokens.length) { run.xs.push(xs[at]); run.ends.push(ends[at]); }
           }
         } else if (companion) {
           run.text += item.str.replaceAll("R", "€").replaceAll("b", "∂");

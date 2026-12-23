@@ -34,7 +34,7 @@ test("the figures of About are those of the data, of README, and of FINDINGS", (
   const F = require("../data/figures.js");
   for (const [k, v] of Object.entries(want)) assert.equal(F[k], v, k);
   const readme = read("README.md"), findings = read("docs/FINDINGS.md");
-  assert.ok(readme.includes(`a table for ${want.layouts} layouts`));
+  assert.ok(readme.includes(`It knows ${want.layouts} of them, read from ${want.fonts} fonts`));
   assert.ok(readme.includes(`checked on ${figures("letters")[0]} letters of real text`));
   assert.ok(readme.includes(`${figures("share")[0]} of the letters fall in words the dictionaries know`));
   assert.ok(readme.includes(`Of the ${fmt(want.codes)} codes, ${fmt(want.catalog)} still rest on that catalog alone`));

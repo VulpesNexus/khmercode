@@ -41,7 +41,7 @@ test("the page, opened from disk: verdicts, menu, output, copy, themes", { skip,
     await b.run(put(typed(KHMER.country, "fk")));
     assert.equal(await b.run(verdict), "The text was very likely typed in FK or one of its derivatives.");
     await b.run(put(typed(KHMER.river, "fk")));
-    assert.equal(await b.run(verdict), "The text appears to have been typed in FK or one of its derivatives. If the result looks only partly right, try the candidates in the menu below.");
+    assert.equal(await b.run(verdict), "The text appears to have been typed in FK or one of its derivatives. If the result looks only partly right, try other candidates in the menu below.");
     assert.equal(await b.run(outputText), KHMER.river);
     await b.run(put(typed(KHMER.language, "limon")));
     assert.match(await b.run(verdict), /^The text appears to have been typed in Limon or one of its derivatives\. If the result looks only partly right, (try .+ in the menu below|try one of the \d+ other candidate layouts in the menu below)\.$/);
@@ -130,7 +130,7 @@ test("the page, opened from disk: verdicts, menu, output, copy, themes", { skip,
     await b.run(`window.spoken = []; new MutationObserver(() => spoken.push(document.getElementById("verdictLive").textContent)).observe(document.getElementById("verdictLive"), { childList: true, characterData: true, subtree: true })`);
     await b.run(`(async () => { const i = document.getElementById("legacyInput"), t = ${typed(KHMER.river, "fk")}; for (let k = 1; k <= t.length; k += 3) { i.value = t.slice(0, k); i.dispatchEvent(new Event("input")); await new Promise(r => setTimeout(r, 60)); } i.value = t; i.dispatchEvent(new Event("input")); })()`);
     await wait(1600);
-    assert.deepEqual(await b.run(`spoken`), ["The text appears to have been typed in FK or one of its derivatives. If the result looks only partly right, try the candidates in the menu below."]);
+    assert.deepEqual(await b.run(`spoken`), ["The text appears to have been typed in FK or one of its derivatives. If the result looks only partly right, try other candidates in the menu below."]);
 
     // Themes: the button switches, says the other, and is remembered.
     assert.equal(await b.run(`document.documentElement.dataset.theme`), "light");
@@ -165,7 +165,8 @@ test("documents: a dropped text file, its encodings, and each error", { skip, ti
     await b.run(`window.saved = []; HTMLAnchorElement.prototype.click = function () { saved.push(this.download); }`);
     await b.run(`document.getElementById("saveBtn").click()`);
     assert.deepEqual(await b.run(`saved`), ["lesson-unicode.txt"]);
-    assert.deepEqual(await b.run("[logLine.hidden, logBox.checked, logLine.textContent.trim()]"), [false, true, "Include a conversion log"]);
+    assert.deepEqual(await b.run("[logLine.hidden, logBox.checked, logLine.textContent.trim()]"), [false, true, "Include a log"]);
+    await b.run("window.confirm = () => true");
     assert.deepEqual(await b.run("legacyInput.value+=' '; legacyInput.dispatchEvent(new Event('input')); [saveBtn.disabled,copyBtn.disabled]"), [true,true]);
     // UTF-8 and UTF-16, and the count of one character.
     await b.run(drop([["one.txt", "x"]]));
@@ -459,7 +460,16 @@ test("documents in Word, OpenDocument, and RTF: each font with its layout, the K
     const plain = `<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p><w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/></w:rPr><w:t>Only English here, nothing more to see.</w:t></w:r></w:p></w:body></w:document>`;
     const bytes = [...await require("../js/zip.js").make([["word/document.xml", plain]])];
     await b.run(drop([["english.docx", bytes]]));
-    assert.equal(await b.run(text("docLine")), "No legacy text was converted.");
+    assert.equal(await b.run(text("docLine")), "No legacy Khmer could be identified in this document.");
+    // Khmer that is Unicode already, and a font that may be legacy, each say so.
+    const unicode = plain.replace("Only English here, nothing more to see.", KHMER.river).replaceAll('"Arial"', '"Khmer OS"');
+    await b.run(drop([["unicode.docx", [...await require("../js/zip.js").make([["word/document.xml", unicode]])]]]));
+    assert.deepEqual(await b.run("[docLine.textContent, docReview.hidden, retryPassage.hidden, logLine.hidden]"),
+      ["The Khmer in this document is already Unicode: there is nothing to convert.", true, true, false]);
+    await b.run(drop([["mystery.pdf", [...require("./import-fixtures.js").pdf(fixtures.legacy("temple", "limon"), { font: "ABCDEF+Mystery" })]]])); await wait(500);
+    assert.deepEqual(await b.run("[docLine.textContent, docLine.querySelector('i').textContent, docReview.hidden, retryPassage.hidden, logLine.hidden]"),
+      ["This document may hold legacy Khmer, but its layout is uncertain, so nothing was converted. To convert it, choose a layout under Review layouts below.", "Review layouts", false, false, false]);
+    await b.run(drop([["english.docx", bytes]]));
     assert.deepEqual(await b.run("[docReview.hidden, saveBtn.disabled, output.textContent]"), [true, false, "Only English here, nothing more to see."]);
     assert.deepEqual(b.requests.filter(u => !/^(file|data|blob):/.test(u)), []);
     assert.deepEqual(b.errors, []);
@@ -479,7 +489,7 @@ test("the hint of the empty box, legacy text that starts late, and Latin passage
     assert.ok(await b.run(`(h => h.getBoundingClientRect().bottom <= document.getElementById("legacyInput").getBoundingClientRect().bottom + 1 && document.elementFromPoint(h.getBoundingClientRect().left + 5, h.getBoundingClientRect().top + 5) === document.getElementById("legacyInput"))(document.getElementById("inputHint"))`));
     // Its own example is recognized, and reads as the Khmer it was typed from.
     await b.run(put(`document.getElementById("hintExample").textContent`));
-    assert.equal(await b.run(verdict), "The text appears to have been typed in Limon or one of its derivatives. If the result looks only partly right, try the candidates in the menu below.");
+    assert.equal(await b.run(verdict), "The text appears to have been typed in Limon or one of its derivatives. If the result looks only partly right, try other candidates in the menu below.");
     assert.equal(await b.run(outputText), "ខ្ញុំចូលចិត្តរៀនភាសាខ្មែរ");
     assert.equal(await b.run(`getComputedStyle(document.getElementById("inputHint")).display`), "none");
     // Legacy text that starts after a long English part.
@@ -638,9 +648,31 @@ test("one gap around every separator; a file's format follows its name; the log'
   const gaps = `(() => { const r = e => e.getBoundingClientRect(), px = (e, k) => parseFloat(getComputedStyle(e)[k]);
     const f = [...document.querySelectorAll(".workspace > *")].filter(e => e.offsetParent && e.offsetHeight > 5), s = document.querySelector(".folded-section"), t = s.querySelector("summary");
     return [r(f[0]).top - r(document.querySelector(".ledger-rule")).bottom, ...f.slice(1).map((e, i) => r(e).top - r(f[i]).bottom), r(document.querySelector(".folded-stack")).top - r(f.at(-1)).bottom, t.offsetHeight, px(document.querySelector(".app-shell"), "paddingBottom")].map(Math.round); })()`;
+  // The checkbox of each site, ticked and not, at two widths and in both themes.
+  const looks = `(async () => { const l = document.querySelector(".sys-check"), i = l.querySelector("input"), box = l.querySelector(".check-box"), out = [], was = i.checked;
+    const take = (e, ks) => ks.map(k => getComputedStyle(e)[k]).join(" ");
+    for (const on of [true, false]) { i.checked = on; await new Promise(r => setTimeout(r, 250));
+      out.push([take(l, ["fontFamily", "fontSize", "lineHeight", "color", "columnGap"]), take(box, ["width", "height", "borderTopWidth", "borderTopColor", "borderTopLeftRadius", "backgroundColor"]), take(box.firstElementChild, ["width", "height", "color", "opacity"])]); }
+    i.checked = was; return out; })()`;
+  const everyLook = async b => { const out = [];
+    for (const theme of ["light", "dark"]) for (const width of [980, 390]) {
+      await b.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: theme }] });
+      await b.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: false }); await wait(200);
+      out.push(await b.run(looks));
+    }
+    return out; };
+  // The first frame with legacy text in it: its height, that of what stands under the text, and how the text is set.
+  const typedIn = `(async () => { const i = document.querySelector("textarea.khmer-input"), g = getComputedStyle(i), h = e => e.getBoundingClientRect().height, foot = document.querySelector("#legacyNote, #dropCard");
+    i.value = "GkSrbBa\u00a9\u00dal \u00aclIm:Un\u00a6 \u00b4cg;eTApSar"; i.dispatchEvent(new Event("input")); await new Promise(r => setTimeout(r, 900));
+    const out = [h(document.querySelector(".input-card")), document.querySelector(".input-card").getBoundingClientRect().bottom - foot.getBoundingClientRect().bottom, g.fontFamily, g.fontSize, g.lineHeight, g.color];
+    i.value = ""; i.dispatchEvent(new Event("input")); await new Promise(r => setTimeout(r, 400)); return out; })()`;
+  let mine, frame;
   const b = await open({ width: 980, height: 900 });
   try {
     await wait(700);
+    mine = await everyLook(b);
+    await b.send("Emulation.setDeviceMetricsOverride", { width: 980, height: 900, deviceScaleFactor: 1, mobile: false }); await wait(200);
+    frame = await b.run(typedIn);
     assert.deepEqual(await b.run(gaps), [22, 22, 22, 59, 17]);
     const long = "0c92c25e-dc28-478d-8438-dcac1bb112b0_".repeat(4) + "en.pdf", bytes = [...require("./import-fixtures.js").pdf(fixtures.legacy("language", "limon"), { font: "ABCDEF+LimonS1" })];
     await b.run(drop([[long, bytes]])); await wait(500);
@@ -654,5 +686,28 @@ test("one gap around every separator; a file's format follows its name; the log'
   } finally { await b.close(); }
   if (!fs.existsSync(sibling)) return;
   const r = await open({ width: 980, height: 900, file: sibling });
-  try { await wait(700); assert.deepEqual((await r.run(gaps)).filter((_, i, a) => i < 2 || i > a.length - 4), [22, 22, 22, 59, 17]); } finally { await r.close(); }
+  try { await wait(700); assert.deepEqual((await r.run(gaps)).filter((_, i, a) => i < 2 || i > a.length - 4), [22, 22, 22, 59, 17]); assert.deepEqual(mine, await everyLook(r));
+    await r.send("Emulation.setDeviceMetricsOverride", { width: 980, height: 900, deviceScaleFactor: 1, mobile: false }); await wait(200);
+    assert.deepEqual(frame, await r.run(typedIn)); } finally { await r.close(); }
+});
+
+test("edits to an opened file are never dropped unasked, and the browser itself keeps the page from sending anything", { skip, timeout: 120000 }, async () => {
+  const b = await open({ width: 980, height: 900 });
+  try {
+    await wait(600);
+    await b.run("window.asked = []; window.confirm = q => { asked.push(q); return false; }");
+    const file = [["note.txt", [...Buffer.from(fixtures.legacy("language", "limon"), "utf8")]]], leave = "!dispatchEvent(new Event('beforeunload', { cancelable: true }))";
+    await b.run(drop(file));
+    assert.deepEqual(await b.run(`[dropLead.textContent, ${leave}]`), ["note.txt", false]);
+    await b.run('legacyInput.value += " kg"; legacyInput.dispatchEvent(new Event("input"))'); await wait(900);
+    await b.run("closeDocument.click()"); await b.run(drop(file));
+    assert.deepEqual(await b.run(`[asked, legacyInput.value.endsWith(" kg"), dropLead.textContent, ${leave}]`), [Array(2).fill("Discard your edits to this text?"), true, "note.txt", true]);
+    // Once saved, they are not asked about again.
+    await b.run("HTMLAnchorElement.prototype.click = function () {}; saveBtn.click()");
+    assert.equal(await b.run(leave), false);
+    await b.run("closeDocument.click()"); assert.deepEqual(await b.run("[asked.length, legacyInput.value]"), [2, ""]);
+    for (const send of ["fetch('https://example.com/?x')", "fetch('data:text/plain,x')"]) assert.equal(await b.run(`${send}.then(() => "sent", e => e.name)`), "TypeError", send);
+    assert.equal(await b.run("navigator.sendBeacon ? (() => { try { return navigator.sendBeacon('https://example.com/', 'x'); } catch { return false; } })() : false").then(() => true), true);
+    assert.deepEqual(b.requests.filter(u => !/^(file|data|blob):/.test(u)), []);
+  } finally { await b.close(); }
 });

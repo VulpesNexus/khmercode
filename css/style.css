@@ -294,7 +294,7 @@ body {
   color: var(--ink);
   font-family: var(--font-khmer);
   font-size: 24px;
-  line-height: 1.75;
+  line-height: 1.6;
   caret-color: var(--ink-strong);
 }
 
@@ -514,8 +514,8 @@ p, li { text-wrap: pretty; }
 /* The text frame and the document frame are of one size, the height of Khmeroman's text frame on a desktop; on a phone,
    that of the document frame's words. */
 :root { --frame: 133px; }
-.legacy-input { display: block; font-family: var(--font-sans); font-size: 19px; line-height: 1.65; min-height: var(--frame); overflow-wrap: anywhere; }
-.legacy-input::placeholder { font-family: var(--font-sans); }
+/* The text typed is set as in Khmeroman, in size and in face. */
+.legacy-input { display: block; min-height: var(--frame); overflow-wrap: anywhere; }
 /* A second way to supply the same input. Keep it available while typing. */
 .drop-card { padding-top: 10px; }
 .has-document .input-wrap { display: none; }
@@ -667,15 +667,14 @@ p, li { text-wrap: pretty; }
 /* What the layout has no sign for stays, underlined with dots, as a guess is in Khmeroman. */
 .is-left { text-decoration: underline dotted var(--ink-muted); text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
 .left-note { margin-top: 14px; }
-/* Khmeroman's checkbox, at the size and in the tone of the notes it stands with. */
-.sys-check { display: flex; width: fit-content; align-items: center; gap: 8px; min-height: 28px; font-size: 14px; line-height: 1.3; color: var(--ink-muted); cursor: pointer; user-select: none; }
+/* Khmeroman's checkbox: the two are the same in size and in color. */
+.sys-check { display: flex; width: fit-content; align-items: center; gap: 8px; min-height: 28px; font-size: 15px; line-height: 1.3; color: var(--ink); cursor: pointer; user-select: none; }
 .sys-check[hidden] { display: none; }
 .sys-check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.sys-check:hover { color: var(--ink); }
-.check-box { width: 16px; height: 16px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid currentColor; border-radius: 3px; background: var(--bg-surface); transition: background-color 0.12s ease, border-color 0.12s ease; }
-.check-box svg { width: 11px; height: 11px; color: var(--bg-surface); opacity: 0; transition: opacity 0.12s ease; }
-.sys-check input:checked + .check-box { background: var(--ink-muted); border-color: var(--ink-muted); }
-.sys-check input:checked + .check-box svg { opacity: 1; }
+.check-box { width: 16px; height: 16px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--ink-strong); border-radius: 3px; background: var(--bg-surface); transition: background-color 0.12s ease, border-color 0.12s ease; }
+.check-box svg { width: 11px; height: 11px; color: var(--bg-surface); opacity: 0; transform: scale(0.8); transition: opacity 0.12s ease, transform 0.12s ease; }
+.sys-check input:checked + .check-box { background: var(--ink-strong); border-color: var(--ink-strong); }
+.sys-check input:checked + .check-box svg { opacity: 1; transform: scale(1); }
 .sys-check input:focus-visible + .check-box { outline: 2px solid var(--accent-km); outline-offset: 2px; }
 /* The notes and the checkbox share a line. Where they do not fit, the checkbox takes one of its own. */
 .result-foot { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 24px; }
@@ -710,6 +709,7 @@ p, li { text-wrap: pretty; }
   .how-grid { grid-template-columns: 1fr; }
   .legacy-select { height: 44px; font-size: 16px; }
   .btn-sm, .sys-check { min-height: 44px; }
+  .sys-check { font-size: 16px; gap: 9px; }
   .check-box { width: 22px; height: 22px; border-radius: var(--radius-check); }
   .check-box svg { width: 14px; height: 14px; }
   .log-line { margin: 2px 0 0; }
@@ -718,7 +718,6 @@ p, li { text-wrap: pretty; }
   :root { --inset: 16px; }
   .app-shell { padding-bottom: 24px; }
   .site-footer { padding: 0 16px 32px; }
-  .legacy-input { font-size: 18px; }
   .khmer-output { font-size: 21px; }
   .layout-select { min-width: 0; max-width: none; flex: 1; }
   .drop-zone { padding: 10px 12px; }

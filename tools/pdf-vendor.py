@@ -11,7 +11,8 @@ DIGEST = "vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JY
 
 
 def once(text, old, new):
-    assert text.count(old) == 1, old
+    if text.count(old) != 1:
+        raise SystemExit("A patch no longer fits PDF.js: " + old[:120])
     return text.replace(old, new)
 
 
@@ -21,7 +22,7 @@ def build(read):
     (dest / "PDFJS-LICENSE.txt").write_bytes(read("LICENSE"))
     chunks = [
         "// Mozilla PDF.js " + VERSION + " (Apache-2.0). See PDFJS-LICENSE.txt.",
-        "// Modified by Khmercode for offline text extraction, original font names, and legacy codes.",
+        "// Modified by Khmercode for offline text extraction, original font names, legacy codes, and the place of each character.",
     ]
     for name in ("pdf.worker", "pdf"):
         source = read("build/" + name + ".min.mjs").decode("utf8")
@@ -31,7 +32,11 @@ def build(read):
         source = source.split("export{")[0].replace("import.meta.url", '"file:///pdf.js"')
         # Keep PDF.js's map caches local on engines such as Node 24 that lack
         # getOrInsertComputed. Never change the host application's prototypes.
-        source = """const Map = globalThis.Map.prototype.getOrInsertComputed ? globalThis.Map :
+        # The same goes for Math.sumPrecise. Without it, PDF.js gives up on a font halfway and says nothing: the letters of
+        # a font drawn on 2,048 units then count as twice as wide. It sums lengths and widths, so a plain sum is enough.
+        source = """const Math = globalThis.Math.sumPrecise ? globalThis.Math :
+  Object.assign(Object.create(globalThis.Math), { sumPrecise(xs) { let sum = 0; for (const x of xs) sum += x; return sum; } });
+const Map = globalThis.Map.prototype.getOrInsertComputed ? globalThis.Map :
   class extends globalThis.Map {
     getOrInsertComputed(key, create) {
       if (!this.has(key)) this.set(key, create(key));
@@ -104,6 +109,18 @@ if(this.kcMode==="notoKhmer"){
   l=gid===3?" ":gid>0&&gid<=336?String.fromCharCode(0xe200+gid):"\\ufffd";
 }
 r=new fonts_Glyph(this.fontExtraProperties,e,u,l,c,n,o,s,t,f,m);""")
+            # The layer of a corrected copy writes its own spaces, and its breaks with no width are part of the text.
+            source = once(source, "if(l.isInvisibleFormatMark)continue;", 'if(l.isInvisibleFormatMark&&a.name!=="KhmerLayer")continue;')
+            source = once(source, "function addFakeSpaces(e,t,a){", 'function addFakeSpaces(e,t,a){if(D.font?.name==="KhmerLayer"&&k.str.length)return!1;')
+            # Where each character of an item is drawn, from its start to its end, and at what size, as
+            # [length, x, y, end x, end y, size] in turn, for the corrected copy (js/pdf-write.js).
+            # A space the library adds has no place of its own.
+            source = once(source, "const u=ensureTextContentItem();l.isZeroWidthDiacritic", "const u=ensureTextContentItem(),kcT=getCurrentTextTransform();l.isZeroWidthDiacritic")
+            source = once(source, 'if(saveLastChar(d)){u.str.push(" ");', 'if(saveLastChar(d)){u.str.push(" ");(u.kcAt||=[]).push(1,NaN,NaN,NaN,NaN,NaN);')
+            source = once(source, "m||u.str.push(d);", "if(!m){const kcE=getCurrentTextTransform();u.str.push(d);(u.kcAt||=[]).push(d.length,kcT[4],kcT[5],kcE[4],kcE[5],Math.hypot(kcT[2],kcT[3]))}")
+            source = once(source, 'if(k.initialized){resetLastChars();k.str.push(" ");', 'if(k.initialized){resetLastChars();k.str.push(" ");(k.kcAt||=[]).push(1,NaN,NaN,NaN,NaN,NaN);')
+            source = once(source, "return{str:a.str,dir:a.dir,width:Math.abs(e.totalWidth),", "return{str:a.str,places:a.str===t?e.kcAt:null,dir:a.dir,width:Math.abs(e.totalWidth),")
+            source = once(source, "k.initialized=!1;k.str.length=0}}", "k.initialized=!1;k.str.length=0;k.kcAt=null}}")
             source = once(source, "fontFamily:e.fallbackName,ascent:e.ascent,", """
 sourceFont:e.name,legacyMode:e.kcMode,legacyProgram:e.kcProgram,
 glyphNames:e.kcMode==="meps"?Array.from({length:256},(_,b)=>e.differences?.get(b)||e.defaultEncoding?.[b]||""):null,

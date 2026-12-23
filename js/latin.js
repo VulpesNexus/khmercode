@@ -88,8 +88,8 @@
       // What is left, each stretch with its place in the text, so that where the legacy text starts is said of the text.
       const kept = [];
       let at = 0;
-      for (const [s, e] of cut) { if (text.slice(at, s).trim()) kept.push([at, text.slice(at, s).replace(/^\s+|\s+$/g, "")]); at = e; }
-      if (text.slice(at).trim()) kept.push([at, text.slice(at).replace(/^\s+|\s+$/g, "")]);
+      for (const [s, e] of cut) { if (text.slice(at, s).trim()) kept.push([at, text.slice(at, s).trim()]); at = e; }
+      if (text.slice(at).trim()) kept.push([at, text.slice(at).trim()]);
       if (!kept.length) break;
       const rest = kept.map(k => k[1]).join("\n");
       const w = K.verdict(rest, judge, options);

@@ -204,9 +204,13 @@
   function joinLineEnds(text, layout, judge) {
     const L = typeof layout === "string" ? layouts.get(layout) : layout;
     if (!judge || L.table["-"] !== undefined) return String(text);
-    return String(text).replace(/(\S+)-(\r?\n)([ \t]*)(\S+)/g, (m, a, nl, sp, b) => {
+    return String(text).replace(/-(\r?\n)([ \t]*)(\S+)/g, (m, nl, sp, b, at, all) => {
+      let from = at;
+      while (from > Math.max(0, at - 200) && !/\s/.test(all[from - 1])) from--;
+      const a = all.slice(from, at);
+      if (!a) return m;
       const joined = judge(toUnicode(a + b, L)), apart = judge(toUnicode(a + "- " + b, L));
-      return joined > apart ? a + b + nl + sp : m;
+      return joined > apart ? b + nl + sp : m;
     });
   }
   // Text -> Unicode. "report", an object, is given what a reader may want to know of the conversion and what the

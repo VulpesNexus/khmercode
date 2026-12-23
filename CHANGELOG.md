@@ -2,14 +2,24 @@
 
 The website is *index.html* and what it loads. A version number moves when the page changes for its readers; changes to the tables alone move it only when the page says something new of them.
 
-## 0.3 — Unreleased
+## 0.3 — 2026-12-23
+
+The first version on the web, at [vulpesnexus.github.io/khmercode](https://vulpesnexus.github.io/khmercode/).
 
 - Open PDFs, HTML pages, XHTML pages, and Word 97–2003 documents. Edit the extracted text and save a UTF-8 copy. The command line reads documents too.
 - The project address stands in the footer too, with ☆ for the at sign, as on *Khmeroman*.
-- Save a corrected PDF: its pages stay as they are drawn, and Khmer Unicode under them takes the place of the legacy characters for searching and copying. Edits go into the hidden text. The copy is read back and compared before it is saved.
+- Save a corrected PDF: its pages look the same, as a drawing that cannot be typed in, and Khmer Unicode under it is what is selected, searched, and copied. Edits go into the hidden text. The copy is read back and compared before it is saved.
+- Read PDFs better where a browser or Node lacks a recent function: fonts drawn on 2,048 units lost the spaces between words, and sometimes the end of a line. Letters printed twice to look bold are read once.
 - The name of an open file is followed by its format on the same line. The space around the separators, between frames, and above the footer is the same, as on *Khmeroman*.
-- Save a conversion log with each document: its warnings, fonts, and layouts. Saved text carries the log after a separator, and other formats come with it in a ZIP file. Untick *Include a conversion log* to save the document alone.
+- Save a conversion log with each document: its warnings, fonts, and layouts. Saved text carries the log after a separator, and other formats come with it in a ZIP file. Untick *Include a log* to save the document alone.
 - Read RTF bytes using the document and font code pages. Check the media type and body before treating an OpenDocument package as text.
+- A document that needs no conversion says why: its Khmer is Unicode already, it holds no legacy Khmer, or its font is uncertain and needs a layout chosen by hand.
+- Legacy text is set as on *Khmeroman*, in the same face and size.
+- Files made to hang or crash a reader are refused: XML that never ends, packages and PDFs that unpack to too much, and RTF nested without end. A word split over many runs no longer holds the page, and is recognized.
+- Word and RTF documents show what the program shows: deleted, moved, and hidden text stays in the saved file and out of the preview, and a text box appears once.
+- Ask before edits to an opened text file are dropped, and before the page is left with edits. Say so when a save is dropped because its document was closed.
+- The browser itself now keeps the page from sending anything (a content security policy). A browser too old for the page is told so.
+- Third-party material and its terms are listed in *NOTICE.md*.
 - Open text and documents in the same frame. Keep a copy icon for pasted text and labeled actions for documents. Clear stale output after a failed import and protect unsaved edits.
 - Read the two Thai Siksacakr faces in six verified PDFs and distinguish Thai in Khom script from Khmer.
 - The text frame and its hint line up with *Khmeroman* even when centering leaves an odd pixel to spare. Links to a neighboring copy on disk open the page directly.
@@ -17,7 +27,7 @@ The website is *index.html* and what it loads. A version number moves when the p
 - Recovered missing Windows and Macintosh keys, corrected four ABC Macintosh readings, and distinguished the Kaoh Kong ornament from a Khmer mark.
 - Accept text offered by *Khmeroman* and share the small detector. File conversion and layout selection stay in *Khmercode*.
 - Add a draft SraiKhmer layout and separate the two ABC-FANCY-11 builds. Check 459 single-source readings and correct five extraction errors in ten identified PDFs.
-- Read 669 keys by the name of the font, in documents that name it. The UT and Mrt cuts, Kom Pong Toum, Baktoukwin, and the Macintosh faces gain most.
+- Read 676 keys by the name of the font, in documents that name it. The UT and Mrt cuts, Kom Pong Toum, Baktoukwin, and the Macintosh faces gain most.
 - Read à as ្ក in Limon, and È as ឯ in Limon S1, after texts that type them. Corrected ( and * in the UT and Mrt fonts, f and z in Baktoukwin and Peterawin, and ÿ in ABC.
 - Count keys a layout cannot read against it when naming the layout of a text. Short passages gain most.
 - Added Anlongvill Khek (upper half) and New Vanthear. The initial review placed 978 legacy font files. A second reading of JAYAVARMANHead took it out of draft.

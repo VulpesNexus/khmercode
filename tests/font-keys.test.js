@@ -76,3 +76,11 @@ test("a key that only a few fonts draw is never written", () => {
   assert.equal(K.toLegacy("សប្បាយ", "kampot"), "sb\u00DFay");
   for (const [id, k] of [["new", "–"], ["upp", "Ê"], ["upp", "æ"], ["ftc", "Ä"], ["ftc", "Å"], ["abc-zwsp-1996", "º"]]) assert.ok(K.layouts.get(id).readOnly.includes(k), id + k);
 });
+
+test("the Angkorian fonts give each sign one reading, and Angkor5 its own on one key", () => {
+  // The dated plate of Maspero shows the subscript of va as a closed ring, on V and Ø. The crescent on © is that of ca.
+  assert.equal(K.toUnicode("kc kv k© kV kØ", "angkorian"), "កច កវ ក្ច ក្វ ក្វ");
+  assert.equal(K.toUnicode("ki kI kM 1 2", "angkorian"), "កិ កិ កំ ១ ២");
+  assert.deepEqual([read("angkorian", "Angkor1 9th-10th Centuries", "»"), read("angkorian", "Angkor5 15th-19th Centuries", "»")], ["ឧ", "ឱ"]);
+  assert.deepEqual([read("limon", "Lemon S2D", "kô"), read("kampot", "Moolkhom", "kè"), read("abc-mac", "Bassac Regular", "%"), read("abc-mac", "Sinsisamouth", "%")], ["ក្ឫ", "ក្ឧ", "៖", "៖"]);
+});

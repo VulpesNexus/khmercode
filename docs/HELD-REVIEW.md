@@ -2,7 +2,7 @@
 
 22 December 2026
 
-This is the state of 22 December. The [review of 23 December](OUTLINE-REVIEW.md) took up the 309 open positions. It left 172 and gave 213 fonts readings of their own.
+This is the state of 22 December. The [review of 23 December](OUTLINE-REVIEW.md) took up the 309 open positions. It left 171 and gave 214 fonts readings of their own.
 
 Khmercode places 984 font files in 57 layouts. Four further layouts depend on pictures or embedded subsets. The 61 layouts include ten variants and one draft. Counting a separate set of Mac Roman keys for Khek as another layout would count the same font twice.
 

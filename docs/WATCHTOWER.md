@@ -33,13 +33,13 @@ A separate inventory (2026-12-22) found 238 font references across the same 12 P
 |---|---|
 | 2–34 | consonant + ា, one glyph each, in the order of half 01 (consonant *n* at *n* + 1): កា … អា |
 | 38–40 | ្បា ្យា ្សា (the subscripts that rise right of the base, joined to ា) |
-| 42, 47 | ញា and ញ without the tail, drawn over a subscript (ញ្ញា, ញ្ជ); 47 is also ពា (see 5) |
+| 42, 47 | ញា and ញ without the tail, drawn over a subscript (ញ្ញា, ញ្ជ); 47 is also ពា (see section 5) |
 | 45 | ហ៊ា |
 | 48–51 | variants: ្រ, the tails of ឿ and ៀ, ំ (the ំ written over a ា ligature) |
 
 ា never occurs alone: it is always part of a half-02 ligature, and a subscript is drawn under the ligature. ោ is េ + ligature; ៅ is េ + ligature + the hook 113; ើ is េ + ី; ឿ and ៀ are េ + the tail.
 
-**One encoding for all 15 faces.** Three checks. (1) The sheets *img/faces_01_*.png* and *img/faces_02_*.png* draw each code in all 15 faces side by side: the same sign in every column. (2) The text check of 4 counts, per face, the share of letters in known words in runs set wholly in that face: 97–100 % for every face with more than 100 letters (WtCaFormalBook 98.8 %, WtLCCaLimonS1 99.6 %, S6 99.6 %, SongHaBold 99.8 %, FormalBold 99.6 %, S4 98.4 %, R1 99.2 %, RoundedScriptBook 99.6 %, RoundedScriptBold 97.4 % of 455 letters, SongHaBook, F6, R2, R4, F2 100 %; *proof/final/faces.tsv*, per code in *proof/final/face_codes.tsv*). The Outline face appears only as drop capitals (17 letters split from their words), so its 76 % says nothing. (3) The two cuts of a face share every outline but two.
+**One encoding for all 15 faces.** Three checks. (1) The sheets *img/faces_01_*.png* and *img/faces_02_*.png* draw each code in all 15 faces side by side: the same sign in every column. (2) The text check of section 4 counts, per face, the share of letters in known words in runs set wholly in that face: 97–100 % for every face with more than 100 letters (WtCaFormalBook 98.8 %, WtLCCaLimonS1 99.6 %, S6 99.6 %, SongHaBold 99.8 %, FormalBold 99.6 %, S4 98.4 %, R1 99.2 %, RoundedScriptBook 99.6 %, RoundedScriptBold 97.4 % of 455 letters, SongHaBook, F6, R2, R4, F2 100 %; *proof/final/faces.tsv*, per code in *proof/final/face_codes.tsv*). The Outline face appears only as drop capitals (17 letters split from their words), so its 76 % says nothing. (3) The two cuts of a face share every outline but two.
 
 **Exceptions** (none of them a different code assignment):
 - The 2011 re-cuts (WtCaFormalBook, WtCaFormalBold, WtLCCaLimonS1, S4) redrew only code 65 (។) and 72 (?) in half 01, narrower (FormalBook 65: 541 → 437 units); S1 only 65. Their half 02 is identical to the 1990s cut. *data/cuts.json*.

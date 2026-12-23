@@ -117,6 +117,7 @@ const errors = {
   password: "This document requires a password.",
   unsupported: "Unsupported document format.",
   limit: "The document exceeds a reader limit.",
+  browser: "This version of Node.js cannot unpack the document.",
   nottext: "No readable text was found.",
   scan: "No extractable PDF text. Scanned pages need OCR.",
   corrupt: "The document is damaged or incomplete.",
@@ -154,7 +155,9 @@ async function main() {
   }
   // Adjacent text files still form one stream. Each document starts on its own line.
   flushText();
-  process.stdout.write(parts.join(opt.detect && !opt.back ? "" : "\n"));
+  const out = parts.join(opt.detect && !opt.back ? "" : "\n");
+  // On a screen, a document must not be able to send commands to the terminal. A file gets the text as it is.
+  process.stdout.write(process.stdout.isTTY ? out.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g, "\uFFFD") : out);
 }
 
 main().catch(() => {

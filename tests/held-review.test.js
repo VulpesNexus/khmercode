@@ -9,9 +9,9 @@ test("the SampleStand chart and the two Vihear drawings stay with their cuts", (
   assert.equal(K.toUnicode("Ð Ñ â", "vihear-pnomthom"), "រ៉ រំ ហ្នឹ");
 });
 
-test("drawings settle Jayavarman clusters and disallow two spurious Rasmei readings", () => {
+test("drawings settle Jayavarman clusters and disallow a spurious Rasmei reading", () => {
   assert.equal(K.toUnicode("ekA eV k£ kå kÂ kÍ", "jayavarman"), "កៅ បៅ កិ៍ កិ៍ ក្យ ក្ស");
-  assert.equal(K.toUnicode("Ð ×", "rasmei"), "Ð ×");
+  assert.equal(K.toUnicode("Ð ×", "rasmei"), "Ð °");
 });
 
 test("an extra reading for ABC leaves its usual output key and the CKS form alone", () => {

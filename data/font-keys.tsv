@@ -76,6 +76,7 @@ abc-mac	Barny Regular	365d3651fc13fed2	00D5	”	name	drawings, eye, catalog
 abc-mac	Barny Regular	365d3651fc13fed2	00D6	រំ	name	drawings, eye, catalog
 abc-mac	Barny Regular	365d3651fc13fed2	00DD	$	name	drawings, eye, catalog
 abc-mac	Bassac Regular	107f60cff9c678b6	0024	×	name	drawings, catalog
+abc-mac	Bassac Regular	107f60cff9c678b6	0025	៖	name	drawings, eye
 abc-mac	Bassac Regular	107f60cff9c678b6	003C	“	name	drawings, eye, catalog
 abc-mac	Bassac Regular	107f60cff9c678b6	003E	”	name	drawings, eye, catalog
 abc-mac	Bassac Regular	107f60cff9c678b6	005D	❖	name	drawings, eye
@@ -83,6 +84,7 @@ abc-mac	Bassac Regular	107f60cff9c678b6	00AC	ុ	name	drawings, eye, catalog
 abc-mac	Bassac Regular	107f60cff9c678b6	00B1	៖	name	drawings, eye, catalog
 abc-mac	Bassac Regular	107f60cff9c678b6	00C0	រ៉	name	drawings, eye, catalog
 abc-mac	Bassac Regular	107f60cff9c678b6	00D6	▶	name	drawings, eye, catalog
+abc-mac	Channa Bassac Regular	ea7fcd8bd9113e68	0025	៖	name	drawings, eye
 abc-mac	Channa Bassac Regular	ea7fcd8bd9113e68	003C	“	name	drawings, eye
 abc-mac	Channa Bassac Regular	ea7fcd8bd9113e68	003E	”	name	drawings, eye
 abc-mac	Channa Bassac Regular	ea7fcd8bd9113e68	005D	❖	name	drawings, eye
@@ -112,6 +114,7 @@ abc-mac	Channa Prak Regular	1cc77c7a5d83ec8b	00C0	♥	name	drawings, eye
 abc-mac	Channa Prak Regular	1cc77c7a5d83ec8b	00D4	none	name	drawings, eye
 abc-mac	Channa Prak Regular	1cc77c7a5d83ec8b	00D5	”	name	drawings, eye
 abc-mac	Channa Prak Regular	1cc77c7a5d83ec8b	00DD	$	name	drawings, eye
+abc-mac	Channa Sinsisamouth	55569309deea0db0	0025	៖	name	drawings, eye
 abc-mac	Channa Sinsisamouth	55569309deea0db0	003C	“	name	drawings, eye
 abc-mac	Channa Sinsisamouth	55569309deea0db0	003E	”	name	drawings, eye
 abc-mac	Channa Sinsisamouth	55569309deea0db0	005D	❖	name	drawings, eye
@@ -157,6 +160,7 @@ abc-mac	Prek Regular	936e34c5a77fb586	00C0	រំ	name	drawings, eye, catalog
 abc-mac	Prek Regular	936e34c5a77fb586	00D4	“	name	drawings, eye, catalog
 abc-mac	Prek Regular	936e34c5a77fb586	00D5	”	name	drawings, eye, catalog
 abc-mac	Prek Regular	936e34c5a77fb586	0161	none	name	drawings, eye
+abc-mac	Sinsisamouth	657efd6174dd88f4	0025	៖	name	drawings, eye
 abc-mac	Sinsisamouth	657efd6174dd88f4	003C	“	name	drawings, eye, catalog
 abc-mac	Sinsisamouth	657efd6174dd88f4	003E	”	name	drawings, eye, catalog
 abc-mac	Sinsisamouth	657efd6174dd88f4	005D	❖	name	drawings, eye
@@ -207,6 +211,7 @@ limon	Lemon S2D	42bf9b8958320281 f66ee46c3785e33b	00D2	+	name	drawings, catalog
 limon	Lemon S2D	42bf9b8958320281 f66ee46c3785e33b	00EB	៚	name	drawings, eye, catalog
 limon	Lemon S2D	42bf9b8958320281 f66ee46c3785e33b	00EC	៙	name	drawings, eye, catalog
 limon	Lemon S2D	42bf9b8958320281 f66ee46c3785e33b	00EF	្ហ	name	drawings, eye, catalog
+limon	Lemon S2D	42bf9b8958320281 f66ee46c3785e33b	00F4	្ឫ	name	drawings, eye
 limon	Lemon S2D	42bf9b8958320281 f66ee46c3785e33b	00F5	្វ	name	drawings, eye, catalog
 limon	Lemon S2D	42bf9b8958320281 f66ee46c3785e33b	00F9	៑	name	drawings, eye, catalog
 limon	Lemon S2D	42bf9b8958320281 f66ee46c3785e33b	00FD	៎	name	drawings, catalog
@@ -478,6 +483,7 @@ truth	Wat Phnom T4	99b8610b62ce7982	0021	none	name	drawings, eye
 truth	Wat Phnom T4	99b8610b62ce7982	0025	none	name	drawings, eye
 truth	Wat Phnom T5	7287b7e0edc9845f	0021	none	name	drawings, eye
 truth	Wat Phnom T5	7287b7e0edc9845f	0025	none	name	drawings, eye
+angkorian	Angkor5 15th-19th Centuries	acad66b2527774b2	00BB	ឱ	name	drawings, eye
 khek	AAAksardai Kham	98840d62a72f985f	00D4	ិ៍	name	drawings, catalog
 khek	AAAksardai Kham	98840d62a72f985f	00D5	រ្តិ៍	name	drawings, catalog
 khek	AAToukmeas Kham	85973dbd94f11d66	00D4	ិ៍	name	drawings, catalog
@@ -670,6 +676,7 @@ kampot	Kampot gras chhor	4ced9d809bed8192	00E8	័	name	drawings, eye
 kampot	Kampot gras italique	1cdf149fe010e69a 4684e76e56802a0d	00E8	័	name	drawings, eye
 kampot	Kompong B	8b15dc38c8d5ec15	00E8	្ឧ	name	drawings, eye
 kampot	Moolkhom	92c31ca5eea1dfe3	0040	៉	name	drawings, eye, catalog
+kampot	Moolkhom	92c31ca5eea1dfe3	00E8	្ឧ	name	drawings, eye
 kampot	Moolkhom	92c31ca5eea1dfe3	00EE	ក	name	drawings, eye, catalog
 kampot	Moolkhom	92c31ca5eea1dfe3	00F7	តិ	name	drawings, eye, catalog
 kampot	Moolkhom	92c31ca5eea1dfe3	2202	ភ	name	drawings, eye, catalog

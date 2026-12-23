@@ -611,7 +611,7 @@ vri	201A	§	eye	catalog &	by eye (sheet15, row 5): the held fonts draw §
 abc-mac	005C	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
 limon	02C6	ឳ	eye		by eye (sheet15, row 9): 3 of the 5 fonts that draw the key draw ឳ; 1 draw something else (ThoeunA1); 1 not judged
 limon-b	00F2	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
-angkorian	00BB	ឧ	eye	catalog ឱ	by eye (sheet15, row 13): the held fonts draw ឧ
+angkorian	00BB	ឧ	eye	catalog ឱ	Read as ឧ in the four older fonts on sheets 15 and 24. Angkor5 draws ឱ (data/font-keys.tsv).
 limon	201D	»	eye		by eye (sheet15, row 15): 2 of the 3 fonts that draw the key draw »; 1 draw something else (ThoeunA1)
 cfc	005E	៱	eye	catalog ·	by eye (sheet15, row 17): the held fonts draw ៱
 cfc	0153	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
@@ -621,7 +621,7 @@ cic	00BC	•	eye		by eye (sheet15, row 23): 3 of the 8 fonts that draw the key d
 mornmon	003B	none	drawings, eye		A semicolon in four of the six files. Typed text keeps it. The two of MORN_MON_B04 draw a colon (data/font-keys.tsv).
 limon-b	00D9 004A	ញ	drawings, eye, catalog		UT Normal A and UT Normal D, the only fonts that draw 00D9: the pair is the ញ of 006A line for line (sheet s1 of 2026-12-23). This corrects the reading of sheet15, row 31.
 limon-b-sample	00D9 004A	open			No held font of this variant draws 00D9.
-angkorian	0031	៲	eye	catalog ១	by eye (sheet15, row 39): the held fonts draw ៲; the reader: Likely this one, but it's such a barebone glyph that I don't know if another one could be similar.
+angkorian	0031	១	drawings, eye, catalog, layout		The reader of sheet 24 names it in Angkor5. The four older fonts draw an upright stroke, read by its key. Read as ៲ from sheet 15 for its shape alone.
 angkorian	0075	ុ	drawings, catalog, layout		A stroke under the right of the letter in all five fonts, in the shape of each period, on Limon's key.
 abc	007E	˷	eye		by eye (sheet15, row 48): 4 of the 7 fonts that draw the key draw ˷; 1 draw something else (ABC-FANCY-14); 2 not judged
 abc-mac	00D4	open			The fonts differ, and each has its own reading in data/font-keys.tsv.
@@ -742,16 +742,16 @@ cks	007A 002B	none		catalog ្ថ	by eye (sheet15, row 675): the keys draw two 
 cks	007A 003D	none		catalog ្ថ	by eye (sheet15, row 676): the keys draw two unrelated glyphs, not ្ថ: no code of its own, the keys are read one by one
 mornmon	0064	ដ	eye		by eye (sheet15, row 710): 4 of the 6 fonts that draw the key draw ដ; 2 draw something else (1d009ed1b8cc531f, 920492773225ff6b)
 angkorian	0045	open			Still unread: forms of a period that no held source explains.
-angkorian	0049	ំ	eye	catalog ី	by eye (sheet15, row 808): the held fonts draw ំ (the sign chosen without a box ticked)
+angkorian	0049	ិ	drawings	catalog ី	The ring of 0069 again, further left. The catalog and the layout of Limon have ី here, but the drawing is the same.
 angkorian	004A 002F	none		catalog ញ	by eye (sheet15, row 809): J draws ញ's head and / the full form of ្ញ under it: the pair ញ្ញ, which the converter reads from the two keys (J ពា, / ្ញ) as drawn
-angkorian	0063	ច	catalog, layout		28 other consonants stand on Limon's keys. ច and វ are the two still missing, on the two Limon keys still unread. The reader of sheet 15 did not know the old form.
-angkorian	0069	ំ	eye	catalog ិ	by eye (sheet15, row 822): the held fonts draw ំ (the sign chosen without a box ticked)
-angkorian	0076	វ	catalog, layout		28 other consonants stand on Limon's keys. ច and វ are the two still missing, on the two Limon keys still unread. The reader of sheet 15 did not know the old form.
-angkorian	00A9	្វ	eye	catalog ្ច	by eye (sheet15, row 832): the held fonts draw ្វ (the sign chosen without a box ticked)
+angkorian	0063	ច	drawings, eye, catalog, layout		The reader of sheet 24 names it in Angkor5, and cannot tell in the four older fonts, whose forms lead up to it. ្ច on 00A9 is its body without the hair.
+angkorian	0069	ិ	drawings, catalog, layout		A plain ring. ំ is a small mark of its own on 004D, and no other key would give ិ. Read as ំ from sheet 15. The reader of sheet 24 cannot tell.
+angkorian	0076	វ	drawings, eye, inscriptions, layout		The reader of sheet 24 names it in all five fonts. It is the va of the plate of dated inscriptions in Maspero, Grammaire de la langue khmère, 1915, after page 48: a ring under the hair from 970 on, square in the twelfth century.
+angkorian	00A9	្ច	drawings, inscriptions, catalog, layout	machine ្វ	An open crescent, the body of ច (0063) without its hair, and plainly ្ច in Angkor5. The ្វ of the plate of dated inscriptions in Maspero, Grammaire de la langue khmère, 1915, after page 48 is a closed ring, which is on 0056 and 00D8. Read as ្វ from sheet 15, which the reader of sheet 24 no longer holds to.
 angkorian	00BF	open			Still unread: forms of a period that no held source explains.
 angkorian	00E5	open			Still unread: forms of a period that no held source explains.
 angkorian	00E9	open			Still unread: forms of a period that no held source explains.
-angkorian	00ED	ំ	eye	catalog ិ	by eye (sheet15, row 852): the held fonts draw ំ (the sign chosen without a box ticked)
+angkorian	00ED	ិ	drawings, catalog, layout		The ring of 0069, placed for a tall or a wide letter.
 angkorian	02DC	open			Still unread: forms of a period that no held source explains.
 angkorian	201E	open			Still unread: forms of a period that no held source explains.
 angkorian	2022	open			Still unread: forms of a period that no held source explains.
@@ -1069,7 +1069,7 @@ jayavarman	00E5	ិ៍	drawings		The 30 points of 0069 ិ move up 20 units. The
 jayavarman	00C2	្យ	drawings, eye		The long form of 00A5 has the same 196-unit advance and uncrossed stem, with the tail 128 units lower. Angkor Thom and Bayon Thom draw the same uncrossed form at 00A5.
 jayavarman	00CD	្ស	drawings, eye		The long form of 00DF has the same 202-unit advance and crossed stem, with the tail 151 units lower. Angkor Thom and Bayon Thom draw the same crossed form at 00DF.
 rasmei	00D0	none	drawings	machine ០	Glyph 210 has 20 separate dots arranged in an oval. The actual Khmer zero on 0029 has two continuous contours. Preserve the source character.
-rasmei	00D7	open			Still unread: a spacing ring, ° or ំ.
+rasmei	00D7	°	drawings, eye		A ring that takes its own space. The reader of sheet 24 takes it for the degree sign, which no other key of the font gives.
 abc	00D4	្ញ	drawings, eye		ABC-TEXT-02 (49c231c43233d32b) repeats all 44 upper contour points of the full subscript ញ on 00D8. The lower curl shifts left. Both forms have zero advance and sit below the baseline. Keep the usual spelling for writing.
 abc-zwsp	00D4	្ញ	drawings, eye		ABC-TEXT-02A (a3f59eb96e76ccdf) repeats all 41 upper contour points of the full subscript ញ on 00D8. The lower curl shifts left. Both forms have zero advance and sit below the baseline. Keep the usual spelling for writing.
 abc-zwsp-1996	00D4	្ញ	drawings, eye		All three ABC-TEXT-02A files with ink on 00D4 repeat all 42 upper contour points of the full subscript ញ on their own 00D8. The lower curl shifts left. Both forms have zero advance and sit below the baseline. Keep the usual spelling for writing.

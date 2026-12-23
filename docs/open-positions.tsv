@@ -27,7 +27,7 @@ abc-zwsp-head08	2014	not drawn	-	-
 abc-zwsp-head08	2021	not drawn	-	-
 abc-zwsp-1996	0060	by font	្រ: ABC-FANCY-01A / ABC-FANCY-01a; ខ្ញុំ: ABC-TEXT-02A / ABC-TEXT-02a	-
 abc-zwsp-1996	00B1	by font	$: ABC-FANCY-04A / ABC-FANCY-04a; ៎: ABC-TEXT-02A / ABC-TEXT-02a	-
-abc-mac	0025	by font	៌: Baktouk Regular; ិ៍: Prek Regular	Bassac and Sinsisamouth: ៖ or ÷.
+abc-mac	0025	by font	៌: Baktouk Regular; ៖: Bassac Regular, Channa Bassac Regular, Channa Sinsisamouth, Sinsisamouth; ិ៍: Prek Regular	Bassac and Sinsisamouth: ៖ or ÷.
 abc-mac	003C	by font	“: Baktouk Regular, Bassac Regular, Channa Bassac Regular, Channa Sinsisamouth, Sinsisamouth; as typed: Barny Regular, Channa Neakpoan Regular, Channa Prak Regular, Neakpoan Regular, Pixel Regular, Prak Regular, Prek Regular, Vimenakatt Plain, Watbovel Regular	-
 abc-mac	003E	by font	”: Baktouk Regular, Bassac Regular, Channa Bassac Regular, Channa Sinsisamouth, Sinsisamouth; as typed: Barny Regular, Channa Neakpoan Regular, Channa Prak Regular, Neakpoan Regular, Pixel Regular, Prak Regular, Prek Regular, Vimenakatt Plain, Watbovel Regular	-
 abc-mac	005C	by font	រំ: Baktouk Regular, Barny Regular, Channa Prak Regular, Prak Regular; *: Channa Neakpoan Regular, Neakpoan Regular; ♦: Vimenakatt Plain; as typed: Watbovel Regular	-
@@ -59,7 +59,7 @@ limon	00E3	by font	★: ThoeunA1; ឺ: kheang, kheang 01	-
 limon	00EB	by font	៚: Lemon S2D; ្ភ: ThoeunA1; ្ស: Truth, Truth    11	-
 limon	00EC	by font	ឞ: .Mondulkiri L, Khmer Mondulkiri L; ៙: Lemon S2D; /: ThoeunA1	-
 limon	00EF	by font	្ហ: Lemon S2D; ×: ThoeunA1; ◌: Truth, Truth    11	-
-limon	00F4	by font	ំ: ThoeunA1	Lemon S2D: a small ប-shaped vowel under the line, ្ឫ or ្ឬ by the drawing, ្ឭ in the catalog.
+limon	00F4	by font	្ឫ: Lemon S2D; ំ: ThoeunA1	Lemon S2D: a small ប-shaped vowel under the line, ្ឫ or ្ឬ by the drawing, ្ឭ in the catalog.
 limon	00F5	by font	្វ: Lemon S2D; ូ: ThoeunA1	-
 limon	00F9	by font	៑: Lemon S2D; „: Truth, Truth    11	-
 limon	00FF	not drawn	-	-
@@ -161,13 +161,12 @@ new-baktouk	20AC	not drawn	-	-
 vihear-pnomthom	0053	by font	ឯ: Pnomthom; សា: Sampeuv	-
 ftc	00F2	by font	as typed: FTC111, ICS01; ៕: FTC444	-
 kaohkong	0027	by font	': Battambang, KSW Battambang, KSW Preh Vihia; ់: KSW Kompong Cham, KSW Prey Veng, KSW Pursat, KSW Stung Treng, KSW Svay Rieng, Kompong Cham, Prey Veng, Pursat, Stung Treng, Svay Rieng	-
-rasmei	00D7	unread	-	A spacing ring, ° or ំ.
 cfc	0153	by font	÷: Kh-Koh Nou Roman; ឱ្យ: Kh-Koh Rong; ឱ: Kh-KohAchSes Regular	-
 cfc	203A	by font	×: Kh-Koh Nou Roman; ឪ: Kh-KohAchSes Regular	-
 thom-toch-thoukmeas	00D8	by font	្ម: AngkorKhmer; ្ផ: Tboukmeas, Thoukmeas	-
 upp	0040	by font	ឮ: UPPROUND MediumA; ±: uppdes mediumA	-
 cjt	0062	by font	ឱ: KhmerM CJT Muul / KhmerM CJT Muul Italic, KhmerM CJT X; ឲ: KhmerR CJT Italic / KhmerR CJT Normal, KhmerR CJT X / KhmerR CJT XItalic	-
 cic	201A	by font	់: CiC_KhmerFR1; ’: CiC_KhmerN1	-
-kampot	00E8	by font	័: Kampot, Kampot gras Medium, Kampot gras chhor, Kampot gras italique; ្ឧ: Kompong B	Moolkhom draws a letter under the line.
+kampot	00E8	by font	័: Kampot, Kampot gras Medium, Kampot gras chhor, Kampot gras italique; ្ឧ: Kompong B, Moolkhom	Moolkhom draws a letter under the line.
 angkor	0060	by font	ូ: Angkor; ្គ: Jay Varaman	-
 vri	00D4	unread	-	A short stem with a plain foot.

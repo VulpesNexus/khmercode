@@ -21,7 +21,7 @@
   const ICONS = {
     done: () => icon(16, 2.25, '<polyline points="20 6 9 17 4 12"/>'),
     copy: () => icon(16, 1.75, '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'),
-    shield: () => icon(15, 1.75, '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>'),
+    globeOff: () => icon(15, 1.75, '<path d="M10.114 4.462A14.5 14.5 0 0 1 12 2a10 10 0 0 1 9.313 13.643"/><path d="M15.557 15.556A14.5 14.5 0 0 1 12 22 10 10 0 0 1 4.929 4.929"/><path d="M15.892 10.234A14.5 14.5 0 0 0 12 2a10 10 0 0 0-3.643.687"/><path d="M17.656 12H22"/><path d="M19.071 19.071A10 10 0 0 1 12 22 14.5 14.5 0 0 1 8.44 8.45"/><path d="M2 12h10"/><path d="m2 2 20 20"/>'),
     sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
     moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
   };
@@ -56,7 +56,7 @@
 
   // ---- Network: nothing ever leaves the page, so the label always says Offline; its tooltip says why ----
   function showNetwork() {
-    $("network").replaceChildren(ICONS.shield(), "Offline");
+    $("network").replaceChildren(ICONS.globeOff(), "Offline");
     $("network").title = navigator.onLine === false ? "No network connection: nothing can leave this page" : "Nothing you type or open leaves this page";
   }
   showNetwork();
@@ -114,7 +114,7 @@
     switch (v.kind) {
       case "likely": return [...start, "The text was very likely typed in ", b(v.layout), " or one of its derivatives."];
       case "close": return [...start, "The text appears to have been typed in ", b(v.layout), " or one of its derivatives. If the result looks only partly right, ",
-        ...(n === 0 ? ["try the candidates in the menu below."] : n === 1 ? ["try ", b(v.rivals[0]), " in the menu below."]
+        ...(n === 0 ? ["try other candidates in the menu below."] : n === 1 ? ["try ", b(v.rivals[0]), " in the menu below."]
           : n === 2 ? ["try ", b(v.rivals[0]), " or ", b(v.rivals[1]), " in the menu below."]
           : [`try one of the ${n} other candidate layouts in the menu below.`])];
       case "draft": return [...start, "The text may have been typed in ", b(v.layout), ", but its table is too weak to be sure."];
@@ -138,7 +138,7 @@
 
   // ---- Conversion, in parts, so that a long text never holds the page ----
   // Addresses are not legacy text, and are left as they are.
-  const ADDRESS = /((?:\b(?:https?:\/\/|www\.)\S+)|(?:[^\s@]+@[^\s@]+\.[^\s@]+))/g;
+  const ADDRESS = /((?:\b(?:https?:\/\/|www\.)\S+)|(?:\b[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]{1,63}\.){1,8}[A-Za-z]{2,24}(?![^\s.,;:!?)\]}»”"'>])))/g;
   const PART = 40000, MARKS = 3000;
   // Parts of about PART characters, cut at the end of a line where there is one, otherwise at a space.
   function parts(text) {
@@ -262,7 +262,7 @@
     // A saved file has no underlines, and all of the text.
     notes = lines.map(l => l.textContent.replace(", underlined with dots", ""));
     lines.unshift(...shown);
-    if (latin) lines.push(Object.assign(el("button", { type: "button", className: "btn btn-sm", id: "convertLatin", textContent: latin === 1 ? "Convert it too" : "Convert them too" }), { onclick: () => { keepLatin = false; render(); } }));
+    if (latin) lines.push(Object.assign(el("button", { type: "button", className: "btn btn-sm", id: "convertLatin", textContent: latin === 1 ? "Convert it too" : "Convert them too" }), { onclick: () => { keepLatin = false; render(); $("copyBtn").focus({ preventScroll: true }); } }));
     $("leftNote").hidden = !lines.length;
     $("leftNote").replaceChildren(...lines.flatMap((l, i) => i ? [" ", l] : [l]));
   }
@@ -457,7 +457,7 @@
     if (!doc || $("saveBtn").disabled) return;
     const name = savedName(".txt");
     download("\uFEFF" + (logBox.checked ? window.KhmercodeExport.append(converted, logOf(name)) : converted), name, "text/plain;charset=utf-8");
-    doc.edited = false;
+    doc.edited = false; doc.kept = input.value;
   }
   // A PDF with legacy text, or with edits, is saved as its own pages with Khmer Unicode under them (js/pdf-write.js).
   // Otherwise there is nothing to correct, and its text can be printed.
@@ -478,7 +478,6 @@
   }
   function refusedPDF(why) {
     const say = why === "encrypted" ? "This PDF is encrypted, so its pages cannot be corrected here."
-      : why === "font" ? "This PDF uses a font it does not contain, so its pages cannot be corrected without changing how they look."
       : why === "browser" ? "This browser cannot correct the pages of a PDF. Try a newer one."
       : "The pages of this PDF could not be corrected safely, so no copy was saved.";
     $("leftNote").hidden = false;
@@ -506,12 +505,14 @@
       const name = d.importOnly ? d.outputName.replace(/\.txt$/, "." + ext) : d.outputName;
       const log = logBox.checked && logOf(name);
       const bytes = kind === "pdf" ? await d.correct(text === owner.fresh ? undefined : text) : !d.importOnly ? await d.write() : kind === "doc" ? await exporter.word(text) : exporter.web(text, kind === "xhtml");
-      if (doc !== owner || converted !== text) return;
+      if (doc !== owner) return message(`${name} was not saved: its document was closed first.`);
+      if (converted !== text) return;
       if (log) {
         // One file a click: Chromium asks before a page saves a second one, and where that is refused it drops every
         // later save of the tab, the document's too, and the page is not told (Edge, 2026-12-23).
         const zip = await window.KhmercodeZip.make([[name, bytes, ext === "docx" || ext === "odt" || ext === "pdf"], [savedName("-log.txt"), "\uFEFF" + log]], new Date());
-        if (doc !== owner || converted !== text) return;
+        if (doc !== owner) return message(`${name} was not saved: its document was closed first.`);
+        if (converted !== text) return;
         download(zip, savedName(".zip"), "application/zip");
       } else download(bytes, name, MIME[ext] || (kind === "html" ? "text/html;charset=utf-8" : "application/xhtml+xml;charset=utf-8"));
       doc.edited = false;
@@ -537,7 +538,8 @@
   let naming = "";
   // Only link the instruction, never a file name or any part of a document.
   function withOCR(text) {
-    return text.split(/(\bOCR\b)/).map(s => {
+    return text.split(/(\bOCR\b|\bReview layouts\b)/).map(s => {
+      if (s === "Review layouts") return el("i", { textContent: s });
       if (s !== "OCR") return s;
       const link = $("ocrLink").cloneNode(true);
       link.removeAttribute("id");
@@ -621,8 +623,11 @@
     $("saveBtn").textContent = "Save as text";
     for (const a of ["title", "aria-busy"]) $("saveBtn").removeAttribute(a);
   }
+  // Edits to an opened file that have not been saved.
+  const edited = () => !!doc && (docMode() ? !!doc.edited : input.value !== (doc.kept ?? doc.fresh));
+  addEventListener("beforeunload", e => { if (edited()) e.preventDefault(); });
   function discardEdits() {
-    return !doc?.edited || confirm("Discard your edits to the extracted text?");
+    return !edited() || confirm(docMode() ? "Discard your edits to the extracted text?" : "Discard your edits to this text?");
   }
   function closeDocument(clear = true) {
     if (!discardEdits()) return false;
@@ -693,6 +698,7 @@
       if (kind === "scan") return failedImport(`No text could be extracted from ${name}. For a scan, run OCR first.`);
       if (kind === "nottext") return failedImport(`No readable text was found in ${name}.`);
       if (kind === "limit") return failedImport(`${name} is too complex to read here. Try a smaller section.`);
+      if (kind === "browser") return failedImport("This browser cannot open this kind of document. Try a current version of Chrome, Edge, Firefox, or Safari.");
       if (kind === "library") return failedImport("The local document reader is missing. Restore the page files and try again.");
       if (kind === "unsupported") return failedImport(e.format === "doc" ? `This Word file cannot be read. Save a copy of ${name} as .docx.` : `This version of ${name} is unsupported. Try a UTF-8 text copy.`);
       return failedImport(kind === "password" ? `${name} is protected by a password. Remove the password in the program that made it, save it, and open the copy here.`
@@ -715,6 +721,8 @@
   function sureness(f, log) {
     if (f.byHand) return f.layout ? "Chosen by hand." : "Left as it is (by hand).";
     const d = f.decision;
+    if (f.category === "modern-khmer") return "A Unicode font: left as it is.";
+    if (!f.layout && d.kind === "unconfirmed" && f.category !== "possible-legacy") return "Not legacy text: left as it is.";
     return {
       named: "Named by the font.", candidates: "Its name stands for several layouts; its text chose this one.", likely: "Very likely (by its text).",
       close: "Likely (by its text)." + (!log ? " Look-alikes are in the menu." : d.rivals?.length ? ` Look-alikes: ${d.rivals.map(NAME).join("; ")}.` : ""), draft: "A draft’s table: unsure.", mixed: "Several layouts in this font: unsure.",
@@ -752,7 +760,12 @@
     $("saveBtn").title = d.importOnly ? "Save only the edited text" : "Keep formatting and set converted text in Khmer OS Battambang";
     sayLog(format);
     const messages = d.importOnly ? [...d.warnings] : [];
-    if (!used && !d.pieces.some(p => p.fixed && p.mode)) messages.unshift("No legacy text was converted.");
+    // Why nothing was converted: a font left as it is needs a look, and Unicode needs nothing.
+    const unsure = d.fonts.some(f => !f.layout && !f.byHand && f.category === "possible-legacy"), idle = !used && !d.pieces.some(p => p.fixed && p.mode);
+    if (idle) messages.unshift(d.fonts.some(f => f.byHand) ? "Nothing was converted, as chosen under Review layouts below."
+      : unsure ? "This document may hold legacy Khmer, but its layout is uncertain, so nothing was converted. To convert it, choose a layout under Review layouts below."
+      : d.pieces.some(p => /[\u1780-\u17ff\u19e0-\u19ff]/.test(p.text)) ? "The Khmer in this document is already Unicode: there is nothing to convert."
+      : "No legacy Khmer could be identified in this document.");
     info.replaceChildren(...withOCR(messages.join(" ")));
     $("docSummary").hidden = !messages.length;
     // The Khmer of the whole document, a few hundred runs at a time; nothing can be copied or saved before it is ready,
@@ -765,7 +778,8 @@
     if (mine !== job || !doc || doc.structured !== d) return;
     settled();
     converted = text;
-    $("retryPassage").hidden = $("logLine").hidden = false;
+    $("retryPassage").hidden = idle && !unsure;
+    $("logLine").hidden = false;
     $("outputRow").hidden = false; $("outputEmpty").hidden = true;
     output.hidden = !!d.importOnly;
     $("importText").hidden = !d.importOnly;
@@ -776,14 +790,25 @@
       sayPDF();
     } else output.textContent = text.length > 200000 ? text.slice(0, 200000) + "…" : text;
     output.scrollTop = 0;
-    $("leftNote").hidden = !d.moved;
-    $("leftNote").textContent = d.moved ? `${count(d.moved, "cluster was", "clusters were")} typed across two runs of the document, and ${d.moved === 1 ? "was" : "were"} put whole into one of them.` : "";
-    notes = [...messages, ...(d.moved ? [$("leftNote").textContent] : [])];
+    const cut = output.hidden || text.length <= 200000 ? "" : "Only the first 200,000 characters are shown. The saved file holds them all.";
+    $("leftNote").hidden = !d.moved && !cut;
+    const moved = d.moved ? `${count(d.moved, "cluster was", "clusters were")} typed across two runs of the document, and ${d.moved === 1 ? "was" : "were"} put whole into one of them.` : "";
+    $("leftNote").textContent = [moved, cut].filter(Boolean).join(" ");
+    // A file has nothing below it: the log leaves the menu out.
+    notes = [...messages.map(m => m.replace(" To convert it, choose a layout under Review layouts below.", "").replace("as chosen under Review layouts below", "by choice")), ...(moved ? [moved] : [])];
     clearTimeout(speakTimer);
     const say = plain([...$("docLine").childNodes]) || "Document converted.";
     speakTimer = setTimeout(() => { if (say !== spoken) $("verdictLive").textContent = spoken = say; }, 900);
   }
-  zone.addEventListener("click", () => files.click());
+  // Chrome and Edge call a list of extensions "Custom Files". Where the page can open the picker itself, it names the group.
+  // Elsewhere, or if that is refused, the plain field opens it.
+  zone.addEventListener("click", async () => {
+    if (!window.showOpenFilePicker || !window.isSecureContext) return files.click();
+    // A type no program registers: Chrome adds to the list the extensions it knows for a type.
+    const accept = { "application/x-khmercode": files.accept.split(",") };
+    try { open([await (await window.showOpenFilePicker({ types: [{ description: "Supported Files", accept }] }))[0].getFile()]); }
+    catch (e) { if (e.name !== "AbortError") files.click(); }
+  });
   files.addEventListener("change", () => { open(files.files); files.value = ""; });
   $("closeDocument").addEventListener("click", () => { if (closeDocument()) zone.focus(); });
   // A file dropped anywhere on the page is opened as a document, never by the browser in place of the page.
