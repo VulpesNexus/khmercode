@@ -1,7 +1,7 @@
 """Weighs every code of every layout with all its witnesses and writes the tables the converter ships, with a grade for
 each code.
 
-python -I finalize.py <build folder> <repository folder> [--catalog <_all_fonts_toUnicode.tsv>] [--propose <out.tsv>]
+python -I finalize.py <build folder> <repository folder> [--catalog <_all_fonts_toUnicode.tsv>] [--apart <folder>] [--propose <out.tsv>]
 
 Inputs:
 - the build folder of tools/build.py: labels.json, the labels of each font one by one, and aside.json, the fonts the
@@ -30,6 +30,8 @@ Inputs:
   or chart speaks for which layout and to which family of witnesses it belongs;
 - the tables of khmerfonts.info, one for each font, from where they are (--catalog): they stay outside the repository,
   and only whether they confirm each code is recorded;
+- the tables of Teuk Trey and UniType, as tools/witnesses.py wrote them, from a folder outside the repository (--apart):
+  their terms do not allow a changed copy here (NOTICE.md). Without them, codes lose a witness and some become open;
 - data/rulings.tsv: every code where the witnesses disagree and a decision was made, with how.
 - data/read-only.tsv: alternate character map entries to accept on input only, even without another key;
 - data/font-keys.tsv: the readings of one font where the fonts of its layout differ, or where it differs from the
@@ -115,7 +117,7 @@ fold = lambda n: re.sub(r"[\s\-_@.]+", "", (n or "").lower())
 def main():
     args = sys.argv[1:]
     opt = lambda name: args[args.index(name) + 1] if name in args else None
-    build, repo = args[0], args[1]; catalog, propose = opt("--catalog"), opt("--propose")
+    build, repo = args[0], args[1]; catalog, apart, propose = opt("--catalog"), opt("--apart"), opt("--propose")
     D = os.path.join(repo, "data"); WD = os.path.join(D, "witnesses")
     labels = json.load(open(os.path.join(build, "labels.json"), encoding="utf8"))
 
@@ -190,7 +192,9 @@ def main():
     for r in tsv(os.path.join(WD, "khmeros.tsv")):
         if r["sign"]: add("khmeros", r["table"], key(r["code"]), r["sign"])
     for r in tsv(os.path.join(WD, "pan.tsv")): add("pan", r["table"], key(r["code"]), r["sign"])
-    for r in tsv(os.path.join(WD, "teuktrey.tsv")): add("teuktrey", r["table"], key(r["code"]), r["sign"])
+    if not apart: print("without --apart: the Teuk Trey and UniType tables are not weighed, and the grades differ from the published ones", file=sys.stderr)
+    for r in tsv(os.path.join(apart, "teuktrey.tsv")) if apart else []: add("teuktrey", r["table"], key(r["code"]), r["sign"])
+    for r in tsv(os.path.join(apart, "unitype.tsv")) if apart else []: add(r["source"], r["table"], key(r["code"]), r["sign"])
     for r in tsv(os.path.join(WD, "makers.tsv")): add(r["source"], r["table"], key(r["code"]), r["sign"])
     # Real text: codes a text typed in fonts of the layout settles, each by converting the text with the candidate signs
     # and counting the letters in words the dictionaries know.

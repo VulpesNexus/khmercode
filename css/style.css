@@ -33,6 +33,9 @@
   --font-serif: 'Cambo', 'Noto Serif Khmer', 'Tinos', Georgia, serif;
   --font-sans: 'Arimo', 'Noto Serif Khmer', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-khmer: 'Noto Serif Khmer', serif;
+  /* The line under a link crosses the tails of g, p, and y, so that the browser always leaves a gap around them. Lower
+     (3 px), it only touched them, and whether a gap came was up to the size of the text and the zoom. */
+  --underline: 0.13em;
 }
 
 [data-theme="dark"] {
@@ -412,7 +415,7 @@ details.folded-section[open] .summary-chevron {
 .how-list a {
   color: var(--ink);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: var(--underline);
 }
 
 .how-list a:hover {
@@ -446,7 +449,7 @@ details.folded-section[open] .summary-chevron {
 .icon-btn:disabled { opacity: 0.35; cursor: default; background: none; border-color: transparent; }
 .field-help { font-size: 14px; color: var(--ink-muted); }
 .project-address { font-family: var(--font-sans); font-size: 0.94em; color: var(--ink); overflow-wrap: anywhere; user-select: all; }
-.how-block p a { color: var(--ink); text-underline-offset: 3px; }
+.how-block p a { color: var(--ink); text-underline-offset: var(--underline); }
 .how-block p a:hover { color: var(--accent-km); }
 /* The tagline stands on the same line as the letters of the wordmark. */
 .brand { align-items: baseline; gap: 4px 14px; }
@@ -459,7 +462,7 @@ details.folded-section[open] .summary-chevron {
 details.folded-section summary, .folded-body { padding-inline: var(--inset); }
 .site-footer { padding: 0 24px 40px; font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--ink-muted); }
 .site-footer p { padding-inline: var(--inset); text-align: center; }
-.site-footer a { color: inherit; text-underline-offset: 3px; }
+.site-footer a { color: inherit; text-underline-offset: var(--underline); }
 .site-footer a:hover { color: var(--accent-km); }
 .app-shell { padding-bottom: 28px; }
 .tagline { font-size: 16px; }
@@ -540,7 +543,7 @@ p, li { text-wrap: pretty; }
   cursor: pointer;
 }
 .input-card:not(.has-document) .drop-zone { border: 0; border-top: 1px solid var(--border-subtle); border-radius: 0; background: none; min-height: 0; padding: 14px 10px 0; }
-.input-card:not(.has-document) .drop-zone:is(:hover, .is-over) .drop-lead { text-decoration: underline; text-underline-offset: 3px; }
+.input-card:not(.has-document) .drop-zone:is(:hover, .is-over) .drop-lead { text-decoration: underline; text-underline-offset: var(--underline); }
 .input-card:not(.has-document) .drop-zone.is-over { border-color: var(--rule); }
 .drop-icon { width: 18px; height: 18px; }
 .drop-zone:not(.has-file) { column-gap: 4px; }
@@ -567,7 +570,7 @@ p, li { text-wrap: pretty; }
 .drop-message:empty { display: none; }
 /* The verdict reads as prose; the menu stands under it as the systems do in Khmeroman. */
 .verdict { font-family: var(--font-serif); font-size: 17px; line-height: 1.5; margin-bottom: 12px; overflow-wrap: anywhere; }
-.verdict a { color: var(--ink); text-underline-offset: 3px; }
+.verdict a { color: var(--ink); text-underline-offset: var(--underline); }
 .verdict a:hover { color: var(--accent-km); }
 .layout-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-bottom: 14px; }
 .layout-label { font-size: 15px; line-height: 20px; font-weight: 700; }
@@ -695,6 +698,8 @@ p, li { text-wrap: pretty; }
 .timeline li { display: contents; }
 .timeline .when { font-family: var(--font-sans); font-size: 15px; font-weight: 700; line-height: 1.8; font-variant-numeric: tabular-nums; }
 .credit-name { font-weight: 400; }
+/* The credits stand in the two columns of the blocks above, so that every edge lines up. */
+@media (min-width: 721px) { #credits { grid-template-columns: 1fr 1fr; } }
 /* A name breaks between its words only, never at a hyphen ("line-breaking", "DC-Cam"). */
 .how-list .whole { white-space: nowrap; }
 
@@ -802,7 +807,7 @@ p, li { text-wrap: pretty; }
 .drop-formats .short { display: none; }
 @media (max-width: 360px) { .drop-formats .long { display: none; } .drop-formats .short { display: inline; } }
 /* Links take the text's color and the accent under the pointer, visited or not, everywhere on the page. */
-a, a:visited { color: var(--ink); text-underline-offset: 3px; }
+a, a:visited { color: var(--ink); text-underline-offset: var(--underline); }
 a:hover { color: var(--accent-km); }
 .source-note a, .source-note a:visited { color: inherit; }
 .source-note a:hover { color: var(--accent-km); }
@@ -853,7 +858,7 @@ a:hover { color: var(--accent-km); }
   .print-log { break-before: page; font: 10pt/1.6 var(--font-sans); }
 }
 
-#retryPassage a { color: inherit; text-underline-offset: 3px; }
+#retryPassage a { color: inherit; text-underline-offset: var(--underline); }
 #retryPassage a:hover { color: var(--accent-km); }
 
 /* ---- The gap around the separators (2026-12-23) ----
@@ -872,3 +877,7 @@ details.folded-section summary { padding-block: calc(var(--gap) - 7px) calc(var(
 .folded-body > .layout-table:last-child tr:last-child, .folded-body > .layout-table:last-child tr:last-child td { border-bottom: 0; padding-bottom: 0; }
 /* In the footer the address keeps the tone of its line. */
 .site-footer .project-address { color: inherit; }
+/* The empty frame keeps the gap between frames above the capitals of its sentence and under its buttons, in whole pixels,
+   on both sites alike. */
+.results-empty:has(.btn) { padding-block: calc(var(--gap) - 5px) var(--gap); }
+@media (min-width: 721px) { .example-row .btn-sm { min-height: 38px; } }

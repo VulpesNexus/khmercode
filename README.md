@@ -66,7 +66,7 @@ Run `node tools/pack.js --check` to check the small yes/no detector in the neigh
 - *data/rulings.tsv*: every code where the witnesses disagreed, what was chosen, and how
 - *data/font-keys.tsv*: the keys of single fonts that differ from their layout, and *data/read-only.tsv*, keys that are read and never written
 - *data/grouping.tsv*: which fonts follow which layout, and why
-- *data/witnesses/*: the hand-made tables, readings by eye, readings of the charts, codes settled by real text, and a font read through a held font of its design (*twin.tsv*), that the codes are weighed with
+- *data/witnesses/*: the hand-made tables, readings by eye, readings of the charts, codes settled by real text, and a font read through a held font of its design (*twin.tsv*), that the codes are weighed with, but for the tables whose terms keep them out ([NOTICE.md](NOTICE.md))
 - *data/fonts.tsv*: every font held and placed, with the layout it follows, and *data/fonts-unplaced.tsv*, those that were not
 - *data/names.tsv* and *data/names.js*: font names as documents, files, and web pages write them, with the layout each stands for and how that is known
 - *data/figures.js*: the figures the website gives of the tables, written from them by *tools/figures.js*
@@ -87,8 +87,8 @@ The tests of the website (*tests/page.test.js*) drive a headless Edge or Chrome,
 
 ## License
 
-The project's own code and tables are under the [MIT License](LICENSE). Parts from others keep their own terms, listed with their sources in [NOTICE.md](NOTICE.md): PDF.js (Apache 2.0), the codes that rest on the KhmerOS converter alone (LGPL 2.1 or later), the word list and the letter model, and the web fonts.
+The project's own code and tables are under the [MIT License](LICENSE). Parts from others keep their own terms, listed with their sources in [NOTICE.md](NOTICE.md): PDF.js (Apache 2.0), the codes that rest on the KhmerOS converter alone (LGPL 2.1 or later) or on the PAN Localization converter alone (GPL 3), the word list and the letter model, and the web fonts.
 
-The tables of khmerfonts.info (GPL 2 or later) were consulted as a witness and are not copied. Of the 10,782 codes, 132 still rest on that catalog alone. Without the variants the count is 128 of 8,838. Not counted is `khek-mac`, Khek keyed as PDFs from a Macintosh give it, which repeats 190 codes. Real texts use only two of these codes, four times in all.
+The tables of Teuk Trey and UniType, whose licenses allow no changed copies, were consulted as witnesses and are not copied. Neither are those of khmerfonts.info (GPL 2 or later). Of the 10,782 codes, 132 still rest on that catalog alone. Without the variants the count is 128 of 8,838. Not counted is `khek-mac`, Khek keyed as PDFs from a Macintosh give it, which repeats 190 codes. Real texts use only two of these codes, four times in all.
 
 The wordmark and the icon are not covered by the MIT License. They are built from AngloAngkor, a commercial font, under its license, and remain the project's own marks: copies and forks of the page should replace them.

@@ -298,6 +298,8 @@ test("the header measures as Khmeroman's, and the typing areas align, from 320 t
     try {
       await wait(500);
       const mine = await b.run(measure);
+      // The empty frame is as tall as Khmeroman's: whole pixels, with the gap between frames above its capitals and under its buttons.
+      if (width > 720) assert.equal(Math.round(await b.run(`document.querySelector(".results-panel .results-box").getBoundingClientRect().height`) * 100) / 100, 115, "the empty frame at " + width + " px");
       const cardLeft = `document.querySelector(".input-card").getBoundingClientRect().left`;
       const x = await b.run(cardLeft);
       // A border paints on whole pixels. Its label and both lines of the hint must start there too.
@@ -376,6 +378,14 @@ test("About, the layouts, and the footer", { skip, timeout: 120000 }, async () =
     await b.run(`document.getElementById("aboutDetails").open = true`);
     assert.deepEqual(await b.run(`[...document.querySelectorAll("#aboutDetails .how-block h3")].map(h => h.textContent)`),
       ["Khmer Fonts and Unicode", "Legacy Fonts", "Accuracy", "How Detection Works", "Limits", "Wanted Fonts", "Offline & Private", "Sources & Credits", "Sister Project"]);
+    // The credits: in the two columns of the blocks above, each name on one line.
+    await b.send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });
+    assert.deepEqual(await b.run(`(() => { const rows = new Map(); for (const l of document.querySelectorAll("#credits li")) { const y = Math.round(l.getBoundingClientRect().top); rows.set(y, (rows.get(y) || 0) + 1); } return [...rows.values()]; })()`), [2, 2, 2, 2]);
+    assert.equal(await b.run(`new Set([...document.querySelectorAll("#credits li:nth-child(even)"), document.querySelector("#credits").closest(".how-block").previousElementSibling].map(e => Math.round(e.getBoundingClientRect().left))).size`), 1);
+    assert.ok(await b.run(`[...document.querySelectorAll("#credits li > a")].every(a => new Set([...a.getClientRects()].map(r => Math.round(r.top))).size === 1)`));
+    // A line under a link crosses the tails of the letters, so that the browser leaves a gap around them at every size.
+    assert.deepEqual(await b.run(`[...document.querySelectorAll("a")].filter(a => getComputedStyle(a).textDecorationLine === "underline" && !(parseFloat(getComputedStyle(a).textUnderlineOffset) <= 0.14 * parseFloat(getComputedStyle(a).fontSize))).map(a => a.textContent)`), []);
+    await b.send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     // The history opens About, across the page.
     assert.equal(await b.run(`document.querySelector("#aboutDetails .how-block").classList.contains("how-lead") && !!document.querySelector("#aboutDetails .how-block .timeline")`), true);
     // What About says a legacy font stores is what the page reads back as the Khmer beside it.

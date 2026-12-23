@@ -2,6 +2,13 @@
 
 The website is *index.html* and what it loads. A version number moves when the page changes for its readers; changes to the tables alone move it only when the page says something new of them.
 
+## 0.3.1 — 2026-12-23
+
+- The terms of every converter whose tables were consulted are now stated in *NOTICE.md*. The tables of Teuk Trey and UniType left the repository, because their licenses do not allow a changed copy. No reading changed.
+- *Sources & Credits* stands in two columns, in line with the text above it, and credits PAN Localization Cambodia by name.
+- The line under a link leaves a gap around the tails of letters at every size.
+- The empty result frame has the same space above and below its words.
+
 ## 0.3 — 2026-12-23
 
 The first version on the web, at [vulpesnexus.github.io/khmercode](https://vulpesnexus.github.io/khmercode/).

@@ -7,15 +7,19 @@ The work folder is the one the fonts and the downloads were studied in; the path
 is written as it is, errors included: weighing them is the work of tools/finalize.py. A code is written as the code
 points of the characters a legacy text holds there (Windows-1252 read of the bytes), in hexadecimal, a sequence spaced.
 The tables of khmerfonts.info are not converted: they stay outside and finalize.py reads them from where they are.
+Those of Teuk Trey and UniType are converted, but their terms do not allow a changed copy in the repository (NOTICE.md):
+they are written to hunt/apart in the work folder, and finalize.py reads them from there (--apart).
 
 Written here:
 - khmeros.tsv: the Khmer Converter of the KhmerOS project (fontdata.xml of SVN revision 119, 2008-09-08), with the
   value of the released 1.5.1 and of 1.0 to 1.5 noted where they differ.
 - pan.tsv: the conversion tables of PAN Localization Cambodia (the 2008 converter), as resolved to bytes.
-- teuktrey.tsv and teuktrey-fonts.tsv: the tables of the Teuk Trey converter (Open Forum of Cambodia, 2001-2003), by
+- (hunt/apart) teuktrey.tsv and teuktrey-fonts.tsv: the tables of the Teuk Trey converter (Open Forum of Cambodia, 2001-2003), by
   the name each gives the glyph, and the fonts each table is for.
-- makers.tsv: the table made by the maker of a font: UniType's Khmer.map (Unicode to the byte of the UT fonts). Also the readings of drawings and space widths from the
-  confirmation work. These belong to the machine family, even when read by more than one method.
+- (hunt/apart) unitype.tsv: the table made by the maker of a font: UniType's Khmer.map (Unicode to the byte of the UT
+  fonts).
+- makers.tsv: the readings of drawings and space widths from the confirmation work. These belong to the machine family,
+  even when read by more than one method.
 - ommony-imp.tsv: the byte table of Paeak Khmer '98 from Ekreach New (Om Mony) to Aksor Khmer.
 - eye.tsv and eye-sheets.tsv: the readings by eye of the sheets, from large drawings, with the fonts each sheet drew.
 - charts.tsv and charts-fonts.tsv: this work's readings of fonts known from pictures (the code charts and images the
@@ -147,6 +151,7 @@ def unescape(s):
 
 def main():
     W, repo = sys.argv[1], sys.argv[2]; out = os.path.join(repo, "data", "witnesses"); os.makedirs(out, exist_ok=True)
+    apart = os.path.join(W, "hunt", "apart"); os.makedirs(apart, exist_ok=True)
     # ---- KhmerOS ----
     main_ = fontdata(os.path.join(W, KHMEROS)); other = [(v, fontdata(os.path.join(W, p))) for v, p in KHMEROS_OTHER]
     rows = []
@@ -188,8 +193,8 @@ def main():
             sign = NAMES.get(re.sub(r"_bis$", "", v))
             if sign is None or sign == char(b): continue
             rows.append((name, code(char(b)), v, sign))
-    write(os.path.join(out, "teuktrey.tsv"), ["table", "code", "name", "sign"], rows)
-    write(os.path.join(out, "teuktrey-fonts.tsv"), ["table", "version", "font"], fonts)
+    write(os.path.join(apart, "teuktrey.tsv"), ["table", "code", "name", "sign"], rows)
+    write(os.path.join(apart, "teuktrey-fonts.tsv"), ["table", "version", "font"], fonts)
     # ---- makers ----
     rows = []
     for r in tsv(os.path.join(W, UNITYPE)):
@@ -197,6 +202,8 @@ def main():
         u = "".join(chr(int(x[2:], 16)) for x in r["unicode"].split())
         k = "".join(char(int(b, 16)) for b in r["font byte hex"].split())
         if u != k: rows.append(("unitype", "UT", code(k), u))
+    write(os.path.join(apart, "unitype.tsv"), ["source", "table", "code", "sign"], rows)
+    rows = []
     # the drawings of the held fonts read again for the codes resting on the catalog alone (hunt/confirm15, 2026-12-21)
     rows += [(r["source"], r["table"], r["code"], r["sign"]) for r in tsv(os.path.join(W, "hunt/confirm15/pictures15.tsv"))]
     rows += [(r["source"], r["table"], r["code"], r["sign"]) for r in tsv(os.path.join(W, "hunt/rebuild13/pictures18.tsv"))]
