@@ -14,7 +14,7 @@ Go to [vulpesnexus.github.io/khmercode](https://vulpesnexus.github.io/khmercode/
 
 Paste or type legacy text. The Khmer appears in Unicode, ready to copy, under a sentence that says which layout was used and how sure that is. If a passage looks wrong, the menu offers the layouts that fit first, then all the others. Pasted text carries no font names, so paste a text typed with several fonts one part at a time.
 
-For a document, drop the file anywhere on the page. Word (*.docx*), OpenDocument, and RTF files keep their formatting, and a PDF keeps its pages as they look, with Khmer Unicode under them to search and copy. Saved web pages and Word 97–2003 files give their text alone. [Reading documents](docs/IMPORT.md) tells what each format keeps.
+For a document, drop the file anywhere on the page. Word (*.docx*), PowerPoint, OpenDocument, and RTF files keep their formatting, and a PDF keeps its pages as they look, with Khmer Unicode under them to search and copy. Saved web pages and Word 97–2003 files give their text alone. [Reading documents](docs/IMPORT.md) tells what each format keeps.
 
 Converted text is set in *Khmer OS Battambang*. Install that font, or the program shows another one. *Review layouts* changes the layout of a font. A log of warnings, fonts, and layouts comes with the saved file, unless you untick it.
 

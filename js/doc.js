@@ -1,120 +1,19 @@
 /* Read the main story of a Word 97–2003 binary document. No native Office, OLE objects, macros, or links are run.
- * MS-CFB supplies the streams. MS-DOC §2.4.1 maps character positions through the CLX piece table to byte
+ * cfb.js supplies the streams. MS-DOC §2.4.1 maps character positions through the CLX piece table to byte
  * offsets in WordDocument. The formatting indexes use those physical offsets, even after an incremental save.
  */
 (function (root) {
   "use strict";
-  const END = 0xFFFFFFFE, FREE = 0xFFFFFFFF, MB = 1024 * 1024;
-  const u16 = (a, i) => a[i] | (a[i + 1] << 8);
-  const u32 = (a, i) => (u16(a, i) | (u16(a, i + 2) << 16)) >>> 0;
-  const utf16 = new TextDecoder("utf-16le", { ignoreBOM: true });
-  const word = (a, i, n) => utf16.decode(a.subarray(i, i + n));
+  const { compound, u16, u32, word } = typeof module !== "undefined" && module.exports ? require("./cfb.js") : root.KhmercodeCFB;
   // FcCompressed lists exceptions to the one-byte Unicode mapping. The gaps remain C1 characters.
   const c1 = "\x80\x81‚ƒ„…†‡ˆ‰Š‹Œ\x8d\x8e\x8f\x90‘’“”•–—˜™š›œ\x9d\x9eŸ";
   const byteChar = b => b >= 128 && b < 160 ? c1[b - 128] : String.fromCharCode(b);
-
-  function compound(bytes, fail, check) {
-    if (bytes.length < 8 || ![208, 207, 17, 224, 161, 177, 26, 225].every((v, i) => bytes[i] === v)) fail("unsupported", "not a compound file");
-    check(bytes.length >= 512, "truncated compound file header");
-    if (bytes.length > 256 * MB) fail("unsupported", "compound file exceeds 256 MiB");
-    const version = u16(bytes, 26), shift = u16(bytes, 30);
-    check((version === 3 && shift === 9 || version === 4 && shift === 12) && u16(bytes, 28) === 0xFFFE &&
-      u16(bytes, 32) === 6 && u32(bytes, 56) === 4096, "invalid compound file header");
-    const size = 1 << shift, sectors = Math.floor(bytes.length / size) - 1;
-    const sector = n => {
-      check(n < sectors, "sector outside the file");
-      return bytes.subarray((n + 1) * size, (n + 2) * size);
-    };
-    const fatCount = u32(bytes, 44), difCount = u32(bytes, 72);
-    check(fatCount > 0 && fatCount <= sectors && difCount <= sectors, "invalid allocation table length");
-    const fat = [], reserved = new Set();
-    const reserve = n => {
-      check(!reserved.has(n), "repeated allocation sector");
-      reserved.add(n);
-      return sector(n);
-    };
-    const collect = a => {
-      for (let i = 0; i < a.length && fat.length < fatCount; i += 4) fat.push(reserve(u32(a, i)));
-    };
-    collect(bytes.subarray(76, 512));
-    let next = u32(bytes, 68);
-    for (let i = 0; i < difCount; i++) {
-      const a = reserve(next);
-      collect(a.subarray(0, size - 4));
-      next = u32(a, size - 4);
-    }
-    check(fat.length === fatCount, "incomplete allocation table");
-    const advance = n => {
-      const index = Math.floor(4 * n / size);
-      check(index < fat.length, "missing allocation entry");
-      return u32(fat[index], 4 * n % size);
-    };
-    // Check the entire chain before allocating. A cycle or an early end must never yield partial text.
-    const chain = (first, length, unit, step, chunk, limit) => {
-      if (length === 0) return new Uint8Array();
-      if (length > limit) fail("unsupported", "compound stream too large");
-      const ids = new Set();
-      for (let n = first; n !== END; n = step(n)) {
-        check(n < sectors * (size / unit) && !ids.has(n) && !(unit === size && reserved.has(n)), "invalid sector chain");
-        if (ids.size * unit >= limit) fail("unsupported", "compound stream too large");
-        check(length == null || ids.size * unit < length, "oversized sector chain");
-        ids.add(n);
-      }
-      check(length == null || ids.size * unit >= length, "truncated sector chain");
-      const out = new Uint8Array(length ?? ids.size * unit);
-      let at = 0;
-      for (const n of ids) {
-        out.set(chunk(n).subarray(0, out.length - at), at);
-        at += unit;
-      }
-      return out;
-    };
-    const normal = (start, length, cap = 128 * MB) => chain(start, length, size, advance, sector, cap);
-    const dir = normal(u32(bytes, 48), null, 16 * MB);
-    check(dir.length >= 128 && dir[66] === 5, "missing root storage");
-    const entries = new Map(), todo = [u32(dir, 76)], seen = new Set();
-    let embedded = false;
-    while (todo.length) {
-      const n = todo.pop();
-      if (n === FREE) continue;
-      const i = n * 128;
-      check(i + 128 <= dir.length && !seen.has(n) && n !== 0, "invalid directory tree");
-      seen.add(n);
-      todo.push(u32(dir, i + 68), u32(dir, i + 72));
-      if (dir[i + 66] === 1) { embedded = true; continue; }
-      check(dir[i + 66] === 2, "invalid directory entry");
-      const len = u16(dir, i + 64);
-      check(len >= 2 && len <= 64 && len % 2 === 0, "bad stream name");
-      const name = word(dir, i, len - 2).toLowerCase();
-      check(!entries.has(name), "duplicate stream");
-      entries.set(name, i);
-    }
-    if (entries.has("encryptedpackage") || entries.has("encryptioninfo")) fail("password", "protected Office document");
-    if (!entries.has("worddocument")) fail("unsupported", "compound file contains no Word document");
-    const streamSize = i => u32(dir, i + 120) + (version === 4 ? u32(dir, i + 124) * 4294967296 : 0);
-    let miniFat, mini;
-    function stream(name) {
-      const i = entries.get(name.toLowerCase());
-      check(i != null, "missing " + name + " stream");
-      const start = u32(dir, i + 116), length = streamSize(i);
-      if (length >= 4096 || !length) return normal(start, length);
-      if (!miniFat) {
-        miniFat = normal(u32(bytes, 60), u32(bytes, 64) * size, 16 * MB);
-        mini = normal(u32(dir, 116), streamSize(0), 64 * MB);
-      }
-      return chain(start, length, 64, n => {
-        check(4 * n + 4 <= miniFat.length && 64 * n + 64 <= mini.length, "mini sector outside the stream");
-        return u32(miniFat, 4 * n);
-      }, n => mini.subarray(n * 64, n * 64 + 64), 4096);
-    }
-    return { stream, embedded };
-  }
 
   function read(bytes, name, DocError) {
     const fail = (kind, message) => { throw new DocError(kind, message, { format: "doc" }); };
     const check = (ok, message) => { if (!ok) fail("corrupt", message); };
     const warnings = new Set();
-    const file = compound(bytes, fail, check), data = file.stream("WordDocument");
+    const file = compound(bytes, fail, check, "worddocument", "compound file contains no Word document"), data = file.stream("WordDocument");
     check(data.length >= 32, "truncated Word header");
     if (u16(data, 0) !== 0xA5EC || u16(data, 2) < 0xC1) fail("unsupported", "requires a Word 97 or later document");
     const flags = u16(data, 10);

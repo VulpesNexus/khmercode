@@ -33,7 +33,10 @@
 <script defer src="js/pdf.js"></script>
 <script defer src="js/pdf-write.js"></script>
 <script defer src="js/html.js"></script>
+<script defer src="js/cfb.js"></script>
 <script defer src="js/doc.js"></script>
+<script defer src="js/ppt.js"></script>
+<script defer src="js/pptx.js"></script>
 <script defer src="js/documents.js"></script>
 <script defer src="js/export.js"></script>
 <script defer src="js/latin.js"></script>
@@ -82,9 +85,9 @@
             <svg class="drop-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="11"/><polyline points="9 14 12 11 15 14"/></svg>
             <span class="drop-lead" id="dropLead"><span class="drop-point">You can also drop a document or click to browse:</span><span class="drop-tap">Open a document:</span></span>
             <span class="drop-meta" id="dropMeta" hidden></span>
-            <span class="drop-formats" id="dropFormats">PDF, HTML, XHTML, Word (.doc or .docx), ODT, RTF, or plain text.</span>
+            <span class="drop-formats" id="dropFormats">PDF, HTML, XHTML, DOC, DOCX, PPT, PPTX, ODT, RTF, or plain text.</span>
           </button>
-          <input type="file" id="fileInput" accept=".pdf,.html,.htm,.xhtml,.xht,.doc,.docx,.odt,.rtf,.txt" hidden>
+          <input type="file" id="fileInput" accept=".pdf,.html,.htm,.xhtml,.xht,.doc,.dot,.docx,.docm,.dotx,.dotm,.ppt,.pps,.pot,.pptx,.pptm,.ppsx,.ppsm,.potx,.potm,.odt,.rtf,.txt" hidden>
           <p class="drop-message" id="documentMessage" role="status"></p>
         </div>
       </div>
@@ -199,7 +202,7 @@
             <ul class="how-list">
               <li>Pasting loses font names. Paste one layout at a time. If several layouts fit, add more text from the same source.</li>
               <li>Short passages can go unnoticed among Latin text. Check names, words split across lines, and punctuation against the original.</li>
-              <li>DOCX, ODT, and RTF keep their formatting. Plain text saves as UTF-8.</li>
+              <li>DOCX, PPT, PPTX, ODT, and RTF keep their formatting. Plain text saves as UTF-8.</li>
               <li>A PDF keeps its pages, with Khmer Unicode under them. HTML, XHTML, and Word 97–2003 files yield editable text only. Check column order and line breaks. Scans need <a id="ocrLink" href="https://khmerscan.com/" target="_blank" rel="noopener noreferrer" title="KhmerScan (opens in a new tab)">OCR</a> first.</li>
               <li>To try another layout without closing a document, paste the original passage into a new <i>Khmercode</i> tab.</li>
             </ul>
@@ -242,7 +245,7 @@
 </main>
 
 <footer class="site-footer">
-  <p>Made by Pu Barang with love. <span class="solid">Phnom Penh, 2026.</span><br>MIT License. Version <span id="version">0.3.1</span>, see the <a href="https://github.com/VulpesNexus/khmercode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.<br>Contact: <span class="project-address">pu.barang.kmeng.steav☆gmail.com</span> <span class="solid">(☆ → @).</span></p>
+  <p>Made by Pu Barang with love. <span class="solid">Phnom Penh, 2026.</span><br>MIT License. Version <span id="version">0.4</span>, see the <a href="https://github.com/VulpesNexus/khmercode/blob/main/CHANGELOG.md" target="_blank" rel="noopener">changelog</a>.<br>Contact: <span class="project-address">pu.barang.kmeng.steav☆gmail.com</span> <span class="solid">(☆ → @).</span></p>
 </footer>
 <noscript><p class="notice">This page needs JavaScript: the conversion is computed in your browser.</p></noscript>
 <script>

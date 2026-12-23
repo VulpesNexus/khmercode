@@ -195,7 +195,7 @@ test("documents: a dropped text file, its encodings, and each error", { skip, ti
     await b.run(drop([["secret.docx", locked]]));
     assert.equal(await b.run(message), "secret.docx is protected by a password. Remove the password in the program that made it, save it, and open the copy here.");
     await b.run(drop([["photo.txt", [0x89, 0x50, 0x4E, 0x47, 13, 10, 26, 10, 0, 0, 0, 13]]]));
-    assert.equal(await b.run(message), "photo.txt is an image. Open a PDF, HTML, XHTML, Word document, ODT, RTF, or plain text file.");
+    assert.equal(await b.run(message), "photo.txt is an image. Open a PDF, HTML, XHTML, DOC, DOCX, PPT, PPTX, ODT, RTF, or plain text file.");
     await b.run(drop([["data.txt", [0x41, 0x00, 0x00, 0x13, 0x42, 0x07, 0x01, 0x00, 0x7F, 0x44, 0x00, 0x00, 0x00, 0x45, 0x02, 0x03, 0x00, 0x10]]]));
     assert.equal(await b.run(message), "data.txt does not look like a text file. Open a plain text (.txt) file.");
     await b.run(`(async () => { const dt = new DataTransfer(); dt.items.add(new File([new Uint8Array(12 * 1024 * 1024)], "huge.txt")); document.getElementById("dropZone").dispatchEvent(new DragEvent("drop", { dataTransfer: dt, bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 400)); })()`);
@@ -481,6 +481,29 @@ test("documents in Word, OpenDocument, and RTF: each font with its layout, the K
       ["This document may hold legacy Khmer, but its layout is uncertain, so nothing was converted. To convert it, choose a layout under Review layouts below.", "Review layouts", false, false, false]);
     await b.run(drop([["english.docx", bytes]]));
     assert.deepEqual(await b.run("[docReview.hidden, saveBtn.disabled, output.textContent]"), [true, false, "Only English here, nothing more to see."]);
+    assert.deepEqual(b.requests.filter(u => !/^(file|data|blob):/.test(u)), []);
+    assert.deepEqual(b.errors, []);
+  } finally { await b.close(); }
+});
+
+test("presentations: the slides counted, the Khmer, and the file saved in its own format", { skip, timeout: 120000 }, async () => {
+  const slides = require("./slides-fixture.js"), b = await open({ width: 1280, height: 900 });
+  try {
+    // The formats stand on one line beside the invitation.
+    assert.equal(await b.run(text("dropFormats")), "PDF, HTML, XHTML, DOC, DOCX, PPT, PPTX, ODT, RTF, or plain text.");
+    assert.ok(await b.run("dropFormats.getClientRects().length === 1 && dropFormats.offsetHeight < 30"));
+    await b.run(`window.saved = []; HTMLAnchorElement.prototype.click = function () { saved.push(this.download); }`);
+    for (const [name, make, meta, label] of [["show.pptx", slides.pptx, "A PowerPoint presentation (2 slides).", "Save as PPTX"], ["show.pps", slides.ppt, "PowerPoint 97–2003 (2 slides).", "Save as PPS"]]) {
+      await b.run(drop([[name, [...await make()]]]));
+      await wait(500);
+      assert.deepEqual(await b.run("[documentMessage.textContent, dropLead.textContent, dropMeta.textContent, saveBtn.textContent, docSummary.hidden]"), ["", name, meta, label, true]);
+      const preview = await b.run(outputText);
+      for (const k of ["language", "market", "note", "temple"]) assert.ok(preview.includes(slides.KH[k]), name + " " + k);
+      assert.ok(preview.includes(slides.LATIN), name);
+      await b.run(`logBox.checked = false; saveBtn.click()`);
+      for (let i = 0; i < 40 && !await b.run(`saved.includes(${JSON.stringify(name.replace(".", "-unicode."))})`); i++) await wait(100);
+      assert.ok(await b.run(`saved.includes(${JSON.stringify(name.replace(".", "-unicode."))})`), name);
+    }
     assert.deepEqual(b.requests.filter(u => !/^(file|data|blob):/.test(u)), []);
     assert.deepEqual(b.errors, []);
   } finally { await b.close(); }

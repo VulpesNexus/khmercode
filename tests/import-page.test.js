@@ -7,7 +7,7 @@ test("local imports can be edited, saved in the appropriate format, and survive 
   const b = await open();
   try {
     assert.equal(await b.run("document.getElementById('fileInput').accept"),
-      ".pdf,.html,.htm,.xhtml,.xht,.doc,.docx,.odt,.rtf,.txt");
+      ".pdf,.html,.htm,.xhtml,.xht,.doc,.dot,.docx,.docm,.dotx,.dotm,.ppt,.pps,.pot,.pptx,.pptm,.ppsx,.ppsm,.potx,.potm,.odt,.rtf,.txt");
     const drop = async (name, bytes, expected) => {
       await b.run("(()=>{const dt = new DataTransfer(); dt.items.add(new File([new Uint8Array(" +
         JSON.stringify([...bytes]) + ")]," + JSON.stringify(name) + ")); window.dispatchEvent(new DragEvent('drop',{dataTransfer:dt, cancelable:true}));})()");

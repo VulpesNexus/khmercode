@@ -1,5 +1,6 @@
 /*
- * Read and write Word (.docx), OpenDocument Text (.odt), RTF, and plain text.
+ * Read and write Word (.docx), PowerPoint (.pptx and .ppt, in pptx.js and ppt.js), OpenDocument Text (.odt), RTF, and
+ * plain text.
  * Extract text from PDF, HTML, XHTML, and binary Word (.doc). Convert each font with its own
  * layout: the layout its name stands for (Khmercode.layoutOfFont), else the one its text reads best in. A name that
  * stands for several layouts restricts the choice to them, and never forces a conversion: text that is not legacy text
@@ -200,7 +201,8 @@
 
   // ---- Word (.docx) ----
   const W_PARTS = /^word\/(document\d*|header\d*|footer\d*|footnotes|endnotes|comments)\.xml$/;
-  const W_MAIN = /^word\/document\d*\.xml$/;
+  const W_MAIN = /^word\/document\d*\.xml$/, P_MAIN = /^ppt\/presentation\d*\.xml$/;
+  const FAMILY = { docx: /^\.(?:docx|docm|dotx|dotm)$/i, pptx: /^\.(?:pptx|pptm|ppsx|ppsm|potx|potm)$/i, ppt: /^\.(?:ppt|pps|pot)$/i };
   const SLOTS = ["ascii", "hAnsi", "eastAsia", "cs"], THEMES = { ascii: "asciiTheme", hAnsi: "hAnsiTheme", eastAsia: "eastAsiaTheme", cs: "cstheme" };
   const fontsOf = attrs => { const a = attrsOf(attrs), o = {}; for (const s of SLOTS) { if (a["w:" + s] !== undefined) o[s] = a["w:" + s]; if (a["w:" + THEMES[s]] !== undefined) o[THEMES[s]] = a["w:" + THEMES[s]]; } if (a["w:hint"]) o.hint = a["w:hint"]; return o; };
   function docxStyles(xml) {
@@ -706,11 +708,12 @@
       try {
         const zip = Zip.read(bytes);
         if (zip.entries.some(x => W_MAIN.test(x.name))) return "docx";
+        if (zip.entries.some(x => P_MAIN.test(x.name))) return "pptx";
         if (isOdt(zip)) return "odt";
-      } catch { return e === "odt" ? "odt" : e === "docx" || e === "docm" || e === "dotx" ? "docx" : "zip"; }
+      } catch { return e === "odt" ? "odt" : FAMILY.docx.test("." + e) ? "docx" : FAMILY.pptx.test("." + e) ? "pptx" : "zip"; }
       return "zip";
     }
-    if (starts(bytes, 0xD0, 0xCF, 0x11, 0xE0)) return holds(bytes, "EncryptedPackage") || holds(bytes, "EncryptionInfo") ? "password" : "doc";
+    if (starts(bytes, 0xD0, 0xCF, 0x11, 0xE0)) return holds(bytes, "EncryptedPackage") || holds(bytes, "EncryptionInfo") ? "password" : library("cfb").names(bytes).includes("powerpoint document") || FAMILY.ppt.test("." + e) ? "ppt" : "doc";
     if (starts(bytes, 0x7B, 0x5C, 0x72, 0x74, 0x66)) return "rtf";
     const probe = bytes.subarray(0, 4096);
     const encoding = starts(bytes, 0xff, 0xfe) ? "utf-16le" : starts(bytes, 0xfe, 0xff) ? "utf-16be" : "utf-8";
@@ -720,7 +723,7 @@
     const markup = head.replace(/^(?:(?:<\?xml[^>]*>|<!--[\s\S]*?-->)\s*)*/i, "");
     if (/^(?:html?|xhtml|xht)$/.test(e) || /^<(?:!doctype\s+html\b|html\b|head\b|body\b)/i.test(markup))
       return /^(?:xhtml|xht)$/.test(e) || /^<\?xml\b/i.test(head) ? "xhtml" : "html";
-    if (/^(?:xml|svg|xsl|xsd|od[sp]|ot[pt]|xlsx|pptx)$/.test(e) || /^<\?xml\b/i.test(head)) return "unsupported";
+    if (/^(?:xml|svg|xsl|xsd|od[sp]|ot[pt]|xlsx)$/.test(e) || /^<\?xml\b/i.test(head)) return "unsupported";
     return (e === "doc" || e === "dot") && probe.includes(0) ? "doc" : "text";
   }
   function decodePlain(bytes) {
@@ -731,12 +734,15 @@
     return text.includes("\0") ? null : { text, encoding: used };
   }
   const imports = new Set(["pdf", "html", "xhtml", "doc"]);
+  // The readers of single formats are files of their own, asked for by the first document that needs one.
+  const LIBRARIES = { pdf: "PDF", doc: "DOC", html: "HTML", cfb: "CFB", ppt: "PPT", pptx: "PPTX" };
+  function library(name) {
+    const found = typeof module !== "undefined" && module.exports ? require("./" + name + ".js") : root["Khmercode" + LIBRARIES[name]];
+    if (!found) throw new DocError("library", "Missing document reader");
+    return found;
+  }
   async function imported(K, bytes, name, kind) {
-    const node = typeof module !== "undefined" && module.exports;
-    const reader = kind === "pdf" ? (node ? require("./pdf.js") : root.KhmercodePDF)
-      : kind === "doc" ? (node ? require("./doc.js") : root.KhmercodeDOC)
-      : (node ? require("./html.js") : root.KhmercodeHTML);
-    if (!reader) throw new DocError("library", "Missing document reader");
+    const reader = library(kind === "xhtml" ? "html" : kind);
     const doc = await reader.read(bytes, name, DocError, K);
     if (!doc.pieces.some(p => p.text.trim())) throw new DocError("nottext", "No visible text");
     doc.importOnly = true;
@@ -928,12 +934,13 @@
     if (off || back.leaks || back.pages !== doc.pages) throw new DocError("check", off ? "page " + off.page : back.leaks + " characters left");
     return copy;
   }
+  const TOOLS = { scan, attrsOf, xmlText, escapeXml, escapeAttr, splice, DocError, REPLACEMENT, Zip };
   const refused = e => e instanceof DocError ? e : new DocError(["password", "limit", "browser"].includes(e.kind) ? e.kind : "corrupt", e.message);
   async function open(K, bytes, name, decodeText) {
     if (bytes.length > 50 * 1024 * 1024) throw new DocError("limit", "Document exceeds 50 MB");
     const kind = kindOf(bytes, name);
     let doc;
-    if (kind === "docx" || kind === "odt") {
+    if (kind === "docx" || kind === "odt" || kind === "pptx") {
       let zip;
       try { zip = Zip.read(bytes); } catch (e) { throw new DocError("corrupt", e.message); }
       if (zip.entries.some(e => e.encrypted)) throw new DocError("password", "encrypted entries");
@@ -942,9 +949,10 @@
         try { manifest = new TextDecoder().decode(await zip.get("META-INF/manifest.xml").data()); } catch (e) { throw refused(e); }
         if (/manifest:encryption-data/.test(manifest)) throw new DocError("password", "encrypted OpenDocument");
       }
-      try { doc = kind === "docx" ? await readDocx(zip, K) : await readOdt(zip); }
+      try { doc = kind === "docx" ? await readDocx(zip, K) : kind === "pptx" ? await library("pptx").read(zip, K, TOOLS) : await readOdt(zip); }
       catch (e) { throw refused(e); }
-    } else if (kind === "rtf") doc = readRtf(bytes, K);
+    } else if (kind === "ppt") doc = library("ppt").read(bytes, name, DocError, K, TOOLS);
+    else if (kind === "rtf") doc = readRtf(bytes, K);
     else if (imports.has(kind)) doc = await imported(K, bytes, name, kind);
     else if (kind === "text") {
       const read = (decodeText || decodePlain)(bytes);
@@ -1010,7 +1018,8 @@
       doc.correctable = () => doc.pieces.some(p => p.out != null || p.mode);
       doc.correct = text => correctPDF(K, doc, bytes, name, text);
     }
-    doc.outputName = name.replace(/(\.[^.]+)?$/, m => "-unicode" + (doc.importOnly || kind === "text" ? ".txt" : m?.toLowerCase() === "." + kind ? m : "." + kind));
+    // The name keeps its own ending where the format has several: a file with macros, a template, or a show.
+    doc.outputName = name.replace(/(\.[^.]+)?$/, m => "-unicode" + (doc.importOnly || kind === "text" ? ".txt" : (FAMILY[kind] || new RegExp("^\\." + kind + "$", "i")).test(m) ? m : "." + kind));
     return doc;
   }
 

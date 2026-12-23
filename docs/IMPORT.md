@@ -7,6 +7,7 @@ Open a local file or drop it on Khmercode. The reader works on a copy of the byt
 | PDF | The same pages, with Khmer Unicode under them | The reader follows the text layer. Columns, tables, raised marks, and fonts with incomplete character maps can confuse it. Pages without text are listed. Scans require [OCR](https://khmerscan.com/). The link opens KhmerScan without sending the file. |
 | HTML, HTM, XHTML, XHT | New HTML or XHTML page | Saved source only. The reader understands common entities, paragraph and table boundaries, font tags, inline styles, and a subset of selectors in embedded stylesheets. It ignores scripts, external stylesheets, remote fonts, and other resources. |
 | Word 97–2003 DOC | New Word document (*.docx*) | Main text, including visible field results. Check inferred fonts and unusual encodings. Headers, footnotes, text boxes, objects, macros, and page layout are omitted. For other versions, save a DOCX copy in the original program. |
+| PPTX and PPT, with templates, shows, and files with macros | A new presentation of the same type | Slides in the order of the show, then notes, then the words of the masters. Pictures, tables, and layout stay as they are. See below. |
 | DOCX, ODT, RTF | A new document of the same type | Converted runs use Khmer OS Battambang. Deleted, moved, and hidden text is kept in the file and not shown on the page. Field codes stay unchanged. A field update can undo the conversion of its result. |
 | Plain text | UTF-8 | The website recognizes UTF-8, UTF-16 with a byte order mark, and Windows-1252. Use UTF-8 for plain text on the command line. |
 
@@ -30,7 +31,23 @@ Khmercode checks the text as well as the face name. It sets aside runs already i
 - Before saving, Khmercode reads the copy back and compares the text of every corrected page. If one differs, nothing is saved. Encrypted and damaged files are refused too. The page then says so and offers *Print the text*, which prints the edited text alone through the browser.
 - For a PDF with no legacy text and no edits, *Save as PDF* prints the text.
 
-*Include a log* is ticked until you untick it, and the page remembers the choice. The log lists the warnings shown on the page, each font with its layout, and how sure that layout is. It holds none of the document's text. *Save as text* puts it after the text, below a line of hyphens. PDF, DOCX, ODT, RTF, HTML, and XHTML files come in a ZIP file with it (*-unicode.zip*). Printed text carries it on a page of its own at the end. *Copy to clipboard* never includes it.
+### Presentations
+
+Each run of text is converted by its own font, which PowerPoint takes from the run, the shape, the layout, the master, or the theme. Bold, colors, links, and slide numbers stay on the words they were on.
+
+- A PPTX changes in the converted runs alone. Every part with no converted text stays byte for byte.
+- A PPT is written whole, as PowerPoint's own full save does. Records without converted text stay byte for byte. What earlier edits had left in the file is dropped, deleted slides and the old text included.
+- The labels of a chart in a PPTX change in the chart and in the workbook behind it. Each is read with the font that draws it: that of its axis, its legend, the whole chart, or the theme. The workbook stays as it was where the change could not be whole: two of its columns would get one name, or one cell stands for a word drawn in two fonts. The numbers of a chart in a Khmer font turn from Khmer digits to Latin ones where the whole chart had that font.
+- In a PPT, a chart is an object of another program with a picture of itself, and stays as it is. So does a workbook in Excel's binary format (*.xlsb*) behind a chart, whose *Edit Data* then still shows the old labels.
+- A PPT saved by PowerPoint 2007 or later shows its Khmer in *Khmer OS Battambang*. In an older one PowerPoint uses its default font for complex scripts, and cannot be given another: one set by hand in PowerPoint 2013 is gone when the file is opened again.
+- WordArt, and the headers and footers of an older PPT, are left as they are, with a warning where they may hold legacy text. So are the charts of the kinds PowerPoint 2016 added, such as treemaps.
+- Khmer Unicode can be wider or taller than the legacy text was. Check that each text still fits its box.
+- Boxes that hold only spaces are left out of the preview.
+- PowerPoint 95 has another format. LibreOffice opens it: save a copy there as PPTX.
+
+Checked on 23 December 2026 in PowerPoint 2013, Excel 2013, and LibreOffice 26.8.3: three test presentations, one with charts, and one of seven slides from 2013, set in Limon S1. Every text, style, link, and label came back in place.
+
+*Include a log* is ticked until you untick it, and the page remembers the choice. The log lists the warnings shown on the page, each font with its layout, and how sure that layout is. It holds none of the document's text. *Save as text* puts it after the text, below a line of hyphens. PDF, DOCX, PPTX, PPT, ODT, RTF, HTML, and XHTML files come in a ZIP file with it (*-unicode.zip*). Printed text carries it on a page of its own at the end. *Copy to clipboard* never includes it.
 
 *Review layouts* lists converted faces first, then possible legacy faces left unchanged. It omits ordinary text and Unicode runs. Changing a layout replaces the preview, so save any edits first.
 
@@ -40,7 +57,7 @@ In RTF, the document code page, a font's character set, and its explicit code pa
 
 When RTF supplies both ANSI and Unicode versions of a passage, the preview uses the Unicode version once. ODT preserves explicit spaces, tabs, and line breaks. For ODT and the new text imports, unrecognized fonts require additional dictionary evidence before automatic conversion. Check the suggestions in the font menus if some legacy text remains.
 
-ODT requires a stored OpenDocument Text media type, a content part, and a text body. Presentations, spreadsheets, templates, and other ZIP files are rejected even when renamed. An HTML page or RTF file named *.doc* is read by its contents.
+ODT requires a stored OpenDocument Text media type, a content part, and a text body. OpenDocument presentations, spreadsheets, templates, and other ZIP files are rejected even when renamed. An HTML page or RTF file named *.doc* is read by its contents.
 
 ## PDF evidence and limits
 

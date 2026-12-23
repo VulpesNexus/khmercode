@@ -2,6 +2,12 @@
 
 The website is *index.html* and what it loads. A version number moves when the page changes for its readers; changes to the tables alone move it only when the page says something new of them.
 
+## 0.4 — 2026-12-23
+
+- Open PowerPoint presentations (PPTX and PPT) and save them converted, with their slides, pictures, tables, notes, and links as they were. The labels of charts change too, in PPTX.
+- A Word document with macros, or a template, keeps the ending of its name when it is saved. It came back as *.docx*.
+- The list of formats names them by their endings.
+
 ## 0.3.1 — 2026-12-23
 
 - The terms of every converter whose tables were consulted are now stated in *NOTICE.md*. The tables of Teuk Trey and UniType left the repository, because their licenses do not allow a changed copy. No reading changed.

@@ -21,7 +21,7 @@ if (opt.help) {
     "  --to-legacy     convert Unicode text to the specified layout (needs --layout)",
     "  --list          list the layouts", "",
     "Reads files or standard input. Plain text must be UTF-8.",
-    "Word, OpenDocument text, RTF, PDF, HTML, and XHTML yield text only.",
+    "Word, PowerPoint, OpenDocument text, RTF, PDF, HTML, and XHTML yield text only.",
     "Without an override, each document font gets its own layout."].join("\n"));
   process.exit(0);
 }
@@ -139,7 +139,7 @@ async function main() {
       const kind = D.kindOf(bytes, name);
       if (kind === "text") {
         // Reject broken packages and binary data before they reach the legacy text detector.
-        if (/\.(?:docx|docm|dotx|odt|rtf|zip)$/i.test(name) || bytes.includes(0)) throw new D.DocError("binary");
+        if (/\.(?:doc[xm]|dot[xm]|ppt[xm]?|pps[xm]?|pot[xm]?|odt|rtf|zip)$/i.test(name) || bytes.includes(0)) throw new D.DocError("binary");
         try { plain.push(utf8.decode(bytes)); }
         catch { throw new D.DocError("binary"); }
       } else {

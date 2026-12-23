@@ -407,7 +407,8 @@
   }
   $("copyBtn").addEventListener("click", () => copyText($("copyBtn")));
   $("saveTextBtn").addEventListener("click", saveText);
-  const MIME = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", odt: "application/vnd.oasis.opendocument.text", rtf: "application/rtf" };
+  const MIME = { pdf: "application/pdf", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", odt: "application/vnd.oasis.opendocument.text", rtf: "application/rtf",
+    pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", ppt: "application/vnd.ms-powerpoint" };
   function download(data, name, type) {
     const a = el("a", { href: URL.createObjectURL(new Blob([data], { type })), download: name });
     document.body.append(a); a.click(); a.remove();
@@ -510,7 +511,7 @@
       if (log) {
         // One file a click: Chromium asks before a page saves a second one, and where that is refused it drops every
         // later save of the tab, the document's too, and the page is not told (Edge, 2026-12-23).
-        const zip = await window.KhmercodeZip.make([[name, bytes, ext === "docx" || ext === "odt" || ext === "pdf"], [savedName("-log.txt"), "\uFEFF" + log]], new Date());
+        const zip = await window.KhmercodeZip.make([[name, bytes, ["docx", "pptx", "odt", "pdf"].includes(ext)], [savedName("-log.txt"), "\uFEFF" + log]], new Date());
         if (doc !== owner) return message(`${name} was not saved: its document was closed first.`);
         if (converted !== text) return;
         download(zip, savedName(".zip"), "application/zip");
@@ -548,7 +549,7 @@
   }
   function message(text) {
     const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const re = new RegExp(`(${naming ? esc(naming) + "|" : ""}\\.(?:docx|doc|odt|txt)\\b)`, "g");
+    const re = new RegExp(`(${naming ? esc(naming) + "|" : ""}\\.(?:docx|doc|pptx|ppt|odt|txt)\\b)`, "g");
     const parts = text ? text.split(re) : [];
     $("documentMessage").replaceChildren(...parts.flatMap((t, i) => i % 2 ? italic(t, /^[:)!?”’"']/.test(parts[i + 1] || "")) : withOCR(t)).filter(t => t !== ""));
   }
@@ -557,7 +558,7 @@
   const starts = (b, ...xs) => xs.every((x, i) => b[i] === x);
   function format(b, name) {
     const ext = (name.match(/\.([^.]+)$/) || [])[1]?.toLowerCase() || "";
-    const BY_NAME = { docx: "a Word document", doc: "a Word document", odt: "an OpenDocument text", rtf: "a Rich Text document", pdf: "a PDF", xlsx: "a spreadsheet", xls: "a spreadsheet", ods: "a spreadsheet", pptx: "a presentation", epub: "an e-book", htm: "a web page", html: "a web page" };
+    const BY_NAME = { docx: "a Word document", doc: "a Word document", odt: "an OpenDocument text", rtf: "a Rich Text document", pdf: "a PDF", xlsx: "a spreadsheet", xls: "a spreadsheet", ods: "a spreadsheet", odp: "a presentation", key: "a presentation", epub: "an e-book", htm: "a web page", html: "a web page" };
     if (starts(b, 0x25, 0x50, 0x44, 0x46)) return "a PDF";
     if (starts(b, 0x50, 0x4B, 0x03, 0x04)) return BY_NAME[ext] || "a ZIP archive";
     if (starts(b, 0xD0, 0xCF, 0x11, 0xE0)) return BY_NAME[ext] || "an Office document";
@@ -588,9 +589,9 @@
     const controls = (text.match(/[\x00-\x08\x0B\x0E-\x1F\x7F]/g) || []).length;
     return controls > Math.max(2, text.length * 0.005) ? null : { text, encoding };
   }
-  const FORMAT = { pdf: "PDF", html: "HTML", xhtml: "XHTML", doc: "Word 97–2003", docx: "A Word document", odt: "An OpenDocument text", rtf: "An RTF document" };
+  const FORMAT = { pdf: "PDF", html: "HTML", xhtml: "XHTML", doc: "Word 97–2003", docx: "A Word document", ppt: "PowerPoint 97–2003", pptx: "A PowerPoint presentation", odt: "An OpenDocument text", rtf: "An RTF document" };
   function formats() {
-    return ["PDF, HTML, XHTML, Word (.doc or .docx), ODT, RTF, or plain text."];
+    return ["PDF, HTML, XHTML, DOC, DOCX, PPT, PPTX, ODT, RTF, or plain text."];
   }
   function showDocument() {
     // Release the previous font menus and the document held by their callbacks.
@@ -611,7 +612,7 @@
     if (doc) $("dropLead").replaceChildren(italic(doc.name));
     else $("dropLead").replaceChildren(el("span", { className: "drop-point", textContent: "You can also drop a document or click to browse:" }), el("span", { className: "drop-tap", textContent: "Open a document:" }));
     const what = !doc ? null : docMode() ? FORMAT[doc.structured.format] + (doc.structured.pages ?
-      ` (${count(doc.structured.pages, "page", "pages")}).` : ` (${count(doc.structured.fonts.length, "font", "fonts")}).`) : `${count(doc.characters, "character", "characters")} (read as ${doc.encoding}).`;
+      ` (${count(doc.structured.pages, "page", "pages")}).` : doc.structured.slides ? ` (${count(doc.structured.slides, "slide", "slides")}).` : ` (${count(doc.structured.fonts.length, "font", "fonts")}).`) : `${count(doc.characters, "character", "characters")} (read as ${doc.encoding}).`;
     $("dropMeta").hidden = !doc;
     $("dropMeta").textContent = what || "";
     if (doc) $("dropFormats").replaceChildren(el("span", { className: "drop-point", textContent: "Drop or click to open another document." }), el("span", { className: "drop-tap", textContent: "Tap to open another document." }));
@@ -671,9 +672,9 @@
     if (!bytes.length) return failedImport(`${name} is empty.`);
     const kind = Docs.kindOf(bytes, name);
     if (kind === "password") return failedImport(`${name} is protected by a password. Remove the password in the program that made it, save it, and open the copy here.`);
-    if (Docs.imports.has(kind) || kind === "docx" || kind === "odt" || kind === "rtf") return openDocument(bytes, name, ticket);
+    if (Docs.imports.has(kind) || ["docx", "pptx", "ppt", "odt", "rtf"].includes(kind)) return openDocument(bytes, name, ticket);
     const other = format(bytes, name) || (kind !== "text" ? "an unsupported file" : "");
-    if (other) return failedImport(`${name} is ${other}. Open a PDF, HTML, XHTML, Word document, ODT, RTF, or plain text file.`);
+    if (other) return failedImport(`${name} is ${other}. Open a PDF, HTML, XHTML, DOC, DOCX, PPT, PPTX, ODT, RTF, or plain text file.`);
     if (file.size > LIMIT) return failedImport(`${name} is too large (${size(file.size)}). The page reads text files of up to 10 MB.`);
     const read = decode(bytes);
     if (!read) return failedImport(`${name} does not look like a text file. Open a plain text (.txt) file.`);
@@ -700,7 +701,8 @@
       if (kind === "limit") return failedImport(`${name} is too complex to read here. Try a smaller section.`);
       if (kind === "browser") return failedImport("This browser cannot open this kind of document. Try a current version of Chrome, Edge, Firefox, or Safari.");
       if (kind === "library") return failedImport("The local document reader is missing. Restore the page files and try again.");
-      if (kind === "unsupported") return failedImport(e.format === "doc" ? `This Word file cannot be read. Save a copy of ${name} as .docx.` : `This version of ${name} is unsupported. Try a UTF-8 text copy.`);
+      if (kind === "unsupported") return failedImport(e.format === "doc" ? `This Word file cannot be read. Save a copy of ${name} as .docx.` : e.format === "ppt" ? `This PowerPoint file cannot be read. Save a copy of ${name} as .pptx.`
+        : e.format === "ppt95" ? `${name} is from PowerPoint 95, which this page cannot read. Open it in LibreOffice and save a copy as .pptx.` : `This version of ${name} is unsupported. Try a UTF-8 text copy.`);
       return failedImport(kind === "password" ? `${name} is protected by a password. Remove the password in the program that made it, save it, and open the copy here.`
         : `${name} could not be read: the file is damaged, or is not what its name says.`);
     }
@@ -754,12 +756,13 @@
     }
     const info = $("docLine"), review = $("docReview");
     review.hidden = !$("docFonts").childElementCount;
-    const format = d.format === "doc" ? "DOCX" : d.format.toUpperCase();
+    // The ending the saved file gets, which for a template, a show, or a file with macros is its own.
+    const format = d.format === "doc" ? "DOCX" : d.importOnly ? d.format.toUpperCase() : d.outputName.split(".").at(-1).toUpperCase();
     const label = "Save as " + format;
     $("saveBtn").textContent = label;
     $("saveBtn").title = d.importOnly ? "Save only the edited text" : "Keep formatting and set converted text in Khmer OS Battambang";
     sayLog(format);
-    const messages = d.importOnly ? [...d.warnings] : [];
+    const messages = [...d.warnings || []];
     // Why nothing was converted: a font left as it is needs a look, and Unicode needs nothing.
     const unsure = d.fonts.some(f => !f.layout && !f.byHand && f.category === "possible-legacy"), idle = !used && !d.pieces.some(p => p.fixed && p.mode);
     if (idle) messages.unshift(d.fonts.some(f => f.byHand) ? "Nothing was converted, as chosen under Review layouts below."
