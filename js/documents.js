@@ -228,7 +228,7 @@
       // A tracked change of a style holds the properties it had before.
       if (t.name === "w:rPrChange" && !t.empty) was += t.close ? -1 : 1;
       else if (was) continue;
-      else if (t.name === "w:rPrDefault") inDefaults = !t.close;
+      else if (t.name === "w:rPrDefault") inDefaults = !t.close && !t.empty;
       else if (t.name === "w:style" && !t.close) { const a = attrsOf(t.attrs); cur = { id: a["w:styleId"], type: a["w:type"], isDefault: a["w:default"] === "1" || a["w:default"] === "true", fonts: {} }; styles.set(cur.id, cur); if (t.empty) cur = null; }
       else if (t.name === "w:style" && t.close) cur = null;
       else if (t.name === "w:basedOn" && cur) cur.basedOn = attrsOf(t.attrs)["w:val"];

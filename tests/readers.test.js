@@ -193,6 +193,13 @@ test("Word: the font a style had before a tracked change is not the font of its 
   assert.equal(d.convert(), KH.language);
 });
 
+test("Word: an empty rPrDefault does not make the styles after it the defaults of the document", async () => {
+  const styles = `<w:docDefaults><w:rPrDefault/><w:pPrDefault/></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/></w:rPr></w:style><w:style w:type="character" w:styleId="Hid"><w:rPr><w:rFonts w:ascii="Limon S1" w:hAnsi="Limon S1"/><w:vanish/></w:rPr></w:style>`;
+  const d = await D.open(K, await word(documentXml("<w:p><w:r><w:t>Plain English words here</w:t></w:r></w:p>"), styles), "a.docx");
+  assert.deepEqual(d.fonts.map(f => f.name), ["Arial"]);
+  assert.equal(d.convert(), "Plain English words here");
+});
+
 // ---- RTF ----
 test("RTF: hidden text is kept, and not shown", async () => {
   const L = rtfText(legacy("language", "limon")), M = rtfText(legacy("market", "limon")), text = b => Buffer.from(b).toString("latin1");

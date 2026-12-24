@@ -11,9 +11,12 @@ The website is *index.html* and what it loads. A version number moves when the p
 - Word files with parts in UTF-16 or CDATA open with their text. They looked empty. A form of the format that the page cannot read is refused with a message.
 - Word files whose parts are numbered (*styles2.xml*, *footnotes2.xml*) are read with their styles, theme, footnotes, endnotes, and comments. The text could stay unconverted, and the notes and comments always did, without a word.
 - Word: where a style holds a tracked change, its text is read with the font the style has now, not with the one it had before.
+- Word: a file whose *styles.xml* has an empty element for the default character properties is read with the fonts of its own styles. The font of its last style could be taken for the whole document.
+- Word: *off* is read as a value that switches off hidden text, complex script, and right-to-left in a run. Such a run was left out of the preview, or read with its font for complex script.
 - RTF: tabs, line breaks, and non-breaking hyphens show in the preview and in the copied text. The words on their two sides stood together. The saved RTF had them already.
 - RTF: a file in which a line ends between the two bytes of a Chinese, Japanese, or Korean character opens. It was refused as damaged.
 - RTF: the subject, keywords, and other properties of a document no longer stand before its text, where they are written both in ANSI and in Unicode, and stay as they are in the saved file.
+- RTF: the instruction of a field that is written both in ANSI and in Unicode stays as it is. It was shown as text and converted in the saved file.
 - A DOC or PPT file with the word *EncryptionInfo* or *EncryptedPackage* in its text opens. It was refused as protected by a password.
 - Deleted and hidden text of OpenDocument, hidden text of RTF, and text hidden by a style in Word stay in the saved file and out of the preview, as the other deleted and hidden text does.
 - The command line uses the word list to name the layout of plain text, as the page does, and is right more often on short texts.
