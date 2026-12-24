@@ -286,7 +286,7 @@
       async save() {
         const edits = new Map(), runs = new Set(), books = new Map();
         for (const p of pieces) {
-          // A label also stands in the workbook: what each says there afterwards, and those the chart leaves as they are.
+          // A label also stands in the workbook: what each says there afterward, and those the chart leaves as they are.
           if (!p.run && p.role) for (const book of await related(p.part, "package")) {
             if (!books.has(book)) books.set(book, new Map());
             const words = books.get(book), key = plain(p.text), now = p.out ?? p.text;
