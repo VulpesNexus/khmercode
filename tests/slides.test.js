@@ -127,6 +127,8 @@ test("presentations are told from other files by what they hold, and keep the en
   for (const [bytes, name, out] of [[x, "a.pptx", "a-unicode.pptx"], [x, "a.PPSX", "a-unicode.PPSX"], [x, "a.potm", "a-unicode.potm"], [x, "a.zip", "a-unicode.pptx"], [p, "a.pps", "a-unicode.pps"], [p, "a", "a-unicode.ppt"],
     [await docx(), "a.docm", "a-unicode.docm"], [await docx(), "a.dotx", "a-unicode.dotx"], [await docx(), "a.doc", "a-unicode.docx"]]) assert.equal((await open(bytes, name)).outputName, out);
   assert.equal(await kind(ppt({ token: 0xF3D1C4DF }), "a.ppt"), "password");
+  // The name of an encryption stream in the text of a slide makes no protected file.
+  assert.equal(await kind(ppt({ art: "EncryptionInfo" }), "a.ppt"), "ppt");
   // PowerPoint 95 has the same streams with other records in them.
   await assert.rejects(open(cfb([["Current User", [6, 0, 0, 0]], ["PowerPoint Document", new Array(5000).fill(3)]]), "a.ppt"), { kind: "unsupported", format: "ppt95" });
   assert.equal(await kind(p.slice(0, 3000), "a.ppt"), "corrupt");

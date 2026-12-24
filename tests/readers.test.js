@@ -172,6 +172,27 @@ test("parts in UTF-16 or with CDATA are read, and another prefix for the names o
   }
 });
 
+test("Word: a package with numbered parts is read with its styles and its notes", async () => {
+  const styles = `<w:styles ${W}><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:rPr><w:rFonts w:asciiTheme="minorHAnsi" w:hAnsiTheme="minorHAnsi"/></w:rPr></w:style></w:styles>`;
+  const theme = '<a:theme><a:minorFont><a:latin typeface="Limon S1"/></a:minorFont></a:theme>';
+  const notes = kind => `<w:${kind}s ${W}><w:${kind} w:id="1"><w:p><w:r>${props("Limon S1")}<w:t>${MARKET}</w:t></w:r></w:p></w:${kind}></w:${kind}s>`, kinds = ["footnote", "endnote", "comment"];
+  const bytes = await Zip.make([["[Content_Types].xml", "<Types/>"], ["word/document2.xml", documentXml(`<w:p><w:r><w:t>${LANGUAGE}</w:t></w:r></w:p>`)], ["word/styles2.xml", styles], ["word/theme/theme11.xml", theme],
+    ...kinds.map(kind => [`word/${kind}s2.xml`, notes(kind)])]);
+  const d = await D.open(K, bytes, "a.docx");
+  assert.deepEqual(d.fonts.map(f => [f.name, f.layout]), [["Limon S1", "limon"]]);
+  assert.equal(d.convert(), [KH.language, KH.market, KH.market, KH.market].join("\n"));
+  const out = await saved(d, bytes, ["word/document2.xml", ...kinds.map(kind => `word/${kind}s2.xml`)]);
+  assert.ok((await part(out, "word/document2.xml")).includes(KH.language));
+  for (const kind of kinds) assert.ok((await part(out, `word/${kind}s2.xml`)).includes(KH.market), kind);
+});
+
+test("Word: the font a style had before a tracked change is not the font of its text", async () => {
+  const styles = `<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:rPr><w:rFonts w:ascii="Limon S1" w:hAnsi="Limon S1"/><w:rPrChange w:id="1" w:author="A"><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:vanish/></w:rPr></w:rPrChange></w:rPr></w:style>`;
+  const d = await D.open(K, await word(documentXml(`<w:p><w:r><w:t>${LANGUAGE}</w:t></w:r></w:p>`), styles), "a.docx");
+  assert.deepEqual(d.fonts.map(f => [f.name, f.layout]), [["Limon S1", "limon"]]);
+  assert.equal(d.convert(), KH.language);
+});
+
 // ---- RTF ----
 test("RTF: hidden text is kept, and not shown", async () => {
   const L = rtfText(legacy("language", "limon")), M = rtfText(legacy("market", "limon")), text = b => Buffer.from(b).toString("latin1");
@@ -183,4 +204,22 @@ test("RTF: hidden text is kept, and not shown", async () => {
   assert.equal(again.pieces.map(p => p.text).join("").split(KH.market).length - 1, 3);
   assert.equal(text(out).replace(/\{\\rtlch\\fcs1 \\af1 \\ltrch\\fcs0 \\f1\\uc1 [^}]*\}/g, () => typed.shift()).replace(`{\\f1\\fnil\\fcharset0 ${NEW};}`, ""), source);
   assert.equal(typed.length, 0);
+});
+
+test("RTF: tabs, line breaks, and non-breaking hyphens show in the text, and stay as they are in the file", async () => {
+  const L = rtfText(legacy("language", "limon")), M = rtfText(legacy("market", "limon")), rtf = s => new Uint8Array(Buffer.from(s, "latin1"));
+  const source = `{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Limon S1;}{\\f1 Arial;}}\\f0 ${L}\\tab ${M}\\line ${L}\\par\\f1 Name:\\tab Date\\line e\\_mail{\\v \\tab hidden}\\par}`;
+  const d = await D.open(K, rtf(source), "a.rtf"), shown = `${KH.language}\t${KH.market}\n${KH.language}\nName:\tDate\ne\u2011mail`;
+  assert.equal(d.convert(), shown);
+  const out = Buffer.from(await d.write()).toString("latin1");
+  assert.deepEqual([out.split("\\tab ").length, out.split("\\line ").length, out.includes("e\\_mail{\\v \\tab hidden}")], [4, 3, true]);
+  assert.equal((await D.open(K, rtf(out), "b.rtf")).convert(), shown);
+});
+
+test("RTF: document properties in a \\upr pair are no text of the document", async () => {
+  const L = rtfText(legacy("language", "limon")), text = b => Buffer.from(b).toString("latin1");
+  const info = "{\\info{\\upr{\\subject ??}{\\*\\ud\\uc0{\\subject {\\uc1\\u6016 ?\\u6017 ?}}}}{\\upr{\\keywords one two}{\\*\\ud\\uc0{\\keywords one two}}}}";
+  const d = await D.open(K, new Uint8Array(Buffer.from(`{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Limon S1;}}${info}\\f0 ${L}\\par}`, "latin1")), "a.rtf");
+  assert.equal(d.convert(), KH.language);
+  assert.ok(text(await d.write()).includes(info));
 });

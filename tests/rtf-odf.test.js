@@ -19,6 +19,7 @@ test("RTF reads literal and escaped bytes by document, font and group, including
 test("RTF joins multibyte escapes before decoding and counts fallback bytes before combining them", async () => {
   const doc = await open(bytes("{\\rtf1\\ansi\\ansicpg932 \\'82\xa0\\uc2\\u12354\\'82\\'a0\\'82\\'a2}"));
   assert.equal(text(doc), "ああい");
+  assert.equal(text(await open(bytes("{\\rtf1\\ansi\\ansicpg932 \\'93\r\n\\'fa\\'96\n\\'7b}"))), "日本");
   const utf8 = await open(bytes("{\\rtf1\\ansi\\ansicpg65001 \\'e1\\'9e\\'80\\u6017?\\'e1\\'9e\\'82}"));
   assert.equal(text(utf8), "កខគ");
   assert.equal(text(await open(bytes("{\\rtf1\\ansi\\uc2\\u6016?{X}Y}"))), "កXY");

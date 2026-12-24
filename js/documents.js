@@ -214,7 +214,7 @@
   }
 
   // ---- Word (.docx) ----
-  const W_PARTS = /^word\/(document\d*|header\d*|footer\d*|footnotes|endnotes|comments)\.xml$/;
+  const W_PARTS = /^word\/(document\d*|header\d*|footer\d*|footnotes\d*|endnotes\d*|comments\d*)\.xml$/;
   const W_MAIN = /^word\/document\d*\.xml$/, P_MAIN = /^ppt\/presentation\d*\.xml$/;
   const FAMILY = { docx: /^\.(?:docx|docm|dotx|dotm)$/i, pptx: /^\.(?:pptx|pptm|ppsx|ppsm|potx|potm)$/i, ppt: /^\.(?:ppt|pps|pot)$/i };
   const SLOTS = ["ascii", "hAnsi", "eastAsia", "cs"], THEMES = { ascii: "asciiTheme", hAnsi: "hAnsiTheme", eastAsia: "eastAsiaTheme", cs: "cstheme" };
@@ -222,10 +222,13 @@
   const isOn = attrs => !/^(?:0|false|off)$/.test(attrsOf(attrs)["w:val"]);
   function docxStyles(xml) {
     const styles = new Map(), defaults = {};
-    let cur = null, inDefaults = false;
+    let cur = null, inDefaults = false, was = 0;
     for (const t of scan(xml || "")) {
       if (t.text) continue;
-      if (t.name === "w:rPrDefault") inDefaults = !t.close;
+      // A tracked change of a style holds the properties it had before.
+      if (t.name === "w:rPrChange" && !t.empty) was += t.close ? -1 : 1;
+      else if (was) continue;
+      else if (t.name === "w:rPrDefault") inDefaults = !t.close;
       else if (t.name === "w:style" && !t.close) { const a = attrsOf(t.attrs); cur = { id: a["w:styleId"], type: a["w:type"], isDefault: a["w:default"] === "1" || a["w:default"] === "true", fonts: {} }; styles.set(cur.id, cur); if (t.empty) cur = null; }
       else if (t.name === "w:style" && t.close) cur = null;
       else if (t.name === "w:basedOn" && cur) cur.basedOn = attrsOf(t.attrs)["w:val"];
@@ -356,8 +359,10 @@
     if (!zip.entries.some(e => W_MAIN.test(e.name))) throw new DocError("corrupt", "no word/document.xml");
     const parts = new Map();
     for (const e of zip.entries) if (W_PARTS.test(e.name)) parts.set(e.name, await text(e.name));
-    const st = docxStyles(await text("word/styles.xml"));
-    const ctx = { ...st, theme: docxTheme(await text("word/theme/theme1.xml")), known: f => !!K.fontInfo(f) };
+    // Some programs number these parts as they do the document: styles2.xml, theme11.xml.
+    const named = (whole, any) => (zip.get(whole) || zip.entries.find(e => any.test(e.name)))?.name;
+    const st = docxStyles(await text(named("word/styles.xml", /^word\/styles\d*\.xml$/)));
+    const ctx = { ...st, theme: docxTheme(await text(named("word/theme/theme1.xml", /^word\/theme\/theme\d*\.xml$/))), known: f => !!K.fontInfo(f) };
     const pieces = [];
     const order = n => W_MAIN.test(n) ? 0 : /header|footer/.test(n) ? 1 : 2;
     for (const [name, xml] of [...parts].sort((a, b) => order(a[0]) - order(b[0]))) for (const p of docxPieces(xml, name, ctx)) pieces.push(Object.assign(p, { para: name + ":" + p.para }));
@@ -609,6 +614,8 @@
       else { flushBytes(); pending.text += ch; }
       pending.end = end;
     };
+    // A tab, a line break, or a non-breaking hyphen, for the preview alone: the control word stays as it is.
+    const sign = text => { if (!state.skip && !state.table) pieces.push({ text, font: "", para: where(), fixed: true, soft: false, unseen: state.deleted || state.hidden, upr: state.upr, ud: state.ud }); };
     const n = src.length;
     let i = 0;
     while (i < n) {
@@ -623,7 +630,8 @@
         if (was.story !== state.story) { flush(); hard = true; }
         firstInGroup = false; i++; continue;
       }
-      if (c === "\r" || c === "\n") { i++; continue; }
+      // A line end in the source says nothing, not even between the two bytes of one character.
+      if (c === "\r" || c === "\n") { i++; if (raw && pending?.end === start) pending.end = i; continue; }
       if (c !== "\\") {
         let j = i;
         while (j < n && src[j] !== "\\" && src[j] !== "{" && src[j] !== "}" && src[j] !== "\r" && src[j] !== "\n") j++;
@@ -659,7 +667,7 @@
         if (sym === "*") { state.skip = true; state.starred = true; continue; }
         firstInGroup = false;
         if (sym === "~") add("\u00A0", start, i); else if (sym === "\\" || sym === "{" || sym === "}") add(sym, start, i, true);
-        else if (HARD_RTF.has(sym)) { flush(); hard = true; }
+        else if (HARD_RTF.has(sym)) { flush(); hard = true; if (sym === "_") sign("\u2011"); }
         continue;
       }
       let j = i + 1;
@@ -675,7 +683,8 @@
       const first = firstInGroup;
       firstInGroup = false;
       if (first && STORY_RTF.has(w) && (!state.starred || READ_STARRED.has(w))) {
-        flush(); hard = true; state.skip = false; state.starred = false; state.story = ++stories;
+        // A \upr pair inside what is not read (the properties of the document) is not read either.
+        flush(); hard = true; state.skip = (w === "upr" || w === "ud") && !!stack.at(-1)?.skip; state.starred = false; state.story = ++stories;
         // \upr holds one text twice, in ANSI and, in \ud, in Unicode: the two are written back as one (below).
         if (w === "upr") { state.upr = { start: state.open, end: -1 }; state.owns = true; uprs.push(state.upr); }
         if (w === "ud") state.ud = true;
@@ -696,7 +705,7 @@
       else if (w === "v") state.hidden = v !== 0;
       else if (w === "u") { const code = v < 0 ? v + 65536 : v; add(String.fromCharCode(code), start, i); if (!state.skip && !state.table) skipChars = state.uc; }
       else if (Object.hasOwn(SYMBOL_RTF, w)) add(SYMBOL_RTF[w], start, i);
-      else if (HARD_RTF.has(w)) { flush(); hard = true; if (w === "par" || w === "sect" || w === "row" || w === "cell" || w === "nestcell") para++; }
+      else if (HARD_RTF.has(w)) { flush(); hard = true; if (w === "tab") sign("\t"); else if (w === "line" || w === "lbr") sign("\n"); if (w === "par" || w === "sect" || w === "row" || w === "cell" || w === "nestcell") para++; }
     }
     flush();
     // Preserve both branches for write-back. Show only the Unicode branch
@@ -722,7 +731,7 @@
         // body, and the Unicode one as question marks (Word 2013, 2026-12-21).
         const whole = new Set();
         for (const u of uprs) {
-          const inside = pieces.filter(p => p.upr === u), chosen = inside.some(p => p.ud) ? inside.filter(p => p.ud) : inside;
+          const inside = pieces.filter(p => p.upr === u && !p.fixed), chosen = inside.some(p => p.ud) ? inside.filter(p => p.ud) : inside;
           if (u.end < 0 || !chosen.length || !chosen.every(p => p.out != null)) continue;
           edits.push([u.start, u.end, wrap(chosen.map(p => p.out).join(""))]);
           for (const p of inside) whole.add(p);
@@ -766,7 +775,12 @@
       } catch { return e === "odt" ? "odt" : FAMILY.docx.test("." + e) ? "docx" : FAMILY.pptx.test("." + e) ? "pptx" : "zip"; }
       return "zip";
     }
-    if (starts(bytes, 0xD0, 0xCF, 0x11, 0xE0)) return holds(bytes, "EncryptedPackage") || holds(bytes, "EncryptionInfo") ? "password" : library("cfb").names(bytes).includes("powerpoint document") || FAMILY.ppt.test("." + e) ? "ppt" : "doc";
+    if (starts(bytes, 0xD0, 0xCF, 0x11, 0xE0)) {
+      // The streams at the root tell. Only where they cannot be listed, as in a protected or damaged file, are the names searched for.
+      const names = library("cfb").names(bytes);
+      if (!names.length && (holds(bytes, "EncryptedPackage") || holds(bytes, "EncryptionInfo"))) return "password";
+      return names.includes("powerpoint document") || FAMILY.ppt.test("." + e) ? "ppt" : "doc";
+    }
     if (starts(bytes, 0x7B, 0x5C, 0x72, 0x74, 0x66)) return "rtf";
     const probe = bytes.subarray(0, 4096);
     const encoding = starts(bytes, 0xff, 0xfe) ? "utf-16le" : starts(bytes, 0xfe, 0xff) ? "utf-16be" : "utf-8";

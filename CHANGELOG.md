@@ -9,8 +9,15 @@ The website is *index.html* and what it loads. A version number moves when the p
 - OpenDocument: converted text keeps its size where a style gives the size in percent, where a frame style has the name of a paragraph style, and where a file is converted a second time.
 - Word: a text box no longer changes the font of the text it is anchored in. That text could stay unconverted, or be converted when it was English.
 - Word files with parts in UTF-16 or CDATA open with their text. They looked empty. A form of the format that the page cannot read is refused with a message.
+- Word files whose parts are numbered (*styles2.xml*, *footnotes2.xml*) are read with their styles, theme, footnotes, endnotes, and comments. The text could stay unconverted, and the notes and comments always did, without a word.
+- Word: where a style holds a tracked change, its text is read with the font the style has now, not with the one it had before.
+- RTF: tabs, line breaks, and non-breaking hyphens show in the preview and in the copied text. The words on their two sides stood together. The saved RTF had them already.
+- RTF: a file in which a line ends between the two bytes of a Chinese, Japanese, or Korean character opens. It was refused as damaged.
+- RTF: the subject, keywords, and other properties of a document no longer stand before its text, where they are written both in ANSI and in Unicode, and stay as they are in the saved file.
+- A DOC or PPT file with the word *EncryptionInfo* or *EncryptedPackage* in its text opens. It was refused as protected by a password.
 - Deleted and hidden text of OpenDocument, hidden text of RTF, and text hidden by a style in Word stay in the saved file and out of the preview, as the other deleted and hidden text does.
 - The command line uses the word list to name the layout of plain text, as the page does, and is right more often on short texts.
+- The command line stops where *--layout* or *--font* has no value after it. It converted the text with a layout of its own choice.
 
 ## 0.4 — 2026-12-23
 

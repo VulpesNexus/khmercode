@@ -55,7 +55,7 @@ An HTML page with no declared encoding is tried as UTF-8 first and can fall back
 
 In RTF, the document code page, a font's character set, and its explicit code page determine how to read bytes. Consecutive escaped and literal bytes are decoded together. Named legacy Khmer fonts keep the byte keys used in their layouts. Unknown encodings with non-ASCII text and invalid multibyte sequences stop the read.
 
-When RTF supplies both ANSI and Unicode versions of a passage, the preview uses the Unicode version once. ODT preserves explicit spaces, tabs, and line breaks. For ODT and the new text imports, unrecognized fonts require additional dictionary evidence before automatic conversion. Check the suggestions in the font menus if some legacy text remains.
+When RTF supplies both ANSI and Unicode versions of a passage, the preview uses the Unicode version once. ODT preserves explicit spaces, tabs, and line breaks, and RTF its tabs, line breaks, and non-breaking hyphens. For ODT and the new text imports, unrecognized fonts require additional dictionary evidence before automatic conversion. Check the suggestions in the font menus if some legacy text remains.
 
 ODT requires a stored OpenDocument Text media type, a content part, and a text body. OpenDocument presentations, spreadsheets, templates, and other ZIP files are rejected even when renamed. An HTML page or RTF file named *.doc* is read by its contents.
 
