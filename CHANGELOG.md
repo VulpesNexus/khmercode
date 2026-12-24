@@ -2,6 +2,16 @@
 
 The website is *index.html* and what it loads. A version number moves when the page changes for its readers; changes to the tables alone move it only when the page says something new of them.
 
+## 0.4.1 — not yet released
+
+- OpenDocument: a header or footer keeps its own fonts where the body has a style of the same name. An English footer could come back as Khmer nonsense, and a legacy one could stay unconverted.
+- OpenDocument: the author and date of a comment, and the title and description of a picture, stay as they are. In a paragraph set in a legacy font, they were converted with the text.
+- OpenDocument: converted text keeps its size where a style gives the size in percent, where a frame style has the name of a paragraph style, and where a file is converted a second time.
+- Word: a text box no longer changes the font of the text it is anchored in. That text could stay unconverted, or be converted when it was English.
+- Word files with parts in UTF-16 or CDATA open with their text. They looked empty. A form of the format that the page cannot read is refused with a message.
+- Deleted and hidden text of OpenDocument, hidden text of RTF, and text hidden by a style in Word stay in the saved file and out of the preview, as the other deleted and hidden text does.
+- The command line uses the word list to name the layout of plain text, as the page does, and is right more often on short texts.
+
 ## 0.4 — 2026-12-23
 
 - Open PowerPoint presentations (PPTX and PPT) and save them converted, with their slides, pictures, tables, notes, and links as they were. The labels of charts change too, in PPTX.

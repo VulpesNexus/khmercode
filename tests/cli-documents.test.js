@@ -89,6 +89,8 @@ test("plain files still concatenate, and plain stdin keeps detection, font, and 
   assert.equal(success(legacy("thanks", "limon"), "--font", "Limon S1").stdout, KH.thanks);
   assert.equal(success(KH.thanks, "--to-legacy", "-l", "limon").stdout, legacy("thanks", "limon"));
   assert.match(success(legacy("language", "limon"), "--detect").stdout, /^\d+\.\d\d\s+\S+/);
+  // The word list settles between layouts that read a short text about equally well.
+  assert.equal(success(legacy("language", "limon")).stdout, KH.language);
   assert.equal(cli("", "--to-legacy").status, 2);
   assert.equal(cli("", "--layout", "missing").status, 2);
 });

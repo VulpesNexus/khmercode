@@ -58,7 +58,7 @@ function convertText(text) {
     return text;
   }
   if (opt.back) return K.toLegacy(text, opt.layout);
-  const found = K.detect(text.slice(0, 4000));
+  const found = K.detect(text.slice(0, 4000), K.knownShare);
   if (opt.detect) return found.slice(0, 6).map(d => d.score.toFixed(2) + "  " + d.id.padEnd(10) + " " + d.name + "\n").join("");
   const id = opt.layout || found[0].id;
   if (!opt.layout) console.error(`Layout: ${found[0].name} (${id}), ${found[0].score.toFixed(2)}; next: ${found[1].name}, ${found[1].score.toFixed(2)}`);

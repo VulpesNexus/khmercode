@@ -13,21 +13,9 @@
   const MAIN = /^ppt\/presentation\d*\.xml$/;
   const title = type => type === "title" || type === "ctrTitle", small = type => type === "dt" || type === "ftr" || type === "sldNum";
 
-  async function read(zip, K, { scan, attrsOf, xmlText, escapeXml, escapeAttr, splice, DocError, REPLACEMENT, Zip }) {
+  async function read(zip, K, { partText, scan, attrsOf, xmlText, escapeXml, escapeAttr, splice, DocError, REPLACEMENT, Zip }) {
     const warnings = new Set(), DRAWING = "http://schemas.openxmlformats.org/drawingml/2006/main";
-    // A part as text. One in UTF-16 is written back in UTF-8, and what stands in CDATA as plain text.
-    async function text(name) {
-      const e = zip.get(name);
-      if (!e) return null;
-      const b = await e.data(), wide = b[0] === 0xFF && b[1] === 0xFE ? "utf-16le" : b[0] === 0xFE && b[1] === 0xFF ? "utf-16be" : null;
-      let xml = new TextDecoder(wide || "utf-8").decode(b), out = "";
-      if (wide) xml = xml.replace(/^(<\?xml[^>]*encoding\s*=\s*["'])[^"']*/i, "$1UTF-8");
-      for (let at = 0; ;) {
-        const i = xml.indexOf("<![CDATA[", at), end = i < 0 ? -1 : xml.indexOf("]]>", i);
-        if (end < 0) return out + xml.slice(at);
-        out += xml.slice(at, i) + escapeXml(xml.slice(i + 9, end)); at = end + 3;
-      }
-    }
+    const text = name => partText(zip, name);
     // The names of parts are the same in capitals and small letters.
     const named = new Map(zip.entries.map(e => [e.name.toLowerCase(), e.name])), partOf = name => named.get(name.toLowerCase());
     const main = zip.entries.find(e => MAIN.test(e.name))?.name;
