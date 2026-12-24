@@ -151,6 +151,23 @@ test("Word: text hidden by a style is kept, and not shown", async () => {
   }
 });
 
+test("Word and ODT: no part of a word passes from hidden text to shown text, or back", async () => {
+  // Cut inside សាលារៀន after the key of េ, which is typed before its letter. Read as one, the sign would leave its side.
+  const typed = legacy("school", "limon"), cut = typed.indexOf("salae") + 5, sides = [typed.slice(0, cut), typed.slice(cut)], alone = sides.map(s => K.toUnicode(s, "limon", null, "Limon S1"));
+  assert.notEqual(K.toUnicode(typed, "limon").indexOf(alone[1]), -1); assert.notEqual(alone.join(""), KH.school);
+  for (const hides of [0, 1]) {
+    const more = i => i === hides ? ["", "<w:vanish/>"] : ["", ""];
+    const body = documentXml("<w:p>" + sides.map((s, i) => `<w:r>${props("Limon S1", ...more(i))}<w:t>${esc(s)}</w:t></w:r>`).join("") + "</w:p>");
+    const d = await D.open(K, await word(body), "a.docx");
+    d.fonts[0].layout = "limon";
+    assert.equal(d.convert(), alone[1 - hides], "Word " + hides);
+    const o = await D.open(K, await odt(contentXml(P("P1", "Limon S1") + '<style:style style:name="H" style:family="text"><style:text-properties text:display="none"/></style:style><style:style style:name="S" style:family="text"/>',
+      '<text:p text:style-name="P1">' + sides.map((s, i) => `<text:span text:style-name="${i === hides ? "H" : "S"}">${esc(s)}</text:span>`).join("") + "</text:p>")), "a.odt");
+    o.fonts[0].layout = "limon";
+    assert.equal(o.convert(), alone[1 - hides], "ODT " + hides);
+  }
+});
+
 test("parts in UTF-16 or with CDATA are read, and another prefix for the names of Word is refused", async () => {
   const [source, want] = twice(limon => { const [p, t] = limon("language"); return documentXml(`<w:p><w:r>${p}<w:t>${t}</w:t></w:r></w:p>`); });
   const declared = '<?xml version="1.0" encoding="UTF-16" standalone="yes"?>', cdata = xml => xml.replace(LANGUAGE, `<![CDATA[${legacy("language", "limon")}]]>`);

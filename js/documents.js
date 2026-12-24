@@ -90,7 +90,7 @@
 
   // ---- Conversion of the pieces of text, whatever the format ----
   // A piece: { text, font, para, soft (no boundary between it and the piece before) }. Pieces of one paragraph, one
-  // font, and no boundary are converted together, and each gets its own share: the text is cut at the pieces' own
+  // font, and no boundary, all shown or all hidden, are converted together, and each gets its own share: the text is cut at the pieces' own
   // boundaries where converting the two sides apart gives what converting them together does; elsewhere (a cluster
   // across the boundary) at the nearest place inside the word where it does. Returns the number of clusters so moved.
   function convertPieces(K, pieces, layoutOf, from = 0, until = pieces.length, state = { moved: 0 }) {
@@ -99,7 +99,7 @@
       const layout = pieces[i].fixed || pieces[i].preserve ? null : layoutOf(pieces[i].font);
       if (!layout) { pieces[i].out = null; i++; continue; }
       let j = i + 1;
-      while (j < pieces.length && j < i + 2000 && pieces[j].soft && !pieces[j].fixed && !pieces[j].preserve && pieces[j].para === pieces[i].para && pieces[j].font === pieces[i].font) j++;
+      while (j < pieces.length && j < i + 2000 && pieces[j].soft && !pieces[j].fixed && !pieces[j].preserve && pieces[j].para === pieces[i].para && pieces[j].font === pieces[i].font && !pieces[j].unseen === !pieces[i].unseen) j++;
       const seg = pieces.slice(i, j), texts = seg.map(p => legacyText(p.text)), joined = texts.join("");
       const conv = s => s ? K.toUnicode(s, layout, null, pieces[i].font) : "";
       // The word around a place, or as much of it as a cluster could reach.
