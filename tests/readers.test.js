@@ -242,6 +242,22 @@ test("Word: an empty rPrDefault does not make the styles after it the defaults o
 });
 
 // ---- RTF ----
+test("RTF: a text written both in ANSI and in Unicode is saved once, with its tab, its note, its paragraphs, and its formatting", async () => {
+  const L = rtfText(legacy("language", "limon")), M = rtfText(legacy("market", "limon")), rtf = s => new Uint8Array(Buffer.from(s, "latin1"));
+  const both = `${L}\\tab {\\b ${M}}{\\footnote ${M}}\\par ${L}`, source = (a, b) => `{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Limon S1;}}\\pard\\f0 ${a}${both}${b}\\par}`;
+  // The same text without a pair is saved the same way, but for the group that held the pair.
+  const pair = await D.open(K, rtf(source(`{\\upr{${both}}{\\*\\ud\\uc0{`, "}}}")), "a.rtf"), plain = await D.open(K, rtf(source("{\\uc0{", "}}")), "a.rtf");
+  assert.equal(pair.convert(), `${KH.language}\t${KH.market}\n${KH.market}\n${KH.language}`);
+  plain.convert();
+  assert.equal(Buffer.from(await pair.write()).toString("latin1"), Buffer.from(await plain.write()).toString("latin1"));
+  assert.equal((await D.open(K, await pair.write(), "b.rtf")).convert(), pair.convert());
+  // A pair inside the ANSI copy goes with it, and a pair with nothing to convert stays.
+  const nested = await D.open(K, rtf(source(`{\\upr{{\\upr{${M}}{\\*\\ud{${M}}}}}{\\*\\ud{`, "}}}")), "c.rtf"); nested.convert();
+  assert.equal(Buffer.from(await nested.write()).toString("latin1"), Buffer.from(await plain.write()).toString("latin1").replace("{\\uc0{", "{{"));
+  const latin = `{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Limon S1;}{\\f1 Arial;}}\\pard\\f0 ${L}\\f1{\\upr{Name}{\\*\\ud{Name}}}\\par}`;
+  assert.ok(Buffer.from(await (async d => { d.convert(); return d.write(); })(await D.open(K, rtf(latin), "d.rtf"))).toString("latin1").includes("{\\upr{Name}{\\*\\ud{Name}}}"));
+});
+
 test("RTF: hidden text is kept, and not shown", async () => {
   const L = rtfText(legacy("language", "limon")), M = rtfText(legacy("market", "limon")), text = b => Buffer.from(b).toString("latin1");
   const source = `{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Limon S1;}}\\f0 ${L}{\\v ${M}}\\par\\v ${M}\\v0 ${L}\\par\\v ${M}\\plain ${L}}`;

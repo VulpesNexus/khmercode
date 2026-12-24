@@ -585,7 +585,6 @@
     const fonts = new Map(), pieces = [];
     let state = { font: null, page: 1252, uc: 1, skip: false, table: null, story: 0, deleted: false, hidden: false }, stack = [], deff = null, para = 0, stories = 0;
     let hard = true, pending = null, skipChars = 0, fontEntry = null, firstInGroup = false, tableEnd = -1, depth = 0, tableDepth = -1;
-    const uprs = [];
     const decoders = new Map();
     const pageOf = font => font?.cpg ?? RTF_CHARSET[font?.charset] ?? state.page;
     const decode = (raw, page) => {
@@ -634,13 +633,13 @@
     let i = 0;
     while (i < n) {
       const c = src[i], start = i;
-      if (c === "{") { if (depth > 5000) throw new DocError("limit", "RTF nesting"); skipChars = 0; stack.push(state); state = { ...state, open: i, owns: false }; firstInGroup = true; depth++; i++; continue; }
+      if (c === "{") { if (depth > 5000) throw new DocError("limit", "RTF nesting"); skipChars = 0; stack.push(state); state = { ...state, open: i }; firstInGroup = true; depth++; i++; continue; }
       if (c === "}") {
         skipChars = 0;
         if (depth === tableDepth) { tableEnd = i; tableDepth = -1; }
         const was = state;
-        if (was.owns && was.upr) was.upr.end = i + 1;
         state = stack.pop() || state; depth--;
+        if (was.ud && !state.ud && was.upr) was.upr.close = i;
         if (was.story !== state.story || was.field !== state.field) { flush(); hard = true; }
         firstInGroup = false; i++; continue;
       }
@@ -699,9 +698,10 @@
       if (first && STORY_RTF.has(w) && (!state.starred || READ_STARRED.has(w))) {
         // A \upr pair inside what is not read (the properties of the document) is not read either.
         flush(); hard = true; state.skip = (w === "upr" || w === "ud") && !!stack.at(-1)?.skip; state.starred = false; state.story = ++stories;
-        // \upr holds one text twice, in ANSI and, in \ud, in Unicode: the two are written back as one (below).
-        if (w === "upr") { state.upr = { start: state.open, end: -1 }; state.owns = true; uprs.push(state.upr); }
-        if (w === "ud") state.ud = true;
+        // \upr holds one text twice, in ANSI and, in \ud, in Unicode: the second alone is written back (below). A pair
+        // inside the ANSI copy of another goes with that copy.
+        if (w === "upr") { state.upr = { start: state.open, outer: state.ud ? null : state.upr }; }
+        if (w === "ud" && !state.ud && state.upr) { state.ud = true; state.upr.unicode = i; }
       } else if (first && SKIP_RTF.has(w)) state.skip = true;
       // The copy of a shape for older programs says what the shape says: converted too, and not shown twice.
       if (first && w === "shprslt") state.old = true;
@@ -745,16 +745,13 @@
         // The complex-script font is set as Word writes it (\rtlch\fcs1 \afN \ltrch\fcs0): a bare \afN inside a tracked
         // change makes Word 2013 drop the change and keep its text as ordinary text (Word 2013, 2026-12-21).
         const wrap = t => t ? `{\\rtlch\\fcs1 \\af${id} \\ltrch\\fcs0 \\f${id}\\uc1 ${escape(t)}}` : "";
-        // A \upr group whose text was all converted becomes that text alone: Word 2013 shows both copies of a \upr in the
-        // body, and the Unicode one as question marks (Word 2013, 2026-12-21).
-        const whole = new Set();
-        for (const u of uprs) {
-          const inside = pieces.filter(p => p.upr === u && !p.fixed), chosen = inside.some(p => p.ud) ? inside.filter(p => p.ud) : inside;
-          if (u.end < 0 || !chosen.length || !chosen.every(p => p.out != null)) continue;
-          edits.push([u.start, u.end, wrap(chosen.map(p => p.out).join(""))]);
-          for (const p of inside) whole.add(p);
-        }
-        for (const p of pieces) if (p.out != null && !whole.has(p))
+        // A \upr pair with converted text becomes its Unicode copy alone, as text of the place it stands in, with its tabs,
+        // notes, and formatting: Word 2013 shows both copies of a \upr in the body, and the Unicode one as question marks
+        // (Word 2013, 2026-12-21).
+        const single = new Set(pieces.filter(p => p.out != null && p.ud && p.upr?.close).map(p => p.upr));
+        for (const u of single) edits.push([u.start + 1, u.unicode, ""], [u.close, u.close + 1, ""]);
+        const gone = p => { if (single.has(p.upr) && !p.ud) return true; for (let u = p.upr?.outer; u; u = u.outer) if (single.has(u)) return true; return false; };
+        for (const p of pieces) if (p.out != null && !gone(p))
           edits.push([p.start, p.end, wrap(p.out)]);
         if (used && tableEnd >= 0) edits.push([tableEnd, tableEnd, `{\\f${id}\\fnil\\fcharset0 ${REPLACEMENT};}`]);
         return new Uint8Array([...splice(src, edits)].map(c => c.charCodeAt(0) & 0xFF));
