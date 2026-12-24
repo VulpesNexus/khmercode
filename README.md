@@ -56,5 +56,6 @@ The project's own code and tables are under the [MIT License](LICENSE). These pa
 - The codes that rest on the PAN Localization converter alone: [GPL 3](docs/licenses/GPL-3.0.txt)
 - *data/words.js*: [MIT](docs/licenses/khmerlbdict-MIT.txt), from [khmerlbdict](https://github.com/silnrsi/khmerlbdict)
 - *data/model.js*: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), counted over Google's Khmer lexicon
+- *data/spelling.js*: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [LGPL 2.1](docs/licenses/LGPL-2.1.txt), from Google's Khmer lexicon and the Chuon Nath dictionary
 - *webfonts/*: SIL Open Font License 1.1
 - The wordmark and the icon are not covered by the MIT License. They are built from AngloAngkor, a commercial font, under its license, and remain the project's own marks: copies and forks of the page should replace them.

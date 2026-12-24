@@ -40,6 +40,8 @@ test("the figures of About are those of the data, of README, of DATA, and of FIN
   assert.ok(notes.includes(`knows ${want.layouts} layouts, read from ${want.fonts} fonts`));
   for (const k of ["letters", "share"]) assert.ok(notes.includes(figures(k)[0]), k);
   assert.ok(notes.includes(`Of the ${fmt(want.codes)} codes, ${fmt(want.catalog)} still rest on that catalog alone`));
+  const teuk = J.reduce((n, l) => n + Object.values(l.grades).filter(g => g === "single:teuktrey").length, 0);
+  assert.ok(read("NOTICE.md").includes(`but ${teuk} of the ${fmt(want.codes)} rest on Teuk Trey alone`));
   const main = J.filter(l => !K.layouts.get(l.id).parent), codes = l => (l.count.agreed || 0) + (l.count.single || 0) + (l.count.ruled || 0);
   const only = main.reduce((n, l) => n + Object.values(l.grades).filter(g => g === "single:catalog").length, 0);
   assert.ok(notes.includes(`the count is ${only} of ${fmt(main.reduce((n, l) => n + codes(l), 0))}.`));
