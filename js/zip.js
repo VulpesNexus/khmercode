@@ -1,9 +1,9 @@
 /*
- * Reading and writing ZIP packages (Word and OpenDocument files), with the browser's own DecompressionStream and
- * CompressionStream. Writing changes only the entries replaced: every other entry is copied byte for byte, its local
+ * Reading and writing ZIP packages (Word, PowerPoint, and OpenDocument files), with the browser's own DecompressionStream
+ * and CompressionStream. Writing changes only the entries replaced: every other entry is copied byte for byte, its local
  * header, data, and data descriptor as they were, so that what is not converted stays exactly as it was. Where the
  * browser has no CompressionStream, a replaced entry is stored uncompressed, which every reader accepts.
- * ZIP64 packages (over 4 GB, or with 65,535 entries or more) are not read.
+ * ZIP64 packages are read, and written back without a ZIP64 end record.
  */
 (function (root) {
   "use strict";
@@ -156,7 +156,7 @@
     return out;
   }
 
-  // A package made anew, for the tests: [[name, bytes or text, stored?]].
+  // A package made anew, for a new Word document, for a document with its log, and for the tests: [[name, bytes or text, stored?]].
   // Dated so that the same files always give the same bytes, unless a date is given.
   async function make(files, when) {
     const day = when ? Math.max(0, when.getFullYear() - 1980) << 9 | when.getMonth() + 1 << 5 | when.getDate() : 0x5B95;
