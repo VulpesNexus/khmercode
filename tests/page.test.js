@@ -740,7 +740,12 @@ test("edits to an opened file are never dropped unasked, and the browser itself 
     assert.equal(await b.run(leave), false);
     await b.run("closeDocument.click()"); assert.deepEqual(await b.run("[asked.length, legacyInput.value]"), [2, ""]);
     for (const send of ["fetch('https://example.com/?x')", "fetch('data:text/plain,x')"]) assert.equal(await b.run(`${send}.then(() => "sent", e => e.name)`), "TypeError", send);
-    assert.equal(await b.run("navigator.sendBeacon ? (() => { try { return navigator.sendBeacon('https://example.com/', 'x'); } catch { return false; } })() : false").then(() => true), true);
+    // A beacon, and a picture or a frame of another address, are refused too: the browser names the rule that each one breaks.
+    const refused = make => b.run(`new Promise(r => { document.addEventListener("securitypolicyviolation", e => r(e.effectiveDirective), { once: true }); setTimeout(() => r("nothing"), 2000); ${make}; })`);
+    assert.equal(await refused("navigator.sendBeacon('https://example.com/', 'x')"), "connect-src");
     assert.deepEqual(b.requests.filter(u => !/^(file|data|blob):/.test(u)), []);
+    // The driver lists a refused picture as a request, so these two come after the check of the list.
+    assert.equal(await refused("new Image().src = 'https://example.com/a.png?x'"), "img-src");
+    assert.equal(await refused("document.body.append(Object.assign(document.createElement('iframe'), { src: 'https://example.com/?x' }))"), "frame-src");
   } finally { await b.close(); }
 });

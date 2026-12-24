@@ -23,6 +23,7 @@ The website is *index.html* and what it loads. A version number moves when the p
 - The command line stops where *--layout* or *--font* has no value after it. It converted the text with a layout of its own choice.
 - Documents that name a font by its family name, such as KNLetter, UPPMOUL, or Sovan1, are converted by the layout of that font: 43 more names.
 - The command line writes out a plain text unchanged, and says so, where no legacy Khmer can be identified in it. English came out as Khmer nonsense.
+- The browser also keeps the page from loading pictures, sounds, and frames from other addresses.
 
 ## 0.4 — 2026-12-23
 
