@@ -227,6 +227,31 @@ test("Word: a chart, a diagram, or a symbol that may hold legacy text is named i
   }
 });
 
+test("Word: converted text keeps the bold, the slant, and the size it had, also from a style", async () => {
+  const styles = '<w:docDefaults><w:rPrDefault><w:rPr><w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:styleId="Head"><w:rPr><w:b/><w:sz w:val="56"/></w:rPr></w:style>'
+    + '<w:style w:type="character" w:styleId="Strong"><w:rPr><w:b/><w:i/></w:rPr></w:style><w:style w:type="character" w:styleId="Same"><w:rPr><w:sz w:val="40"/><w:szCs w:val="40"/></w:rPr></w:style>';
+  for (const [under, before, after, want] of [
+    ["", "", "", ["", ""]],
+    ["Head", "", "", ["", '<w:bCs/><w:szCs w:val="56"/>']],
+    // Bold by the paragraph and again by the characters is no bold: the format makes it a switch.
+    ["Head", '<w:rStyle w:val="Strong"/>', "", ['<w:rStyle w:val="Strong"/>', '<w:iCs/><w:szCs w:val="56"/>']],
+    ["", '<w:rStyle w:val="Same"/>', "", ['<w:rStyle w:val="Same"/>', ""]],
+    ["", "", '<w:sz w:val="44"/><w:szCs w:val="24"/>', ["", '<w:sz w:val="44"/><w:szCs w:val="44"/>']],
+    ["Head", "", '<w:b w:val="0"/><w:color w:val="FF0000"/><w:sz w:val="30"/><w:lang w:val="en-US"/>', ["", '<w:b w:val="0"/><w:color w:val="FF0000"/><w:sz w:val="30"/><w:szCs w:val="30"/><w:lang w:val="en-US"/>']],
+    ["", "", '<w:bCs/><w:i/><w:u w:val="single"/>', ["", '<w:bCs w:val="0"/><w:i/><w:iCs/><w:u w:val="single"/>']],
+    // An element may be written with an end tag of its own, and what newer versions of Word add stays last.
+    ["", "", '<w:sz w:val="44"/><w:szCs w:val="24"></w:szCs>', ["", '<w:sz w:val="44"/><w:szCs w:val="44"></w:szCs>']],
+    ["", "", '<w:sz w:val="44"/><w14:ligatures w14:val="standard"/>', ["", '<w:sz w:val="44"/><w:szCs w:val="44"/><w14:ligatures w14:val="standard"/>']],
+    // A run marked as complex script was seen with that bold and size already.
+    ["Head", "", '<w:cs/>', ["", '<w:cs/>']]
+  ]) {
+    const [source, saved1] = [["Limon S1", before, after, LANGUAGE], [NEW, ...want, KH.language]].map(([font, a, b, t]) =>
+      documentXml(`<w:p>${under ? `<w:pPr><w:pStyle w:val="${under}"/></w:pPr>` : ""}<w:r>${props(font, a, b)}<w:t>${t}</w:t></w:r></w:p>`));
+    const bytes = await word(source, styles), d = await D.open(K, bytes, "a.docx");
+    assert.equal(await part(await saved(d, bytes, ["word/document.xml"]), "word/document.xml"), saved1);
+  }
+});
+
 test("Word: the font a style had before a tracked change is not the font of its text", async () => {
   const styles = `<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:rPr><w:rFonts w:ascii="Limon S1" w:hAnsi="Limon S1"/><w:rPrChange w:id="1" w:author="A"><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:vanish/></w:rPr></w:rPrChange></w:rPr></w:style>`;
   const d = await D.open(K, await word(documentXml(`<w:p><w:r><w:t>${LANGUAGE}</w:t></w:r></w:p>`), styles), "a.docx");
@@ -258,6 +283,14 @@ test("RTF: a text written both in ANSI and in Unicode is saved once, with its ta
   assert.ok(Buffer.from(await (async d => { d.convert(); return d.write(); })(await D.open(K, rtf(latin), "d.rtf"))).toString("latin1").includes("{\\upr{Name}{\\*\\ud{Name}}}"));
 });
 
+test("RTF: converted text keeps the bold, the slant, and the size it had", async () => {
+  const L = rtfText(legacy("language", "limon"));
+  const source = `{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Limon S1;}}\\f0 ${L}\\par\\b\\fs56 ${L}\\par\\b0\\i ${L}\\par\\rtlch\\fcs1 \\af0\\afs24 \\ltrch\\fcs0 \\fs32 ${L}\\par\\plain ${L}}`;
+  const d = await D.open(K, new Uint8Array(Buffer.from(source, "latin1")), "a.rtf"); d.convert();
+  const out = Buffer.from(await d.write()).toString("latin1");
+  assert.deepEqual([...out.matchAll(/\{\\rtlch\\fcs1 \\af1(\S*) \\ltrch\\fcs0 \\f1\\uc1 /g)].map(m => m[1]), ["", "\\ab1\\afs56", "\\ab0\\ai1\\afs56", "\\ab0\\ai1\\afs32", "\\ab0\\ai0\\afs24"]);
+});
+
 test("RTF: hidden text is kept, and not shown", async () => {
   const L = rtfText(legacy("language", "limon")), M = rtfText(legacy("market", "limon")), text = b => Buffer.from(b).toString("latin1");
   const source = `{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Limon S1;}}\\f0 ${L}{\\v ${M}}\\par\\v ${M}\\v0 ${L}\\par\\v ${M}\\plain ${L}}`;
@@ -266,7 +299,7 @@ test("RTF: hidden text is kept, and not shown", async () => {
   const out = await d.write(), again = await D.open(K, out, "b.rtf"), typed = [L, M, M, L, M, L];
   assert.equal(again.convert(), shown);
   assert.equal(again.pieces.map(p => p.text).join("").split(KH.market).length - 1, 3);
-  assert.equal(text(out).replace(/\{\\rtlch\\fcs1 \\af1 \\ltrch\\fcs0 \\f1\\uc1 [^}]*\}/g, () => typed.shift()).replace(`{\\f1\\fnil\\fcharset0 ${NEW};}`, ""), source);
+  assert.equal(text(out).replace(/\{\\rtlch\\fcs1 \\af1(?:\\ab0\\ai0\\afs24)? \\ltrch\\fcs0 \\f1\\uc1 [^}]*\}/g, () => typed.shift()).replace(`{\\f1\\fnil\\fcharset0 ${NEW};}`, ""), source);
   assert.equal(typed.length, 0);
 });
 

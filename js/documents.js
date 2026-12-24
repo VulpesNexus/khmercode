@@ -220,8 +220,15 @@
   const SLOTS = ["ascii", "hAnsi", "eastAsia", "cs"], THEMES = { ascii: "asciiTheme", hAnsi: "hAnsiTheme", eastAsia: "eastAsiaTheme", cs: "cstheme" };
   const fontsOf = attrs => { const a = attrsOf(attrs), o = {}; for (const s of SLOTS) { if (a["w:" + s] !== undefined) o[s] = a["w:" + s]; if (a["w:" + THEMES[s]] !== undefined) o[THEMES[s]] = a["w:" + THEMES[s]]; } if (a["w:hint"]) o.hint = a["w:hint"]; return o; };
   const isOn = attrs => !/^(?:0|false|off)$/.test(attrsOf(attrs)["w:val"]);
+  // Bold, slant, and size, each with its twin for complex script, which is what Word sets Khmer with.
+  const LOOKS = { "w:b": "w:bCs", "w:i": "w:iCs", "w:sz": "w:szCs" }, LOOK = new Set(Object.entries(LOOKS).flat());
+  const lookOf = t => /^w:sz/.test(t.name) ? attrsOf(t.attrs)["w:val"] : isOn(t.attrs) ? "1" : "0";
+  // What the format lets stand after each twin in the properties of a run. What newer versions add (w14:) comes after all of it.
+  const AFTER_SIZE = ["w:highlight", "w:u", "w:effect", "w:bdr", "w:shd", "w:fitText", "w:vertAlign", "w:rtl", "w:cs", "w:em", "w:lang", "w:eastAsianLayout", "w:specVanish", "w:oMath", "w:rPrChange"];
+  const AFTER_SLANT = ["w:caps", "w:smallCaps", "w:strike", "w:dstrike", "w:outline", "w:shadow", "w:emboss", "w:imprint", "w:noProof", "w:snapToGrid", "w:vanish", "w:webHidden", "w:color", "w:spacing", "w:w", "w:kern", "w:position", "w:sz", "w:szCs", ...AFTER_SIZE];
+  const AFTER = { "w:szCs": AFTER_SIZE, "w:iCs": AFTER_SLANT, "w:bCs": ["w:i", "w:iCs", ...AFTER_SLANT] };
   function docxStyles(xml) {
-    const styles = new Map(), defaults = {};
+    const styles = new Map(), defaults = { looks: {} };
     let cur = null, inDefaults = false, was = 0;
     for (const t of scan(xml || "")) {
       if (t.text) continue;
@@ -229,11 +236,12 @@
       if (t.name === "w:rPrChange" && !t.empty) was += t.close ? -1 : 1;
       else if (was) continue;
       else if (t.name === "w:rPrDefault") inDefaults = !t.close && !t.empty;
-      else if (t.name === "w:style" && !t.close) { const a = attrsOf(t.attrs); cur = { id: a["w:styleId"], type: a["w:type"], isDefault: a["w:default"] === "1" || a["w:default"] === "true", fonts: {} }; styles.set(cur.id, cur); if (t.empty) cur = null; }
+      else if (t.name === "w:style" && !t.close) { const a = attrsOf(t.attrs); cur = { id: a["w:styleId"], type: a["w:type"], isDefault: a["w:default"] === "1" || a["w:default"] === "true", fonts: { looks: {} } }; styles.set(cur.id, cur); if (t.empty) cur = null; }
       else if (t.name === "w:style" && t.close) cur = null;
       else if (t.name === "w:basedOn" && cur) cur.basedOn = attrsOf(t.attrs)["w:val"];
       else if (t.name === "w:vanish" && !t.close) (inDefaults ? defaults : cur ? cur.fonts : {}).vanish = isOn(t.attrs);
       else if (t.name === "w:rFonts" && !t.close) Object.assign(inDefaults ? defaults : cur ? cur.fonts : {}, fontsOf(t.attrs));
+      else if (LOOK.has(t.name) && !t.close && (inDefaults || cur)) (inDefaults ? defaults : cur.fonts).looks[t.name] = lookOf(t);
     }
     return { styles, defaults, normal: [...styles.values()].find(s => s.type === "paragraph" && s.isDefault)?.id };
   }
@@ -260,6 +268,14 @@
   function docxHidden(ctx, pStyle, rStyle) {
     const hides = id => docxChain(ctx, id).reduce((v, l) => l.vanish ?? v, false);
     return !!ctx.defaults.vanish || hides(pStyle || ctx.normal) !== hides(rStyle);
+  }
+  // The bold, slant, and size of a run, and those of its complex script. Bold and slant are switches, as hiding is.
+  function docxLooks(ctx, run) {
+    const of = id => Object.assign({}, ...docxChain(ctx, id).map(l => l.looks));
+    const p = of(run.pStyle || ctx.normal), r = of(run.style), looks = { ...ctx.defaults.looks, ...p, ...r };
+    for (const k of LOOK) if (!/^w:sz/.test(k)) looks[k] = ctx.defaults.looks[k] === "1" || (p[k] === "1") !== (r[k] === "1") ? "1" : "0";
+    for (const c of run.children) if (LOOK.has(c.name)) looks[c.name] = lookOf(c);
+    return looks;
   }
   function docxFont(ctx, pStyle, rStyle, direct, flags, text) {
     const layers = [ctx.defaults, ...docxChain(ctx, pStyle || ctx.normal), ...docxChain(ctx, rStyle), direct || {}], slot = {};
@@ -331,9 +347,13 @@
     return pieces;
   }
   // The replacement font set on a run whose text was converted: in its rFonts (the slots that held the legacy font, and
-  // the complex-script slot, which Word sets Khmer with), and bold, italic, and size given to complex script too.
-  function docxRunEdits(xml, run, font) {
-    const edits = [], rf = run.rFonts;
+  // the complex-script slot, which Word sets Khmer with), and the bold, slant, and size the text had, its styles' included, given to
+  // complex script where they differ there.
+  function docxRunEdits(xml, run, font, ctx) {
+    const edits = [], rf = run.rFonts, looks = docxLooks(ctx, run);
+    // A run marked as complex script was seen with those already.
+    const dress = run.flags.cs || run.flags.rtl ? [] : Object.entries(LOOKS).filter(([own, cs]) => looks[own] !== undefined && looks[own] !== looks[cs])
+      .map(([own, cs]) => [cs, `<${cs}${looks[own] === "1" && cs !== "w:szCs" ? "" : ` w:val="${escapeAttr(looks[own])}"`}/>`]);
     if (rf) {
       const a = attrsOf(rf.attrs);
       let tag = xml.slice(rf.start, rf.end);
@@ -342,14 +362,12 @@
       edits.push([rf.start, rf.end, tag]);
     }
     const tag = `<w:rFonts w:ascii="${escapeAttr(REPLACEMENT)}" w:hAnsi="${escapeAttr(REPLACEMENT)}" w:cs="${escapeAttr(REPLACEMENT)}"/>`;
-    if (!run.rPr) edits.push([run.openEnd, run.openEnd, `<w:rPr>${tag}</w:rPr>`]);
+    if (!run.rPr) edits.push([run.openEnd, run.openEnd, `<w:rPr>${tag}${dress.map(d => d[1]).join("")}</w:rPr>`]);
     else {
       if (!rf) { const st = run.children.find(c => c.name === "w:rStyle"); edits.push(st ? [st.end, st.end, tag] : [run.rPr.openEnd, run.rPr.openEnd, tag]); }
-      const has = name => run.children.some(c => c.name === name), val = c => attrsOf(c.attrs)["w:val"];
-      for (const c of run.children) {
-        if (c.name === "w:b" && !has("w:bCs")) edits.push([c.end, c.end, "<w:bCs" + (val(c) ? ` w:val="${escapeAttr(val(c))}"` : "") + "/>"]);
-        if (c.name === "w:i" && !has("w:iCs")) edits.push([c.end, c.end, "<w:iCs" + (val(c) ? ` w:val="${escapeAttr(val(c))}"` : "") + "/>"]);
-        if (c.name === "w:sz" && !has("w:szCs")) edits.push([c.end, c.end, `<w:szCs w:val="${escapeAttr(val(c) || "")}"/>`]);
+      for (const [name, text] of dress) {
+        const c = run.children.find(c => c.name === name), next = run.children.find(c => AFTER[name].includes(c.name) || !c.name.startsWith("w:")), at = next ? next.start : run.rPr.end;
+        edits.push(c ? [c.start, c.end, c.empty ? text : text.replace("/>", ">")] : [at, at, text]);
       }
     }
     return edits;
@@ -389,7 +407,7 @@
             if (/^\s|\s$/.test(p.out) && !/xml:space/.test(p.tag.attrs)) edits.push([p.tag.start, p.tag.end, setAttr(xml.slice(p.tag.start, p.tag.end), "xml:space", "preserve")]);
             if (p.out.trim()) runs.add(p.run);
           }
-          for (const r of runs) edits.push(...docxRunEdits(xml, r, r.pieces[0].font));
+          for (const r of runs) edits.push(...docxRunEdits(xml, r, r.pieces[0].font, ctx));
           if (edits.length) replaced.set(name, new TextEncoder().encode(splice(xml, edits)));
         }
         return Zip.write(zip, replaced);
@@ -620,7 +638,7 @@
         // Khmer layout keys and symbol fonts preserve each byte, even in a document with a different language. So does a
         // font whose name stands for several layouts, unless the font table gives it a character set or a code page.
         page = font?.legacy || font?.charset === 2 || font?.known && font.charset == null && font.cpg == null ? 1252 : pageOf(font);
-        pending = { text: "", font: state.font, para: where(), soft: !hard, start, end, unseen, added, upr: state.upr, ud: state.ud };
+        pending = { text: "", font: state.font, para: where(), soft: !hard, start, end, unseen, added, upr: state.upr, ud: state.ud, look: [state.bold, state.slant, state.size] };
         hard = false;
       }
       if (byte) raw += ch;
@@ -716,7 +734,10 @@
       else if (w === "mac") state.page = 10000;
       else if (w === "pc" || w === "pca") state.page = w === "pc" ? 437 : 850;
       else if (w === "deff") deff = v;
-      else if (w === "plain") { state.font = deff; state.deleted = state.hidden = state.added = false; }
+      else if (w === "plain") { state.font = deff; state.deleted = state.hidden = state.added = false; state.bold = state.slant = 0; state.size = 24; }
+      else if (w === "b") state.bold = v === 0 ? 0 : 1;
+      else if (w === "i") state.slant = v === 0 ? 0 : 1;
+      else if (w === "fs" && v > 0) state.size = v;
       else if (w === "uc" && v >= 0) state.uc = v;
       else if (w === "deleted") { state.deleted = v !== 0; }
       else if (w === "v") state.hidden = v !== 0;
@@ -744,7 +765,9 @@
         const escape = t => t.split("").map(c => c === "\\" || c === "{" || c === "}" ? "\\" + c : c.charCodeAt(0) < 0x80 ? c : `\\u${c.charCodeAt(0) > 32767 ? c.charCodeAt(0) - 65536 : c.charCodeAt(0)}?`).join("");
         // The complex-script font is set as Word writes it (\rtlch\fcs1 \afN \ltrch\fcs0): a bare \afN inside a tracked
         // change makes Word 2013 drop the change and keep its text as ordinary text (Word 2013, 2026-12-21).
-        const wrap = t => t ? `{\\rtlch\\fcs1 \\af${id} \\ltrch\\fcs0 \\f${id}\\uc1 ${escape(t)}}` : "";
+        // The bold, slant, and size set for Latin letters are set for complex script too, which Khmer is.
+        const as = (word, v) => v === undefined ? "" : word + v;
+        const wrap = (t, [bold, slant, size]) => t ? `{\\rtlch\\fcs1 \\af${id}${as("\\ab", bold)}${as("\\ai", slant)}${as("\\afs", size)} \\ltrch\\fcs0 \\f${id}\\uc1 ${escape(t)}}` : "";
         // A \upr pair with converted text becomes its Unicode copy alone, as text of the place it stands in, with its tabs,
         // notes, and formatting: Word 2013 shows both copies of a \upr in the body, and the Unicode one as question marks
         // (Word 2013, 2026-12-21).
@@ -752,7 +775,7 @@
         for (const u of single) edits.push([u.start + 1, u.unicode, ""], [u.close, u.close + 1, ""]);
         const gone = p => { if (single.has(p.upr) && !p.ud) return true; for (let u = p.upr?.outer; u; u = u.outer) if (single.has(u)) return true; return false; };
         for (const p of pieces) if (p.out != null && !gone(p))
-          edits.push([p.start, p.end, wrap(p.out)]);
+          edits.push([p.start, p.end, wrap(p.out, p.look)]);
         if (used && tableEnd >= 0) edits.push([tableEnd, tableEnd, `{\\f${id}\\fnil\\fcharset0 ${REPLACEMENT};}`]);
         return new Uint8Array([...splice(src, edits)].map(c => c.charCodeAt(0) & 0xFF));
       }

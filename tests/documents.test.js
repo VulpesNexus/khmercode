@@ -32,8 +32,9 @@ test("a Word document: each font by its own layout, the Latin run kept, and the 
   assert.match(xml, /<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"\/>/);
   // A run whose font came from a style gets the replacement font itself: the styles and the theme stay as they were.
   for (const name of ["word/styles.xml", "word/theme/theme1.xml"]) assert.deepEqual(Zip.read(saved).get(name).whole(), Zip.read(bytes).get(name).whole(), name);
-  // A word split across two runs, the second bold: each run keeps its share of the Khmer, and bold counts for complex script.
-  const split = /<w:pStyle w:val="Khmer"\/><\/w:pPr><w:r><w:rPr><w:rFonts [^>]*\/><\/w:rPr><w:t>([^<]+)<\/w:t><\/w:r><w:r><w:rPr><w:rFonts w:ascii="Khmer OS Battambang" w:hAnsi="Khmer OS Battambang" w:cs="Khmer OS Battambang"\/><w:b\/><w:bCs\/><w:sz w:val="28"\/><w:szCs w:val="28"\/><\/w:rPr><w:t>([^<]+)<\/w:t>/.exec(xml);
+  // A word split across two runs of a bold style, the second bold and smaller by itself: each run keeps its share of the
+  // Khmer, and the bold and the size of each, its own or the style's, count for complex script.
+  const split = /<w:pStyle w:val="Khmer"\/><\/w:pPr><w:r><w:rPr><w:rFonts [^>]*\/><w:bCs\/><w:szCs w:val="32"\/><\/w:rPr><w:t>([^<]+)<\/w:t><\/w:r><w:r><w:rPr><w:rFonts w:ascii="Khmer OS Battambang" w:hAnsi="Khmer OS Battambang" w:cs="Khmer OS Battambang"\/><w:b\/><w:bCs\/><w:sz w:val="28"\/><w:szCs w:val="28"\/><\/w:rPr><w:t>([^<]+)<\/w:t>/.exec(xml);
   assert.ok(split, "both runs keep text"); assert.equal(split[1] + split[2], KH.language);
   const a = Zip.read(bytes), b = Zip.read(saved);
   assert.deepEqual(b.entries.map(e => e.name), a.entries.map(e => e.name));
