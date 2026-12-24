@@ -13,7 +13,7 @@ The outline comparison of this date left 309 open positions. For 59 of them, a k
 | Of which read font by font | 0 | 87 |
 | Of which no held font draws | not counted | 72 |
 | Of which drawn and still unread | not counted | 12 |
-| Layouts with no open position | 19 | 33 |
+| Layouts with no open position | 19 | 34 |
 
 Some keys closed without a reading, because their drawing is a Latin sign in its usual place, an ornament, or half of a sign that the key before it completes. The [rulings](../data/rulings.tsv) say which.
 

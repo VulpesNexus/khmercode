@@ -97,7 +97,7 @@ The website of *Khmercode*, a sister of Khmeroman's page: paste legacy text or o
 
 ## File filters
 
-The document picker lists each extension once. Combining extensions and media types made some formats appear twice in the system dialog. Both sites accept the same ten extensions. The reader still checks the file contents.
+The document picker lists each extension once. Combining extensions and media types made some formats appear twice in the system dialog. The page names ten formats and also accepts their variants, such as templates and files with macros. Khmeroman opens no documents. The reader still checks the file contents.
 
 ## Pasted text and encoding
 

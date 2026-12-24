@@ -7,9 +7,15 @@
 - *index.html*, *css/*, *js/app.js*, *js/wordmark.js*, *webfonts/*, and the icons: the website
 - *bin/khmercode.js*: the command line
 - *js/khmercode.js*: the converter, the reordering, the detection, and the verdict
+- the other files of *js/*: the readers and writers of documents ([Reading documents](IMPORT.md)), and *js/latin.js*, which finds the Latin passages to keep
 - *data/words.js*: the words of SIL's Khmer line-breaking dictionary, which rate each reading (*tools/words.py*)
+- *data/model.js*: how often each sign follows each other sign in Khmer words, for detection (*tools/model.py*)
+- *data/spelling.js*: whether a subscript is ដ or ត, by the consonant above it and by word (*tools/spelling.py*)
 - *data/layouts.js* and *data/layouts.json*: the tables, and for each code its grade
 - *data/pdf/watchtower.tsv*: the encoding of the Watch Tower Society's Khmer fonts, read from its PDFs ([its document](WATCHTOWER.md)); a table for a PDF reader, not a keyboard layout
+- *data/pdf/*: the other fonts read from PDFs, with their sources ([samples](PDF-SAMPLES.md), [font leads](FONT-LEADS.md), and [Siksacakr](SIKSACAKR.md))
+- *data/bauhahn/*: what the files of the Bauhahn archive show ([its document](BAUHAHN.md))
+- *data/specimens/*: readings of printed specimens ([six fonts](SIX-FONTS.md) and [font leads](FONT-LEADS.md))
 - *data/rulings.tsv*: every code where the witnesses disagreed, what was chosen, and how
 - *data/font-keys.tsv*: the keys of single fonts that differ from their layout, and *data/read-only.tsv*, keys that are read and never written
 - *data/grouping.tsv*: which fonts follow which layout, and why
@@ -19,7 +25,11 @@
 - *data/figures.js*: the figures the website gives of the tables, written from them by *tools/figures.js*
 - *data/fonts-charted.tsv*: the fonts known only from pictures (the old khmerfonts.info catalog's charts of them, and two Type 1 fonts drawn here), with the layout each follows
 - *data/sources.tsv*: where every font pack came from, with its size and SHA-256
+- *data/wanted.tsv*: the register of fonts sought on 2026-12-21 ([the guide](WANTED.md))
+- *docs/open-positions.tsv*: the keys still open ([the review](OUTLINE-REVIEW.md)), and *docs/KHMER2.tsv*, the drawings of Khmer2 beside Khmer1 ([held material](HELD-REVIEW.md))
 - *tools/*: the scripts that read the fonts and build the tables
+
+Reasons and notes in these files cite paths such as *hunt/…*, and numbered batches of files received. They point to the work folder, which holds the fonts and texts studied and is not published.
 
 No legacy font is kept here (the fonts in *webfonts/* are the website's own). Some of the legacy fonts are freeware, some are commercial, and a few are still sold. They were read, and only the tables derived from them are published.
 

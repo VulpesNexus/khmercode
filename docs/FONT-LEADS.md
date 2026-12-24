@@ -60,7 +60,7 @@ The PDF bytes are hexadecimal. The label and held key columns use hexadecimal Un
 | 80 | The [Center for Khmer Studies catalog](https://library.khmerstudies.org/bib/4261) confirms the spelling of ពិតឥតក្លែងក្លាយ and ព្រះរាជពង្សាវតារខ្មែរ. | The flat-topped ក in ក្លាយ is on î. The existing reading of Ò as subscript ស is supported. |
 | 80 and 83 | Object 416 supplies two signs in the middle of Moolkhom words. The second restores [ជីវភាពកសិករខ្មែរ](https://cdn.angkordatabase.asia/libs/docs/tranet-pb-dialectes-archasie-2005.pdf#page=83). | PDF labels R and b correspond to the drawings on € (subscript រ) and ∂ (ភ). Rejoin these runs only when the two-entry encoding, labels, and embedded font digest match. |
 
-The input exceptions apply to Moolkhom. The reader does not register Moolkhom-a as a general alias or change the reverse keyboard. None of these positions settles the six remaining questions in the common Kampot table.
+The input exceptions apply to Moolkhom. The reader does not register Moolkhom-a as a general alias or change the reverse keyboard. None of these positions settled the six questions then open in the common Kampot table. One is still open ([register](open-positions.tsv)).
 
 ## Michel Antelme’s inventory
 
