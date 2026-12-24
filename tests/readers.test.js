@@ -264,6 +264,32 @@ test("RTF: tabs, line breaks, and non-breaking hyphens show in the text, and sta
   assert.equal((await D.open(K, rtf(out), "b.rtf")).convert(), shown);
 });
 
+test("RTF: old text boxes, the text shown for an object, and a shape's copy for older programs are converted, each shown once", async () => {
+  const L = rtfText(legacy("language", "limon")), M = rtfText(legacy("market", "limon")), box = `{\\*\\do\\dobxpage{\\dptxbx{\\dptxbxtext\\pard\\f1 ${M}\\par}}}`;
+  for (const [name, body] of Object.entries({
+    box: box + L,
+    object: `${L}{\\object\\objemb{\\*\\objclass Word.Document.8}{\\*\\objdata 0105}{\\result\\pard\\f1 ${M}}}`,
+    // Some writers leave out the star before the class and the name of an object. Neither is text.
+    named: `${L}{\\object\\objemb{\\objclass Word.Document.8}{\\objname Object 1}{\\*\\objdata 0105}{\\result\\pard\\f1 ${M}}}`,
+    shape: `${L}{\\shp{\\*\\shpinst\\shpleft0{\\sp{\\sn a}{\\sv 1}}{\\shptxt\\pard\\f1 ${M}\\par}}{\\shprslt${box}}}` })) {
+    const source = `{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}{\\f1 Limon S1;}}\\pard\\f1 ${body}\\par}`;
+    const d = await D.open(K, new Uint8Array(Buffer.from(source, "latin1")), "a.rtf"), shown = d.convert(), out = Buffer.from(await d.write()).toString("latin1");
+    assert.deepEqual([shown.split(KH.market).length, shown.split(KH.language).length], [2, 2], name);
+    assert.ok(!out.includes(L) && !out.includes(M), name);
+    const typed = name === "box" ? [M, L] : [L, M, M];
+    assert.equal(out.replace(/\{\\rtlch\\fcs1 \\af2 \\ltrch\\fcs0 \\f2\\uc1 [^}]*\}/g, () => typed.shift()).replace(`{\\f2\\fnil\\fcharset0 ${NEW};}`, ""), source, name);
+  }
+});
+
+test("RTF: no part of a word passes over the end of a link or of a tracked insertion", async () => {
+  const typed = legacy("school", "limon"), cut = typed.indexOf("salae") + 5, [a, b] = [typed.slice(0, cut), typed.slice(cut)];
+  for (const body of [`{\\field{\\*\\fldinst{HYPERLINK "http://example.org"}}{\\fldrslt{\\f0 ${rtfText(a)}}}}${rtfText(b)}`, `{\\revised ${rtfText(a)}}${rtfText(b)}`, `${rtfText(a)}{\\revised ${rtfText(b)}}`]) {
+    const d = await D.open(K, new Uint8Array(Buffer.from(`{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Limon S1;}}\\pard\\f0 ${body}\\par}`, "latin1")), "a.rtf");
+    d.fonts[0].layout = "limon"; d.convert();
+    assert.deepEqual(d.pieces.map(p => [p.text, p.soft, p.out]), [a, b].map(s => [s, false, K.toUnicode(s, "limon", null, "Limon S1")]), body);
+  }
+});
+
 test("RTF: document properties in a \\upr pair are no text of the document", async () => {
   const L = rtfText(legacy("language", "limon")), text = b => Buffer.from(b).toString("latin1");
   const info = "{\\info{\\upr{\\subject ??}{\\*\\ud\\uc0{\\subject {\\uc1\\u6016 ?\\u6017 ?}}}}{\\upr{\\keywords one two}{\\*\\ud\\uc0{\\keywords one two}}}}";

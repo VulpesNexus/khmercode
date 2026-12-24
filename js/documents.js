@@ -564,12 +564,12 @@
   // A tokenizer, character by character: groups, control words with their parameter and the space that ends them,
   // control symbols, \'hh, \uN with \ucN fallback characters, and \binN, whose N bytes are data and never text.
   // Destinations whose text is the document's own each form a story of their own (body, footnote, header, comment, text
-  // box, the Unicode copy \ud of a \upr pair), and text never moves from one to another.
-  const SKIP_RTF = new Set(["fonttbl", "colortbl", "stylesheet", "info", "pict", "object", "objdata", "themedata", "colorschememapping", "latentstyles", "datastore", "xmlnstbl",
+  // box, the text shown for an object, the Unicode copy \ud of a \upr pair), and text never moves from one to another.
+  const SKIP_RTF = new Set(["fonttbl", "colortbl", "stylesheet", "info", "pict", "objdata", "objclass", "objname", "objalias", "objsect", "themedata", "colorschememapping", "latentstyles", "datastore", "xmlnstbl",
     "listtable", "listoverridetable", "rsidtbl", "generator", "fldinst", "filetbl", "revtbl", "pgdsctbl", "mmathPr", "listtext", "pntext", "pntxta", "pntxtb", "bkmkstart",
-    "bkmkend", "template", "operator", "title", "author", "atnid", "atnauthor", "atntime", "atnref", "atndate", "atnicn", "sp", "sn", "sv", "shprslt", "nonshppict", "falt", "panose"]);
-  const STORY_RTF = new Set(["footnote", "header", "headerl", "headerr", "headerf", "footer", "footerl", "footerr", "footerf", "annotation", "shptxt", "ud", "upr", "txe", "xe", "tc"]);
-  const READ_STARRED = new Set(["annotation", "ud", "shptxt"]);
+    "bkmkend", "template", "operator", "title", "author", "atnid", "atnauthor", "atntime", "atnref", "atndate", "atnicn", "sp", "sn", "sv", "nonshppict", "falt", "panose"]);
+  const STORY_RTF = new Set(["footnote", "header", "headerl", "headerr", "headerf", "footer", "footerl", "footerr", "footerf", "annotation", "shptxt", "dptxbxtext", "result", "ud", "upr", "txe", "xe", "tc"]);
+  const READ_STARRED = new Set(["annotation", "ud", "shptxt", "dptxbxtext"]);
   const HARD_RTF = new Set(["par", "sect", "page", "line", "cell", "row", "tab", "column", "lbr", "nestcell", "nestrow", "chftn", "chatn", "field", "fldrslt", "-", "_", "~", "bkmkstart", "bkmkend"]);
   const SYMBOL_RTF = { lquote: "\u2018", rquote: "\u2019", ldblquote: "\u201C", rdblquote: "\u201D", bullet: "\u2022", endash: "\u2013", emdash: "\u2014",
     enspace: "\u2002", emspace: "\u2003", qmspace: "\u2005", zwj: "\u200D", zwnj: "\u200C", ltrmark: "\u200E", rtlmark: "\u200F" };
@@ -613,15 +613,15 @@
     const add = (ch, start, end, byte = false) => {
       if (state.skip || state.table) return;
       if (fallback(start, end)) return;
-      const unseen = state.deleted || state.hidden;
-      if (!pending || pending.font !== state.font || pending.end !== start || pending.unseen !== unseen || pending.para !== where()) {
-        if (pending && (pending.unseen !== unseen || pending.para !== where())) hard = true;
+      const unseen = state.deleted || state.hidden || !!state.old, added = !!state.added;
+      if (!pending || pending.font !== state.font || pending.end !== start || pending.unseen !== unseen || pending.added !== added || pending.para !== where()) {
+        if (pending && (pending.unseen !== unseen || pending.added !== added || pending.para !== where())) hard = true;
         flush();
         const font = fonts.get(state.font ?? deff);
         // Khmer layout keys and symbol fonts preserve each byte, even in a document with a different language. So does a
         // font whose name stands for several layouts, unless the font table gives it a character set or a code page.
         page = font?.legacy || font?.charset === 2 || font?.known && font.charset == null && font.cpg == null ? 1252 : pageOf(font);
-        pending = { text: "", font: state.font, para: where(), soft: !hard, start, end, unseen, upr: state.upr, ud: state.ud };
+        pending = { text: "", font: state.font, para: where(), soft: !hard, start, end, unseen, added, upr: state.upr, ud: state.ud };
         hard = false;
       }
       if (byte) raw += ch;
@@ -629,7 +629,7 @@
       pending.end = end;
     };
     // A tab, a line break, or a non-breaking hyphen, for the preview alone: the control word stays as it is.
-    const sign = text => { if (!state.skip && !state.table) pieces.push({ text, font: "", para: where(), fixed: true, soft: false, unseen: state.deleted || state.hidden, upr: state.upr, ud: state.ud }); };
+    const sign = text => { if (!state.skip && !state.table) pieces.push({ text, font: "", para: where(), fixed: true, soft: false, unseen: state.deleted || state.hidden || !!state.old, upr: state.upr, ud: state.ud }); };
     const n = src.length;
     let i = 0;
     while (i < n) {
@@ -641,7 +641,7 @@
         const was = state;
         if (was.owns && was.upr) was.upr.end = i + 1;
         state = stack.pop() || state; depth--;
-        if (was.story !== state.story) { flush(); hard = true; }
+        if (was.story !== state.story || was.field !== state.field) { flush(); hard = true; }
         firstInGroup = false; i++; continue;
       }
       // A line end in the source says nothing, not even between the two bytes of one character.
@@ -703,6 +703,9 @@
         if (w === "upr") { state.upr = { start: state.open, end: -1 }; state.owns = true; uprs.push(state.upr); }
         if (w === "ud") state.ud = true;
       } else if (first && SKIP_RTF.has(w)) state.skip = true;
+      // The copy of a shape for older programs says what the shape says: converted too, and not shown twice.
+      if (first && w === "shprslt") state.old = true;
+      if (w === "field") state.field = start;
       if (w === "fonttbl") { state.table = "table"; state.skip = false; tableDepth = depth; continue; }
       if (state.table && w === "f") { state.table = "entry"; fontEntry = { id: v, name: "", nameStart: -1, nameEnd: -1, at: start }; continue; }
       if (state.table === "entry" && w === "fcharset" && fontEntry) { fontEntry.charset = v; continue; }
@@ -713,10 +716,11 @@
       else if (w === "mac") state.page = 10000;
       else if (w === "pc" || w === "pca") state.page = w === "pc" ? 437 : 850;
       else if (w === "deff") deff = v;
-      else if (w === "plain") { state.font = deff; state.deleted = state.hidden = false; }
+      else if (w === "plain") { state.font = deff; state.deleted = state.hidden = state.added = false; }
       else if (w === "uc" && v >= 0) state.uc = v;
       else if (w === "deleted") { state.deleted = v !== 0; }
       else if (w === "v") state.hidden = v !== 0;
+      else if (w === "revised") state.added = v !== 0;
       else if (w === "u") { const code = v < 0 ? v + 65536 : v; add(String.fromCharCode(code), start, i); if (!state.skip && !state.table) skipChars = state.uc; }
       else if (Object.hasOwn(SYMBOL_RTF, w)) add(SYMBOL_RTF[w], start, i);
       else if (HARD_RTF.has(w)) { flush(); hard = true; if (w === "tab") sign("\t"); else if (w === "line" || w === "lbr") sign("\n"); if (w === "par" || w === "sect" || w === "row" || w === "cell" || w === "nestcell") para++; }
