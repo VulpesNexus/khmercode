@@ -426,11 +426,13 @@
   const HARD_O = new Set(["text:tab", "text:line-break", "text:note", "draw:frame", "text:note-citation", "office:annotation", "office:annotation-end", "text:a", "text:change-start",
     "text:change-end", "text:change", "text:bookmark", "text:bookmark-start", "text:bookmark-end", "text:soft-page-break", "text:s"]);
   // Words that stand inside a paragraph and are no text of it: the number of a note, who wrote a comment and when, what a
-  // picture is called, and the bytes of a picture.
-  const ASIDE_O = new Set(["text:note-citation", "dc:creator", "dc:date", "meta:creator-initials", "loext:sender-initials", "meta:date-string", "svg:title", "svg:desc", "office:binary-data"]);
+  // picture is called, the bytes of a picture, a formula, and a script.
+  const ASIDE_O = new Set(["text:note-citation", "dc:creator", "dc:date", "meta:creator-initials", "loext:sender-initials", "meta:date-string", "svg:title", "svg:desc", "office:binary-data", "math:math", "math", "text:script"]);
+  // Fields hold plain text and take no span. The program writes the text of most of them anew.
+  const FIELD_O = /^text:(?:number|page-(?:number|count|continuation|variable-get|variable-set)|(?:paragraph|word|character|table|image|object)-count|(?:creation-|modification-|print-)?(?:date|time)|editing-(?:duration|cycles)|author-(?:name|initials)|sender-[a-z-]+|creator|initial-creator|printed-by|title|subject|keywords|description|file-name|template-name|sheet-name|chapter|placeholder|conditional-text|hidden-(?:text|paragraph)|variable-(?:set|get|input)|user-(?:field-get|field-input|defined)|sequence|sequence-ref|reference-ref|bookmark-ref|note-ref|bibliography-mark|expression|text-input|database-(?:display|name|row-number)|table-formula|dde-connection|execute-macro|measure|ruby-text)$/;
   function odtPieces(xml, part, ctx) {
     const pieces = [], stack = [];
-    let para = 0, hard = true, skip = 0, unseen = 0, spaces = 0;
+    let para = 0, hard = true, skip = 0, unseen = 0, field = 0, spaces = 0;
     const look = key => {
       // A size in percent is of the size above it.
       let scale = 1;
@@ -452,7 +454,8 @@
       if (t.text) {
         if (!skip && stack.length && TEXT_O.test(stack.at(-1).name)) {
           const text = xmlText(xml.slice(t.start, t.end));
-          if (text) {
+          if (text && field) pieces.push({ part, text, fixed: true, soft: false, para: part + ":" + stack.filter(s => s.para).at(-1)?.id, unseen: hidden() });
+          else if (text) {
             pieces.push({ part, text, font: look("font"), size: look("fo:font-size"), weight: look("fo:font-weight"), slant: look("fo:font-style"), para: part + ":" + stack.filter(s => s.para).at(-1)?.id, soft: !hard, start: t.start, end: t.end, unseen: hidden() });
             hard = false;
           }
@@ -461,6 +464,7 @@
       }
       const n = t.name;
       if (ASIDE_O.has(n)) { if (!t.empty) skip += t.close ? -1 : 1; hard = true; continue; }
+      if (FIELD_O.test(n)) { if (!t.empty) field += t.close ? -1 : 1; hard = true; continue; }
       if (n === "text:tracked-changes") { if (!t.empty) unseen += t.close ? -1 : 1; continue; }
       if (!skip && !t.close && stack.length && (n === "text:s" || n === "text:tab" || n === "text:line-break")) {
         // Keep explicit spacing in the text preview. The source elements are

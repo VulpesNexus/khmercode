@@ -62,6 +62,18 @@ test("ODT: who wrote a comment and when, and the title, description, and bytes o
   assert.ok(out.includes(note)); assert.ok(out.includes(frame)); assert.equal(undone(out), content);
 });
 
+test("ODT: the text of a field and a formula take no span, and stay as they are", async () => {
+  const fields = `<text:page-number text:select-page="current">12</text:page-number><text:date text:fixed="true">4 May</text:date><text:bookmark-ref text:ref-name="a">${MARKET}</text:bookmark-ref><text:bibliography-mark text:identifier="b">[Ch 1]</text:bibliography-mark>`;
+  const formula = "<draw:frame><draw:object><math:math><math:mi>mass</math:mi><math:mo>=</math:mo></math:math></draw:object></draw:frame>";
+  const content = contentXml(P("P1", "Limon S1"), `<text:p text:style-name="P1">${LANGUAGE}${fields}${formula}${LANGUAGE}</text:p><text:h text:style-name="P1"><text:number>1.</text:number>${MARKET}</text:h>`);
+  const bytes = await odt(content), d = await D.open(K, bytes, "a.odt");
+  // A field shows in the preview as it is typed. A formula does not.
+  assert.equal(d.convert(), `${KH.language}124 May${legacy("market", "limon")}[Ch 1]${KH.language}\n1.${KH.market}`);
+  const out = await part(await saved(d, bytes, ["content.xml"]), "content.xml");
+  assert.ok(out.includes(fields) && out.includes(formula));
+  assert.equal(undone(out), content);
+});
+
 test("ODT: a file converted twice gets new style names", async () => {
   const content = contentXml(P("P1", "Limon S1", ' fo:font-size="22pt"') + P("P2", "Limon R1", ' fo:font-size="40pt"'), `<text:p text:style-name="P1">${LANGUAGE}</text:p><text:p text:style-name="P2">${MARKET}</text:p>`);
   let bytes = await odt(content), d = await D.open(K, bytes, "a.odt");
