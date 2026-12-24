@@ -31,6 +31,14 @@ Khmercode checks the text as well as the face name. It sets aside runs already i
 - Before saving, Khmercode reads the copy back and compares the text of every corrected page. If one differs, nothing is saved. Encrypted and damaged files are refused too. The page then says so and offers *Print the text*, which prints the edited text alone through the browser.
 - For a PDF with no legacy text and no edits, *Save as PDF* prints the text.
 
+### Word, OpenDocument, and RTF
+
+- Converted text keeps the bold, slant, and size it had, whether the text or a style set them. Those a table style alone sets can still be lost.
+- In Word, charts, diagrams, and characters inserted as symbols are left as they are, with a warning where they may hold legacy text.
+- In ODT, fields keep their text, such as a page number or a reference to a heading, until the program updates them. Formulas are not converted.
+- In RTF, old text boxes and the text shown for an embedded object are converted. The object itself keeps its text, so editing it can bring the legacy text back.
+- A word split by the end of a link, a tracked change, or hidden text is converted in two parts, and a vowel sign can then stand apart from its letter.
+
 ### Presentations
 
 Each run of text is converted by its own font, which PowerPoint takes from the run, the shape, the layout, the master, or the theme. Bold, colors, links, and slide numbers stay on the words they were on.
@@ -53,9 +61,9 @@ Checked on 23 December 2026 in PowerPoint 2013, Excel 2013, and LibreOffice 26.8
 
 An HTML page with no declared encoding is tried as UTF-8 first and can fall back to Windows-1252. The reader warns when it uses that fallback.
 
-In RTF, the document code page, a font's character set, and its explicit code page determine how to read bytes. Consecutive escaped and literal bytes are decoded together. Named legacy Khmer fonts keep the byte keys used in their layouts. Unknown encodings with non-ASCII text and invalid multibyte sequences stop the read.
+In RTF, the document code page, a font's character set, and its explicit code page determine how to read bytes. Consecutive escaped and literal bytes are decoded together. Named legacy Khmer fonts keep the byte keys used in their layouts. One whose name stands for several layouts does so where the file gives it no character set or code page. Unknown encodings with non-ASCII text and invalid multibyte sequences stop the read.
 
-When RTF supplies both ANSI and Unicode versions of a passage, the preview uses the Unicode version once. ODT preserves explicit spaces, tabs, and line breaks, and RTF its tabs, line breaks, and non-breaking hyphens. For ODT and the new text imports, unrecognized fonts require additional dictionary evidence before automatic conversion. Check the suggestions in the font menus if some legacy text remains.
+When RTF supplies both ANSI and Unicode versions of a passage, the preview uses the Unicode version once. So does the saved file, where the passage holds converted text. ODT preserves explicit spaces, tabs, and line breaks, and RTF its tabs, line breaks, and non-breaking hyphens. For ODT and the new text imports, unrecognized fonts require additional dictionary evidence before automatic conversion. Check the suggestions in the font menus if some legacy text remains.
 
 ODT requires a stored OpenDocument Text media type, a content part, and a text body. OpenDocument presentations, spreadsheets, templates, and other ZIP files are rejected even when renamed. An HTML page or RTF file named *.doc* is read by its contents.
 
