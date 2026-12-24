@@ -2,6 +2,17 @@
 
 The website is *index.html* and what it loads. A version number moves when the page changes for its readers; changes to the tables alone move it only when the page says something new of them.
 
+## 0.4.2 — not yet released
+
+- Word and RTF: converted text keeps the bold, the slant, and the size it had, also where a style sets them. It could come out smaller and regular.
+- Word: a warning says when a chart, a diagram, or a character inserted as a symbol may hold legacy text. It is left as it is.
+- RTF: a warning says when an old text box, or the text shown for an object, may hold legacy text. It is left as it is, because Word shows no Khmer Unicode there.
+- RTF: a text written both in ANSI and in Unicode is saved once, with its tabs, notes, paragraphs, and formatting.
+- RTF: a legacy font whose name stands for several layouts is read by its keys where the file gives it no character set. Such a file could be refused as damaged.
+- RTF: no part of a word passes over the end of a link or of a tracked insertion.
+- OpenDocument: the text of a field, such as a page number, and formulas stay as they are.
+- Word and OpenDocument: a word cut between hidden and shown text is converted in two parts, so that no sign changes sides.
+
 ## 0.4.1 — 2026-12-24
 
 - OpenDocument: a header or footer keeps its own fonts where the body has a style of the same name. An English footer could come back as Khmer nonsense, and a legacy one could stay unconverted.
