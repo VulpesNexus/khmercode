@@ -203,6 +203,18 @@ test("Word: a package with numbered parts is read with its styles and its notes"
   for (const kind of kinds) assert.ok((await part(out, `word/${kind}s2.xml`)).includes(KH.market), kind);
 });
 
+test("Word: a chart, a diagram, or a symbol that may hold legacy text is named in a warning, and left as it is", async () => {
+  const plain = `<w:p><w:r>${props("Limon S1")}<w:t>${LANGUAGE}</w:t>*</w:r></w:p>`, sym = font => `<w:sym w:font="${font}" w:char="F06B"/>`;
+  const chart = (label, face = "Arial") => ["word/charts/chart1.xml", `<c:chart><a:latin typeface="${face}"/><c:v>${label}</c:v><c:formatCode>#,##0.00</c:formatCode></c:chart>`];
+  for (const [symbol, extra, n] of [["", [], 0], [sym("Wingdings"), [], 0], [sym("Limon S1"), [], 1], ["", [chart("Annual sales by region")], 0], ["", [chart(LANGUAGE)], 1],
+    ["", [chart(esc(legacy("thanks", "limon")), "Limon S1")], 1], ["", [["word/diagrams/data1.xml", `<dgm:t>${LANGUAGE}</dgm:t>`]], 1]]) {
+    const bytes = await Zip.make([["[Content_Types].xml", "<Types/>"], ["word/document.xml", documentXml(plain.replace("*", symbol))], ...extra]), d = await D.open(K, bytes, "a.docx");
+    assert.equal(d.warnings.length, n, symbol + JSON.stringify(extra));
+    const out = await part(await saved(d, bytes, ["word/document.xml"]), "word/document.xml");
+    assert.ok(out.includes(KH.language) && out.includes(symbol));
+  }
+});
+
 test("Word: the font a style had before a tracked change is not the font of its text", async () => {
   const styles = `<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:rPr><w:rFonts w:ascii="Limon S1" w:hAnsi="Limon S1"/><w:rPrChange w:id="1" w:author="A"><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial"/><w:vanish/></w:rPr></w:rPrChange></w:rPr></w:style>`;
   const d = await D.open(K, await word(documentXml(`<w:p><w:r><w:t>${LANGUAGE}</w:t></w:r></w:p>`), styles), "a.docx");

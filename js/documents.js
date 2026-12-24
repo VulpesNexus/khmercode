@@ -368,8 +368,17 @@
     for (const [name, xml] of [...parts].sort((a, b) => order(a[0]) - order(b[0]))) for (const p of docxPieces(xml, name, ctx)) pieces.push(Object.assign(p, { para: name + ":" + p.para }));
     // XML allows any prefix for the names of the format. Word writes w:, and no other is read.
     if (![...parts].some(([name, xml]) => W_MAIN.test(name) && /<w:document[\s/>]/.test(xml))) throw new DocError("unsupported", "another form of WordprocessingML", { format: "docx" });
+    // Charts, diagrams, and characters inserted as symbols are not converted. Say so where they may hold legacy text: a
+    // label is mostly too short to tell by itself, and the font named beside it tells.
+    const warnings = [];
+    let left = [...parts.values()].some(xml => [...scan(xml)].some(t => t.name === "w:sym" && !t.close && ctx.known(attrsOf(t.attrs)["w:font"] || "")));
+    for (const e of zip.entries) if (!left && /^word\/(?:charts\/chart|diagrams\/data)[^/]*\.xml$/.test(e.name)) {
+      const xml = await text(e.name);
+      left = [...xml.matchAll(/ typeface="([^"]+)"/g)].some(m => K.layoutOfFont(xmlText(m[1]))) || K.suggestsLegacy(xmlText(xml.replace(/<[^>]+>/g, " ")));
+    }
+    if (left) warnings.push("A chart, a diagram, or a character inserted as a symbol may hold legacy text. It is left as it is.");
     return {
-      pieces,
+      pieces, warnings,
       async save() {
         const replaced = new Map();
         for (const [name, xml] of parts) {
