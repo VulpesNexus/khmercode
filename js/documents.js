@@ -614,8 +614,9 @@
         if (pending && (pending.unseen !== unseen || pending.para !== where())) hard = true;
         flush();
         const font = fonts.get(state.font ?? deff);
-        // Khmer layout keys and symbol fonts preserve each byte, even in a document with a different language.
-        page = font?.legacy || font?.charset === 2 ? 1252 : pageOf(font);
+        // Khmer layout keys and symbol fonts preserve each byte, even in a document with a different language. So does a
+        // font whose name stands for several layouts, unless the font table gives it a character set or a code page.
+        page = font?.legacy || font?.charset === 2 || font?.known && font.charset == null && font.cpg == null ? 1252 : pageOf(font);
         pending = { text: "", font: state.font, para: where(), soft: !hard, start, end, unseen, upr: state.upr, ud: state.ud };
         hard = false;
       }
@@ -652,7 +653,7 @@
           if (semi >= 0) {
             const name = decode(fontEntry.name + run.slice(0, semi), pageOf(fontEntry)).trim();
             fontEntry.nameEnd = i + semi;
-            fonts.set(fontEntry.id, { ...fontEntry, name, legacy: !!K.layoutOfFont(name) });
+            fonts.set(fontEntry.id, { ...fontEntry, name, legacy: !!K.layoutOfFont(name), known: !!K.fontInfo(name) });
             state.table = "table";
           }
           else fontEntry.name += run;

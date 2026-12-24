@@ -38,6 +38,18 @@ test("RTF keeps the byte keys of a Khmer font and the original bytes of the othe
   assert.ok(Buffer.from(saved).toString("latin1").includes("\\f0 \\'c0\\par"));
 });
 
+test("RTF keeps the byte keys of a font whose name stands for several layouts, unless the file gives it a character set", async () => {
+  const typed = ["river", "school", "temple"].map(k => legacy(k, "abc")).join(" "), khmer = [KH.river, KH.school, KH.temple].join(" ");
+  assert.equal(K.layoutOfFont("ABC-TEXT-05"), null);
+  for (const page of [1252, 932, 936, 874, 1258, 1250]) {
+    const d = await open(bytes(`{\\rtf1\\ansi\\ansicpg${page}\\deff0{\\fonttbl{\\f0 ABC-TEXT-05;}}\\f0 ${rtfText(typed)}}`));
+    assert.equal(text(d), typed, String(page)); assert.equal(d.convert(), khmer, String(page));
+  }
+  // Battambang and Angkor are also the names of Unicode fonts: with a character set of their own they are read by it.
+  assert.equal(text(await open(bytes("{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0\\fcharset222 Battambang;}}\\f0 \\'e4\\'b7\\'c2}"))), "ไทย");
+  assert.equal(text(await open(bytes("{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0\\fcharset204 Angkor;}}\\f0 \\'e4\\'e0}"))), "да");
+});
+
 test("RTF rejects uncertain byte decoding and skips opaque destinations", async () => {
   await assert.rejects(open(bytes("{\\rtf1\\ansi\\ansicpg99999 \\'c0}")), e => e.kind === "unsupported");
   await assert.rejects(open(bytes("{\\rtf1\\ansi\\ansicpg932 \\'82}")), e => e.kind === "corrupt");
