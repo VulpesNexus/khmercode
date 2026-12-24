@@ -2,7 +2,7 @@
 
 The website is *index.html* and what it loads. A version number moves when the page changes for its readers; changes to the tables alone move it only when the page says something new of them.
 
-## 0.4.1 — not yet released
+## 0.4.1 — 2026-12-24
 
 - OpenDocument: a header or footer keeps its own fonts where the body has a style of the same name. An English footer could come back as Khmer nonsense, and a legacy one could stay unconverted.
 - OpenDocument: the author and date of a comment, and the title and description of a picture, stay as they are. In a paragraph set in a legacy font, they were converted with the text.
