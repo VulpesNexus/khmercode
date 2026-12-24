@@ -157,10 +157,15 @@ Aksor Khmer		aksor	aksor	held,text	aksor: 1 font held, 1 text of 567 letters rea
 Aksor Khmer Moul		aksor	aksor	held	aksor: 1 font held	
 AMondulkiri		aphnom	aphnom	held	aphnom: 1 font held	
 Angkor			angkor	held	angkor: 1 font held	also the name of a Unicode font (a Unicode font of the khmerfonts.info catalog, a font of khmer-fonts.com, a held Unicode font): a text in a font of this name may be Unicode
+Angkor 1		angkorian	angkorian	held	angkorian: 1 font held	
 Angkor1 9th-10th Centuries		angkorian	angkorian	held	angkorian: 1 font held	
+Angkor 2		angkorian	angkorian	held	angkorian: 1 font held	
 Angkor2 10th-11th Centuries		angkorian	angkorian	held	angkorian: 1 font held	
+Angkor 3		angkorian	angkorian	held	angkorian: 1 font held	
 Angkor3 12th-14th Centuries		angkorian	angkorian	held	angkorian: 1 font held	
+Angkor 4		angkorian	angkorian	held	angkorian: 1 font held	
 Angkor4 10th-14th Centuries		angkorian	angkorian	held	angkorian: 1 font held	
+Angkor 5		angkorian	angkorian	held	angkorian: 1 font held	
 Angkor5 15th-19th Centuries		angkorian	angkorian	held	angkorian: 1 font held	
 AngkorKhmer		thom-toch-thoukmeas	thom-toch-thoukmeas	held	thom-toch-thoukmeas: 1 font held	
 Angkor Thom	Angkor Thom Italic	thom-toch	thom-toch	held	thom-toch: 2 fonts held	
@@ -180,6 +185,7 @@ APSARA_3		apsara	apsara	held	apsara: 1 font held
 APSARA_4		apsara	apsara	held	apsara: 1 font held	
 ApsaraLight		limon	limon	held	limon: known from pictures	
 ApsaraMedium		limon	limon	held,text	limon: known from pictures, 1 text of 128 letters read at 98.4 %	
+APSARA-R		apsara	apsara	held	apsara: 1 font held	
 APSARA-ROUND		apsara	apsara	held	apsara: 1 font held	
 Apsara Thom	ApsaraThom	thom-toch	thom-toch	held,text	thom-toch: 4 fonts held, 1 text of 384 letters read at 100.0 %	
 Apsara Toch		thom-toch	thom-toch	held	thom-toch: 2 fonts held	
@@ -329,6 +335,7 @@ itCITY Basic		sekmeas-2006	sekmeas-2006	text	sekmeas-2006: 1 text of 47,028 lett
 JAYAVARMANHead 1		jayavarman	jayavarman	held	jayavarman: 1 font held	
 Jay Varaman		angkor	angkor	held	angkor: 1 font held	
 Kampot		kampot	kampot	held	kampot: 1 font held	
+Kampot gras		kampot	kampot	held	kampot: 1 font held	
 Kampot gras chhor		kampot	kampot	held	kampot: 1 font held	
 Kampot gras italique		kampot	kampot	held	kampot: 2 fonts held	
 Kampot gras Medium		kampot	kampot	held	kampot: 1 font held	
@@ -348,6 +355,9 @@ kb3a		limon	limon	held	limon: 1 font held
 Kbach			new	held	new: 1 font held	a generic word (ក្បាច់, ornament) that fonts of several makers and layouts carry: Om Mony's Kbach and Kbach New (new), Kbachmool (ftc), Khmer Bold Kbach (letter)
 Kbachmool Regular		ftc	ftc	held	ftc: 1 font held	
 Kbach New		new	new	held	new: 1 font held	
+KBChrung		letter	letter	held	letter: 1 font held	
+KBKbach		letter	letter	held	letter: 1 font held	
+KBKveak		letter	letter	held	letter: 1 font held	
 KDS Basic		limon	limon	text	limon: 1 text of 906 letters read at 97.8 %	
 kh2004a		limon	limon	held,text	limon: 1 font held, 3 texts of 14,660 letters read at 99.3 %	
 kh2004b		limon	limon	held,text	limon: 1 font held, 1 text of 165 letters read at 100.0 %	
@@ -433,6 +443,7 @@ Khmer Title Letter		letter	letter	held	letter: 1 font held
 Khmer Vanara			unicode	unicode	unicode: a Unicode font	a Unicode font of Top Rithy (2003) or of the Ministry of Economy and Finance (2006), not a legacy one: a PDF that embeds it gives its text as Latin Extended and Cyrillic glyph codes, which no table reads; the PAN converter of 2006 puts it in place of legacy fonts
 Khmer Viravuth			unicode	unicode	unicode: a Unicode font	a Unicode font of Top Rithy (2003) or of the Ministry of Economy and Finance (2006), not a legacy one: a PDF that embeds it gives its text as Latin Extended and Cyrillic glyph codes, which no table reads; the PAN converter of 2006 puts it in place of legacy fonts
 Khmer Wat Phnom			unicode	unicode	unicode: a Unicode font	a Unicode font of Top Rithy (2003) or of the Ministry of Economy and Finance (2006), not a legacy one: a PDF that embeds it gives its text as Latin Extended and Cyrillic glyph codes, which no table reads; the PAN converter of 2006 puts it in place of legacy fonts
+khmerweb1		limon	limon	held	limon: 1 font held	
 khmerzs		limon	limon	held	limon: 1 font held	
 Kh-Po Leu Roman	Kh-PoLeu		cfc	held	cfc: 2 fonts held	the CFC Kh- fonts of 1991 to 2000 are legacy fonts of this layout, but their names were given to Unicode fonts from 2003 (cfcambodge.org's pages of 2004, Kh-KohRussey of 2003): a document of 2003 or later in a font of this name may hold Unicode text
 Kh-PreahTrapaing	Kh-PreahTrapaing Regular		cfc	held,text	cfc: 3 fonts held, 1 text of 401 letters read at 96.3 %	the CFC Kh- fonts of 1991 to 2000 are legacy fonts of this layout, but their names were given to Unicode fonts from 2003 (cfcambodge.org's pages of 2004, Kh-KohRussey of 2003): a document of 2003 or later in a font of this name may hold Unicode text
@@ -443,6 +454,11 @@ Kh-TSKanTout			cfc	held	cfc: 2 fonts held	the CFC Kh- fonts of 1991 to 2000 are 
 Kh-TSKiriRom			cfc	held	cfc: 2 fonts held	the CFC Kh- fonts of 1991 to 2000 are legacy fonts of this layout, but their names were given to Unicode fonts from 2003 (cfcambodge.org's pages of 2004, Kh-KohRussey of 2003): a document of 2003 or later in a font of this name may hold Unicode text
 Kh-TSMeKong			cfc	held	cfc: 2 fonts held	the CFC Kh- fonts of 1991 to 2000 are legacy fonts of this layout, but their names were given to Unicode fonts from 2003 (cfcambodge.org's pages of 2004, Kh-KohRussey of 2003): a document of 2003 or later in a font of this name may hold Unicode text
 Klbachmool Regular		ftc	ftc	held	ftc: 1 font held	
+KLKKong		letter	letter	held	letter: 1 font held	
+KLLetter		letter	letter	held	letter: 1 font held	
+KNKveak		letter	letter	held	letter: 1 font held	
+KNLetter		letter	letter	held	letter: 1 font held	
+KNMoul		letter	letter	held	letter: 1 font held	
 Kompong B		kampot	kampot	held	kampot: 1 font held	
 Kompong Cham			kaohkong	held	kaohkong: 2 fonts held	also the name of a Unicode font (a held Unicode font): a text in a font of this name may be Unicode
 KOMPONG_CHAM_CAPS		kaohkong	kaohkong	text	kaohkong: 6 texts of 1,072 letters read at 93.7 %	
@@ -464,6 +480,9 @@ KSW Siem Reap	KSW_Siem_Reap	kaohkong-quotes	kaohkong-quotes	held,text	kaohkong-q
 KSW Stung Treng		kaohkong	kaohkong	held	kaohkong: 1 font held	
 KSW Svay Rieng		kaohkong	kaohkong	held	kaohkong: 1 font held	
 KSW TaKeo		kaohkong-quotes	kaohkong-quotes	held	kaohkong-quotes: 1 font held	
+KTBattbg		letter	letter	held	letter: 1 font held	
+KTChrung		letter	letter	held	letter: 1 font held	
+KTLetter		letter	letter	held	letter: 1 font held	
 Kuhear		kuhear	kuhear	held	kuhear: 1 font held	
 Kuhear New		new	new	held	new: 1 font held	
 Lbumphat Regular		ftc	ftc	held	ftc: 1 font held	
@@ -531,11 +550,15 @@ Mo.Kha.Sa.Chrieng		abc-zwsp-cks	abc-zwsp-cks	held,text	abc-zwsp-cks: known from 
 .Mondulkiri K		kscii	kscii	held	kscii: 1 font held	
 .Mondulkiri L		limon	limon	held	limon: 1 font held	
 Moolkhom		kampot	kampot	held	kampot: 1 font held	
+MoolsB		ftc	ftc	held	ftc: 1 font held	
 MoolsBA		ftc	ftc	held	ftc: 1 font held	
 MoolsHA		ftc	ftc	held	ftc: 1 font held	
 MoolsIA		ftc	ftc	held	ftc: 1 font held	
 MoolsLA		ftc	ftc	held	ftc: 1 font held	
 MoolsMA		ftc	ftc	held	ftc: 1 font held	
+MORNMA01		mornmon	mornmon	held	mornmon: 1 font held	
+MORNMB04		mornmon	mornmon	held	mornmon: 1 font held	
+MORNMC01		mornmon	mornmon	held	mornmon: 1 font held	
 MORN_MON_A01		mornmon	mornmon	held	mornmon: 1 font held	
 MORN_MON_B04		mornmon	mornmon	held	mornmon: 1 font held	
 MORN_MON_C01		mornmon	mornmon	held	mornmon: 1 font held	
@@ -566,6 +589,7 @@ pisnulok		limon	limon	text	limon: 31 texts of 45,656 letters read at 96.2 %
 Pixel Regular		abc-mac	abc-mac	held	abc-mac: 1 font held	
 Pnomthom		vihear-pnomthom	vihear-pnomthom	held	vihear-pnomthom: 1 font held	
 Pnomthom New		new	new	held	new: 1 font held	
+Pnothom		vihear-pnomthom	vihear-pnomthom	held	vihear-pnomthom: 1 font held	
 Prak Regular		abc-mac	abc-mac	held	abc-mac: 1 font held	
 Prasat		new	new	held	new: 1 font held	
 Prasat New		new	new	held	new: 1 font held	
@@ -617,6 +641,7 @@ Siemreap Regular	Siem Reap | Siem_Reap		ftc kaohkong-quotes	held,text	ftc: 1 fon
 SiemreapA		ftc	ftc	held	ftc: 2 fonts held	
 SIEM_REAP_CAPS		kaohkong-quotes	kaohkong-quotes	text	kaohkong-quotes: 9 texts of 1,255 letters read at 93.9 %	
 Siemreap Medium		ftc	ftc	held	ftc: 1 font held	
+SIL Khmer 01Ls v1		abc-zwsp-mondulkiri	abc-zwsp-mondulkiri	held	abc-zwsp-mondulkiri: 2 fonts held	
 Sinsisamouth		abc-mac	abc-mac	held	abc-mac: 1 font held	
 Sipar Style 2		limon	limon	held	limon: 1 font held	
 Sipar Style 6		limon	limon	held	limon: 1 font held	
@@ -634,6 +659,14 @@ Sophat-A		new	new	held	new: 1 font held
 Sophat-B		new	new	held	new: 1 font held	
 Sophat-C		new	new	held	new: 1 font held	
 Sophat-D		new	new	held	new: 1 font held	
+Sovan1		ftc	ftc	held	ftc: 2 fonts held	
+Sovan2		ftc	ftc	held	ftc: 1 font held	
+Sovan3		ftc	ftc	held	ftc: 1 font held	
+Sovan4		ftc	ftc	held	ftc: 1 font held	
+SovanHA		ftc	ftc	held	ftc: 1 font held	
+SovanI		ftc	ftc	held	ftc: 1 font held	
+SovanL		ftc	ftc	held	ftc: 1 font held	
+SovanM		ftc	ftc	held	ftc: 1 font held	
 SovanMA		ftc	ftc	held	ftc: 1 font held	
 SraiKhmer Normal		srai	srai	held	srai: 1 font held	
 SSMoul		ts	ts	held	ts: 1 font held	
@@ -683,16 +716,26 @@ Tuolkork New		new	new	held	new: 1 font held
 Udaya_Kh		apsara	apsara	held	apsara: 1 font held	
 Uddong		new	new	held	new: 1 font held	
 Uddong New		new	new	held,text	new: 1 font held, 4 texts of 4,372 letters read at 97.7 %	
+uppdes		upp	upp	held	upp: 1 font held	
 uppdes mediumA		upp	upp	held	upp: 1 font held	
+UPPDESMEK		upp	upp	held	upp: 1 font held	
 UPPDESMEK MediumA		upp	upp	held	upp: 2 fonts held	
+UPPDESstm		upp	upp	held	upp: 1 font held	
 UPPDESstm MediumA		upp	upp	held	upp: 1 font held	
 UPP MEAS		upp	upp	held	upp: 1 font held	
+UPPMOUL		upp	upp	held	upp: 1 font held	
 UPPMOUL MediumA		upp	upp	held	upp: 1 font held	
+UPPPALBAYON		upp	upp	held	upp: 1 font held	
 UPPPALBAYON NormalA		upp	upp	held	upp: 2 fonts held	
 UPPROEUN		upp	upp	held	upp: 1 font held	
+UPPROEURN		upp	upp	held	upp: 1 font held	
+UPPROUND		upp	upp	held	upp: 1 font held	
 UPPROUND MediumA		upp	upp	held	upp: 1 font held	
+uppsa		upp	upp	held	upp: 1 font held	
 uppsa normalA		upp	upp	held	upp: 1 font held	
+UPPSETH		upp	upp	held	upp: 1 font held	
 UPPSETH Medium A		upp	upp	held	upp: 1 font held	
+UPPTIMES		upp	upp	held	upp: 1 font held	
 UPPTIMES MediumA		upp	upp	held	upp: 1 font held	
 UT Big Bold		limon-b	limon-b	held	limon-b: 1 font held	
 UT Big Fant		limon-b	limon-b	held	limon-b: 1 font held	

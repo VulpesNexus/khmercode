@@ -108,7 +108,7 @@ Three spellings are settled by rule, because one drawing stands for two things: 
 
 ## Font names
 
-A caller can look up a document's font with `Khmercode.layoutOfFont`. *data/names.tsv* records names from font files, charts, PDF subsets, catalog tables, the text samples, and the PAN converter's *FontType.dat* (2006). For text samples it gives the share of letters in known words.
+A caller can look up a document's font with `Khmercode.layoutOfFont`. *data/names.tsv* records names from font files (the name of the font, and its family name, which documents write), charts, PDF subsets, catalog tables, the text samples, and the PAN converter's *FontType.dat* (2006). For text samples it gives the share of letters in known words.
 
 The lookup ignores case, spaces, hyphens, underscores, periods, commas, PDF subset tags, and trailing style words (Bold, Italic, Regular, Normal, and others). Siemreap, Siemreap Regular, and SiemReap,Bold therefore share a lookup key. Names that point to several layouts or to both legacy and Unicode fonts are marked ambiguous, with reasons and candidate layouts. Short names (under four letters) and generic names such as Khmer, Limon, Text, Normal, Regular, and Font also need an exact, unambiguous match to a held font.
 

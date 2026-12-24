@@ -5,7 +5,8 @@ detection (Khmercode.layoutOfFont).
 python -I names.py <work folder> <repository folder> <realtext.json>
 
 How a pairing is known, in the column "how" (several may hold for one name):
-- held: fonts of that name are held and placed in the layout (data/fonts.tsv), or known from pictures
+- held: fonts of that name, or with that family name inside (the list of the catalog's files in the work folder), are held
+  and placed in the layout (data/fonts.tsv), or known from pictures
   (data/fonts-charted.tsv) or from the subsets a PDF embeds (data/grouping.tsv, "pdf" rows);
 - catalog: the catalog of khmerfonts.info has a table of a font of that name that speaks for the layout (data/grouping.tsv,
   "catalog" rows);
@@ -163,6 +164,12 @@ def main():
         same = [x for x in (e["how"] if e else {}) if fam(x) == fam(l)]
         if same: add(n, max(same, key=lambda x: sum(1 for h in e["how"][x] if h[0] == "held")), "PAN", what)
         else: add(n, l, "PAN", what)
+    # The family name inside each held font, which is what Word and RTF files write (KNLetter for Khmer Normal Letter),
+    # where nothing above knows that name. All are gathered first, so that a name of two layouts is seen as ambiguous.
+    placed = {r["sha256 (16)"]: r["layout"] for r in tsv(os.path.join(D, "fonts.tsv"))}
+    families = collections.Counter((r["family"], placed[r["sha256"][:16]]) for r in tsv(os.path.join(W, "hunt", "catalog2", "manifest.tsv"))
+                                   if r["sha256"][:16] in placed and key(r["family"]) and key(r["family"]) not in names)
+    for (n, l), c in families.items(): add(n, l, "held", c)
     for n in UNICODE_TOP_RITHY: add(n, "unicode", "unicode", "")
     unicode_names = unicode_fonts(W)
     # one row a name

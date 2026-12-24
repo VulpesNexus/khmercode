@@ -342,6 +342,8 @@ test("a font's name gives its layout, and a name that stands for several gives n
   assert.equal(K.layoutOfFont("SEAsiteKhmer1"), "khmer1");
   assert.equal(K.layoutOfFont("itCITY Basic"), "sekmeas-2006");
   assert.equal(K.layoutOfFont("Times New Roman"), null);
+  // the family name inside a held font, which a Word or RTF file writes, where the font itself is called otherwise
+  for (const [n, id] of [["KNLetter", "letter"], ["UPPMOUL", "upp"], ["Sovan1", "ftc"], ["MORNMA01", "mornmon"], ["Angkor 3", "angkorian"]]) assert.equal(K.layoutOfFont(n), id, n);
   // ambiguous: the name was given to Unicode fonts too, or to fonts of several layouts
   for (const n of ["Kh-KohRongSL", "Khmer Kep", "Bidokk1", "ABC-TEXT-01"]) {
     assert.equal(K.layoutOfFont(n), null, n);

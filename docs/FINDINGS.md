@@ -542,7 +542,7 @@ Four builds in the archive put Latin on the letter keys and Khmer in the upper h
 
 ## Font names
 
-*data/names.tsv* lists 724 distinct names after folding spaces, punctuation, and style suffixes. Of these, 598 select one layout and 126 require a choice or a text check. For instance, Anlongvill Khek can name either Khek or the upper-half encoding. Use `Khmercode.fontInfo` for the candidates. `Khmercode.layoutOfFont` returns no layout for an ambiguous name. A PDF subset prefix does not change the lookup. Text already in Unicode Khmer is preserved.
+*data/names.tsv* lists 767 distinct names after folding spaces, punctuation, and style suffixes. Of these, 641 select one layout and 126 require a choice or a text check. For instance, Anlongvill Khek can name either Khek or the upper-half encoding. Use `Khmercode.fontInfo` for the candidates. `Khmercode.layoutOfFont` returns no layout for an ambiguous name. A PDF subset prefix does not change the lookup. Text already in Unicode Khmer is preserved.
 
 PDF evidence adds 16Khmer (Macintosh Khek), Khmer Kasskeo Pro, and Khmer Piseth Pro (Khek). For 16Khmer, 63 of 67 strong drawing labels agree. Three positions differ and one has no key. For Kasskeo all 70 shared keys agree, and for Piseth 34 of 35 agree. The smaller Khmer Kaliyan Pro sample does not distinguish the layouts. These are identifications of subsets. No standalone files were recovered.
 
