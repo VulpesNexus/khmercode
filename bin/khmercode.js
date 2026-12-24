@@ -25,6 +25,8 @@ if (opt.help) {
     "Without an override, each document font gets its own layout."].join("\n"));
   process.exit(0);
 }
+// An option that takes a value does not go without one: the text would be converted by detection instead.
+for (const [flag, value] of [["--layout", opt.layout], ["--font", opt.font]]) if (!value && args.some(a => a === flag || flag === "--layout" && a === "-l")) { console.error(flag + " needs a value."); process.exit(2); }
 if (opt.list) {
   // A layout no held font follows lists the fonts it is known from: by pictures, or by the subsets a PDF embeds.
   const known = fs => fs.every(f => f.endsWith("(pictures only)")) ? ", known from pictures only" : fs.every(f => f.endsWith("(known from a PDF)")) ? ", known from a PDF only"

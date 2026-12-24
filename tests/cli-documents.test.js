@@ -93,4 +93,6 @@ test("plain files still concatenate, and plain stdin keeps detection, font, and 
   assert.equal(success(legacy("language", "limon")).stdout, KH.language);
   assert.equal(cli("", "--to-legacy").status, 2);
   assert.equal(cli("", "--layout", "missing").status, 2);
+  for (const args of [["--layout"], ["-l"], ["--font"], ["--layout", ""], ["--font", ""]]) assert.equal(cli("", ...args).status, 2, args.join(" "));
+  assert.equal(success("", "--help", "--layout").stdout.slice(0, 6), "Usage:");
 });
