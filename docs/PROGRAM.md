@@ -15,7 +15,7 @@ node bin/khmercode.js --font "Limon S1" old.txt > new.txt
 node bin/khmercode.js --list
 ```
 
-Without *--layout*, the likeliest layout is used and named on standard error, with the runner-up. *--font* takes the layout from the name of the font the text was typed in, as a document or a PDF names it (*data/names.tsv*). It detects where the name stands for several layouts or for none known. *--to-legacy*, with *--layout*, goes the other way.
+Without *--layout*, the likeliest layout is used and named on standard error, with the runner-up. A text in which no legacy Khmer can be identified is written out unchanged, with a line on standard error that says so. *--font* takes the layout from the name of the font the text was typed in, as a document or a PDF names it (*data/names.tsv*). It detects where the name stands for several layouts or for none known. *--to-legacy*, with *--layout*, goes the other way.
 
 The command reads plain text as UTF-8. It also accepts [the documents the page opens](IMPORT.md), writes their text to standard output, and sends warnings to standard error. For documents, *--detect* reports the choices for each font. Text already in Khmer Unicode is left as it is, whatever *--layout* or *--font* says: a font's name or a layout chooses a table, it never forces a conversion.
 

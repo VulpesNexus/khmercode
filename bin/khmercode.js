@@ -60,6 +60,11 @@ function convertText(text) {
     return text;
   }
   if (opt.back) return K.toLegacy(text, opt.layout);
+  // English is left as it is, as in a document. A layout given by hand converts whatever it is given.
+  if (!opt.layout && !opt.detect && K.verdict(text).kind === "not-khmer") {
+    console.error("No legacy Khmer could be identified in this text; it is written out unchanged. To convert it anyway, choose a layout with --layout.");
+    return text;
+  }
   const found = K.detect(text.slice(0, 4000), K.knownShare);
   if (opt.detect) return found.slice(0, 6).map(d => d.score.toFixed(2) + "  " + d.id.padEnd(10) + " " + d.name + "\n").join("");
   const id = opt.layout || found[0].id;

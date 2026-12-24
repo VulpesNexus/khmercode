@@ -91,6 +91,11 @@ test("plain files still concatenate, and plain stdin keeps detection, font, and 
   assert.match(success(legacy("language", "limon"), "--detect").stdout, /^\d+\.\d\d\s+\S+/);
   // The word list settles between layouts that read a short text about equally well.
   assert.equal(success(legacy("language", "limon")).stdout, KH.language);
+  // Plain English is no legacy Khmer: it comes out as it went in, unless a layout is asked for.
+  const english = "The committee met on Monday to review the annual budget.", left = success(english);
+  assert.equal(left.stdout, english); assert.match(left.stderr, /No legacy Khmer/);
+  assert.notEqual(success(english, "-l", "limon").stdout, english);
+  assert.match(success(english, "--detect").stdout, /^\d+\.\d\d\s+\S+/);
   assert.equal(cli("", "--to-legacy").status, 2);
   assert.equal(cli("", "--layout", "missing").status, 2);
   for (const args of [["--layout"], ["-l"], ["--font"], ["--layout", ""], ["--font", ""]]) assert.equal(cli("", ...args).status, 2, args.join(" "));

@@ -22,6 +22,7 @@ The website is *index.html* and what it loads. A version number moves when the p
 - The command line uses the word list to name the layout of plain text, as the page does, and is right more often on short texts.
 - The command line stops where *--layout* or *--font* has no value after it. It converted the text with a layout of its own choice.
 - Documents that name a font by its family name, such as KNLetter, UPPMOUL, or Sovan1, are converted by the layout of that font: 43 more names.
+- The command line writes out a plain text unchanged, and says so, where no legacy Khmer can be identified in it. English came out as Khmer nonsense.
 
 ## 0.4 — 2026-12-23
 
