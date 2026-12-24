@@ -36,7 +36,7 @@ Khmercode checks the text as well as the face name. It sets aside runs already i
 - Converted text keeps the bold, slant, and size it had, whether the text or a style set them. Those a table style alone sets can still be lost.
 - In Word, charts, diagrams, and characters inserted as symbols are left as they are, with a warning where they may hold legacy text.
 - In ODT, fields keep their text, such as a page number or a reference to a heading, until the program updates them. Formulas are not converted.
-- In RTF, old text boxes and the text shown for an embedded object are converted. The object itself keeps its text, so editing it can bring the legacy text back.
+- In RTF, the text boxes of old versions of Word and the text shown for an embedded object are left as they are, with a warning where they may hold legacy text. Word 2013 reads no Unicode in them and would show question marks.
 - A word split by the end of a link, a tracked change, or hidden text is converted in two parts, and a vowel sign can then stand apart from its letter.
 
 ### Presentations

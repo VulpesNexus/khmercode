@@ -582,12 +582,15 @@
   // A tokenizer, character by character: groups, control words with their parameter and the space that ends them,
   // control symbols, \'hh, \uN with \ucN fallback characters, and \binN, whose N bytes are data and never text.
   // Destinations whose text is the document's own each form a story of their own (body, footnote, header, comment, text
-  // box, the text shown for an object, the Unicode copy \ud of a \upr pair), and text never moves from one to another.
+  // box, the Unicode copy \ud of a \upr pair), and text never moves from one to another.
   const SKIP_RTF = new Set(["fonttbl", "colortbl", "stylesheet", "info", "pict", "objdata", "objclass", "objname", "objalias", "objsect", "themedata", "colorschememapping", "latentstyles", "datastore", "xmlnstbl",
     "listtable", "listoverridetable", "rsidtbl", "generator", "fldinst", "filetbl", "revtbl", "pgdsctbl", "mmathPr", "listtext", "pntext", "pntxta", "pntxtb", "bkmkstart",
-    "bkmkend", "template", "operator", "title", "author", "atnid", "atnauthor", "atntime", "atnref", "atndate", "atnicn", "sp", "sn", "sv", "nonshppict", "falt", "panose"]);
-  const STORY_RTF = new Set(["footnote", "header", "headerl", "headerr", "headerf", "footer", "footerl", "footerr", "footerf", "annotation", "shptxt", "dptxbxtext", "result", "ud", "upr", "txe", "xe", "tc"]);
-  const READ_STARRED = new Set(["annotation", "ud", "shptxt", "dptxbxtext"]);
+    "bkmkend", "template", "operator", "title", "author", "atnid", "atnauthor", "atntime", "atnref", "atndate", "atnicn", "sp", "sn", "sv", "shprslt", "nonshppict", "falt", "panose"]);
+  const STORY_RTF = new Set(["footnote", "header", "headerl", "headerr", "headerf", "footer", "footerl", "footerr", "footerf", "annotation", "shptxt", "ud", "upr", "txe", "xe", "tc"]);
+  const READ_STARRED = new Set(["annotation", "ud", "shptxt"]);
+  // Old text boxes and the text shown for an object. Word 2013 reads no Unicode in either, and showed Khmer there as
+  // question marks, however it was written (2026-12-24). They are left as they are, with a warning.
+  const APART_RTF = new Set(["dptxbxtext", "result"]);
   const HARD_RTF = new Set(["par", "sect", "page", "line", "cell", "row", "tab", "column", "lbr", "nestcell", "nestrow", "chftn", "chatn", "field", "fldrslt", "-", "_", "~", "bkmkstart", "bkmkend"]);
   const SYMBOL_RTF = { lquote: "\u2018", rquote: "\u2019", ldblquote: "\u201C", rdblquote: "\u201D", bullet: "\u2022", endash: "\u2013", emdash: "\u2014",
     enspace: "\u2002", emspace: "\u2003", qmspace: "\u2005", zwj: "\u200D", zwnj: "\u200C", ltrmark: "\u200E", rtlmark: "\u200F" };
@@ -600,7 +603,7 @@
     let src = "";
     for (let i = 0; i < bytes.length; i += 8192) src += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
     if (!/^\s*\{\\rtf/.test(src)) throw new DocError("corrupt", "not RTF");
-    const fonts = new Map(), pieces = [];
+    const fonts = new Map(), pieces = [], apart = [];
     let state = { font: null, page: 1252, uc: 1, skip: false, table: null, story: 0, deleted: false, hidden: false }, stack = [], deff = null, para = 0, stories = 0;
     let hard = true, pending = null, skipChars = 0, fontEntry = null, firstInGroup = false, tableEnd = -1, depth = 0, tableDepth = -1;
     const decoders = new Map();
@@ -617,8 +620,9 @@
     };
     // Literal bytes and \'hh escapes can form a single multibyte character. Keep the source offsets in RTF units.
     let raw = "", page = 1252;
-    const flushBytes = () => { if (raw) { pending.text += decode(raw, page); raw = ""; } };
-    const flush = () => { if (pending) { flushBytes(); pieces.push(pending); pending = null; } };
+    // Text that is left as it is does not refuse the file, whatever its bytes.
+    const flushBytes = () => { if (raw) { try { pending.text += decode(raw, page); } catch (e) { if (!pending.apart) throw e; } raw = ""; } };
+    const flush = () => { if (pending) { flushBytes(); (pending.apart ? apart : pieces).push(pending); pending = null; } };
     const where = () => state.story + ":" + para;
     // A fallback unit may also be one complete control word or symbol, including the payload of \bin.
     const fallback = (start, end) => {
@@ -630,7 +634,7 @@
     const add = (ch, start, end, byte = false) => {
       if (state.skip || state.table) return;
       if (fallback(start, end)) return;
-      const unseen = state.deleted || state.hidden || !!state.old, added = !!state.added;
+      const unseen = state.deleted || state.hidden, added = !!state.added;
       if (!pending || pending.font !== state.font || pending.end !== start || pending.unseen !== unseen || pending.added !== added || pending.para !== where()) {
         if (pending && (pending.unseen !== unseen || pending.added !== added || pending.para !== where())) hard = true;
         flush();
@@ -638,7 +642,7 @@
         // Khmer layout keys and symbol fonts preserve each byte, even in a document with a different language. So does a
         // font whose name stands for several layouts, unless the font table gives it a character set or a code page.
         page = font?.legacy || font?.charset === 2 || font?.known && font.charset == null && font.cpg == null ? 1252 : pageOf(font);
-        pending = { text: "", font: state.font, para: where(), soft: !hard, start, end, unseen, added, upr: state.upr, ud: state.ud, look: [state.bold, state.slant, state.size] };
+        pending = { text: "", font: state.font, para: where(), soft: !hard, start, end, unseen, added, apart: state.apart, upr: state.upr, ud: state.ud, look: [state.bold, state.slant, state.size] };
         hard = false;
       }
       if (byte) raw += ch;
@@ -646,7 +650,7 @@
       pending.end = end;
     };
     // A tab, a line break, or a non-breaking hyphen, for the preview alone: the control word stays as it is.
-    const sign = text => { if (!state.skip && !state.table) pieces.push({ text, font: "", para: where(), fixed: true, soft: false, unseen: state.deleted || state.hidden || !!state.old, upr: state.upr, ud: state.ud }); };
+    const sign = text => { if (!state.skip && !state.table && !state.apart) pieces.push({ text, font: "", para: where(), fixed: true, soft: false, unseen: state.deleted || state.hidden, upr: state.upr, ud: state.ud }); };
     const n = src.length;
     let i = 0;
     while (i < n) {
@@ -720,8 +724,9 @@
         // inside the ANSI copy of another goes with that copy.
         if (w === "upr") { state.upr = { start: state.open, outer: state.ud ? null : state.upr }; }
         if (w === "ud" && !state.ud && state.upr) { state.ud = true; state.upr.unicode = i; }
-      } else if (first && SKIP_RTF.has(w)) state.skip = true;
-      // The copy of a shape for older programs says what the shape says: converted too, and not shown twice.
+      } else if (first && APART_RTF.has(w) && !state.old) { flush(); hard = true; state.skip = state.starred = false; state.apart = true; state.story = ++stories; }
+      else if (first && SKIP_RTF.has(w)) state.skip = true;
+      // The copy of a shape for older programs says what the shape says, so nothing in it needs a warning.
       if (first && w === "shprslt") state.old = true;
       if (w === "field") state.field = start;
       if (w === "fonttbl") { state.table = "table"; state.skip = false; tableDepth = depth; continue; }
@@ -755,8 +760,11 @@
       p.font = fonts.get(p.fontId)?.name || "";
       if (paired.has(p.upr) && !p.ud) p.fallback = true;
     }
+    const warnings = [];
+    if (apart.some(p => fonts.get(p.font ?? deff)?.known && p.text.trim() && !/[\u1780-\u17ff]/.test(p.text)) || K.suggestsLegacy(apart.map(p => p.text).join("")))
+      warnings.push("An old text box, or the text shown for an object, may hold legacy text. It is left as it is.");
     return {
-      pieces,
+      pieces, warnings,
       // The converted text of each piece in a group of its own that sets a new font entry for the replacement font, so
       // that the entries of the legacy fonts, and the text left in them, stay as they were.
       async save() {

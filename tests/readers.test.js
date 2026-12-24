@@ -313,20 +313,22 @@ test("RTF: tabs, line breaks, and non-breaking hyphens show in the text, and sta
   assert.equal((await D.open(K, rtf(out), "b.rtf")).convert(), shown);
 });
 
-test("RTF: old text boxes, the text shown for an object, and a shape's copy for older programs are converted, each shown once", async () => {
-  const L = rtfText(legacy("language", "limon")), M = rtfText(legacy("market", "limon")), box = `{\\*\\do\\dobxpage{\\dptxbx{\\dptxbxtext\\pard\\f1 ${M}\\par}}}`;
-  for (const [name, body] of Object.entries({
-    box: box + L,
-    object: `${L}{\\object\\objemb{\\*\\objclass Word.Document.8}{\\*\\objdata 0105}{\\result\\pard\\f1 ${M}}}`,
-    // Some writers leave out the star before the class and the name of an object. Neither is text.
-    named: `${L}{\\object\\objemb{\\objclass Word.Document.8}{\\objname Object 1}{\\*\\objdata 0105}{\\result\\pard\\f1 ${M}}}`,
-    shape: `${L}{\\shp{\\*\\shpinst\\shpleft0{\\sp{\\sn a}{\\sv 1}}{\\shptxt\\pard\\f1 ${M}\\par}}{\\shprslt${box}}}` })) {
-    const source = `{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}{\\f1 Limon S1;}}\\pard\\f1 ${body}\\par}`;
-    const d = await D.open(K, new Uint8Array(Buffer.from(source, "latin1")), "a.rtf"), shown = d.convert(), out = Buffer.from(await d.write()).toString("latin1");
-    assert.deepEqual([shown.split(KH.market).length, shown.split(KH.language).length], [2, 2], name);
-    assert.ok(!out.includes(L) && !out.includes(M), name);
-    const typed = name === "box" ? [M, L] : [L, M, M];
-    assert.equal(out.replace(/\{\\rtlch\\fcs1 \\af2 \\ltrch\\fcs0 \\f2\\uc1 [^}]*\}/g, () => typed.shift()).replace(`{\\f2\\fnil\\fcharset0 ${NEW};}`, ""), source, name);
+test("RTF: old text boxes and the text shown for an object are named in a warning, and left as they are", async () => {
+  // Word 2013 shows Khmer Unicode in them as question marks.
+  const L = rtfText(legacy("language", "limon")), M = rtfText(legacy("market", "limon")), box = (t, f = "\\f1") => `{\\*\\do\\dobxpage{\\dptxbx{\\dptxbxtext\\pard${f} ${t}\\par}}}`;
+  const object = (t, star = "\\*") => `{\\object\\objemb{${star}\\objclass Word.Document.8}{${star}\\objname Object 1}{\\*\\objdata 0105}{\\result\\pard\\f1 ${t}}}`;
+  const shape = `{\\shp{\\*\\shpinst\\shpleft0{\\sp{\\sn a}{\\sv 1}}{\\shptxt\\pard\\f1 ${M}\\par}}{\\shprslt${box(M)}}}`;
+  for (const [name, body, warned, shown] of [["box", box(M), 1, 0], ["object", object(M), 1, 0], ["no star", object(M, ""), 1, 0], ["written twice", box(`{\\upr{${M}}{\\*\\ud{${M}}}}`), 1, 0], ["another font", box(M, "\\f0"), 1, 0],
+    ["English", box("Total sales of the year", "\\f0"), 0, 0], ["Khmer already", box("\\u6017?\\u6098?\\u6040?"), 0, 0], ["broken bytes", box("\\'82", "\\f3"), 0, 0],
+    // The copy of a shape for older programs says what the shape says, which is converted.
+    ["shape", shape, 0, 1]]) {
+    const source = `{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}{\\f1 Limon S1;}{\\f3\\fcharset128 MS Mincho;}}\\pard\\f1 ${L}${body}${L}\\par}`, d = await D.open(K, new Uint8Array(Buffer.from(source, "latin1")), "a.rtf");
+    const text = d.convert(), out = Buffer.from(await d.write()).toString("latin1");
+    assert.equal(d.warnings.length, warned, name);
+    assert.deepEqual([text.split(KH.language).length, text.split(KH.market).length, /Word|Object|Total/.test(text)], [3, 1 + shown, false], name);
+    if (shown) assert.ok(out.includes(`{\\shprslt${box(M)}}`) && out.split(M).length === 2, name); else assert.ok(out.includes(body), name);
+    const typed = shown ? [L, M, L] : [L, L];
+    assert.equal(out.replace(/\{\\rtlch\\fcs1 \\af4 \\ltrch\\fcs0 \\f4\\uc1 [^}]*\}/g, () => typed.shift()).replace(`{\\f4\\fnil\\fcharset0 ${NEW};}`, ""), source, name);
   }
 });
 
