@@ -53,6 +53,19 @@ test("the figures of About are those of the data, of README, of DATA, and of FIN
   assert.deepEqual([...new Set([...html.matchAll(/data-figure="([^"]+)"/g)].map(m => m[1]))].sort(), [...Object.keys(want), "letters", "share", "detected", "likely"].sort());
 });
 
+test("a link to the page has a preview: its name, what it does, and a picture that is there", () => {
+  // Open Graph names its tags with property, the others with name: programs that draw previews ask for the right one.
+  const meta = name => html.match(new RegExp(`<meta ${name.startsWith("og:") ? "property" : "name"}="${name}" content="([^"]+)">`))?.[1];
+  const address = read("README.md").match(/\*\*\[Open Khmercode\]\(([^)]+)\)\*\*/)[1], image = meta("og:image");
+  assert.equal(meta("og:title"), html.match(/<title>([^<]+)<\/title>/)[1]);
+  assert.equal(meta("og:description"), meta("description"));
+  assert.deepEqual([meta("og:type"), meta("og:url"), meta("twitter:card")], ["website", address, "summary_large_image"]);
+  assert.equal(html.match(/<link rel="canonical" href="([^"]+)">/)?.[1], address);
+  assert.equal(image, address + "docs/preview.png");  // letter for letter: the site tells capitals apart, Windows does not
+  const png = fs.readFileSync(path.join(__dirname, "../docs/preview.png"));
+  assert.deepEqual([png.toString("latin1", 1, 4), png.readUInt32BE(16), png.readUInt32BE(20)], ["PNG", 1200, 630]);
+});
+
 test("what the list of layouts says a draft rests on is what most of its codes rest on", () => {
   // The page words what data/figures.js says; every kind of evidence a draft can rest on has its words.
   const F = require("../data/figures.js"), app = read("js/app.js");
@@ -67,7 +80,8 @@ test("what the list of layouts says a draft rests on is what most of its codes r
 
 test("the page asks for nothing outside itself", () => {
   // Scripts, styles, fonts, and icons are files of the page; only links followed by hand lead elsewhere.
-  const refs = [...html.matchAll(/<(script|link|img|iframe|source)\b[^>]*\b(?:src|href)="([^"]+)"/g)].map(m => m[2]);
+  // The canonical address is named for search engines: nothing asks for it.
+  const refs = [...html.matchAll(/<(script|link|img|iframe|source)\b[^>]*\b(?:src|href)="([^"]+)"/g)].filter(m => !m[0].startsWith('<link rel="canonical"')).map(m => m[2]);
   assert.ok(refs.length > 8);
   for (const r of refs) assert.ok(!/^[a-z]+:|^\/\//i.test(r), r);
   for (const r of refs) assert.ok(fs.existsSync(path.join(__dirname, "..", r)), r);

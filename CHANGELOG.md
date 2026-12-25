@@ -2,6 +2,10 @@
 
 The website is *index.html* and what it loads. A version number moves when the page changes for its readers; changes to the tables alone move it only when the page says something new of them.
 
+## 0.4.3 — 2026-12-25
+
+- A link to the page shows a picture of it, with its name and what it does, in the programs that draw such previews. Links to Khmeroman did already.
+
 ## 0.4.2 — 2026-12-24
 
 - Word and RTF: converted text keeps the bold, the slant, and the size it had, also where a style sets them. It could come out smaller and regular.
